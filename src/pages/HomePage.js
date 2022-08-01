@@ -78,38 +78,18 @@ const HomePage = () => {
           alt="Liga Española"
         />
         <h2>
-          {timerComponents.length ? (
-            timerComponents
-          ) : (
-            <div>
-              <span className="message">
-                Visita el canal de Twitch de{" "}
-                <a
-                  href="https://www.twitch.tv/craser09"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Craser09
-                </a>{" "}
-                que va a contarte + detalles de la T5
-              </span>
-              <ButtonModern
-                text="Inscribete"
-                link="/inscripcion-t5"
-                marginTop="2rem"
-                fontSize="1.1em"
-              />
-            </div>
-          )}
+          {timerComponents.length
+            ? timerComponents
+            : "Inscríbete antes del 29/Agosto!"}
         </h2>
 
         <div className="links">
-          {/* <ButtonModern
+          <ButtonModern
             text="Inscribete"
             link="/inscripcion-t5"
             marginTop="0"
             fontSize="1.8em"
-          /> */}
+          />
         </div>
 
         <div className="social">
