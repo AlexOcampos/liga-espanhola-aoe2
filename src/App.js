@@ -12,6 +12,7 @@ import {
   Temp3,
   Temp4,
   Temp5,
+  Temp5Regs,
   RegisterT5,
   Match,
   FeaturedGames,
@@ -51,6 +52,9 @@ function App() {
         </Route>
         <Route exact path="/temporada-5">
           <Temp5 />
+        </Route>
+        <Route exact path="/registers-t5">
+          <Temp5Regs />
         </Route>
         <Route path="/season/:seasonId/group/:groupId">
           <Group />

@@ -1,0 +1,270 @@
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import styled from "styled-components";
+import { clans } from "../utils/constants";
+
+const Temp5RegistersPage = () => {
+  const [regInProgress, setRegInProgress] = useState(true);
+  const [regError, setRegError] = useState(false);
+  const [regCompleted, setRegCompleted] = useState(false);
+  const [registrations, setRegistrations] = useState([]);
+
+  useEffect(() => {
+    loadRegisters();
+  }, []);
+
+  const loadRegisters = async () => {
+    setRegInProgress(true);
+    const url = "https://liga-espanhola-aoe2.herokuapp.com/registrations";
+
+    try {
+      setRegInProgress(true);
+      const response = await axios.get(url);
+      if (response.status === 200) {
+        setRegistrations(response.data);
+        setRegInProgress(false);
+        setRegCompleted(true);
+        return true;
+      } else {
+        console.log(`(${response.status}) response: ${response.data}`);
+        setRegInProgress(false);
+        setRegError(true);
+        return false;
+      }
+    } catch (error) {
+      setRegInProgress(false);
+      setRegError(true);
+      return false;
+    }
+  };
+
+  return (
+    <main>
+      <Wrapper className="page section section-center">
+        <article>
+          <h1>¿Preparados para la T5?</h1>
+        </article>
+
+        <article>
+          <p>
+            Los administradores iremos revisando las inscripciones pendientes.
+            Podrás ver el estado de tu inscripción siempre actualizado aquí:
+          </p>
+        </article>
+        <article>
+          <div className={`${regInProgress ? "loading" : "not-loading"}`}>
+            <div className="lds-dual-ring"></div>
+          </div>
+          <div className={regError ? "error" : "not-error"}>
+            Ha ocurrido un error cargando los inscritos
+          </div>
+          <div className={`register-list ${regCompleted ? "" : "not-loaded"}`}>
+            {registrations.map((registration) => {
+              const clan = clans.filter(
+                (clan) => clan.id === registration.clan
+              );
+              const { image, name } = clan[0];
+              if (registration.reg_status !== 3) {
+                return (
+                  <div className="row" key={registration.id}>
+                    <div className="row-content">
+                      <p>
+                        {image ? (
+                          <img
+                            className="clan-logo"
+                            src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${image}`}
+                            alt={name}
+                          />
+                        ) : (
+                          registration.clan
+                        )}
+                        <a
+                          href={registration.aoe2net_principal}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {registration.username}
+                        </a>
+                      </p>
+                      <p>
+                        {registration.reg_status === 1 ? (
+                          <span className="registry reg-pend">Pendiente</span>
+                        ) : (
+                          <span className="registry reg-acep">Aceptado</span>
+                        )}
+                      </p>
+                    </div>
+                    <hr />
+                  </div>
+                );
+              } else {
+                return "";
+              }
+            })}
+          </div>
+        </article>
+      </Wrapper>
+    </main>
+  );
+};
+
+const Wrapper = styled.section`
+  display: flex;
+  flex-direction: column;
+
+  .registry {
+    border-radius: 4px;
+    padding: 0.5rem;
+  }
+
+  .clan-logo {
+    height: 40px;
+    width: 40px;
+  }
+
+  .reg-pend {
+    background-color: var(--clr-red-light);
+  }
+
+  .reg-acep {
+    background-color: var(--clr-green-dark);
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .row-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-content: center;
+    margin-bottom: 0.5rem;
+
+    p {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      img {
+        margin-right: 0.8rem;
+      }
+    }
+  }
+
+  hr {
+    border-color: var(--clr-grey-10);
+  }
+
+  .not-loaded,
+  .not-error,
+  .not-loading {
+    display: none;
+  }
+
+  .lds-dual-ring {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+  }
+  .lds-dual-ring:after {
+    content: " ";
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    border-color: #fff transparent #fff transparent;
+    animation: lds-dual-ring 1.2s linear infinite;
+  }
+  @keyframes lds-dual-ring {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .calendar {
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-bottom: 3rem;
+    img {
+      width: auto;
+      height: fit-content;
+      margin-right: 2rem;
+      margin-top: 2rem;
+    }
+  }
+
+  a {
+    color: var(--clr-primary-light-4);
+  }
+
+  a:hover {
+    color: var(--clr-primary-light-2);
+  }
+
+  article {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .infoBox {
+    background-color: var(--clr-primary);
+    padding: 2rem;
+    margin-bottom: 2rem;
+
+    a {
+      color: var(--clr-black);
+      font-weight: bold;
+    }
+  }
+
+  ul {
+    list-style-type: square;
+    padding-left: 3rem;
+  }
+
+  .title {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .underline {
+    margin-left: 0;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 5rem;
+    font-family: "True Lies", sans-serif;
+    color: var(--clr-violet);
+    text-shadow: -3px 0 var(--clr-grey-1), 0 3px var(--clr-grey-1),
+      3px 0 var(--clr-grey-1), 0 -3px var(--clr-grey-1);
+  }
+
+  .highlightMessage {
+    font-family: "True Lies", sans-serif;
+    font-size: 1.5rem;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  .picks_explanation {
+    height: 3rem;
+    width: auto;
+    margin-bottom: 0.8rem;
+  }
+`;
+export default Temp5RegistersPage;

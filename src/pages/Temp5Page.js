@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
 const Temp5Page = () => {
   return (
@@ -30,6 +31,35 @@ const Temp5Page = () => {
             build order, así que vamos resumiros algunas de las novedades y
             highlights de la T5 (eso si su no-lectura no exime de su
             cumplimento).
+          </p>
+          <p>Te dejamos a mano un par de enlaces útiles:</p>
+          <p>
+            <div className="center">
+              <Link to="registers-t5">
+                <button className="btn space-around">Ver inscritos</button>
+              </Link>
+              <a
+                href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <button className="btn space-around">Handbook</button>
+              </a>
+              <a
+                href="https://aoe2cm.net/preset/XQmqK"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <button className="btn space-around">Pick mapas</button>
+              </a>
+              <a
+                href="https://www.aoe2cm.net/preset/ahTRl"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <button className="btn space-around">Pick civis</button>
+              </a>
+            </div>
           </p>
         </article>
 
@@ -278,6 +308,12 @@ const Temp5Page = () => {
 const Wrapper = styled.section`
   display: flex;
   flex-direction: column;
+
+  .space-around {
+    margin-left: 0.8rem;
+    margin-right: 0.8rem;
+  }
+
   .calendar {
     max-width: 100%;
     display: flex;

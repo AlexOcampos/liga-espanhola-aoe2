@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
+import { clans } from "../utils/constants";
 
 const AdminRegistrations = () => {
   const [regInProgress, setRegInProgress] = useState(true);
@@ -43,37 +44,54 @@ const AdminRegistrations = () => {
         <div className={`${regInProgress ? "loading" : "not-loading"}`}>
           <div className="lds-dual-ring"></div>
         </div>
-        <div className={regError ? "error" : "not-error"}></div>
+        <div className={regError ? "error" : "not-error"}>
+          Ha ocurrido un error cargando los inscritos
+        </div>
         <div className={`register-list ${regCompleted ? "" : "not-loaded"}`}>
           {registrations.map((registration) => {
+            const { id, name, image } = clans.filter(
+              (clan) => clan.id === registration.clan
+            );
             return (
               <div className="register">
-                <p>{registration.username}</p>
-                <p>
-                  <a href={registration.aoe2net_principal}>AoE2net principal</a>
-                </p>
-
-                {registration.aoe2net_secondary_1 ? (
+                <div className="column">
+                  <p>{registration.username}</p>
                   <p>
-                    <a href={registration.aoe2net_secondary_1}>
-                      AoE2net secondary #01
+                    <a href={registration.aoe2net_principal}>
+                      AoE2net principal
                     </a>
                   </p>
-                ) : (
-                  ""
-                )}
-                {registration.aoe2net_secondary_2 ? (
-                  <p>
-                    <a href={registration.aoe2net_secondary_2}>
-                      AoE2net secondary #02
-                    </a>
-                  </p>
-                ) : (
-                  ""
-                )}
 
-                <p>Discord: {registration.discord}</p>
-                <p>Email: {registration.email}</p>
+                  {registration.aoe2net_secondary_1 ? (
+                    <p>
+                      <a href={registration.aoe2net_secondary_1}>
+                        AoE2net secondary #01
+                      </a>
+                    </p>
+                  ) : (
+                    ""
+                  )}
+                  {registration.aoe2net_secondary_2 ? (
+                    <p>
+                      <a href={registration.aoe2net_secondary_2}>
+                        AoE2net secondary #02
+                      </a>
+                    </p>
+                  ) : (
+                    ""
+                  )}
+
+                  <p>Discord: {registration.discord}</p>
+                  <p>Email: {registration.email}</p>
+                </div>
+                <div className="column">
+                  {}
+                  {registration.clan_other_name ? (
+                    <p>{registration.clan_other_name}</p>
+                  ) : (
+                    ""
+                  )}
+                </div>
               </div>
             );
           })}
@@ -95,6 +113,11 @@ const Wrapper = styled.section`
     padding: 0.8rem;
     border: 1px solid #fff;
     border-radius: 8px;
+    display: flex;
+  }
+
+  .column {
+    width: 50%;
   }
 
   a:hover {
