@@ -31,7 +31,7 @@ const Temp5Page = () => {
             cumplimento).
           </p>
           <p>Te dejamos a mano un par de enlaces útiles:</p>
-          <p>
+          <div>
             <div className="center">
               <Link to="registers-t5">
                 <button className="btn space-around">Ver inscritos</button>
@@ -58,7 +58,7 @@ const Temp5Page = () => {
                 <button className="btn space-around">Pick civis</button>
               </a>
             </div>
-          </p>
+          </div>
         </article>
 
         <article>
