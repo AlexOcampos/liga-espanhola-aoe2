@@ -50,6 +50,11 @@ const Temp5RegistersPage = () => {
             Los administradores iremos revisando las inscripciones pendientes.
             Podrás ver el estado de tu inscripción siempre actualizado aquí:
           </p>
+          <h3>
+            Hemos tenido un pequeño problema y temporalmente no se muestran las
+            inscripciones anteriores al 04/Ago a las 18:30. En breve aparecerán
+            de nuevo
+          </h3>
         </article>
         <article>
           <div className={`${regInProgress ? "loading" : "not-loading"}`}>
