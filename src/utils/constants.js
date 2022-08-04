@@ -555,3 +555,11 @@ export const clans = [
 //export const players_detailed_url = "http://127.0.0.1:5000/players-detailed";
 export const players_detailed_url =
   "https://liga-espanhola-aoe2.herokuapp.com/players-detailed";
+
+export const backend_server = "http://127.0.0.1:5000";
+//export const backend_server = "https://liga-espanhola-aoe2.herokuapp.com";
+export const registrations_url = `${backend_server}/registrations`;
+export const update_registrations_url = `${backend_server}/registration`;
+
+export const registrations_url2 =
+  "https://liga-espanhola-aoe2.herokuapp.com/registrations";

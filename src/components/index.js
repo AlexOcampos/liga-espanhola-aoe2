@@ -16,6 +16,8 @@ import CivDraft from "./CivDraft";
 import ButtonModern from "./ButtonModern";
 import MatchDraft from "./MatchDraft";
 import InputFieldText from "./InputFieldText";
+import RegistrationsList from "./RegistrationsList";
+import RegistrationsItem from "./RegistrationsItem";
 
 export {
   Navbar,
@@ -36,4 +38,6 @@ export {
   MatchDraft,
   ButtonModern,
   InputFieldText,
+  RegistrationsList,
+  RegistrationsItem,
 };
