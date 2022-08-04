@@ -90,6 +90,12 @@ const HomePage = () => {
             marginTop="0"
             fontSize="1.8em"
           />
+          <ButtonModern
+            text="Info T5"
+            link="/temporada-5"
+            marginTop="0"
+            fontSize="1.8em"
+          />
         </div>
 
         <div className="social">
@@ -163,6 +169,11 @@ const Wrapper = styled.main`
 
   .links {
     margin-top: 5rem;
+    display: flex;
+    * {
+      margin-left: 0.8rem;
+      margin-right: 0.8rem;
+    }
   }
 
   .logo {

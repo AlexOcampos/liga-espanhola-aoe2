@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FiMenu } from "react-icons/fi";
 import styled from "styled-components";
@@ -12,14 +12,40 @@ const Nav = () => {
   const location = useLocation();
   const url = links.filter((link) => link.url === location.pathname);
 
-  console.log(`Location: ${location.pathname}`);
   let activePageUrl = -1;
   if (url && url.length > 0) {
     activePageUrl = url[0].id;
   }
 
+  console.log(`Location: ${location.pathname} (${activePageUrl})`);
+
   const [activePage, setActivePage] = useState(activePageUrl);
   const { openSidebar, isNavbarOpen } = useNavContext();
+
+  useEffect(() => {
+    console.log(`Active page: ${activePage}`);
+    if (activePage === -1) {
+      setTimeout(function () {
+        const url = links.filter((link) => link.url === location.pathname);
+        console.log(links);
+        console.log(url);
+
+        console.log(
+          `> Active page: ${activePage} | location: ${location.pathname} | url: ${url}`
+        );
+
+        let activePageUrl = -1;
+        if (url && url.length > 0) {
+          activePageUrl = url[0].id;
+          console.log(
+            `>> Active page: ${activePage} | location: ${location.pathname} | url: ${url} | activePageUrl: ${activePageUrl}`
+          );
+        }
+
+        setActivePage(activePageUrl);
+      }, 200);
+    }
+  }, []);
 
   return (
     <NavContainer style={{ display: `${isNavbarOpen ? "flex" : "none"}` }}>

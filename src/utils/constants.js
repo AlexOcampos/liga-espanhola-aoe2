@@ -5,17 +5,17 @@ export const links = [
     url: "/inscripcion-t5",
   },
   {
-    id: 4,
+    id: 2,
     text: "Temporada 5",
-    url: "temporada-5",
+    url: "/temporada-5",
   },
   {
-    id: 2,
+    id: 3,
     text: "Hall of fame",
     url: "/hall-of-fame",
   },
   {
-    id: 3,
+    id: 4,
     text: "quienes somos",
     url: "/about",
   },
