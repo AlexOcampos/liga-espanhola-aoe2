@@ -22,6 +22,7 @@ const RegisterT5 = () => {
 
   useEffect(() => {
     openNotification();
+    // eslint-disable-next-line
   }, []);
 
   const checkNumber = (number) => {

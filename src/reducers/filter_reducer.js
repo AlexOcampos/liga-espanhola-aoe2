@@ -1,9 +1,4 @@
-import {
-  UPDATE_FILTERS,
-  CLEAR_FILTERS,
-  FILTER_PLAYERS,
-  LOAD_PLAYERS,
-} from "../actions";
+import { UPDATE_FILTERS, FILTER_PLAYERS, LOAD_PLAYERS } from "../actions";
 
 const filter_reducer = (state, action) => {
   if (action.type === LOAD_PLAYERS) {
@@ -38,7 +33,7 @@ const filter_reducer = (state, action) => {
   }
 
   return state;
-  throw new Error(`No Matching "${action.type}" - action type`);
+  //throw new Error(`No Matching "${action.type}" - action type`);
 };
 
 export default filter_reducer;

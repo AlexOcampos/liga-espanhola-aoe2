@@ -11,6 +11,7 @@ const HomePage = () => {
 
   useEffect(() => {
     closeNotification();
+    // eslint-disable-next-line
   }, []);
 
   const calculateTimeLeft = () => {
@@ -68,7 +69,9 @@ const HomePage = () => {
 
   useEffect(() => {
     closeNavbar();
+    // eslint-disable-next-line
   }, []);
+
   return (
     <Wrapper>
       <div className="container">
