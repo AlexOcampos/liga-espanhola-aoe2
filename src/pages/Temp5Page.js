@@ -7,9 +7,7 @@ const Temp5Page = () => {
     <main>
       <Wrapper className="page section section-center">
         <article>
-          <p>
-            <h1>¿Preparados para la T5?</h1>
-          </p>
+          <h1>¿Preparados para la T5?</h1>
         </article>
 
         <article>

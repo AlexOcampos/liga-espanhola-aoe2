@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { InputFieldText, ButtonModern } from "../components";
-import { t5registerform } from "../utils/constants";
+import { t5registerform, update_registrations_url } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import axios from "axios";
+
+axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
 const RegisterT5 = () => {
   const [stepIndex, setStepIndex] = useState(0);
@@ -76,6 +78,7 @@ const RegisterT5 = () => {
   };
 
   const handleClick = (name, value, showHideOptions) => {
+    console.log(value);
     if (hideOptions && showHideOptions) {
       setHideOptions(false);
     } else if (!hideOptions) {
@@ -85,14 +88,14 @@ const RegisterT5 = () => {
   };
 
   const registerUser = async (registration) => {
-    const url = "https://liga-espanhola-aoe2.herokuapp.com/registrations";
+    const url = update_registrations_url;
     console.log(registration);
 
     try {
       setShowForm(false);
       setRegInProgress(true);
-      const response = await axios.post(url, registration);
-      if (response.status === 201) {
+      const response = await axios.put(url, registration);
+      if (response.status === 200) {
         setRegInProgress(false);
         setRegCompleted(true);
         return true;
@@ -103,7 +106,7 @@ const RegisterT5 = () => {
         return false;
       }
     } catch (error) {
-      if (error.response.status === 400) {
+      if (error.response && error.response.status === 400) {
         setRegInProgress(false);
         setRegError(true);
         setRegErrorMsg(error.response.data.message);
