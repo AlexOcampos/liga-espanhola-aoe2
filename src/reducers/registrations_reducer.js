@@ -27,8 +27,6 @@ const registrations_reducer = (state, action) => {
       }
       return registration;
     });
-    console.log(`REG_UPDATED:`);
-    console.log(tempRegistrations);
 
     return { ...state, registrations: tempRegistrations };
   }
