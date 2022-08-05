@@ -32,7 +32,7 @@ const Temp5Page = () => {
           </p>
           <p>Te dejamos a mano un par de enlaces útiles:</p>
           <div>
-            <div className="center">
+            <div className="center align-content">
               <Link to="registers-t5">
                 <button className="btn space-around">Ver inscritos</button>
               </Link>
@@ -386,6 +386,17 @@ const Wrapper = styled.section`
     height: 3rem;
     width: auto;
     margin-bottom: 0.8rem;
+  }
+
+  .align-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    * {
+      margin-top: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
   }
 `;
 export default Temp5Page;

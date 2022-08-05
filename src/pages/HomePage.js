@@ -90,13 +90,15 @@ const HomePage = () => {
           <ButtonModern
             text="Inscribete"
             link="/inscripcion-t5"
-            marginTop="0"
+            marginTop="0.8rem"
+            marginBottom="0.8rem"
             fontSize="1.8em"
           />
           <ButtonModern
             text="Info T5"
             link="/temporada-5"
-            marginTop="0"
+            marginTop="0.8rem"
+            marginBottom="0.8rem"
             fontSize="1.8em"
           />
         </div>
@@ -167,12 +169,16 @@ const Wrapper = styled.main`
 
     h2 {
       margin-top: 2rem;
+      text-align: center;
+      text-transform: none;
     }
   }
 
   .links {
     margin-top: 5rem;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     * {
       margin-left: 0.8rem;
       margin-right: 0.8rem;
