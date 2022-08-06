@@ -17,7 +17,6 @@ const getPositionCSSClass = (position, lastPosition) => {
   if (position === lastPosition) {
     playerPosition = "pos-last";
   }
-
   return playerPosition;
 };
 
@@ -32,8 +31,10 @@ const GroupRow = (player) => {
         <div className="row" onClick={() => setMatchesDetail(!matchesDetail)}>
           <div className={`position ${cssPosition}`} />
           <div className="x1">{player.position}</div>
-          <div className="x4">{player.player}</div>
+          <div className="x3">{player.player}</div>
           <div className="x2">{player.points}</div>
+          <div className="x2">{`${player.serie_wins} - ${player.serie_loose}`}</div>
+          <div className="x2">{`${player.map_wins} - ${player.map_loose}`}</div>
           <div className="x3 matches-history">
             {player.history.map((match, index) => {
               return (

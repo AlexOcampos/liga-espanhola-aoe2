@@ -8,6 +8,10 @@ const ListView = () => {
       position: 1,
       player: "rudyairlines",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -20,6 +24,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
@@ -99,6 +104,10 @@ const ListView = () => {
       position: 2,
       player: "TaToH",
       points: 13,
+      serie_wins: 6,
+      serie_loose: 1,
+      map_wins: 18,
+      map_loose: 3,
       history: [
         {
           gameId: 1,
@@ -178,6 +187,10 @@ const ListView = () => {
       position: 3,
       player: "Capoch",
       points: 13,
+      serie_wins: 5,
+      serie_loose: 2,
+      map_wins: 15,
+      map_loose: 6,
       history: [
         {
           gameId: 1,
@@ -257,6 +270,10 @@ const ListView = () => {
       position: 4,
       player: "LaN",
       points: 13,
+      serie_wins: 5,
+      serie_loose: 2,
+      map_wins: 11,
+      map_loose: 10,
       history: [
         {
           gameId: 1,
@@ -336,6 +353,10 @@ const ListView = () => {
       position: 5,
       player: "Moneimon",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -415,6 +436,10 @@ const ListView = () => {
       position: 6,
       player: "Gauss",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -494,6 +519,10 @@ const ListView = () => {
       position: 7,
       player: "m0re",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -573,6 +602,10 @@ const ListView = () => {
       position: 8,
       player: "LMC | Duke Thomson",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -652,6 +685,10 @@ const ListView = () => {
       position: 9,
       player: "Bazing Hood",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -731,6 +768,10 @@ const ListView = () => {
       position: 10,
       player: "ReyO",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -810,6 +851,10 @@ const ListView = () => {
       position: 11,
       player: "12Tirador",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -889,6 +934,10 @@ const ListView = () => {
       position: 12,
       player: "OSO_CT",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -968,6 +1017,10 @@ const ListView = () => {
       position: 13,
       player: "Jorge García",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -1047,6 +1100,10 @@ const ListView = () => {
       position: 14,
       player: "Flavius",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -1126,6 +1183,10 @@ const ListView = () => {
       position: 15,
       player: "FerV",
       points: 13,
+      serie_wins: 7,
+      serie_loose: 0,
+      map_wins: 21,
+      map_loose: 0,
       history: [
         {
           gameId: 1,
@@ -1205,6 +1266,10 @@ const ListView = () => {
       position: 16,
       player: "NHN_Forever",
       points: 13,
+      serie_wins: 0,
+      serie_loose: 7,
+      map_wins: 0,
+      map_loose: 21,
       history: [
         {
           gameId: 1,
@@ -1288,8 +1353,18 @@ const ListView = () => {
     <Wrapper>
       <div className="row header">
         <div className="x1">#</div>
-        <div className="x4">Jugador</div>
+        <div className="x3">Jugador</div>
         <div className="x2">Puntos</div>
+        <div className="x2">
+          Series
+          <br />
+          V-D
+        </div>
+        <div className="x2">
+          Mapas
+          <br />
+          V-D
+        </div>
         <div className="x3">Partidas</div>
       </div>
       <hr />
