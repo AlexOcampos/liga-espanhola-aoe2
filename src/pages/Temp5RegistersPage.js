@@ -90,7 +90,17 @@ const Temp5RegistersPage = () => {
                         {registration.reg_status === 1 ? (
                           <span className="registry reg-pend">Pendiente</span>
                         ) : (
+                          ""
+                        )}
+                        {registration.reg_status === 4 ? (
+                          <span className="registry reg-prog">En revisión</span>
+                        ) : (
+                          ""
+                        )}
+                        {registration.reg_status === 2 ? (
                           <span className="registry reg-acep">Aceptado</span>
+                        ) : (
+                          ""
                         )}
                       </p>
                     </div>
@@ -128,6 +138,10 @@ const Wrapper = styled.section`
 
   .reg-acep {
     background-color: var(--clr-green-dark);
+  }
+
+  .reg-prog {
+    background-color: var(--clr-orange-dark);
   }
 
   .row {

@@ -382,6 +382,19 @@ const RegistrationsItem = ({ registration }) => {
             </span>
 
             <span
+              className={`registry reg-prog ${
+                registration.reg_status === 4 ? "selected" : ""
+              }`}
+              onClick={(event) => handleRegStatusChange(event, registration, 4)}
+            >
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
+                alt="pending"
+              />
+            </span>
+
+            <span
               className={`registry reg-acep ${
                 registration.reg_status === 2 ? "selected" : ""
               }`}
@@ -535,6 +548,10 @@ const Wrapper = styled.article`
 
   .reg-reje {
     background-color: var(--clr-primary-dark-2);
+  }
+
+  .reg-prog {
+    background-color: var(--clr-orange-dark);
   }
 
   /* Selector clanes */
