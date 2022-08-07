@@ -37,6 +37,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 3,
@@ -49,6 +50,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 4,
@@ -61,6 +63,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 3,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 5,
@@ -73,6 +76,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 2,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 6,
@@ -85,6 +89,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 7,
@@ -97,6 +102,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
       ],
     },
@@ -120,6 +126,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
@@ -132,6 +139,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 3,
@@ -144,6 +152,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 4,
@@ -156,6 +165,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 3,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 5,
@@ -168,6 +178,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 2,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 6,
@@ -180,6 +191,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
       ],
     },
@@ -203,6 +215,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
@@ -215,6 +228,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 3,
@@ -227,6 +241,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 4,
@@ -239,6 +254,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 3,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 5,
@@ -251,6 +267,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 2,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 6,
@@ -263,6 +280,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
       ],
     },
@@ -286,6 +304,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
@@ -298,6 +317,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 3,
@@ -310,6 +330,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 4,
@@ -322,6 +343,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 3,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 5,
@@ -334,6 +356,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 2,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 6,
@@ -346,6 +369,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
       ],
     },
@@ -369,6 +393,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
@@ -381,6 +406,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 3,
@@ -393,6 +419,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 4,
@@ -405,6 +432,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 3,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 5,
@@ -417,6 +445,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 2,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 6,
@@ -429,6 +458,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
       ],
     },
@@ -452,6 +482,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
@@ -464,6 +495,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 3,
@@ -476,6 +508,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 4,
@@ -488,6 +521,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 3,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 5,
@@ -500,6 +534,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 2,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 6,
@@ -512,6 +547,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
       ],
     },
@@ -535,6 +571,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
@@ -547,6 +584,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 3,
@@ -559,6 +597,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 4,
@@ -571,6 +610,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 3,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 5,
@@ -583,6 +623,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 2,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 6,
@@ -595,6 +636,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 0,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
       ],
     },
@@ -618,6 +660,7 @@ const ListView = () => {
           playerB: "DK Cid Campeador",
           playerBResult: 1,
           playerBAW: "",
+          status: 1, // 0=hidden, 1=show, 2=validated
         },
         {
           gameId: 2,
