@@ -7,11 +7,14 @@ import {
   REG_LOADING_ERROR,
   REG_LOADING_COMPLETED,
   REG_UPDATED,
+  REG_FILTER,
+  REG_RESET_FILTER
 } from "../actions";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
 const initialState = {
+  allRegistrations: [],
   registrations: [],
   regInProgress: false,
   regError: false,
@@ -35,6 +38,14 @@ export const RegistrationsProvider = ({ children }) => {
       dispatch({ type: REG_LOADING_ERROR });
     }
   };
+
+  const filterRegisters = (filterState) => {
+    dispatch({type: REG_FILTER, payload: {filterState: filterState}})
+  }
+
+  const resetFilterRegisters = () => {
+    dispatch({type: REG_RESET_FILTER})
+  }
 
   const updateRegistration = (registration) => {
     dispatch({ type: REG_UPDATED, payload: { registration: registration } });
@@ -69,7 +80,7 @@ export const RegistrationsProvider = ({ children }) => {
 
   return (
     <RegistrationsContext.Provider
-      value={{ ...state, updateRegistration, handleChange }}
+      value={{ ...state, updateRegistration, handleChange, filterRegisters, resetFilterRegisters }}
     >
       {children}
     </RegistrationsContext.Provider>

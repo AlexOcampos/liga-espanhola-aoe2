@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import styled from "styled-components";
 
 import { useRegistrationsContext } from "../context/registrations_context";
@@ -6,12 +6,32 @@ import { useRegistrationsContext } from "../context/registrations_context";
 import RegistrationsItem from "./RegistrationsItem";
 
 const RegistrationsList = () => {
-  const { regInProgress, regError, regCompleted, registrations } =
+  const { regInProgress, regError, regCompleted, registrations, filterRegisters, resetFilterRegisters } =
     useRegistrationsContext();
+  const [filterSelected, setFilterSelected] = useState(0);
 
   const pending_regs = registrations.filter(
     (reg) => reg.reg_status === 1
   ).length;
+  const in_revision_regs = registrations.filter(
+    (reg) => reg.reg_status === 4
+  ).length;
+  const accepted_regs = registrations.filter(
+    (reg) => reg.reg_status === 2
+  ).length;
+  const rejected_regs = registrations.filter(
+    (reg) => reg.reg_status === 3
+  ).length;
+
+  const setFilterRegisters = (status) => {
+    setFilterSelected(status)
+    filterRegisters(status)
+  }
+
+  const setResetFilterRegisters = () => {
+    setFilterSelected(0)
+    resetFilterRegisters()
+  }
 
   return (
     <Wrapper>
@@ -27,7 +47,71 @@ const RegistrationsList = () => {
             {registrations.length} <span>registrados</span>{" "}
             <span className="small">
               ({pending_regs} pendientes de validar)
+            </span>{" "}
+            <span className="small">
+              ({in_revision_regs} en revisión)
+            </span>{" "}
+            <span className="small">
+              ({accepted_regs} aceptados)
+            </span>{" "}
+            <span className="small">
+              ({rejected_regs} rechazados)
             </span>
+            <FiltersWrapper>
+            <span
+              className={`registry reg-pend ${
+                filterSelected === 1 ? "selected" : ""
+              }`}
+              onClick={(event) => setFilterRegisters(1)}
+            >
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_pending.png"
+                alt="pending"
+              />
+            </span>
+
+            <span
+              className={`registry reg-prog ${
+                filterSelected === 4 ? "selected" : ""
+              }`}
+              onClick={(event) => setFilterRegisters(4)}
+            >
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
+                alt="pending"
+              />
+            </span>
+
+            <span
+              className={`registry reg-acep ${
+                filterSelected === 2 ? "selected" : ""
+              }`}
+              onClick={(event) => setFilterRegisters(2)}
+            >
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_approbed.png"
+                alt="pending"
+              />
+            </span>
+
+            <span
+              className={`registry reg-reje ${
+                filterSelected === 3 ? "selected" : ""
+              }`}
+              onClick={(event) => setFilterRegisters(3)}
+            >
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
+                alt="pending"
+              />
+            </span>
+
+            <span className="registry reg-pend" onClick={(event) => setResetFilterRegisters()}>Borrar filtros</span>
+            </FiltersWrapper>
           </div>
           {registrations.map((registration) => {
             return (
@@ -86,6 +170,55 @@ const Wrapper = styled.article`
       transform: rotate(360deg);
     }
   }
+
 `;
+
+const FiltersWrapper = styled.div`
+  display: flex;
+  height: 40px;
+  .registry {
+    cursor: pointer;
+    border-radius: 16px;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    margin-top: 0.5rem;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease-in-out;
+    cursor: pointer;
+    background-color: var(--clr-black);
+    .rss-icon {
+      margin: 0;
+    }
+    font-size: 0.8rem !important;    
+  }
+
+  .registry:hover {
+    filter: grayscale(40%);
+  }
+
+  .selected {
+    filter: grayscale(0%);
+  }
+
+  .reg-pend {
+    background-color: var(--clr-red-light);
+  }
+
+  .reg-acep {
+    background-color: var(--clr-green-dark);
+  }
+
+  .reg-reje {
+    background-color: var(--clr-primary-dark-2);
+  }
+
+  .reg-prog {
+    background-color: var(--clr-orange-dark);
+  }
+`
 
 export default RegistrationsList;
