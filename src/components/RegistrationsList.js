@@ -6,20 +6,20 @@ import { useRegistrationsContext } from "../context/registrations_context";
 import RegistrationsItem from "./RegistrationsItem";
 
 const RegistrationsList = () => {
-  const { regInProgress, regError, regCompleted, registrations, filterRegisters, resetFilterRegisters } =
+  const { regInProgress, regError, regCompleted, registrations, filterRegisters, resetFilterRegisters, allRegistrations } =
     useRegistrationsContext();
   const [filterSelected, setFilterSelected] = useState(0);
 
-  const pending_regs = registrations.filter(
+  const pending_regs = allRegistrations.filter(
     (reg) => reg.reg_status === 1
   ).length;
-  const in_revision_regs = registrations.filter(
+  const in_revision_regs = allRegistrations.filter(
     (reg) => reg.reg_status === 4
   ).length;
-  const accepted_regs = registrations.filter(
+  const accepted_regs = allRegistrations.filter(
     (reg) => reg.reg_status === 2
   ).length;
-  const rejected_regs = registrations.filter(
+  const rejected_regs = allRegistrations.filter(
     (reg) => reg.reg_status === 3
   ).length;
 
