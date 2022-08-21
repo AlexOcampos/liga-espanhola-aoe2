@@ -1,17 +1,16 @@
 import React from "react";
 
+import { RegistrationGroupsProvider } from "../context/registrations_groups_context";
+import { AdminGroupDragList } from "../components";
 import { RegistrationsProvider } from "../context/registrations_context";
-import { RegistrationsList } from "../components";
 
 const AdminGroups = () => {
   return (
-    <RegistrationsProvider>
-      {
-        // GroupsList
-        // PendingRegistrations
-        // GroupRegistrations list
-      }
-    </RegistrationsProvider>
+    <RegistrationGroupsProvider>
+      <RegistrationsProvider>
+        <AdminGroupDragList />
+      </RegistrationsProvider>
+    </RegistrationGroupsProvider>
   );
 };
 

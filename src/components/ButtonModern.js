@@ -10,6 +10,11 @@ const ButtonModern = ({
   marginRight,
   fontSize,
   onClick,
+  position,
+  right,
+  left,
+  top,
+  bottom,
 }) => {
   const fontTextSize = fontSize ? fontSize : "0.8em";
   const marginTopValue = marginTop ? marginTop : 0;
@@ -17,6 +22,11 @@ const ButtonModern = ({
   const marginLeftValue = marginLeft ? marginLeft : 0;
   const marginRightValue = marginRight ? marginRight : 0;
   const linkValue = link ? link : "#";
+  const positionValue = position ? position : "inherit";
+  const rightValue = right ? right : "inherit";
+  const leftValue = left ? left : "inherit";
+  const topValue = top ? top : "inherit";
+  const bottomValue = bottom ? bottom : "inherit";
   return (
     <Wrapper
       style={{
@@ -24,6 +34,11 @@ const ButtonModern = ({
         marginBottom: marginBottomValue,
         marginLeft: marginLeftValue,
         marginRight: marginRightValue,
+        position: positionValue,
+        right: rightValue,
+        left: leftValue,
+        top: topValue,
+        bottom: bottomValue,
       }}
     >
       <a href={linkValue} style={{ fontSize: fontTextSize }} onClick={onClick}>

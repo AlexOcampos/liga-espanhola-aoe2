@@ -559,4 +559,5 @@ export const players_detailed_url =
 //export const backend_server = "http://127.0.0.1:5000";
 export const backend_server = "https://liga-espanhola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;
+export const divisions_url = `${backend_server}/divisions/`;
 export const update_registrations_url = `${backend_server}/registration`;

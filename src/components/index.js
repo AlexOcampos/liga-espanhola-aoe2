@@ -18,6 +18,9 @@ import MatchDraft from "./MatchDraft";
 import InputFieldText from "./InputFieldText";
 import RegistrationsList from "./RegistrationsList";
 import RegistrationsItem from "./RegistrationsItem";
+import AdminGroupDragList from "./AdminGroupDragList";
+import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
+import AdminGroupItem from "./AdminGroupItem";
 
 export {
   Navbar,
@@ -40,4 +43,7 @@ export {
   InputFieldText,
   RegistrationsList,
   RegistrationsItem,
+  AdminGroupDragList,
+  AdminGroupDraggableElement,
+  AdminGroupItem,
 };

@@ -20,6 +20,7 @@ import {
   Group,
   AdminHome,
   AdminRegistrations,
+  AdminGroups,
 } from "./pages/index";
 
 function App() {
@@ -70,6 +71,9 @@ function App() {
         </Route>
         <Route exact path="/admin/registrations">
           <AdminRegistrations />
+        </Route>
+        <Route exact path="/admin/groups">
+          <AdminGroups />
         </Route>
         <Route exact path="/admin/featured-games">
           <FeaturedGamesPoster />

@@ -15,7 +15,15 @@ const AdminHome = () => {
             <ButtonModern
               text="Inscripciones"
               link="/admin/registrations"
-              marginTop="0"
+              marginTop="0.5rem"
+              marginBottom="0.5rem"
+              fontSize="1.2em"
+            />
+            <ButtonModern
+              text="Grupos"
+              link="/admin/groups"
+              marginTop="0.5rem"
+              marginBottom="0.5rem"
               fontSize="1.2em"
             />
           </div>

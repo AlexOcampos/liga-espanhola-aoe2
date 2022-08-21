@@ -13,6 +13,7 @@ import FeaturedGames from "./FeaturedGamesPage";
 import FeaturedGamesPoster from "./FeaturedGamesPagePoster";
 import AdminHome from "./AdminHome";
 import AdminRegistrations from "./AdminRegistrations";
+import AdminGroups from "./AdminGroups";
 import Temp5Regs from "./Temp5RegistersPage";
 
 export {
@@ -31,5 +32,6 @@ export {
   FeaturedGamesPoster,
   AdminHome,
   AdminRegistrations,
+  AdminGroups,
   Temp5Regs,
 };
