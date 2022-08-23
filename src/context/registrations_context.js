@@ -8,7 +8,7 @@ import {
   REG_LOADING_COMPLETED,
   REG_UPDATED,
   REG_FILTER,
-  REG_RESET_FILTER
+  REG_RESET_FILTER,
 } from "../actions";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
@@ -40,12 +40,12 @@ export const RegistrationsProvider = ({ children }) => {
   };
 
   const filterRegisters = (filterState) => {
-    dispatch({type: REG_FILTER, payload: {filterState: filterState}})
-  }
+    dispatch({ type: REG_FILTER, payload: { filterState: filterState } });
+  };
 
   const resetFilterRegisters = () => {
-    dispatch({type: REG_RESET_FILTER})
-  }
+    dispatch({ type: REG_RESET_FILTER });
+  };
 
   const updateRegistration = (registration) => {
     dispatch({ type: REG_UPDATED, payload: { registration: registration } });
@@ -66,7 +66,7 @@ export const RegistrationsProvider = ({ children }) => {
       value = event.target.checked;
     }
 
-    console.log(`{ ${name}: ${value} }`);
+    // console.log(`{ ${name}: ${value} }`);
 
     dispatch({
       type: REG_UPDATED,
@@ -80,7 +80,13 @@ export const RegistrationsProvider = ({ children }) => {
 
   return (
     <RegistrationsContext.Provider
-      value={{ ...state, updateRegistration, handleChange, filterRegisters, resetFilterRegisters }}
+      value={{
+        ...state,
+        updateRegistration,
+        handleChange,
+        filterRegisters,
+        resetFilterRegisters,
+      }}
     >
       {children}
     </RegistrationsContext.Provider>

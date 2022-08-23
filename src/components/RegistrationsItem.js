@@ -104,6 +104,26 @@ const RegistrationsItem = ({ registration }) => {
   return (
     <Wrapper>
       <div className="register">
+        {registration.time_created || registration.time_updated ? (
+          <div className="row">
+            {registration.time_created ? (
+              <div className="column">
+                <p>Registrado: {registration.time_created}</p>
+              </div>
+            ) : (
+              ""
+            )}
+            {registration.time_updated ? (
+              <div className="column">
+                <p>Actualizado: {registration.time_updated}</p>
+              </div>
+            ) : (
+              ""
+            )}
+          </div>
+        ) : (
+          ""
+        )}
         <div className="row">
           <div className="column-1">
             {image ? (
@@ -351,6 +371,70 @@ const RegistrationsItem = ({ registration }) => {
           </div>
         </div>
         <div className="row">
+          <div className="column-1"></div>
+          <div className="column">
+            <div className="user-details-row-2">
+              <span>Comentarios: </span>
+              <textarea
+                className="input-text-field-large"
+                type="text"
+                placeholder="Comentarios"
+                value={registration.comments ? registration.comments : ""}
+                name="comments"
+                onChange={(event) => handleRegChange(event, registration)}
+              />
+            </div>
+          </div>
+          <div className="column">
+            <div className="user-details-row-2">
+              <span>División T4: </span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="Division T4"
+                value={registration.division_t4 ? registration.division_t4 : ""}
+                name="division_t4"
+                onChange={(event) => handleRegChange(event, registration)}
+              />
+            </div>
+            <div className="user-details-row-2">
+              <span>Seed T4: </span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="Seed T4"
+                value={registration.seed_t4 ? registration.seed_t4 : ""}
+                name="seed_t4"
+                onChange={(event) => handleRegChange(event, registration)}
+              />
+            </div>
+            <div className="user-details-row-2">
+              <span>Posición T4: </span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="position T4"
+                value={registration.position_t4 ? registration.position_t4 : ""}
+                name="position_t4"
+                onChange={(event) => handleRegChange(event, registration)}
+              />
+            </div>
+          </div>
+          <div className="column">
+            <div className="user-details-row-2">
+              <span>Seed T5: </span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="Seed T5"
+                value={registration.seed_t5 ? registration.seed_t5 : ""}
+                name="seed_t5"
+                onChange={(event) => handleRegChange(event, registration)}
+              />
+            </div>
+          </div>
+        </div>
+        <div className="row">
           <div className="reg-buttons">
             {saveChangesButton ? (
               <div className="btn" onClick={() => saveRegister(registration)}>
@@ -484,9 +568,27 @@ const Wrapper = styled.article`
 
     transition: border-color 0.2s;
   }
+  .input-text-field-large {
+    background: transparent;
+    width: 90%;
+    height: 150px;
+    border: 1px solid var(--clr-grey-1);
+    padding: 0.2rem;
+    outline: 0;
+    color: var(--clr-grey-1);
+
+    transition: border-color 0.2s;
+  }
+
   .user-details-row {
     display: flex;
     align-items: center;
+    margin-bottom: 0.4rem;
+  }
+  .user-details-row-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
     margin-bottom: 0.4rem;
   }
   .rss-icon {
