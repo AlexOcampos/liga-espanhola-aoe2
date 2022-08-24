@@ -554,7 +554,7 @@ export const clans = [
 
 //export const players_detailed_url = "http://127.0.0.1:5000/players-detailed";
 export const players_detailed_url =
-  "https://liga-espanhola-aoe2.herokuapp.com/players-detailed";
+  "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
 
 //export const backend_server = "http://127.0.0.1:5000";
 export const backend_server = "https://liga-espanhola-aoe2.herokuapp.com";

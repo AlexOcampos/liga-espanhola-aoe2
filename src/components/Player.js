@@ -19,8 +19,6 @@ const Player = ({ player }) => {
   const divisionImg = divisionObj[0].image;
   const divisionName = divisionObj[0].text;
 
-  console.log(player);
-
   useEffect(() => {
     if (copied) {
       setTimeout(function () {

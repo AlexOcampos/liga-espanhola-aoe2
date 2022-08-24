@@ -120,6 +120,23 @@ const RegistrationsItem = ({ registration }) => {
             ) : (
               ""
             )}
+            {registration.register_ip ? (
+              <div className="column">
+                <p>
+                  IP: {registration.register_ip} (
+                  <a
+                    href="https://nordvpn.com/es/ip-lookup/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Geolocalizar
+                  </a>
+                  )
+                </p>
+              </div>
+            ) : (
+              ""
+            )}
           </div>
         ) : (
           ""
