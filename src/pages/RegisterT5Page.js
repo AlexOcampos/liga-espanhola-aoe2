@@ -95,6 +95,13 @@ const RegisterT5 = () => {
     try {
       setShowForm(false);
       setRegInProgress(true);
+      // Get ip
+      const responseIp = await axios.get("https://api.db-ip.com/v2/free/self");
+      registration.register_ip = responseIp.data.ipAddress;
+      console.log(responseIp);
+      console.log(registration);
+
+      // Register user
       const response = await axios.put(url, registration);
       if (response.status === 200) {
         setRegInProgress(false);
