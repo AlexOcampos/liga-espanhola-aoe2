@@ -1,21 +1,16 @@
 export const links = [
   {
     id: 1,
-    text: "Inscribete!",
-    url: "/inscripcion-t5",
-  },
-  {
-    id: 2,
     text: "Temporada 5",
     url: "/temporada-5",
   },
   {
-    id: 3,
+    id: 2,
     text: "Hall of fame",
     url: "/hall-of-fame",
   },
   {
-    id: 4,
+    id: 3,
     text: "quienes somos",
     url: "/about",
   },

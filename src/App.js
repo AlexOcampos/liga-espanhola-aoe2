@@ -49,9 +49,9 @@ function App() {
         <Route exact path="/temporada-4">
           <Temp4 />
         </Route>
-        <Route exact path="/inscripcion-t5">
+        {/* <Route exact path="/inscripcion-t5">
           <RegisterT5 />
-        </Route>
+        </Route> */}
         <Route exact path="/temporada-5">
           <Temp5 />
         </Route>

@@ -7,6 +7,11 @@ const Temp5Page = () => {
     <main>
       <Wrapper className="page section section-center">
         <article>
+          <div className="infoBox">
+            Estamos terminando de revisar las inscripciones de última hora y
+            preparando las divisiones. En breves publicaremos más información.
+            Permaneced atentos a nuestras redes sociales.
+          </div>
           <h1>¿Preparados para la T5?</h1>
         </article>
 

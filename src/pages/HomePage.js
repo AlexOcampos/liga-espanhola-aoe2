@@ -83,17 +83,11 @@ const HomePage = () => {
         <h2>
           {timerComponents.length
             ? timerComponents
-            : "Inscríbete antes del 29/Agosto!"}
+            : "La liga comienza el 31/Agosto!"}
         </h2>
+        <h4>Estamos preparando los grupos. En breve entréis más info.</h4>
 
         <div className="links">
-          <ButtonModern
-            text="Inscribete"
-            link="/inscripcion-t5"
-            marginTop="0.8rem"
-            marginBottom="0.8rem"
-            fontSize="1.8em"
-          />
           <ButtonModern
             text="Info T5"
             link="/temporada-5"
