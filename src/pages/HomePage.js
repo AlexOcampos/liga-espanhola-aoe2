@@ -85,7 +85,10 @@ const HomePage = () => {
             ? timerComponents
             : "La liga comienza el 31/Agosto!"}
         </h2>
-        <h4>Estamos preparando los grupos. En breve entréis más info.</h4>
+        <h4>
+          Estamos revisando las inscripciones y preparando los grupos. En breve
+          tentréis más info.
+        </h4>
 
         <div className="links">
           <ButtonModern
