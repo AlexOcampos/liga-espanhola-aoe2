@@ -95,11 +95,20 @@ const RegisterT5 = () => {
     try {
       setShowForm(false);
       setRegInProgress(true);
-      // Get ip
-      const responseIp = await axios.get("https://api.db-ip.com/v2/free/self");
-      registration.register_ip = responseIp.data.ipAddress;
-      console.log(responseIp);
-      console.log(registration);
+
+      try {
+        // Get ip
+        const responseIp = await axios.get(
+          "https://api.db-ip.com/v2/free/self"
+        );
+        if (responseIp.status === 200) {
+          registration.register_ip = responseIp.data.ipAddress;
+          console.log(responseIp);
+          console.log(registration);
+        }
+      } catch (error) {
+        console.log("error getting ip");
+      }
 
       // Register user
       const response = await axios.put(url, registration);
