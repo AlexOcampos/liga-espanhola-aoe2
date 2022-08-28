@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
 import { seasons } from "../utils/constants";
 import { ListView } from "../components";
+import { SeasonDivisionProvider } from "../context/season_division_context";
 
 // URL: /season/:seasonId/group/:groupId
 const Group = () => {
@@ -43,25 +44,27 @@ const Group = () => {
   const seasonLink = season.id === 5 ? "/temporada-5" : `/season/${season.id}`;
   return (
     <main>
-      <Wrapper className="page section section-center">
-        <article>
-          <p className="breadcrumb">
-            Liga Española <span className="separator">&gt;</span>{" "}
-            <span>
-              <Link to={seasonLink}>{season.name}</Link>
-            </span>{" "}
-            <span className="separator">&gt;</span>
-            <span>{group.text}</span>
-          </p>
-          <ListView />
-        </article>
+      <SeasonDivisionProvider>
+        <Wrapper className="page section section-center">
+          <article>
+            <p className="breadcrumb">
+              Liga Española <span className="separator">&gt;</span>{" "}
+              <span>
+                <Link to={seasonLink}>{season.name}</Link>
+              </span>{" "}
+              <span className="separator">&gt;</span>
+              <span>{group.text}</span>
+            </p>
+            <ListView divisionId={group.id} />
+          </article>
 
-        <img
-          className="background"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/bannerE.png"
-          alt="background 1"
-        />
-      </Wrapper>
+          <img
+            className="background"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/bannerE.png"
+            alt="background 1"
+          />
+        </Wrapper>
+      </SeasonDivisionProvider>
     </main>
   );
 };

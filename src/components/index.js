@@ -21,6 +21,8 @@ import RegistrationsItem from "./RegistrationsItem";
 import AdminGroupDragList from "./AdminGroupDragList";
 import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
 import AdminGroupItem from "./AdminGroupItem";
+import AdminListView from "./AdminListView";
+import AdminGroupRow from "./AdminGroupRow";
 
 export {
   Navbar,
@@ -46,4 +48,6 @@ export {
   AdminGroupDragList,
   AdminGroupDraggableElement,
   AdminGroupItem,
+  AdminListView,
+  AdminGroupRow,
 };

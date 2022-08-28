@@ -15,6 +15,7 @@ import AdminHome from "./AdminHome";
 import AdminRegistrations from "./AdminRegistrations";
 import AdminGroups from "./AdminGroups";
 import Temp5Regs from "./Temp5RegistersPage";
+import AdminClassification from "./AdminClassification";
 
 export {
   Home,
@@ -34,4 +35,5 @@ export {
   AdminRegistrations,
   AdminGroups,
   Temp5Regs,
+  AdminClassification,
 };

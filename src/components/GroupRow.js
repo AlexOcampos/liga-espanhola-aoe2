@@ -20,7 +20,6 @@ const getPositionCSSClass = (position, lastPosition) => {
   return playerPosition;
 };
 
-// TODO: Aplicar efecto al desplegar matches-history-detail
 const GroupRow = (player) => {
   const [matchesDetail, setMatchesDetail] = useState(false);
   const cssPosition = getPositionCSSClass(player.position, player.lastPosition);
@@ -33,16 +32,45 @@ const GroupRow = (player) => {
           <div className="x1">{player.position}</div>
           <div className="x3">{player.player}</div>
           <div className="x2">{player.points}</div>
-          <div className="x2">{`${player.serie_wins} - ${player.serie_loose}`}</div>
-          <div className="x2">{`${player.map_wins} - ${player.map_loose}`}</div>
+          <div className="x2">{`${player.series_win} - ${player.series_loose}`}</div>
+          <div className="x2">{`${player.maps_win} - ${player.maps_loose}`}</div>
           <div className="x3 matches-history">
             {player.history.map((match, index) => {
+              var match_result = "hidden";
+              var match_result_summary = "?";
+
+              if (match.status === "NOT_STARTED") {
+                match_result = "not-played";
+              }
+
+              if (match.status === "FINISHED") {
+                if (
+                  player.registration_id === match.player_a_id &&
+                  match.player_a_result > match.player_b_result
+                ) {
+                  match_result = "win";
+                  match_result_summary = match.player_a_result;
+                } else if (
+                  player.registration_id === match.player_b_id &&
+                  match.player_b_result > match.player_a_result
+                ) {
+                  match_result = "win";
+                  match_result_summary = match.player_b_result;
+                } else {
+                  match_result = "defeat";
+
+                  player.registration_id === match.player_a_id
+                    ? (match_result_summary = match.player_a_result)
+                    : (match_result_summary = match.player_b_result);
+                }
+              }
+
               return (
                 <div
-                  key={`match-${match.gameId}-index`}
-                  className={`match ${match.result}`}
+                  key={`match-${match.id}-index`}
+                  className={`match ${match_result}`}
                 >
-                  {match.resultSummary}
+                  {match_result_summary}
                 </div>
               );
             })}
@@ -56,7 +84,14 @@ const GroupRow = (player) => {
           }`}
         >
           {player.history.map((match) => {
-            return <MatchSummary key={match.gameId} {...match} />;
+            console.log("match:");
+            console.log(match);
+            return (
+              <MatchSummary
+                key={`matchsummary-${player.registration_id}-${match.id}`}
+                {...match}
+              />
+            );
           })}
         </div>
         <hr />
@@ -144,6 +179,11 @@ const Wrapper = styled.section`
 
   .not-played {
     background-color: var(--clr-grey-4);
+  }
+
+  .hidden {
+    background-color: var(--clr-black);
+    border: 1px solid var(--clr-grey-1);
   }
 
   .matches-history-detail {

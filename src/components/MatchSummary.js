@@ -1,73 +1,62 @@
 import React from "react";
-import { Link } from "react-router-dom";
+//import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 const MatchSummary = ({
-  gameId,
-  resultSummary,
-  result,
-  date,
-  playerA,
-  playerAResult,
-  playerAAW,
-  playerB,
-  playerBResult,
-  playerBAW,
+  status,
+  match_date,
+  player_a_username,
+  player_a_result,
+  player_a_aw,
+  player_b_username,
+  player_b_result,
+  player_b_aw,
 }) => {
-  const winnerA = playerAResult > playerBResult || playerAAW.length > 0;
-  const winnerB = playerBResult > playerAResult || playerBAW.length > 0;
+  const winnerA = player_a_result > player_b_result || player_a_aw.length > 0;
+  const winnerB = player_b_result > player_a_result || player_b_aw.length > 0;
 
-  const notPlayed = result === "not-played";
-  let d = null;
-  if (date && date != null) {
-    d = new Date(date * 1000);
+  const notPlayed = status === "NOT_STARTED";
+  const matchDate =
+    match_date && match_date != null ? match_date : <i>Pendiente fecha</i>;
+
+  if (status === "HIDDEN") {
+    return <Wrapper>Partida no publicada todavía.</Wrapper>;
   }
-
-  const humanDate =
-    d && d != null ? (
-      `${d.toLocaleDateString()} ${d
-        .toLocaleTimeString()
-        .substring(
-          0,
-          d
-            .toLocaleTimeString()
-            .indexOf(":", d.toLocaleTimeString().indexOf(":") + 1)
-        )}`
-    ) : (
-      <i>Pendiente fecha</i>
-    );
-
   return (
     <Wrapper>
-      <Link to={`/match/${gameId}`}>
-        <div
-          className={`match-row  ${
-            result === "not-played" ? "date-game" : "no-date"
-          }`}
-        >
-          {result === "not-played" ? humanDate : ""}
-        </div>
-        <div className="match-row">
-          <span className={winnerA ? "winner-player" : ""}>{playerA}</span>
-          {!notPlayed ? (
-            <span className={winnerA ? "winner" : "looser"}>
-              {playerAAW} {playerAResult}
-            </span>
-          ) : (
-            ""
-          )}
-        </div>
-        <div className="match-row">
-          <span className={winnerB ? "winner-player" : ""}>{playerB}</span>
-          {!notPlayed ? (
-            <span className={winnerB ? "winner" : "looser"}>
-              {playerBAW} {playerBResult}
-            </span>
-          ) : (
-            ""
-          )}
-        </div>
-      </Link>
+      {/* <Link to={`/match/${id}`}> */}
+      <div
+        className={`match-row  ${
+          status === "NOT_STARTED" ? "date-game" : "no-date"
+        }`}
+      >
+        {status === "NOT_STARTED" ? matchDate : ""}
+      </div>
+      <div className="match-row">
+        <span className={winnerA ? "winner-player" : ""}>
+          {player_a_username}
+        </span>
+        {!notPlayed ? (
+          <span className={winnerA ? "winner" : "looser"}>
+            {player_a_aw} {player_a_result}
+          </span>
+        ) : (
+          ""
+        )}
+      </div>
+      <div className="match-row">
+        <span className={winnerB ? "winner-player" : ""}>
+          {player_b_username}
+        </span>
+        {!notPlayed ? (
+          <span className={winnerB ? "winner" : "looser"}>
+            {player_b_aw} {player_b_result}
+          </span>
+        ) : (
+          ""
+        )}
+      </div>
+      {/* </Link> */}
     </Wrapper>
   );
 };
