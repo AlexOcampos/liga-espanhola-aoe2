@@ -18,7 +18,13 @@ const MatchSummary = ({
 
   const notPlayed = status === "NOT_STARTED";
   const matchDate =
-    match_date && match_date != null ? match_date : <i>Pendiente fecha</i>;
+    match_date && match_date != null ? (
+      new Date(match_date).toLocaleString("es-ES", {
+        timeZone: "Europe/Madrid",
+      })
+    ) : (
+      <i>Pendiente fecha</i>
+    );
 
   if (status === "HIDDEN") {
     return <WrapperPending>Partida no publicada todavía.</WrapperPending>;
@@ -38,7 +44,7 @@ const MatchSummary = ({
             status === "NOT_STARTED" ? "date-game" : "no-date"
           }`}
         >
-          {status === "NOT_STARTED" ? matchDate : ""}
+          {status === "NOT_STARTED" ? <b>{matchDate}</b> : ""}
         </div>
         <div className="match-row">
           <span className={winnerA ? "winner-player" : ""}>
