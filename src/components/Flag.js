@@ -127,6 +127,16 @@ const Wrapper = styled.section`
     position: absolute;
     z-index: -10;
   }
+
+  @media (max-width: 600px) {
+    transform: scale(1);
+    margin: 24px;
+
+    .halo {
+      width: 300px;
+      height: 300px;
+    }
+  }
 `;
 
 export default Flag;

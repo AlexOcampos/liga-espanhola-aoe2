@@ -23,6 +23,7 @@ import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
 import AdminGroupItem from "./AdminGroupItem";
 import AdminListView from "./AdminListView";
 import AdminGroupRow from "./AdminGroupRow";
+import MatchDetailSection from "./MatchDetailSection";
 
 export {
   Navbar,
@@ -37,6 +38,7 @@ export {
   GroupRow,
   MatchSummary,
   MatchGame,
+  MatchDetailSection,
   Flag,
   MapDraft,
   CivDraft,
