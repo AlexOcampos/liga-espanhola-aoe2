@@ -1,8 +1,9 @@
 import React from "react";
-//import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 const MatchSummary = ({
+  id,
   status,
   match_date,
   player_a_username,
@@ -31,39 +32,39 @@ const MatchSummary = ({
   }
   return (
     <Wrapper>
-      {/* <Link to={`/match/${id}`}> */}
-      <div
-        className={`match-row  ${
-          status === "NOT_STARTED" ? "date-game" : "no-date"
-        }`}
-      >
-        {status === "NOT_STARTED" ? matchDate : ""}
-      </div>
-      <div className="match-row">
-        <span className={winnerA ? "winner-player" : ""}>
-          {player_a_username}
-        </span>
-        {!notPlayed ? (
-          <span className={winnerA ? "winner" : "looser"}>
-            {player_a_aw} {player_a_result}
+      <Link to={`/match/${id}`}>
+        <div
+          className={`match-row  ${
+            status === "NOT_STARTED" ? "date-game" : "no-date"
+          }`}
+        >
+          {status === "NOT_STARTED" ? matchDate : ""}
+        </div>
+        <div className="match-row">
+          <span className={winnerA ? "winner-player" : ""}>
+            {player_a_username}
           </span>
-        ) : (
-          ""
-        )}
-      </div>
-      <div className="match-row">
-        <span className={winnerB ? "winner-player" : ""}>
-          {player_b_username}
-        </span>
-        {!notPlayed ? (
-          <span className={winnerB ? "winner" : "looser"}>
-            {player_b_aw} {player_b_result}
+          {!notPlayed ? (
+            <span className={winnerA ? "winner" : "looser"}>
+              {player_a_aw} {player_a_result}
+            </span>
+          ) : (
+            ""
+          )}
+        </div>
+        <div className="match-row">
+          <span className={winnerB ? "winner-player" : ""}>
+            {player_b_username}
           </span>
-        ) : (
-          ""
-        )}
-      </div>
-      {/* </Link> */}
+          {!notPlayed ? (
+            <span className={winnerB ? "winner" : "looser"}>
+              {player_b_aw} {player_b_result}
+            </span>
+          ) : (
+            ""
+          )}
+        </div>
+      </Link>
     </Wrapper>
   );
 };

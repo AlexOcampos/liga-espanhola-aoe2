@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useSearchParams } from "react";
 import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
 import DateTimePicker from "react-datetime-picker/dist/entry.nostyle";
+import axios from "axios";
 
 import {
   MatchGame,
@@ -12,374 +13,154 @@ import {
   MatchDraft,
 } from "../components";
 
-import { seasons } from "../utils/constants";
+import { seasons, match_detail_url, clans } from "../utils/constants";
 
 const MatchPage = () => {
   const { matchId } = useParams();
+  const [matchIdentifier, setMatchIdentifier] = useState(matchId);
+  const [match, setMatch] = useState();
+  const [seasonName, setSeasonName] = useState();
+  const [divisionName, setDivisionName] = useState();
+  const [matchInfoLoading, setMatchInfoLoading] = useState();
+  const [matchInfoError, setMatchInfoError] = useState();
+  let search = window.location.search;
+  let params = new URLSearchParams(search);
+  const [isAdmin, setIsAdmin] = useState(params.get("admin"));
 
-  const matches = [
-    {
-      matchId: 1,
-      seasonId: 5,
-      groupId: 1,
-      status: "FINISHED",
-      resultSummary: "2",
-      date: 1656534606,
-      playerA: "rudyairlines",
-      playerAResult: 2,
-      playerAAW: "",
-      playerB: "DK Cid Campeador",
-      playerBResult: 1,
-      playerBAW: "",
-      draft: {
-        template: {
-          mapBans: 1,
-          mapPicks: 1,
-          mapSnipes: 0,
-          civBans: 1,
-          civPicks: 5,
-          civSnipes: 1,
-        },
-        mapTurns: [
-          {
-            turn: 1,
-            player: "playerA",
-            action: "BAN",
-          },
-          {
-            turn: 2,
-            player: "playerB",
-            action: "BAN",
-          },
-          {
-            turn: 3,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 4,
-            player: "playerA",
-            action: "PICK",
-          },
-        ],
-        mapBans: {
-          playerA: [25],
-          playerB: [23],
-        },
-        mapPicks: {
-          playerA: [17],
-          playerB: [50],
-        },
-        civBans: {
-          playerA: [25],
-          playerB: [22],
-        },
-        civPicks: {
-          playerA: [12, 2, 3, 43, 5],
-          playerB: [6, 7, 8, 9, 10],
-        },
-        civSnipeds: {
-          playerA: [2],
-          playerB: [10],
-        },
-      },
-      games: [
-        {
-          gameId: 123456789,
-          recUrl: "",
-          winner: "playerA",
-          winnerAW: false,
-          mapId: 12,
-          playerAcivId: 1,
-          playerBcivId: 2,
-        },
-        {
-          gameId: 123456789,
-          recUrl: "",
-          winner: "playerA",
-          winnerAW: false,
-          mapId: 16,
-          playerAcivId: 3,
-          playerBcivId: 4,
-        },
-        {
-          gameId: 123456789,
-          recUrl: "",
-          winner: "playerB",
-          winnerAW: false,
-          mapId: 9,
-          playerAcivId: 14,
-          playerBcivId: 15,
-        },
-      ],
-    },
-    {
-      matchId: 2,
-      seasonId: 5,
-      groupId: 1,
-      status: "NOT_STARTED",
-      resultSummary: "2",
-      date: 1656534606,
-      playerA: "rudyairlines",
-      playerAResult: 0,
-      playerAAW: "",
-      playerB: "DK Verlok",
-      playerBResult: 0,
-      playerBAW: "",
-      draft: {
-        template: {
-          mapBans: 1,
-          mapPicks: 1,
-          mapSnipes: 0,
-          civBans: 1,
-          civPicks: 5,
-          civSnipes: 1,
-        },
-        mapTurns: [
-          {
-            turn: 1,
-            player: "playerA",
-            action: "BAN",
-          },
-          {
-            turn: 2,
-            player: "playerB",
-            action: "BAN",
-          },
-          {
-            turn: 3,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 4,
-            player: "playerA",
-            action: "PICK",
-          },
-        ],
-        mapBans: {
-          playerA: [],
-          playerB: [],
-        },
-        mapPicks: {
-          playerA: [],
-          playerB: [],
-        },
-        civBans: {
-          playerA: [],
-          playerB: [],
-        },
-        civPicks: {
-          playerA: [],
-          playerB: [],
-        },
-        civSnipeds: {
-          playerA: [],
-          playerB: [],
-        },
-      },
-      games: [],
-    },
-    {
-      matchId: 3,
-      seasonId: 5,
-      groupId: 1,
-      status: "DRAFT_START",
-      resultSummary: "2",
-      date: 1656534606,
-      playerA: "rudyairlines",
-      playerAResult: 0,
-      playerAAW: "",
-      playerB: "GL.Tatoh",
-      playerBResult: 0,
-      playerBAW: "",
-      draft: {
-        template: {
-          mapBans: 1,
-          mapPicks: 1,
-          mapSnipes: 0,
-          civBans: 1,
-          civPicks: 5,
-          civSnipes: 1,
-        },
-        mapTurns: [
-          {
-            turn: 1,
-            player: "playerA",
-            action: "BAN",
-          },
-          {
-            turn: 2,
-            player: "playerB",
-            action: "BAN",
-          },
-          {
-            turn: 3,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 4,
-            player: "playerA",
-            action: "PICK",
-          },
-        ],
-        civTurns: [
-          {
-            turn: 1,
-            player: "playerA",
-            action: "BAN",
-          },
-          {
-            turn: 2,
-            player: "playerB",
-            action: "BAN",
-          },
-          {
-            turn: 3,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 4,
-            player: "playerA",
-            action: "PICK",
-          },
-          {
-            turn: 5,
-            player: "playerA",
-            action: "PICK",
-          },
-          {
-            turn: 6,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 7,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 8,
-            player: "playerA",
-            action: "PICK",
-          },
-          {
-            turn: 9,
-            player: "playerA",
-            action: "PICK",
-          },
-          {
-            turn: 10,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 11,
-            player: "playerB",
-            action: "PICK",
-          },
-          {
-            turn: 12,
-            player: "playerA",
-            action: "PICK",
-          },
-          {
-            turn: 13,
-            player: "playerA",
-            action: "SNIPE",
-          },
-          {
-            turn: 13,
-            player: "playerB",
-            action: "SNIPE",
-          },
-        ],
-        mapBans: {
-          playerA: [],
-          playerB: [],
-        },
-        mapPicks: {
-          playerA: [],
-          playerB: [],
-        },
-        civBans: {
-          playerA: [],
-          playerB: [],
-        },
-        civPicks: {
-          playerA: [],
-          playerB: [],
-        },
-        civSnipeds: {
-          playerA: [],
-          playerB: [],
-        },
-      },
-      games: [],
-    },
-  ];
+  const [saveMatchInfoLoading, setSaveMatchInfoLoading] = useState();
+  const [saveMatchInfoError, setSaveMatchInfoError] = useState();
+  const [playerAClanImg, setPlayerAClanImg] = useState("");
+  const [playerBClanImg, setPlayerBClanImg] = useState("");
 
-  const findMatch = matches.filter(
-    (match) => match.matchId === parseInt(matchId)
-  );
-  const matchDetail =
-    findMatch && findMatch.length > 0 ? findMatch[0] : matches[0];
+  useEffect(() => {
+    setMatchIdentifier(matchId);
+    console.log(`matchId: ${matchId}`);
+  }, []);
 
-  const d = new Date(matchDetail.date * 1000);
-  const seasonFilter = seasons.filter(
-    (item) => parseInt(matchDetail.seasonId) === item.id
-  );
+  useEffect(() => {
+    async function fetchData() {
+      setMatchInfoLoading(true);
+      setMatchInfoError(false);
+      try {
+        const response = await axios.get(
+          `${match_detail_url}/${matchIdentifier}`
+        );
+        setMatchInfoLoading(false);
+        if (response.status === 200) {
+          console.log(response.data);
+          setMatch(response.data);
+        } else {
+          setMatchInfoError(true);
+        }
+      } catch (error) {
+        setMatchInfoLoading(false);
+        setMatchInfoError(true);
+      }
+    }
+    fetchData();
+  }, [matchIdentifier]);
 
-  const [matchDate, setMatchDate] = useState(d);
+  useEffect(() => {
+    if (match) {
+      var filtered_seasons = seasons.filter((s) => s.id === match.season);
+      if (filtered_seasons && filtered_seasons.length > 0) {
+        setSeasonName(filtered_seasons[0].name);
 
-  const season =
-    seasonFilter && seasonFilter.length > 0
-      ? seasonFilter[0]
-      : { id: -1, name: "Temporada no existe" };
-  const groupFilter = season.groups.filter(
-    (item) => parseInt(matchDetail.groupId) === item.id
-  );
-  const group =
-    groupFilter && groupFilter.length > 0
-      ? groupFilter[0]
-      : { id: -1, name: "Grupo no existe" };
+        var filtered_divs = filtered_seasons[0].groups.filter(
+          (div) => div.id === match.division_id
+        );
+        if (filtered_divs && filtered_divs.length > 0) {
+          setDivisionName(
+            `${filtered_divs[0].name} > Grupo ${filtered_divs[0].group}`
+          );
+        }
+      }
 
-  if (season.id === -1) {
+      // player clan images
+      var clanPlayerAFil = clans.filter((c) => c.id === match.player_a_clan);
+      if (clanPlayerAFil && clanPlayerAFil.length > 0) {
+        setPlayerAClanImg(clanPlayerAFil[0].image);
+      }
+      var clanPlayerBFil = clans.filter((c) => c.id === match.player_b_clan);
+      if (clanPlayerBFil && clanPlayerBFil.length > 0) {
+        setPlayerBClanImg(clanPlayerBFil[0].image);
+      }
+    }
+  }, [match]);
+
+  const saveMatch = () => {
+    async function saveMatchData() {
+      setSaveMatchInfoLoading(true);
+      setSaveMatchInfoError(false);
+      try {
+        const response = await axios.put(
+          `${match_detail_url}/${matchIdentifier}`,
+          match
+        );
+        setSaveMatchInfoLoading(false);
+        if (response.status === 200) {
+          console.log("Match saved");
+        } else {
+          setSaveMatchInfoError(true);
+        }
+      } catch (error) {
+        setSaveMatchInfoLoading(false);
+        setSaveMatchInfoError(true);
+      }
+    }
+    saveMatchData();
+  };
+
+  if (matchInfoLoading) {
     return (
       <main>
         <Wrapper className="page section section-center">
-          <div className="error">La temporada no existe</div>
+          <div className="error">Cargando...</div>
         </Wrapper>
       </main>
     );
   }
 
-  if (group.id === -1) {
+  if (matchInfoError) {
     return (
       <main>
         <Wrapper className="page section section-center">
-          <div className="error">La división no existe</div>
+          <div className="error">
+            Error cargando la info del partido. Contacta con los
+            administradores.
+          </div>
         </Wrapper>
       </main>
     );
   }
 
-  const seasonLink = season.id === 5 ? "/temporada-5" : `/season/${season.id}`;
-  const groupLink = `/season/${season.id}/group/${group.id}`;
+  console.log(match);
 
-  if (matchDetail.status === "DRAFT_START") {
+  if (!match) {
     return (
-      <MatchDraft
-        match={matchDetail}
-        seasonLink={seasonLink}
-        season={season}
-        groupLink={groupLink}
-        group={group}
-      />
+      <main>
+        <Wrapper className="page section section-center">
+          <div className="error">Partido no encontrado</div>
+        </Wrapper>
+      </main>
     );
   }
+
+  if (match && match.status === "HIDDEN") {
+    return (
+      <main>
+        <Wrapper className="page section section-center">
+          <div className="error">
+            Listillo!!! Este partido todavía es secreto. En breve se anunciará
+          </div>
+        </Wrapper>
+      </main>
+    );
+  }
+
+  const seasonLink =
+    match.season === 5 ? "/temporada-5" : `/season/${match.season}`;
+  const groupLink = `/season/${match.season}/group/${match.division_id}`;
 
   return (
     <main>
@@ -388,97 +169,91 @@ const MatchPage = () => {
           <p className="breadcrumb">
             Liga Española <span className="separator">&gt;</span>{" "}
             <span>
-              <Link to={seasonLink}>{season.name}</Link>
+              <Link to={seasonLink}>{seasonName}</Link>
             </span>{" "}
             <span className="separator">&gt;</span>
             <span>
-              <Link to={groupLink}>{group.text}</Link>
+              <Link to={groupLink}>{divisionName}</Link>
             </span>
             <span className="separator">&gt;</span>
             <span>
-              {matchDetail.playerA} vs {matchDetail.playerB}
+              {match.player_a_username} vs {match.player_b_username}
             </span>
           </p>
 
           <div className="row-2">
             <div className="flag">
               <Flag
-                playerName={matchDetail.playerA}
-                playerImg="https://annapulley.com/wp-content/uploads/2010/02/meerkat-200x300.jpg"
-                playerClan="/clans/dark-knight.png"
+                playerName={match.player_a_username}
+                playerImg={
+                  playerAClanImg
+                    ? `https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${playerAClanImg}`
+                    : ""
+                }
+                playerClan=""
                 haloColor="#6bb621"
                 flagColor="#6be675"
               />
-              {matchDetail.status === "NOT_STARTED" ? (
-                ""
-              ) : (
-                <div>
-                  <MapDraft
-                    template={matchDetail.draft.template}
-                    mapBans={matchDetail.draft.mapBans.playerA}
-                    mapPicks={matchDetail.draft.mapPicks.playerA}
-                  />
-                  <CivDraft
-                    template={matchDetail.draft.template}
-                    civBans={matchDetail.draft.civBans.playerA}
-                    civPicks={matchDetail.draft.civPicks.playerA}
-                    civSnipeds={matchDetail.draft.civSnipeds.playerA}
-                  />
-                </div>
-              )}
             </div>
 
             <div className="matches">
               <h1 className="result">
-                {matchDetail.status === "NOT_STARTED" ? (
+                {match.status === "NOT_STARTED" ? (
                   <div>
-                    <p>No ha comenzado</p>
-                    <div>
-                      <DateTimePicker
-                        className="date-picker"
-                        onChange={setMatchDate}
-                        value={matchDate}
-                        disabled={false}
-                      />
-                    </div>
-                    <ButtonModern
-                      text={"Empezar"}
-                      link={"#"}
-                      marginTop={"4rem"}
-                    />
+                    {isAdmin ? (
+                      <div>
+                        <div>
+                          <DateTimePicker
+                            className="date-picker"
+                            onChange={(value) => {
+                              if (value) {
+                                setMatch({
+                                  ...match,
+                                  match_date: value.toISOString(),
+                                });
+                              }
+                            }}
+                            value={
+                              match.match_date && match.match_date.length > 0
+                                ? new Date(match.match_date)
+                                : ""
+                            }
+                            disabled={false}
+                          />
+                        </div>
+                        <ButtonModern
+                          text={"Guardar"}
+                          link={"#"}
+                          marginTop={"4rem"}
+                          onClick={() => saveMatch()}
+                        />
+                      </div>
+                    ) : (
+                      <span>
+                        {match.match_date
+                          ? new Date(match.match_date).toLocaleString("es-ES", {
+                              timeZone: "Europe/Madrid",
+                            })
+                          : "Pendiente fecha"}
+                      </span>
+                    )}
                   </div>
                 ) : (
-                  `${matchDetail.playerAResult} : ${matchDetail.playerBResult}`
+                  `${match.player_a_result} : ${match.player_b_result}`
                 )}
               </h1>
-              {matchDetail.games.map((game, index) => {
-                return <MatchGame key={index} {...game} />;
-              })}
             </div>
 
             <div className="flag">
               <Flag
-                playerName={matchDetail.playerB}
-                playerImg="https://www.aceros-de-hispania.com/imagen/espadas-cid/el-cid-campeador.gif"
+                playerName={match.player_b_username}
+                playerImg={
+                  playerBClanImg
+                    ? `https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${playerBClanImg}`
+                    : ""
+                }
                 flagColor="#6d6d6d"
               />
-              {matchDetail.status === "NOT_STARTED" ? (
-                ""
-              ) : (
-                <div>
-                  <MapDraft
-                    template={matchDetail.draft.template}
-                    mapBans={matchDetail.draft.mapBans.playerB}
-                    mapPicks={matchDetail.draft.mapPicks.playerB}
-                  />
-                  <CivDraft
-                    template={matchDetail.draft.template}
-                    civBans={matchDetail.draft.civBans.playerB}
-                    civPicks={matchDetail.draft.civPicks.playerB}
-                    civSnipeds={matchDetail.draft.civSnipeds.playerB}
-                  />
-                </div>
-              )}
             </div>
           </div>
         </article>

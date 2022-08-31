@@ -13,6 +13,8 @@ const Group = () => {
     seasonFilter && seasonFilter.length > 0
       ? seasonFilter[0]
       : { id: -1, name: "Temporada no existe" };
+
+  // TODO: Refactor
   const groupFilter = season.groups.filter(
     (item) => parseInt(groupId) === item.id
   );
