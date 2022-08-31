@@ -48,7 +48,8 @@ const Group = () => {
         <Wrapper className="page section section-center">
           <article>
             <p className="breadcrumb">
-              Liga Española <span className="separator">&gt;</span>{" "}
+              <span className="no-mobile">Liga Española</span>{" "}
+              <span className="separator no-mobile">&gt;</span>{" "}
               <span>
                 <Link to={seasonLink}>{season.name}</Link>
               </span>{" "}
@@ -110,6 +111,12 @@ const Wrapper = styled.section`
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+
+  @media (max-width: 600px) {
+    .no-mobile {
+      display: none;
+    }
   }
 `;
 export default Group;

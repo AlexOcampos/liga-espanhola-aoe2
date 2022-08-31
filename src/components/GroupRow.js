@@ -207,6 +207,40 @@ const Wrapper = styled.section`
     justify-content: flex-start;
     margin: 1rem;
   }
+
+  @media (max-width: 600px) {
+    .matches-history {
+      display: none;
+    }
+
+    .x1 {
+      width: 2rem;
+      margin: 0.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .x2 {
+      width: 6rem;
+      margin: 0.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .x3 {
+      width: 28rem;
+      margin: 0.5rem;
+    }
+
+    .x4 {
+      width: 56rem;
+      margin: 0.5rem;
+    }
+    .position {
+      height: 100%;
+      width: 0.5rem;
+    }
+  }
 `;
 
 export default GroupRow;

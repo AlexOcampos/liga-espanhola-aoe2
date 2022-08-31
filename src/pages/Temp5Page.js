@@ -40,7 +40,7 @@ const Temp5Page = () => {
             <h4>1. Paladines</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/16">
               <button className="btn space-around">Grupo único</button>
             </Link>
@@ -51,7 +51,7 @@ const Temp5Page = () => {
             <h4>2. Campeones</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/17">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -65,7 +65,7 @@ const Temp5Page = () => {
             <h4>3. Mandobles</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/19">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -79,7 +79,7 @@ const Temp5Page = () => {
             <h4>4. Espadas largas</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/21">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -93,7 +93,7 @@ const Temp5Page = () => {
             <h4>5. Hombres de Armas</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/23">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -107,7 +107,7 @@ const Temp5Page = () => {
             <h4>6. Alabarderos</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/25">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -127,7 +127,7 @@ const Temp5Page = () => {
             <h4>7. Milicias</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/29">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -147,7 +147,7 @@ const Temp5Page = () => {
             <h4>8. Piqueros</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/33">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -167,7 +167,7 @@ const Temp5Page = () => {
             <h4>9. Lanceros</h4>
             <div className="underline"></div>
           </div>
-          <div className="">
+          <div className="division-link">
             <Link to="/season/5/group/37">
               <button className="btn space-around">Grupo 1</button>
             </Link>
@@ -188,6 +188,7 @@ const Wrapper = styled.section`
   .space-around {
     margin-left: 0.8rem;
     margin-right: 0.8rem;
+    margin-top: 0.8rem;
   }
 
   .calendar {

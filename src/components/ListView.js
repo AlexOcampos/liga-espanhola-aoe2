@@ -62,7 +62,7 @@ const ListView = ({ divisionId }) => {
           <br />
           V-D
         </div>
-        <div className="x3">Partidas</div>
+        <div className="x3 matches-history">Partidas</div>
       </div>
       <hr />
       {divisionPlayers.map((player) => {
@@ -82,6 +82,7 @@ const ListView = ({ divisionId }) => {
 
 const Wrapper = styled.div`
   width: 100%;
+
   .infoBox {
     background-color: var(--clr-primary);
     padding: 2rem;
@@ -128,6 +129,40 @@ const Wrapper = styled.div`
 
   .header {
     font-weight: bold;
+  }
+
+  @media (max-width: 600px) {
+    .matches-history {
+      display: none;
+    }
+
+    .x1 {
+      width: 2rem;
+      margin: 0.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .x2 {
+      width: 6rem;
+      margin: 0.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .x3 {
+      width: 28rem;
+      margin: 0.5rem;
+    }
+
+    .x4 {
+      width: 56rem;
+      margin: 0.5rem;
+    }
+    .position {
+      height: 100%;
+      width: 0.5rem;
+    }
   }
 `;
 
