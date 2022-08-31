@@ -29,19 +29,11 @@ const ListView = ({ divisionId }) => {
 
   return (
     <Wrapper>
-      {divId === 37 ? (
+      {divId === 37 || divId === 38 ? (
         <div className="infoBox">
           Debido a que en este grupo el número de jugadores es impares, cada
           jugador descansará 1 jornada.
           <br />
-          Esta división al tener menos jugadores que el resto tendrá un playoff
-          más largo. En breve os daremos más detalles.
-        </div>
-      ) : (
-        ""
-      )}
-      {divId === 38 ? (
-        <div className="infoBox">
           Esta división al tener menos jugadores que el resto tendrá un playoff
           más largo. En breve os daremos más detalles.
         </div>
