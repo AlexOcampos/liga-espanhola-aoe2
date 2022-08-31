@@ -81,18 +81,13 @@ const HomePage = () => {
           alt="Liga Española"
         />
         <h2>
-          {timerComponents.length
-            ? timerComponents
-            : "La liga comienza el 31/Agosto!"}
+          {timerComponents.length ? timerComponents : "Arranca la Jornada 1!"}
         </h2>
-        <h4>
-          Estamos revisando las inscripciones y preparando los grupos. En breve
-          tentréis más info.
-        </h4>
+        <h4>El día 7/Septiembre se publicarán las partidas de la Jornada 2.</h4>
 
         <div className="links">
           <ButtonModern
-            text="Info T5"
+            text="TEMPORADA 5"
             link="/temporada-5"
             marginTop="0.8rem"
             marginBottom="0.8rem"
@@ -135,6 +130,9 @@ const Wrapper = styled.main`
 
   h2 {
     color: var(--clr-grey-1);
+  }
+  h4 {
+    text-transform: none;
   }
 
   .message {

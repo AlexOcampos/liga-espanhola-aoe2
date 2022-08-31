@@ -53,7 +53,9 @@ const Group = () => {
                 <Link to={seasonLink}>{season.name}</Link>
               </span>{" "}
               <span className="separator">&gt;</span>
-              <span>{group.text}</span>
+              <span>{group.name}</span>
+              {group.group === 0 ? "" : <span className="separator">&gt;</span>}
+              {group.group === 0 ? "" : <span>Grupo {group.group}</span>}
             </p>
             <ListView divisionId={group.id} />
           </article>

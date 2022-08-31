@@ -20,7 +20,14 @@ const MatchSummary = ({
     match_date && match_date != null ? match_date : <i>Pendiente fecha</i>;
 
   if (status === "HIDDEN") {
-    return <Wrapper>Partida no publicada todavía.</Wrapper>;
+    return <WrapperPending>Partida no publicada todavía.</WrapperPending>;
+  }
+  if (player_a_username === "DESCANSA" || player_b_username === "DESCANSA") {
+    return (
+      <WrapperBye>
+        <b>Jornada de DESCANSO</b>
+      </WrapperBye>
+    );
   }
   return (
     <Wrapper>
@@ -60,6 +67,37 @@ const MatchSummary = ({
     </Wrapper>
   );
 };
+
+const WrapperBye = styled.section`
+  border: solid 1px var(--clr-grey-1);
+  border-radius: 8px;
+  width: 16rem;
+  height: 6rem;
+  margin: 0.5rem;
+  padding: 0rem;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background-color: var(--clr-grey-5);
+  color: var(--clr-black);
+`;
+
+const WrapperPending = styled.section`
+  border: solid 1px var(--clr-grey-1);
+  border-radius: 8px;
+  width: 16rem;
+  height: 6rem;
+  margin: 0.5rem;
+  padding: 0rem;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`;
 
 const Wrapper = styled.section`
   border: solid 1px var(--clr-grey-1);

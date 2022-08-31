@@ -24,6 +24,10 @@ const GroupRow = (player) => {
   const [matchesDetail, setMatchesDetail] = useState(false);
   const cssPosition = getPositionCSSClass(player.position, player.lastPosition);
 
+  if (player.player === "DESCANSA") {
+    return "";
+  }
+
   return (
     <Wrapper className="section-center">
       <>
@@ -31,9 +35,13 @@ const GroupRow = (player) => {
           <div className={`position ${cssPosition}`} />
           <div className="x1">{player.position}</div>
           <div className="x3">{player.player}</div>
-          <div className="x2">{player.points}</div>
-          <div className="x2">{`${player.series_win} - ${player.series_loose}`}</div>
-          <div className="x2">{`${player.maps_win} - ${player.maps_loose}`}</div>
+          <div className="x2">{player.points ? player.points : 0}</div>
+          <div className="x2">{`${
+            player.series_win ? player.series_win : 0
+          } - ${player.series_loose ? player.series_loose : 0}`}</div>
+          <div className="x2">{`${player.maps_win ? player.maps_win : 0} - ${
+            player.maps_loose ? player.maps_loose : 0
+          }`}</div>
           <div className="x3 matches-history">
             {player.history.map((match, index) => {
               var match_result = "hidden";

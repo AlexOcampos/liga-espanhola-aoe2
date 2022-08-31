@@ -5,6 +5,7 @@ import About from "./AboutPage";
 import Temp3 from "./Temp3Page";
 import Temp4 from "./Temp4Page";
 import Temp5 from "./Temp5Page";
+import Temp5InfoPage from "./Temp5InfoPage";
 import RegisterT5 from "./RegisterT5Page";
 import Match from "./Match";
 import Group from "./Group";
@@ -26,6 +27,7 @@ export {
   Temp3,
   Temp4,
   Temp5,
+  Temp5InfoPage,
   RegisterT5,
   Group,
   Match,
