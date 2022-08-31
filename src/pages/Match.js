@@ -192,7 +192,7 @@ const MatchPage = () => {
                 }
                 playerClan=""
                 haloColor="#6bb621"
-                flagColor="#6be675"
+                flagColor="#e4ec8b"
               />
             </div>
 
@@ -252,7 +252,7 @@ const MatchPage = () => {
                     ? `https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${playerBClanImg}`
                     : ""
                 }
-                flagColor="#6d6d6d"
+                flagColor="#F7A399"
               />
             </div>
           </div>
