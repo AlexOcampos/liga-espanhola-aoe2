@@ -168,7 +168,9 @@ const MatchPage = () => {
       <Wrapper className="page section section-center">
         <article>
           <p className="breadcrumb">
-            Liga Española <span className="separator">&gt;</span>{" "}
+            <span className="no-mobile">
+              Liga Española <span className="separator">&gt;</span>{" "}
+            </span>
             <span>
               <Link to={seasonLink}>{seasonName}</Link>
             </span>{" "}
@@ -250,6 +252,7 @@ const Wrapper = styled.section`
   .breadcrumb {
     display: flex;
     justify-content: flex-start;
+    flex-wrap: wrap;
     width: 100%;
     margin-bottom: 5rem;
 
