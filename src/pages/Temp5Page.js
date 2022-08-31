@@ -9,10 +9,35 @@ const Temp5Page = () => {
         <article>
           <h1>Info Jornada 1</h1>
 
-          <div className="infoBox">
-            Consulta toda la info de la liga en{" "}
-            <Link to="/info-temporada-5">Info T5</Link>.
+          <div>
+            <div className="center align-content">
+              <Link to="info-temporada-5">
+                <button className="btn space-around">Info T5</button>
+              </Link>
+              <a
+                href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <button className="btn space-around">Handbook</button>
+              </a>
+              <a
+                href="https://aoe2cm.net/preset/XQmqK"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <button className="btn space-around">Pick mapas</button>
+              </a>
+              <a
+                href="https://www.aoe2cm.net/preset/ahTRl"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <button className="btn space-around">Pick civis</button>
+              </a>
+            </div>
           </div>
+
           <div className="title">
             <h4>Divisiones y Calendario</h4>
             <div className="underline"></div>
