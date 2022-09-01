@@ -244,7 +244,7 @@ const MatchPage = () => {
 
 const Wrapper = styled.section`
   .no-web {
-    display: none;
+    display: none !important;
   }
 
   padding: 1rem 0;
