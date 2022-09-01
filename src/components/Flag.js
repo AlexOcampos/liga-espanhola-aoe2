@@ -99,14 +99,14 @@ const Wrapper = styled.section`
     position: absolute;
     max-width: 110px;
     word-break: break-all;
-    margin-top: 70px;
+    margin-top: 98px;
     font-size: 0.7rem;
     color: #000000;
     font-family: "Cabin Sketch", cursive;
   }
 
   .profile-image-icon {
-    top: 24px;
+    top: 48px;
     width: 100px;
     height: 100px;
     clip-path: circle(50% at 50% 50%);
