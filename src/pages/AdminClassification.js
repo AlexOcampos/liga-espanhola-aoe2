@@ -5,7 +5,7 @@ import { AdminListView } from "../components";
 import styled from "styled-components";
 
 const AdminClassification = () => {
-  const { seasonId, groupId } = useParams();
+  const { groupId } = useParams();
   return (
     <SeasonDivisionProvider>
       <Wrapper className="page section section-center">

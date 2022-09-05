@@ -87,6 +87,7 @@ const Temp5InfoPage = () => {
               href="https://www.ageofempires.com/mods/details/95480/"
               target="_blank"
               rel="noreferrer"
+              id="infoBox-link"
             >
               [LEA] LigaEspanola
             </a>{" "}
@@ -340,17 +341,6 @@ const Wrapper = styled.section`
   article {
     margin-top: 3rem;
     margin-bottom: 3rem;
-  }
-
-  .infoBox {
-    background-color: var(--clr-primary);
-    padding: 2rem;
-    margin-bottom: 2rem;
-
-    a {
-      color: var(--clr-black);
-      font-weight: bold;
-    }
   }
 
   ul {

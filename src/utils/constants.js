@@ -835,6 +835,113 @@ export const clans = [
   },
 ];
 
+export const draftT5 = {
+  draft: {
+    template: {
+      mapBans: 1,
+      mapPicks: 1,
+      mapSnipes: 0,
+      civBans: 1,
+      civPicks: 5,
+      civSnipes: 1,
+    },
+    mapTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 3,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 4,
+        player: "playerA",
+        action: "PICK",
+      },
+    ],
+    civTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 3,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 4,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 5,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 6,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 7,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 8,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 9,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 10,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 11,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 12,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 13,
+        player: "playerA",
+        action: "SNIPE",
+      },
+      {
+        turn: 13,
+        player: "playerB",
+        action: "SNIPE",
+      },
+    ],
+  },
+};
+
 //export const players_detailed_url = "http://127.0.0.1:5000/players-detailed";
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";

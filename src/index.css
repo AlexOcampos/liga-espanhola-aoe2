@@ -84,6 +84,9 @@ a {
   text-decoration: none;
   color: var(--clr-grey-1)
 }
+a:hover {
+  color: var(--clr-red-light)
+}
 hr {
   border: none;
   border-top: 1px solid var(--clr-grey-8);
@@ -231,5 +234,22 @@ p {
 .center {
   display: flex;
   justify-content: center;
+}
+
+.infoBox {
+  background-color: var(--clr-primary);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+#infoBox-link {
+  color: var(--clr-black);
+  font-weight: bold;
+  
+}
+
+#infoBox-link:hover {
+  color: var(--clr-grey-3);
+  font-weight: bold;
 }
 

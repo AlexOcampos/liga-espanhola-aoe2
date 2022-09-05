@@ -1,233 +1,309 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
-import { Flag } from "../components";
-import { Link } from "react-router-dom";
+import Lightbox from "react-image-lightbox";
+import "react-image-lightbox/style.css";
 
-const MatchDraft = ({ match, seasonLink, season, groupLink, group }) => {
+const MatchDraft = ({ match, divisionName }) => {
+  // eslint-disable-next-line
+  const [matchInfo, setMatchInfo] = useState(match);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const images = [
+    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t5.png",
+  ];
+
+  const template = `${matchInfo.player_a_username} || 0 - 0 || ${
+    matchInfo.player_b_username
+  } ${divisionName ? ` (${divisionName})` : ""}
+Draft de mapas: https://www.aoe2cm.net/spectate/xxxxxx
+Draft de civis: https://www.aoe2cm.net/spectate/xxxxxx
+
+Mapa 1: xxxxx
+Civ moneimon: xxxxx
+Civ Tatoh: xxxxx
+Ganador: || xxxxx ||
+
+Mapa 2: xxxxx
+Civ moneimon: xxxxx
+Civ Tatoh: xxxxx
+Ganador: || xxxxx ||
+
+Mapa 3: xxxxx
+Civ moneimon: xxxxx
+Civ Tatoh: xxxxx
+Ganador: || xxxxx ||`;
+
+  const [matchTemplate, setMatchTemplate] = useState(template);
+
   return (
     <Wrapper>
-      <div className="container">
-        <p className="breadcrumb">
-          Liga Española <span className="separator">&gt;</span>{" "}
-          <span>
-            <Link to={seasonLink}>{season.name}</Link>
-          </span>{" "}
-          <span className="separator">&gt;</span>
-          <span>
-            <Link to={groupLink}>{group.text}</Link>
-          </span>
-          <span className="separator">&gt;</span>
-          <span>
-            {match.playerA} vs {match.playerB}
-          </span>
-        </p>
-        <div className="draft">
-          <Flag
-            playerName={match.playerA}
-            playerImg="https://annapulley.com/wp-content/uploads/2010/02/meerkat-200x300.jpg"
-            playerClan="/clans/dark-knight.png"
-            haloColor="#6bb621"
-            flagColor="#6be675"
-          />
-          <div className="column">
-            <h2>ANTES DE EMPEZAR...</h2>
-            <article>
-              <span>
-                <b>1º Draft de mapas</b>
-              </span>
-              <div className="map-turns">
-                {match.draft.mapTurns.map((turn, index) => (
-                  <div
-                    classname="draft-turn"
-                    id={`turn-map-icon-${index}`}
-                    key={`turn-map-icon-${index}`}
-                  >
-                    {turn.action === "BAN" ? (
-                      <svg
-                        width="27"
-                        height="35"
-                        viewBox="0 0 27 35"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M4.37324 14.7254L6.69718 11.2394L11.5257 16.0679L18.1056 3L23.0704 3.84507C23.0704 3.84507 19.6007 12.8067 15.2401 19.7823L25.0775 29.6197L14.0097 21.6577C13.4812 22.4223 12.9437 23.1456 12.4014 23.8099C9.15454 27.7871 3 33 3 33L10.12 18.8595L4.37324 14.7254Z"
-                          fill={`var(--clr-${turn.player})`}
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="5"
-                        />
-                      </svg>
-                    ) : turn.action === "PICK" ? (
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect
-                          x="2.12132"
-                          y="15.5564"
-                          width="19"
-                          height="19"
-                          transform="rotate(-45 2.12132 15.5564)"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                      </svg>
-                    ) : (
-                      // SNIPE
-                      <svg
-                        width="30"
-                        height="30"
-                        viewBox="0 0 30 30"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <circle
-                          cx="15.2723"
-                          cy="14.7272"
-                          r="9.40906"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                        <line
-                          x1="14.8633"
-                          y1="30"
-                          x2="14.8633"
-                          y2="-1.19209e-07"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                        <line
-                          y1="13.7727"
-                          x2="30"
-                          y2="13.7727"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                      </svg>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <p>url draft mapas</p>
-            </article>
-            <article>
-              <span>
-                <b>2º Draft de civis</b>
-              </span>
-              <div className="map-turns">
-                {match.draft.civTurns.map((turn, index) => (
-                  <div
-                    classname="draft-turn"
-                    id={`turn-civ-icon-${index}`}
-                    key={`turn-civ-icon-${index}`}
-                  >
-                    {turn.action === "BAN" ? (
-                      <svg
-                        width="27"
-                        height="35"
-                        viewBox="0 0 27 35"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M4.37324 14.7254L6.69718 11.2394L11.5257 16.0679L18.1056 3L23.0704 3.84507C23.0704 3.84507 19.6007 12.8067 15.2401 19.7823L25.0775 29.6197L14.0097 21.6577C13.4812 22.4223 12.9437 23.1456 12.4014 23.8099C9.15454 27.7871 3 33 3 33L10.12 18.8595L4.37324 14.7254Z"
-                          fill={`var(--clr-${turn.player})`}
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="5"
-                        />
-                      </svg>
-                    ) : turn.action === "PICK" ? (
-                      <svg
-                        width="30"
-                        height="30"
-                        viewBox="0 0 30 30"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <circle
-                          cx="15"
-                          cy="15"
-                          r="13.5"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                      </svg>
-                    ) : (
-                      // SNIPE
-                      <svg
-                        width="30"
-                        height="30"
-                        viewBox="0 0 30 30"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <circle
-                          cx="15.2723"
-                          cy="14.7272"
-                          r="9.40906"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                        <line
-                          x1="14.8633"
-                          y1="30"
-                          x2="14.8633"
-                          y2="-1.19209e-07"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                        <line
-                          y1="13.7727"
-                          x2="30"
-                          y2="13.7727"
-                          stroke={`var(--clr-${turn.player})`}
-                          stroke-width="3"
-                        />
-                      </svg>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <p>url draft civis</p>
-            </article>
-            <article>
-              <span>
-                <b>3º Jugar y publicar el id de las partidas</b>
-              </span>
-              <p>
-                Este año para evitar tener que subir las recs de las partidas y
-                publicar resultados via Discord, simplemente os pediremos el id
-                de cada partida. Nosotros nos encargamos del resto.
-              </p>
-            </article>
+      <div className="column">
+        <h2>INFO ÚTIL</h2>
+        <p>Info que te puede ser útil:</p>
+        <div className="usefull-info">
+          <div
+            className="usefull-info-image"
+            onClick={() => {
+              console.log("isOpen");
+              setIsOpen(true);
+            }}
+          >
+            <span>Pool mapas</span>
+            <figure>
+              <img
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t5.png"
+                alt="pool mapas"
+              />
+            </figure>
           </div>
-          <Flag
-            playerName={match.playerB}
-            playerImg="https://annapulley.com/wp-content/uploads/2010/02/meerkat-200x300.jpg"
-            haloColor="#6bb621"
-            flagColor="#C9CC1F"
-          />
+
+          <a
+            href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <button className="btn space-around">Handbook</button>
+          </a>
         </div>
+        {isOpen && (
+          <Lightbox
+            mainSrc={images[photoIndex]}
+            nextSrc={images[(photoIndex + 1) % images.length]}
+            prevSrc={images[(photoIndex + images.length - 1) % images.length]}
+            onCloseRequest={() => setIsOpen(false)}
+            onMovePrevRequest={() =>
+              setPhotoIndex((photoIndex + images.length - 1) % images.length)
+            }
+            onMoveNextRequest={() =>
+              setPhotoIndex((photoIndex + 1) % images.length)
+            }
+          />
+        )}
+
+        <h2>ANTES DE EMPEZAR...</h2>
+        <p>Aquí tienes un resumen de los pasos que debes realizar:</p>
+        <article>
+          <span>
+            <b>1º Draft de mapas</b>
+          </span>
+          <p className="draft-link">
+            <a
+              href="https://aoe2cm.net/preset/XQmqK"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                className="icon"
+                src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                alt="Draft de mapas"
+              />
+              Draft de mapas
+            </a>
+            (Anfitrión: {matchInfo.player_a_username}; Invitado:{" "}
+            {matchInfo.player_b_username})
+          </p>
+        </article>
+        <article>
+          <span>
+            <b>2º Draft de civis</b>
+          </span>
+
+          <p className="draft-link">
+            <a
+              href="https://www.aoe2cm.net/preset/ahTRl"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                className="icon"
+                src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                alt="Draft de mapas"
+              />
+              Draft de civis
+            </a>
+            (Anfitrión: {matchInfo.player_a_username}; Invitado:{" "}
+            {matchInfo.player_b_username})
+          </p>
+        </article>
+
+        <h2>AL JUGAR...</h2>
+        <article>
+          <div className="infoBox" style={{ fontSize: "1rem" }}>
+            Orden de juego de los mapas:
+            <ul>
+              <li>1º) HM de {matchInfo.player_a_username}</li>
+              <li>2º) HM de {matchInfo.player_b_username}</li>
+              <li>3º) Último mapa elegido por descarte</li>
+            </ul>
+          </div>
+        </article>
+
+        <h2>DESPUÉS DE JUGAR...</h2>
+        <article>
+          <p>
+            Una vez hayais terminado de jugar,{" "}
+            <b>{matchInfo.player_a_username}</b> debe subir al canal de discord
+            las recs y reportar los resultados. Utiliza la siguiente plantilla:
+          </p>
+        </article>
       </div>
-      <video
-        className="background-video"
-        src="/home-video.mp4"
-        muted
-        autoPlay
-        preload="auto"
-        loop
-        type="video/mp4"
-      ></video>
+      <textarea
+        className="textarea-field-large"
+        type="text"
+        placeholder="Plantilla reportar resultado"
+        value={matchTemplate}
+        name="plantilla"
+        onChange={(event) => {
+          console.log("hola");
+          setMatchTemplate(event.target.value);
+        }}
+      />
     </Wrapper>
   );
 };
 
 const Wrapper = styled.section`
-  width: 100%;
-  height: 80vh;
+  .usefull-info {
+    display: flex;
+    margin-bottom: 3rem;
+    justify-content: center;
+    align-items: center;
+  }
+  .usefull-info span {
+    font-size: 1rem;
+  }
+  .usefull-info-image {
+    cursor: pointer;
+  }
+  .usefull-info-image figure {
+    margin-right: 2rem;
+    position: relative;
+    overflow: hidden;
+    width: 10rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .usefull-info-image img {
+    width: 10rem;
+  }
+  .usefull-info-image figure::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: block;
+    content: "";
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 100%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+  .usefull-info-image figure:hover::before {
+    -webkit-animation: circle 0.75s;
+    animation: circle 0.75s;
+  }
+  @-webkit-keyframes circle {
+    0% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      width: 200%;
+      height: 200%;
+      opacity: 0;
+    }
+  }
+  @keyframes circle {
+    0% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      width: 200%;
+      height: 200%;
+      opacity: 0;
+    }
+  }
+
+  .textarea-field-large {
+    background: transparent;
+    width: 100%;
+    height: 300px;
+    border: 1px solid var(--clr-grey-1);
+    padding: 0.2rem;
+    outline: 0;
+    color: var(--clr-grey-1);
+
+    transition: border-color 0.2s;
+  }
+  .match-result {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .column-3 {
+    width: 33%;
+    text-align: center;
+  }
+  .first-column {
+    text-align: left;
+  }
+  .final-column {
+    text-align: right;
+  }
+  .input-text-field {
+    background: transparent;
+    height: 2rem;
+    width: 1.2rem;
+    border: 0;
+    border-bottom: 1px solid var(--clr-grey-1);
+    outline: 0;
+    color: var(--clr-grey-1);
+    text-align: center;
+    transition: border-color 0.2s;
+    font-size: 24px;
+  }
+
+  .input-text-field-big {
+    background: transparent;
+    height: 2rem;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--clr-grey-1);
+    outline: 0;
+    color: var(--clr-grey-1);
+    text-align: left;
+    transition: border-color 0.2s;
+    font-size: 16px;
+  }
+  .links-picks {
+    width: 100%;
+  }
+  p {
+    font-size: 16px;
+  }
+  .draft-link a {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 1rem;
+  }
   .background-video {
     width: 100%;
     height: 80vh;
@@ -263,7 +339,11 @@ const Wrapper = styled.section`
   }
 
   .column {
-    width: 34%;
+    //width: 34%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
   .map-turns {
@@ -272,6 +352,10 @@ const Wrapper = styled.section`
 
   .draft-turn {
     margin: 0.2rem;
+  }
+
+  h2 {
+    margin-top: 4rem;
   }
 `;
 

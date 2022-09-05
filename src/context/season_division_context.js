@@ -48,11 +48,6 @@ export const SeasonDivisionProvider = ({ children }) => {
     dispatch({ type: SEASON_GRP_UPDATED, payload: { divisionId: divisionId } });
   };
 
-  const updatePlayer = (event) => {
-    const name = event.target.name;
-    var value = event.target.value;
-  };
-
   useEffect(() => {
     fetchSeasonDivision();
     // eslint-disable-next-line

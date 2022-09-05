@@ -20,7 +20,17 @@ function convertHex(hexCode, opacity = 1) {
   return "rgba(" + r + "," + g + "," + b + "," + opacity + ")";
 }
 
-const Flag = ({ playerName, playerImg, playerClan, haloColor, flagColor }) => {
+const Flag = ({
+  playerName,
+  playerImg,
+  playerClan,
+  haloColor,
+  flagColor,
+  playerDiscord,
+  playerAoe2netPrincipal,
+  playerAoe2netSecondary1,
+  playerAoe2netSecondary2,
+}) => {
   const haloPlayerColor = haloColor ? haloColor : "#EB5757";
   const rgbHalo1 = convertHex(haloPlayerColor, 0.5);
   const rgbHalo2 = convertHex(haloPlayerColor, 0);
@@ -72,6 +82,51 @@ const Flag = ({ playerName, playerImg, playerClan, haloColor, flagColor }) => {
           <rect width="128" height="7" fill="#FF0000" />
         </svg>
       </div>
+      <div className="other-data">
+        <div>
+          <img
+            className="rss-icon"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
+            alt="discord"
+          />
+          <span>{playerDiscord}</span>
+        </div>
+        <div>
+          {playerAoe2netPrincipal ? (
+            <a href={playerAoe2netPrincipal} target="_blank" rel="noreferrer">
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
+                alt="AoE2 Net"
+              />
+            </a>
+          ) : (
+            ""
+          )}
+          {playerAoe2netSecondary1 ? (
+            <a href={playerAoe2netSecondary1} target="_blank" rel="noreferrer">
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
+                alt="AoE2 Net"
+              />
+            </a>
+          ) : (
+            ""
+          )}
+          {playerAoe2netSecondary2 ? (
+            <a href={playerAoe2netSecondary2} target="_blank" rel="noreferrer">
+              <img
+                className="rss-icon"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
+                alt="AoE2 Net"
+              />
+            </a>
+          ) : (
+            ""
+          )}
+        </div>
+      </div>
     </Wrapper>
   );
 };
@@ -80,6 +135,20 @@ const Wrapper = styled.section`
   position: relative;
   margin: 64px;
   transform: scale(1.5);
+  .other-data {
+    font-size: 12px;
+    div {
+      display: flex;
+      align-items: center;
+      margin-top: 1rem;
+    }
+  }
+
+  .rss-icon {
+    width: 1.2rem;
+    margin-right: 0.5rem;
+    cursor: pointer;
+  }
 
   .flag-generator {
     position: relative;
@@ -99,10 +168,11 @@ const Wrapper = styled.section`
     position: absolute;
     max-width: 110px;
     word-break: break-all;
-    margin-top: 98px;
+    margin-top: 120px;
     font-size: 0.7rem;
     color: #000000;
-    font-family: "Cabin Sketch", cursive;
+    //font-family: "Cabin Sketch";
+    font-size: 14px;
   }
 
   .profile-image-icon {

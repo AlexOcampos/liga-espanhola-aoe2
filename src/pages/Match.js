@@ -1,18 +1,9 @@
-import React, { useState, useEffect, useSearchParams } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
-import DateTimePicker from "react-datetime-picker/dist/entry.nostyle";
 import axios from "axios";
 
-import {
-  MatchGame,
-  Flag,
-  MapDraft,
-  CivDraft,
-  ButtonModern,
-  MatchDraft,
-  MatchDetailSection,
-} from "../components";
+import { Flag, MatchDetailSection, MatchAdmin } from "../components";
 
 import { seasons, match_detail_url, clans } from "../utils/constants";
 
@@ -26,6 +17,8 @@ const MatchPage = () => {
   const [matchInfoError, setMatchInfoError] = useState();
   let search = window.location.search;
   let params = new URLSearchParams(search);
+
+  // eslint-disable-next-line
   const [isAdmin, setIsAdmin] = useState(params.get("admin"));
 
   const [saveMatchInfoLoading, setSaveMatchInfoLoading] = useState();
@@ -36,6 +29,7 @@ const MatchPage = () => {
   useEffect(() => {
     setMatchIdentifier(matchId);
     console.log(`matchId: ${matchId}`);
+    // eslint-disable-next-line
   }, []);
 
   useEffect(() => {
@@ -89,14 +83,15 @@ const MatchPage = () => {
     }
   }, [match]);
 
-  const saveMatch = () => {
-    async function saveMatchData() {
+  const saveMatch = (modifiedMatch) => {
+    async function saveMatchData(modifiedMatch) {
       setSaveMatchInfoLoading(true);
       setSaveMatchInfoError(false);
       try {
+        console.log(`Saving: ${JSON.stringify(match)}`);
         const response = await axios.put(
           `${match_detail_url}/${matchIdentifier}`,
-          match
+          modifiedMatch ? modifiedMatch : match
         );
         setSaveMatchInfoLoading(false);
         if (response.status === 200) {
@@ -109,7 +104,7 @@ const MatchPage = () => {
         setSaveMatchInfoError(true);
       }
     }
-    saveMatchData();
+    saveMatchData(modifiedMatch);
   };
 
   if (matchInfoLoading) {
@@ -196,16 +191,31 @@ const MatchPage = () => {
                 playerClan=""
                 haloColor="#6bb621"
                 flagColor="#e4ec8b"
+                playerDiscord={match.player_a_discord}
+                playerAoe2netPrincipal={match.player_a_aoe2net_principal}
+                playerAoe2netSecondary1={match.player_a_aoe2net_secondary_1}
+                playerAoe2netSecondary2={match.player_a_aoe2net_secondary_2}
               />
             </div>
 
             <div className="no-mobile">
-              <MatchDetailSection
-                match={match}
-                isAdmin={isAdmin}
-                setMatch={setMatch}
-                saveMatch={saveMatch}
-              />
+              {isAdmin ? (
+                <MatchAdmin
+                  match={match}
+                  isAdmin={isAdmin}
+                  setMatch={setMatch}
+                  saveMatch={saveMatch}
+                  divisionName={divisionName}
+                />
+              ) : (
+                <MatchDetailSection
+                  match={match}
+                  isAdmin={isAdmin}
+                  setMatch={setMatch}
+                  saveMatch={saveMatch}
+                  divisionName={divisionName}
+                />
+              )}
             </div>
 
             <div className="flag">
@@ -217,17 +227,32 @@ const MatchPage = () => {
                     : ""
                 }
                 flagColor="#F7A399"
+                playerDiscord={match.player_b_discord}
+                playerAoe2netPrincipal={match.player_b_aoe2net_principal}
+                playerAoe2netSecondary1={match.player_b_aoe2net_secondary_1}
+                playerAoe2netSecondary2={match.player_b_aoe2net_secondary_2}
               />
             </div>
           </div>
           <div className="row-2 no-web">
             <div>
-              <MatchDetailSection
-                match={match}
-                isAdmin={isAdmin}
-                setMatch={setMatch}
-                saveMatch={saveMatch}
-              />
+              {isAdmin ? (
+                <MatchAdmin
+                  match={match}
+                  isAdmin={isAdmin}
+                  setMatch={setMatch}
+                  saveMatch={saveMatch}
+                  divisionName={divisionName}
+                />
+              ) : (
+                <MatchDetailSection
+                  match={match}
+                  isAdmin={isAdmin}
+                  setMatch={setMatch}
+                  saveMatch={saveMatch}
+                  divisionName={divisionName}
+                />
+              )}
             </div>
           </div>
         </article>
@@ -243,10 +268,6 @@ const MatchPage = () => {
 };
 
 const Wrapper = styled.section`
-  .no-web {
-    display: none !important;
-  }
-
   padding: 1rem 0;
 
   .breadcrumb {
@@ -316,19 +337,29 @@ const Wrapper = styled.section`
     cursor: pointer;
   }
 
-  @media (max-width: 600px) {
+  @media (min-width: 800px) {
     .no-web {
-      display: flex;
+      display: none !important;
+    }
+
+    .no-mobile {
+      display: flex !important;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .no-web {
+      display: flex !important;
+    }
+
+    .no-mobile {
+      display: none !important;
     }
 
     .row-2 {
       display: flex;
       justify-content: center;
       width: 100%;
-    }
-
-    .no-mobile {
-      display: none;
     }
   }
 `;

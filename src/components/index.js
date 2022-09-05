@@ -24,6 +24,7 @@ import AdminGroupItem from "./AdminGroupItem";
 import AdminListView from "./AdminListView";
 import AdminGroupRow from "./AdminGroupRow";
 import MatchDetailSection from "./MatchDetailSection";
+import MatchAdmin from "./MatchAdmin";
 
 export {
   Navbar,
@@ -39,6 +40,7 @@ export {
   MatchSummary,
   MatchGame,
   MatchDetailSection,
+  MatchAdmin,
   Flag,
   MapDraft,
   CivDraft,
