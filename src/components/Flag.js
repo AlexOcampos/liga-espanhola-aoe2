@@ -135,9 +135,10 @@ const Wrapper = styled.section`
   position: relative;
   margin: 64px;
   transform: scale(1.5);
-  z-index: -9;
+  overflow: hidden;
   .other-data {
     font-size: 12px;
+    z-index: 10;
     div {
       display: flex;
       align-items: center;
@@ -156,6 +157,7 @@ const Wrapper = styled.section`
     display: flex;
     justify-content: center;
     align-items: center;
+    z-index: -9;
   }
 
   .lea-logo {
