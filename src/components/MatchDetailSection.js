@@ -4,13 +4,7 @@ import styled from "styled-components";
 import { MatchDraft } from "../components";
 
 const MatchDetailSection = ({ match, divisionName }) => {
-  const summary = `Draft mapas: 
-${match.map_draft}
-
-Draft civis: 
-${match.civ_draft}
-
-${match.comments}`;
+  const summary = `${match.comments}`;
   return (
     <Wrapper>
       <div className="matches">
@@ -30,6 +24,19 @@ ${match.comments}`;
           ) : (
             <div>
               <h1>{`${match.player_a_result} ${match.player_a_aw} : ${match.player_b_result}  ${match.player_b_aw}`}</h1>
+              <p className="draft-links">
+                Draft de mapas:
+                <br />
+                <a href={match.map_draft} target="_blank" rel="noreferrer">
+                  {match.map_draft}
+                </a>
+              </p>
+              <p className="draft-links">
+                Draft de civis: <br />
+                <a href={match.civ_draft} target="_blank" rel="noreferrer">
+                  {match.civ_draft}
+                </a>
+              </p>
               <textarea
                 readonly
                 className="input-text-field-large"
@@ -47,11 +54,14 @@ ${match.comments}`;
 };
 
 const Wrapper = styled.section`
+  .draft-links {
+    font-size: 16px;
+  }
   .input-text-field-large {
     pointer-events: none;
     background: transparent;
     width: 30rem;
-    height: 340px;
+    height: 280px;
     border: 1px solid var(--clr-grey-1);
     padding: 0.2rem;
     outline: 0;

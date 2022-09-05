@@ -135,6 +135,7 @@ const Wrapper = styled.section`
   position: relative;
   margin: 64px;
   transform: scale(1.5);
+  z-index: -9;
   .other-data {
     font-size: 12px;
     div {
