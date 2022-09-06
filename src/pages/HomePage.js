@@ -81,9 +81,11 @@ const HomePage = () => {
           alt="Liga Española"
         />
         <h2>
-          {timerComponents.length ? timerComponents : "Arranca la Jornada 1!"}
+          {timerComponents.length ? timerComponents : "Arranca la Jornada 2!"}
         </h2>
-        <h4>El día 7/Septiembre se publicarán las partidas de la Jornada 2.</h4>
+        <h4>
+          El día 14/Septiembre se publicarán las partidas de la Jornada 3.
+        </h4>
 
         <div className="links">
           <ButtonModern
