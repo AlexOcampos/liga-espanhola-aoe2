@@ -137,6 +137,16 @@ Ganador: || xxxxx ||`;
               <li>3º) Último mapa elegido por descarte</li>
             </ul>
           </div>
+          <div className="infoBox" style={{ fontSize: "1rem" }}>
+            Temas a tener en cuenta IMPORTANTES:
+            <ul>
+              <li>> Acordaros de poner la partida PÚBLICA</li>
+              <li>
+                > Acordaros de uniros a un canal de voz de la liga. Es
+                OBLIGATORIO
+              </li>
+            </ul>
+          </div>
         </article>
 
         <h2>DESPUÉS DE JUGAR...</h2>
