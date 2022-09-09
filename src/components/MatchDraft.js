@@ -20,18 +20,18 @@ Draft de mapas: https://www.aoe2cm.net/spectate/xxxxxx
 Draft de civis: https://www.aoe2cm.net/spectate/xxxxxx
 
 Mapa 1: xxxxx
-Civ moneimon: xxxxx
-Civ Tatoh: xxxxx
+Civ ${matchInfo.player_a_username}: xxxxx
+Civ ${matchInfo.player_b_username}: xxxxx
 Ganador: || xxxxx ||
 
 Mapa 2: xxxxx
-Civ moneimon: xxxxx
-Civ Tatoh: xxxxx
+Civ ${matchInfo.player_a_username}: xxxxx
+Civ ${matchInfo.player_b_username}: xxxxx
 Ganador: || xxxxx ||
 
 Mapa 3: xxxxx
-Civ moneimon: xxxxx
-Civ Tatoh: xxxxx
+Civ ${matchInfo.player_a_username}: xxxxx
+Civ ${matchInfo.player_b_username}: xxxxx
 Ganador: || xxxxx ||`;
 
   const [matchTemplate, setMatchTemplate] = useState(template);
