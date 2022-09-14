@@ -1,57 +1,65 @@
-import React from "react";
-import styled from "styled-components";
-import { Link } from "react-router-dom";
+import React from 'react'
+import styled from 'styled-components'
+import { Link } from 'react-router-dom'
 
 const Temp5Page = () => {
   return (
     <main>
-      <Wrapper className="page section section-center">
+      <Wrapper className='page section section-center'>
         <article>
           <h1>Info Jornada 1</h1>
 
           <div>
-            <div className="center align-content">
-              <Link to="info-temporada-5">
-                <button className="btn space-around">Info T5</button>
+            <div className='center align-content'>
+              <Link to='info-temporada-5'>
+                <button className='btn space-around'>Info T5</button>
               </Link>
               <a
-                href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
-                target="_blank"
-                rel="noreferrer"
+                href='https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true'
+                target='_blank'
+                rel='noreferrer'
               >
-                <button className="btn space-around">Handbook</button>
+                <button className='btn space-around'>Handbook</button>
               </a>
               <a
-                href="https://aoe2cm.net/preset/XQmqK"
-                target="_blank"
-                rel="noreferrer"
+                href='https://aoe2cm.net/preset/XQmqK'
+                target='_blank'
+                rel='noreferrer'
               >
-                <button className="btn space-around">Pick mapas</button>
+                <button className='btn space-around'>Pick mapas</button>
               </a>
               <a
-                href="https://www.aoe2cm.net/preset/ahTRl"
-                target="_blank"
-                rel="noreferrer"
+                href='https://www.aoe2cm.net/preset/ahTRl'
+                target='_blank'
+                rel='noreferrer'
               >
-                <button className="btn space-around">Pick civis</button>
+                <button className='btn space-around'>Pick civis</button>
               </a>
             </div>
           </div>
 
-          <div className="title">
+          <div className='title'>
             <h4>Divisiones y Calendario</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <p>Disponéis para jugar la 1ª jornada hasta el día 14/Septiembre.</p>
-          <div className="calendar">
+          <p>La Jornada 1 termina hoy 14/Septiembre a las 23:59</p>
+          <p>La Jornada 2 termina el 21/Septiembre a las 23:59</p>
+          <p>La Jornada 3 termina el 28/Septiembre a las 23:59</p>
+          <div className='calendar'>
             <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/calendar/jornada_1.png"
-              alt="jornada 1"
+              src='https://alexocampos.github.io/liga-espanhola-aoe2-static/calendar/jornada_2.png'
+              alt='jornada 1'
+            />
+          </div>
+          <div className='calendar'>
+            <img
+              src='https://alexocampos.github.io/liga-espanhola-aoe2-static/calendar/jornada_3.png'
+              alt='jornada 1'
             />
           </div>
           <p>
-            La jornada 2 se publicará el próximo 7/Septiembre. Podéis consultar
-            todo el calendario en <Link to="/info-temporada-5">Info T5</Link>.
+            La jornada 4 se publicará el próximo 21/Septiembre. Podéis consultar
+            todo el calendario en <Link to='/info-temporada-5'>Info T5</Link>.
           </p>
         </article>
 
@@ -61,150 +69,150 @@ const Temp5Page = () => {
           grupos. Dentro podéis consultar toda la información de las partidas.
         </p>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>1. Paladines</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/16">
-              <button className="btn space-around">Grupo único</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/16'>
+              <button className='btn space-around'>Grupo único</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>2. Campeones</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/17">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/17'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/18">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/18'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>3. Mandobles</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/19">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/19'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/20">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/20'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>4. Espadas largas</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/21">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/21'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/22">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/22'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>5. Hombres de Armas</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/23">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/23'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/24">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/24'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>6. Alabarderos</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/25">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/25'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/26">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/26'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
-            <Link to="/season/5/group/27">
-              <button className="btn space-around">Grupo 3</button>
+            <Link to='/season/5/group/27'>
+              <button className='btn space-around'>Grupo 3</button>
             </Link>
-            <Link to="/season/5/group/28">
-              <button className="btn space-around">Grupo 4</button>
+            <Link to='/season/5/group/28'>
+              <button className='btn space-around'>Grupo 4</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>7. Milicias</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/29">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/29'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/30">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/30'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
-            <Link to="/season/5/group/31">
-              <button className="btn space-around">Grupo 3</button>
+            <Link to='/season/5/group/31'>
+              <button className='btn space-around'>Grupo 3</button>
             </Link>
-            <Link to="/season/5/group/32">
-              <button className="btn space-around">Grupo 4</button>
+            <Link to='/season/5/group/32'>
+              <button className='btn space-around'>Grupo 4</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>8. Piqueros</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/33">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/33'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/34">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/34'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
-            <Link to="/season/5/group/35">
-              <button className="btn space-around">Grupo 3</button>
+            <Link to='/season/5/group/35'>
+              <button className='btn space-around'>Grupo 3</button>
             </Link>
-            <Link to="/season/5/group/36">
-              <button className="btn space-around">Grupo 4</button>
+            <Link to='/season/5/group/36'>
+              <button className='btn space-around'>Grupo 4</button>
             </Link>
           </div>
         </article>
         <article>
-          <div className="title">
+          <div className='title'>
             <h4>9. Lanceros</h4>
-            <div className="underline"></div>
+            <div className='underline'></div>
           </div>
-          <div className="division-link">
-            <Link to="/season/5/group/37">
-              <button className="btn space-around">Grupo 1</button>
+          <div className='division-link'>
+            <Link to='/season/5/group/37'>
+              <button className='btn space-around'>Grupo 1</button>
             </Link>
-            <Link to="/season/5/group/38">
-              <button className="btn space-around">Grupo 2</button>
+            <Link to='/season/5/group/38'>
+              <button className='btn space-around'>Grupo 2</button>
             </Link>
           </div>
         </article>
       </Wrapper>
     </main>
-  );
-};
+  )
+}
 
 const Wrapper = styled.section`
   display: flex;
@@ -302,5 +310,5 @@ const Wrapper = styled.section`
       margin-bottom: 0.8rem;
     }
   }
-`;
-export default Temp5Page;
+`
+export default Temp5Page
