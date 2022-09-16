@@ -7,7 +7,7 @@ const Temp5Page = () => {
     <main>
       <Wrapper className='page section section-center'>
         <article>
-          <h1>Info Jornada 1</h1>
+          <h1>TEMPORADA 5</h1>
 
           <div>
             <div className='center align-content'>
