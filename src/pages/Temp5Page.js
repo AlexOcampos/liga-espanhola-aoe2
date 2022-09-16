@@ -42,7 +42,6 @@ const Temp5Page = () => {
             <h4>Divisiones y Calendario</h4>
             <div className='underline'></div>
           </div>
-          <p>La Jornada 1 termina hoy 14/Septiembre a las 23:59</p>
           <p>La Jornada 2 termina el 21/Septiembre a las 23:59</p>
           <p>La Jornada 3 termina el 28/Septiembre a las 23:59</p>
           <div className='calendar'>
