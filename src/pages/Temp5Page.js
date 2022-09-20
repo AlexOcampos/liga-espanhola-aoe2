@@ -42,22 +42,22 @@ const Temp5Page = () => {
             <h4>Divisiones y Calendario</h4>
             <div className='underline'></div>
           </div>
-          <p>La Jornada 2 termina el 21/Septiembre a las 23:59</p>
           <p>La Jornada 3 termina el 28/Septiembre a las 23:59</p>
-          <div className='calendar'>
-            <img
-              src='https://alexocampos.github.io/liga-espanhola-aoe2-static/calendar/jornada_2.png'
-              alt='jornada 1'
-            />
-          </div>
+          <p>La Jornada 4 termina el 05/Octubre a las 23:59</p>
           <div className='calendar'>
             <img
               src='https://alexocampos.github.io/liga-espanhola-aoe2-static/calendar/jornada_3.png'
               alt='jornada 1'
             />
           </div>
+          <div className='calendar'>
+            <img
+              src='https://alexocampos.github.io/liga-espanhola-aoe2-static/calendar/jornada_4.png'
+              alt='jornada 1'
+            />
+          </div>
           <p>
-            La jornada 4 se publicará el próximo 21/Septiembre. Podéis consultar
+            La jornada 5 se publicará el próximo 28/Septiembre. Podéis consultar
             todo el calendario en <Link to='/info-temporada-5'>Info T5</Link>.
           </p>
         </article>
