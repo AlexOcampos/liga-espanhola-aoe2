@@ -12,8 +12,6 @@ const MatchSummary = ({
   player_b_username,
   player_b_result,
   player_b_aw,
-  division_name,
-  division_group,
 }) => {
   const winnerA = player_a_result > player_b_result || player_a_aw.length > 0;
   const winnerB = player_b_result > player_a_result || player_b_aw.length > 0;
@@ -39,7 +37,7 @@ const MatchSummary = ({
     );
   }
   return (
-    <Wrapper style={division_name ? { height: "8rem" } : ""}>
+    <Wrapper>
       <Link to={`/match/${id}`}>
         <div
           className={`match-row  ${
@@ -72,17 +70,6 @@ const MatchSummary = ({
             ""
           )}
         </div>
-
-        {division_name ? (
-          <div className="match-row division-info">
-            <b>
-              {division_name}{" "}
-              {division_group ? `- Grupo: ${division_group}` : ""}
-            </b>
-          </div>
-        ) : (
-          ""
-        )}
       </Link>
     </Wrapper>
   );
@@ -100,7 +87,6 @@ const WrapperBye = styled.section`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   background-color: var(--clr-grey-5);
   color: var(--clr-black);
 `;
@@ -129,8 +115,7 @@ const Wrapper = styled.section`
   font-size: 0.8rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-
+  justify-content: center;
   .match-row {
     display: flex;
     justify-content: space-between;
@@ -141,7 +126,6 @@ const Wrapper = styled.section`
     margin-right: 0.2rem;
     height: 2rem;
   }
-
   .date-game {
     margin-left: 0rem;
     margin-right: 0rem;
@@ -153,31 +137,15 @@ const Wrapper = styled.section`
     border-top-left-radius: 8px;
     border-top-right-radius: 8px;
   }
-
-  .division-info {
-    margin-left: 0rem;
-    margin-right: 0rem;
-    background-color: var(--clr-copper);
-    color: var(--clr-black);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-  }
-
   .no-date {
     height: 0rem;
   }
-
   .winner-player {
     font-weight: bold;
   }
-
   .winner {
     color: var(--clr-green-dark);
   }
-
   .looser {
     color: var(--clr-red-dark);
   }
