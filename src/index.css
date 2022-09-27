@@ -253,3 +253,13 @@ p {
   font-weight: bold;
 }
 
+h1.special-title {
+  margin-left: 1rem;
+  margin-top: 2rem;
+  padding-left: 1rem;
+  margin-bottom: 4rem;
+  font-family: "True Lies", sans-serif;
+  color: var(--clr-violet);
+  text-shadow: -3px 0 var(--clr-grey-1), 0 3px var(--clr-grey-1),
+    3px 0 var(--clr-grey-1), 0 -3px var(--clr-grey-1);
+}

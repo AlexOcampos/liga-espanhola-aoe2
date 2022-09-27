@@ -7,7 +7,7 @@ import { useNavContext } from "../context/nav_context";
 import { useLocation } from "react-router-dom";
 
 const Nav = () => {
-  const twitterUrl = "https://twitter.com/Aoe2LigaESP";
+  const twitterUrl = "https://twitter.com/Aoe2ESP";
   const discordUrl = "https://discord.gg/ZXkABxKFq5";
   const location = useLocation();
   const url = links.filter((link) => link.url === location.pathname);

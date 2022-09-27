@@ -942,6 +942,49 @@ export const draftT5 = {
   },
 };
 
+export const eventsT5 = [
+  {
+    eventId: 1,
+    date: "2022-08-31T00:00:00.000Z",
+    eventDescs: ["Inicio J1"],
+  },
+  {
+    eventId: 2,
+    date: "2022-09-07T00:00:00.000Z",
+    eventDescs: ["Inicio J2"],
+  },
+  {
+    eventId: 3,
+    date: "2022-09-14T00:00:00.000Z",
+    eventDescs: ["Fin J1", "Inicio J3"],
+  },
+  {
+    eventId: 4,
+    date: "2022-09-21T00:00:00.000Z",
+    eventDescs: ["Fin J2", "Inicio J4"],
+  },
+  {
+    eventId: 5,
+    date: "2022-09-28T00:00:00.000Z",
+    eventDescs: ["Fin J3", "Inicio J5"],
+  },
+  {
+    eventId: 6,
+    date: "2022-10-05T00:00:00.000Z",
+    eventDescs: ["Fin J4", "Inicio J6"],
+  },
+  {
+    eventId: 7,
+    date: "2022-10-12T00:00:00.000Z",
+    eventDescs: ["Fin J5", "Inicio J7"],
+  },
+  {
+    eventId: 8,
+    date: "2022-10-19T00:00:00.000Z",
+    eventDescs: ["Fin J6", "Fin J7"],
+  },
+];
+
 //export const players_detailed_url = "http://127.0.0.1:5000/players-detailed";
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
@@ -953,3 +996,4 @@ export const divisions_url = `${backend_server}/divisions/`;
 export const update_registrations_url = `${backend_server}/registration`;
 export const season_group_url = `${backend_server}/classification/season/$SEASON_ID/division/$DIVISION_ID`;
 export const match_detail_url = `${backend_server}/match`;
+export const next_matches_url = `${backend_server}/matches/next`;

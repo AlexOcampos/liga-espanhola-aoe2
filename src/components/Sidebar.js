@@ -6,7 +6,7 @@ import { links } from "../utils/constants";
 import styled from "styled-components";
 
 const Sidebar = () => {
-  const twitterUrl = "https://twitter.com/Aoe2LigaESP";
+  const twitterUrl = "https://twitter.com/Aoe2ESP";
   const discordUrl = "https://discord.gg/ZXkABxKFq5";
   const { isSidebarOpen, closeSidebar } = useNavContext();
 

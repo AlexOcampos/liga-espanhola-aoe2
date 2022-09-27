@@ -12,6 +12,8 @@ const MatchSummary = ({
   player_b_username,
   player_b_result,
   player_b_aw,
+  division_name,
+  division_group,
 }) => {
   const winnerA = player_a_result > player_b_result || player_a_aw.length > 0;
   const winnerB = player_b_result > player_a_result || player_b_aw.length > 0;
@@ -37,7 +39,7 @@ const MatchSummary = ({
     );
   }
   return (
-    <Wrapper>
+    <Wrapper style={division_name ? { height: "8rem" } : ""}>
       <Link to={`/match/${id}`}>
         <div
           className={`match-row  ${
@@ -70,6 +72,17 @@ const MatchSummary = ({
             ""
           )}
         </div>
+
+        {division_name ? (
+          <div className="match-row division-info">
+            <b>
+              {division_name}{" "}
+              {division_group ? `- Grupo: ${division_group}` : ""}
+            </b>
+          </div>
+        ) : (
+          ""
+        )}
       </Link>
     </Wrapper>
   );
@@ -116,7 +129,7 @@ const Wrapper = styled.section`
   font-size: 0.8rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
 
   .match-row {
     display: flex;
@@ -139,6 +152,18 @@ const Wrapper = styled.section`
     align-items: center;
     border-top-left-radius: 8px;
     border-top-right-radius: 8px;
+  }
+
+  .division-info {
+    margin-left: 0rem;
+    margin-right: 0rem;
+    background-color: var(--clr-copper);
+    color: var(--clr-black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
   }
 
   .no-date {
