@@ -150,7 +150,7 @@ const Temp5Page = () => {
         },
         {
           name: "#3",
-          link: "/season/5/group/34",
+          link: "/season/5/group/35",
         },
         {
           name: "#4",
