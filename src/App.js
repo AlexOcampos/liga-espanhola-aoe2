@@ -23,6 +23,7 @@ import {
   AdminRegistrations,
   AdminGroups,
   AdminClassification,
+  Temp5PlayoffPage,
 } from "./pages/index";
 
 function App() {
@@ -61,6 +62,9 @@ function App() {
         </Route>
         <Route exact path="/registers-t5">
           <Temp5Regs />
+        </Route>
+        <Route exact path="/playoffs-t5">
+          <Temp5PlayoffPage />
         </Route>
         <Route path="/season/:seasonId/group/:groupId">
           <Group />
