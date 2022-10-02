@@ -1,182 +1,11 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import { eventsT5, next_matches_url } from "../utils/constants";
+import { eventsT5, next_matches_url, divisionsT5 } from "../utils/constants";
 import axios from "axios";
 import { MatchSummary } from "../components";
 
 const Temp5Page = () => {
-  const divisions = [
-    {
-      id: 1,
-      name: "1. Paladines",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/paladines.png",
-      link: "/season/5/group/16",
-      groups: [],
-    },
-    {
-      id: 2,
-      name: "2. Campeones",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/campeones.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/17",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/18",
-        },
-      ],
-    },
-    {
-      id: 3,
-      name: "3. Mandobles",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/mandobles.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/19",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/20",
-        },
-      ],
-    },
-    {
-      id: 4,
-      name: "4. Espadas Largas",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/espadas-largas.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/21",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/22",
-        },
-      ],
-    },
-    {
-      id: 5,
-      name: "5. Hombres de Armas",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/hombres-de-armas.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/23",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/24",
-        },
-      ],
-    },
-    {
-      id: 6,
-      name: "6. Alabarderos",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/25",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/26",
-        },
-        {
-          name: "#3",
-          link: "/season/5/group/27",
-        },
-        {
-          name: "#4",
-          link: "/season/5/group/28",
-        },
-      ],
-    },
-    {
-      id: 7,
-      name: "7. Milicias",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/milicias.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/29",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/30",
-        },
-        {
-          name: "#3",
-          link: "/season/5/group/31",
-        },
-        {
-          name: "#4",
-          link: "/season/5/group/32",
-        },
-      ],
-    },
-    {
-      id: 8,
-      name: "8. Piqueros",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/piqueros.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/33",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/34",
-        },
-        {
-          name: "#3",
-          link: "/season/5/group/35",
-        },
-        {
-          name: "#4",
-          link: "/season/5/group/36",
-        },
-      ],
-    },
-    {
-      id: 9,
-      name: "9. Lanceros",
-      image:
-        "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/lanceros.png",
-      link: "",
-      groups: [
-        {
-          name: "#1",
-          link: "/season/5/group/37",
-        },
-        {
-          name: "#2",
-          link: "/season/5/group/38",
-        },
-      ],
-    },
-  ];
-
   const [nextMatchesLoading, setNextMatchesLoading] = useState(true);
   const [nextMatchesError, setNextMatchesError] = useState(false);
   const [nextMatches, setNextMatches] = useState([]);
@@ -293,7 +122,7 @@ const Temp5Page = () => {
         <article>
           <h1 className="special-title">Clasificaciones</h1>
           <div className="divisions">
-            {divisions.map((div) => {
+            {divisionsT5.map((div) => {
               if (div.groups.length === 0) {
                 return (
                   <div className="division" key={`division-${div.id}`}>
@@ -332,6 +161,15 @@ const Temp5Page = () => {
       <div className="column-2">
         <article>
           <div className="search-player"></div>
+        </article>
+        <article>
+          <Link to="playoffs-t5">
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/playoffs_banner.png"
+              alt=""
+              style={{ width: "60%", border: "solid 2px var(--clr-primary)" }}
+            />
+          </Link>
         </article>
         <article>
           <h1 className="special-title">Links</h1>

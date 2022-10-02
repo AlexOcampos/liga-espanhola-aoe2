@@ -39,6 +39,9 @@ const Temp5InfoPage = () => {
               <Link to="registers-t5">
                 <button className="btn space-around">Ver inscritos</button>
               </Link>
+              <Link to="playoffs-t5">
+                <button className="btn space-around">Playoffs</button>
+              </Link>
               <a
                 href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
