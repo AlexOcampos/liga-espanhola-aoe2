@@ -111,6 +111,7 @@ const Temp5Page = () => {
                         <span key={`${event.eventId}-${index}`}>{desc}</span>
                       );
                     })}
+                    {event.eventDescs.length === 1 ? <span>&nbsp;</span> : ""}
                     <span></span>
                   </li>
                 );

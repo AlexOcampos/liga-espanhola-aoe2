@@ -971,15 +971,20 @@ export const eventsT5 = [
   {
     eventId: 6,
     date: "2022-10-05T00:00:00.000Z",
-    eventDescs: ["Fin J4", "Inicio J6"],
+    eventDescs: ["Inicio J6"],
   },
   {
     eventId: 7,
+    date: "2022-10-06T00:00:00.000Z",
+    eventDescs: ["Fin J4"],
+  },
+  {
+    eventId: 8,
     date: "2022-10-12T00:00:00.000Z",
     eventDescs: ["Fin J5", "Inicio J7"],
   },
   {
-    eventId: 8,
+    eventId: 9,
     date: "2022-10-19T00:00:00.000Z",
     eventDescs: ["Fin J6", "Fin J7"],
   },
