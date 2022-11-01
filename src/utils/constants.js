@@ -995,7 +995,7 @@ export const eventsT5 = [
   },
   {
     eventId: 11,
-    date: '2022-11-02T00:00:00.000Z',
+    date: '2022-11-05T00:00:00.000Z',
     eventDescs: ['Fin Ronda 2 Playoffs'],
   },
 ]
