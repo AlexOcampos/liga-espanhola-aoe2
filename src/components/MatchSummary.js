@@ -1,6 +1,6 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import styled from "styled-components";
+import React from 'react'
+import { Link } from 'react-router-dom'
+import styled from 'styled-components'
 
 const MatchSummary = ({
   id,
@@ -13,67 +13,67 @@ const MatchSummary = ({
   player_b_result,
   player_b_aw,
 }) => {
-  const winnerA = player_a_result > player_b_result || player_a_aw.length > 0;
-  const winnerB = player_b_result > player_a_result || player_b_aw.length > 0;
+  const winnerA = player_a_result > player_b_result || player_a_aw.length > 0
+  const winnerB = player_b_result > player_a_result || player_b_aw.length > 0
 
-  const notPlayed = status === "NOT_STARTED";
+  const notPlayed = status === 'NOT_STARTED'
   const matchDate =
     match_date && match_date != null ? (
-      new Date(match_date).toLocaleString("es-ES", {
-        timeZone: "Europe/Madrid",
+      new Date(match_date).toLocaleString('es-ES', {
+        timeZone: 'Europe/Madrid',
       })
     ) : (
       <i>Pendiente fecha</i>
-    );
+    )
 
-  if (status === "HIDDEN") {
-    return <WrapperPending>Partida no publicada todavía.</WrapperPending>;
+  if (status === 'HIDDEN') {
+    return <WrapperPending>Partida no publicada todavía.</WrapperPending>
   }
-  if (player_a_username === "DESCANSA" || player_b_username === "DESCANSA") {
+  if (player_a_username === 'DESCANSA' || player_b_username === 'DESCANSA') {
     return (
       <WrapperBye>
         <b>Jornada de DESCANSO</b>
       </WrapperBye>
-    );
+    )
   }
   return (
     <Wrapper>
       <Link to={`/match/${id}`}>
         <div
           className={`match-row  ${
-            status === "NOT_STARTED" ? "date-game" : "no-date"
+            status === 'NOT_STARTED' ? 'date-game' : 'no-date'
           }`}
         >
-          {status === "NOT_STARTED" ? <b>{matchDate}</b> : ""}
+          {status === 'NOT_STARTED' ? <b>{matchDate}</b> : ''}
         </div>
-        <div className="match-row">
-          <span className={winnerA ? "winner-player" : ""}>
+        <div className='match-row'>
+          <span className={winnerA ? 'winner-player' : ''}>
             {player_a_username}
           </span>
           {!notPlayed ? (
-            <span className={winnerA ? "winner" : "looser"}>
+            <span className={winnerA ? 'winner' : 'looser'}>
               {player_a_aw} {player_a_result}
             </span>
           ) : (
-            ""
+            ''
           )}
         </div>
-        <div className="match-row">
-          <span className={winnerB ? "winner-player" : ""}>
+        <div className='match-row'>
+          <span className={winnerB ? 'winner-player' : ''}>
             {player_b_username}
           </span>
           {!notPlayed ? (
-            <span className={winnerB ? "winner" : "looser"}>
+            <span className={winnerB ? 'winner' : 'looser'}>
               {player_b_aw} {player_b_result}
             </span>
           ) : (
-            ""
+            ''
           )}
         </div>
       </Link>
     </Wrapper>
-  );
-};
+  )
+}
 
 const WrapperBye = styled.section`
   border: solid 1px var(--clr-grey-1);
@@ -89,7 +89,7 @@ const WrapperBye = styled.section`
   align-items: center;
   background-color: var(--clr-grey-5);
   color: var(--clr-black);
-`;
+`
 
 const WrapperPending = styled.section`
   border: solid 1px var(--clr-grey-1);
@@ -103,7 +103,7 @@ const WrapperPending = styled.section`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-`;
+`
 
 const Wrapper = styled.section`
   border: solid 1px var(--clr-grey-1);
@@ -149,6 +149,6 @@ const Wrapper = styled.section`
   .looser {
     color: var(--clr-red-dark);
   }
-`;
+`
 
-export default MatchSummary;
+export default MatchSummary
