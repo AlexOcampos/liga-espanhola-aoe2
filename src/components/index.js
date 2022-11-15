@@ -25,6 +25,7 @@ import AdminListView from "./AdminListView";
 import AdminGroupRow from "./AdminGroupRow";
 import MatchDetailSection from "./MatchDetailSection";
 import MatchAdmin from "./MatchAdmin";
+import PlayoffView from "./PlayoffView";
 
 export {
   Navbar,
@@ -54,4 +55,5 @@ export {
   AdminGroupItem,
   AdminListView,
   AdminGroupRow,
+  PlayoffView,
 };

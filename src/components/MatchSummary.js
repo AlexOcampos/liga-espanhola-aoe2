@@ -27,7 +27,11 @@ const MatchSummary = ({
     );
 
   if (status === "HIDDEN") {
-    return <WrapperPending>Partida no publicada todavía.</WrapperPending>;
+    return (
+      <WrapperPending className={`matchId-${id}`}>
+        Partida no publicada todavía.
+      </WrapperPending>
+    );
   }
   if (player_a_username === "DESCANSA" || player_b_username === "DESCANSA") {
     return (

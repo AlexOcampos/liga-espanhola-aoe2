@@ -1,9 +1,14 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
-import { GroupRow } from "../components";
+import { GroupRow, PlayoffView } from "../components";
 import { useSeasonDivisionContext } from "../context/season_division_context";
+import { GROUP_PHASE_PLAYOFF } from "../utils/constants";
 
-const ListView = ({ divisionId }) => {
+const ListView = ({ divisionId, isAdmin }) => {
+  const isAdminParam = isAdmin ? true : false;
+  console.log(`isAdmin: ${isAdmin} | isAdminParam: ${isAdminParam}`);
+  const [showPlayoffs, setShowPlayoffs] = useState(isAdminParam);
+
   const {
     seasonGrpInProgress,
     seasonGrpError,
@@ -17,12 +22,28 @@ const ListView = ({ divisionId }) => {
     // eslint-disable-next-line
   }, [divisionId]);
 
+  useEffect(() => {
+    if (!seasonGrpInProgress && !seasonGrpError && divisionPlayers.details) {
+      setShowPlayoffs(
+        divisionPlayers.details.current_phase === GROUP_PHASE_PLAYOFF ||
+          isAdminParam
+      );
+    }
+  }, [seasonGrpInProgress, seasonGrpError, divisionPlayers, isAdminParam]);
+
   if (divId === null || seasonGrpInProgress) {
     return <div>Loading...</div>;
   }
 
   if (seasonGrpError) {
     return <div>Ha ocurrido un error cargando la clasificación</div>;
+  }
+
+  console.log(divisionPlayers.details);
+
+  if (showPlayoffs) {
+    console.log(`Show playoffs`);
+    return <PlayoffView {...divisionPlayers.details} isAdmin={isAdminParam} />;
   }
 
   const lastPosition = divisionPlayers.length;
@@ -58,8 +79,8 @@ const ListView = ({ divisionId }) => {
       </div>
       <hr />
       {divisionPlayers.map((player) => {
-        console.log("Player:");
-        console.log(player);
+        //console.log("Player:");
+        //console.log(player);
         return (
           <GroupRow
             key={`GroupRow-${player.registration_id}-${player.position}`}

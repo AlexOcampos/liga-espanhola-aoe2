@@ -29,7 +29,7 @@ const GroupRow = (player) => {
   }
 
   return (
-    <Wrapper className="section-center">
+    <Wrapper>
       <>
         <div className="row" onClick={() => setMatchesDetail(!matchesDetail)}>
           <div className={`position ${cssPosition}`} />

@@ -1213,11 +1213,15 @@ export const divisionsT5 = [
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
 
-//export const backend_server = "http://127.0.0.1:5000";
-export const backend_server = "https://liga-espanhola-aoe2.herokuapp.com";
+export const backend_server = "http://127.0.0.1:5000";
+//export const backend_server = "https://liga-espanhola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;
 export const divisions_url = `${backend_server}/divisions/`;
 export const update_registrations_url = `${backend_server}/registration`;
 export const season_group_url = `${backend_server}/classification/season/$SEASON_ID/division/$DIVISION_ID`;
+export const group_details_url = `${backend_server}/divisions/$DIVISION_ID/details`;
 export const match_detail_url = `${backend_server}/match`;
 export const next_matches_url = `${backend_server}/matches/next`;
+
+export const GROUP_PHASE_LEAGUE = 0;
+export const GROUP_PHASE_PLAYOFF = 1;

@@ -1,5 +1,10 @@
 # Web site Liga Española AoE2
 
+## To Do
+
+- Selector liga/playoff
+- Admin playoff
+
 ## Changelog
 
 ### 1.3.0

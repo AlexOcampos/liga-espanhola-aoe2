@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
 import { seasons } from "../utils/constants";
@@ -9,6 +9,12 @@ import { SeasonDivisionProvider } from "../context/season_division_context";
 const Group = () => {
   const { seasonId, groupId } = useParams();
   const seasonFilter = seasons.filter((item) => parseInt(seasonId) === item.id);
+  let search = window.location.search;
+  let params = new URLSearchParams(search);
+
+  // eslint-disable-next-line
+  const [isAdmin, setIsAdmin] = useState(params.get("admin"));
+
   const season =
     seasonFilter && seasonFilter.length > 0
       ? seasonFilter[0]
@@ -47,7 +53,7 @@ const Group = () => {
   return (
     <main>
       <SeasonDivisionProvider>
-        <Wrapper className="page section section-center">
+        <Wrapper>
           <article>
             <p className="breadcrumb">
               <span className="no-mobile">Liga Española</span>{" "}
@@ -60,7 +66,7 @@ const Group = () => {
               {group.group === 0 ? "" : <span className="separator">&gt;</span>}
               {group.group === 0 ? "" : <span>Grupo {group.group}</span>}
             </p>
-            <ListView divisionId={group.id} />
+            <ListView divisionId={group.id} isAdmin={isAdmin} />
           </article>
 
           <img
@@ -75,7 +81,7 @@ const Group = () => {
 };
 
 const Wrapper = styled.section`
-  padding: 1rem 0;
+  padding: 2rem;
 
   article {
     display: flex;
