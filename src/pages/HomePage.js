@@ -85,11 +85,15 @@ const HomePage = () => {
             ? timerComponents
             : "La Temporada 5 ha terminado"}
         </h2>
+        <h4>
+          Volveremos en Enero de 2023 con la T6. Atento a nuestras redes
+          sociales
+        </h4>
 
         <div className="links">
           <ButtonModern
-            text="TEMPORADA 5"
-            link="/temporada-5"
+            text="HALL OF FAME"
+            link="/hall-of-fame"
             marginTop="0.8rem"
             marginBottom="0.8rem"
             fontSize="1.8em"

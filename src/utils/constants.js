@@ -1,9 +1,9 @@
 export const links = [
-  {
+  /* {
     id: 1,
     text: "Temporada 5",
     url: "/temporada-5",
-  },
+  }, */
   {
     id: 2,
     text: "Hall of fame",
@@ -1010,7 +1010,11 @@ export const divisionsT5 = [
     playoffRelegationName: "Paladines (DESCENSO) - Campeones (ASCENSO)",
     playoffRelegation:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/playoff_paladines_campeones.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/paladines_relegation.png",
     groups: [],
+    champion: "TaToH",
+    relegations: ["ReyO (playoff)", "c3mbrich (Descenso directo)"],
   },
   {
     id: 2,
@@ -1024,6 +1028,10 @@ export const divisionsT5 = [
     playoffPromotionName: "Paladines (DESCENSO) - Campeones (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/playoff_paladines_campeones.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/paladines_promotion.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/mandobles_relegation.png",
     groups: [
       {
         name: "#1",
@@ -1033,6 +1041,18 @@ export const divisionsT5 = [
         name: "#2",
         link: "/season/5/group/18",
       },
+    ],
+    champion: "Bixiyo",
+    promotions: [
+      "Bixiyo (Ascenso directo)",
+      "Duke Thomson (Ascenso directo)",
+      "Gauss (Playoff)",
+    ],
+    relegations: [
+      "FerV (Descenso directo)",
+      "Yago (Expulsado)",
+      "RumBa (PlayOff)",
+      "Davicy (Expulsado)",
     ],
   },
   {
@@ -1047,6 +1067,10 @@ export const divisionsT5 = [
     playoffPromotionName: "Mandobles (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/mandobles_ascenso.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/campeones_promotion.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/espadas-largas_relegation.png",
     groups: [
       {
         name: "#1",
@@ -1056,6 +1080,19 @@ export const divisionsT5 = [
         name: "#2",
         link: "/season/5/group/20",
       },
+    ],
+    champion: "PoXoLo",
+    promotions: [
+      "PoXoLo (Ascenso directo)",
+      "alonko (Ascenso directo)",
+      "DM_The_Death (Playoff)",
+      "Hilariano (Playoff)",
+    ],
+    relegations: [
+      "Emgo Pceyam (Expulsado)",
+      "Arkan (Descenso directo)",
+      "DavidVJ (PlayOff)",
+      "SetitO (PlayOff)",
     ],
   },
   {
@@ -1070,6 +1107,10 @@ export const divisionsT5 = [
     playoffPromotionName: "Espadas Largas (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/espadas_largas_ascenso.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/mandobles_promotion.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/hombre-de-armas_relegation.png",
     groups: [
       {
         name: "#1",
@@ -1079,6 +1120,19 @@ export const divisionsT5 = [
         name: "#2",
         link: "/season/5/group/22",
       },
+    ],
+    champion: "craser09",
+    promotions: [
+      "Takii13 (Ascenso directo)",
+      "craser09 (Ascenso directo)",
+      "DK_ManuRoki (PlayOff)",
+      "Alchemist_28 (PlayOff)",
+    ],
+    relegations: [
+      "NHN_PhisysImperi (Expulsado)",
+      "E8 Rosich (Descenso directo)",
+      "AlbertC (PlayOff)",
+      "JARV (PlayOff)",
     ],
   },
   {
@@ -1093,6 +1147,10 @@ export const divisionsT5 = [
     playoffPromotionName: "Hombre de Armas (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/hombre_de_armas_ascenso.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/espadas-largas_promotion.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/alabarderos_relegation.png",
     groups: [
       {
         name: "#1",
@@ -1102,6 +1160,19 @@ export const divisionsT5 = [
         name: "#2",
         link: "/season/5/group/24",
       },
+    ],
+    champion: "DK_Murturul",
+    promotions: [
+      "DK_Murturul (Ascenso directo)",
+      "TM_TOGAMI (Ascenso directo)",
+      "Verlok (PlayOff)",
+      "Xperos (PlayOff)",
+    ],
+    relegations: [
+      "Nathan CT (Expulsado)",
+      "Manudq (Descenso directo)",
+      "Rioukay (PlayOff)",
+      "JaGu4R (PlayOff)",
     ],
   },
   {
@@ -1116,6 +1187,10 @@ export const divisionsT5 = [
     playoffPromotionName: "Alabarderos (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/alabarderos_ascenso.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/hombre-de-armas_promotion.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/milicias_relegation.png",
     groups: [
       {
         name: "#1",
@@ -1134,6 +1209,25 @@ export const divisionsT5 = [
         link: "/season/5/group/28",
       },
     ],
+    champion: "[KBRA] Dios Cuenca",
+    promotions: [
+      "JamS (PlayOff)",
+      "Oppositepol (PlayOff)",
+      "miguelmsk (PlayOff)",
+      "[CONQUIS] Wayat (PlayOff)",
+      "carrascorno (PlayOff)",
+      "GaR_80s (PlayOff)",
+    ],
+    relegations: [
+      "migueltrc (Expulsado)",
+      "[CONQUIS] Doc182 (Expulsado)",
+      "OldFather (Expulsado)",
+      "zh3ll (Expulsado)",
+      "independentziElRojo (PlayOff)",
+      "Garson (PlayOff)",
+      "[KBRA] BRUTAL (PlayOff)",
+      "rudyairlines (PlayOff)",
+    ],
   },
   {
     id: 7,
@@ -1147,6 +1241,10 @@ export const divisionsT5 = [
     playoffPromotionName: "Milicias (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/milicias_ascenso.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/alabarderos_promotion.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/piqueros_relegation.png",
     groups: [
       {
         name: "#1",
@@ -1165,6 +1263,27 @@ export const divisionsT5 = [
         link: "/season/5/group/32",
       },
     ],
+    champion: "El_Deputy",
+    promotions: [
+      "Mr_Alexio (Ascenso directo)",
+      "FoE · RoberSvQ (Ascenso directo)",
+      "El_Deputy (Ascenso directo)",
+      "Rosendo (Ascenso directo)",
+      "alvegaf (PlayOff)",
+      "Rey Fer (PlayOff)",
+      "hpbhi (PlayOff)",
+      "Scorpio_10 (PlayOff)",
+    ],
+    relegations: [
+      "sPonsius (Expulsado)",
+      "Zetetiko (Descenso directo)",
+      "DK_Enigma(Descenso directo)",
+      "El Barón de la Birra (Expulsado)",
+      "RobertoelBruce (PlayOff)",
+      "Notarius (PlayOff)",
+      "Mankeando Arqueritos (PlayOff)",
+      "FedeElManco (PlayOff)",
+    ],
   },
   {
     id: 8,
@@ -1178,6 +1297,10 @@ export const divisionsT5 = [
     playoffPromotionName: "Piqueros (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/piqueros_ascenso.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/milicias_promotion.png",
+    playoffRelegationIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/lanceros_relegation.png",
     groups: [
       {
         name: "#1",
@@ -1196,6 +1319,22 @@ export const divisionsT5 = [
         link: "/season/5/group/36",
       },
     ],
+    champion: "jlwv",
+    promotions: [
+      "Riguili (Ascenso directo)",
+      "AOP | Madquimedes (Ascenso directo)",
+      "SanRos95 (Ascenso directo)",
+      "jlwv (Ascenso directo)",
+      "Iluvatar (PlayOff)",
+      "Joselu9710 (PlayOff)",
+      "0iram (PlayOff)",
+      "GzKernel (PlayOff)",
+    ],
+    relegations: [
+      "Moniqueta(Expulsado)",
+      "quitin1(Expulsado)",
+      "KorKo(PlayOff)",
+    ],
   },
   {
     id: 9,
@@ -1206,6 +1345,8 @@ export const divisionsT5 = [
     playoffPromotionName: "Lanceros (ASCENSO)",
     playoffPromotion:
       "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/t5/lanceros_ascenso.png",
+    playoffPromotionIcon:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/icons/piqueros_promotion.png",
     groups: [
       {
         name: "#1",
@@ -1216,6 +1357,8 @@ export const divisionsT5 = [
         link: "/season/5/group/38",
       },
     ],
+    champion: "EagleK",
+    promotions: ["EagleK (PlayOff)", "SirEarendil (PlayOff)"],
   },
 ];
 

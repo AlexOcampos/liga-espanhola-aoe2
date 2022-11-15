@@ -73,6 +73,22 @@ const Hero = () => {
           />
         </article>
       </div>
+      <div className="row section-center">
+        <article className="x3">
+          <h3>Temporada 5</h3>
+          <p>
+            Broche al 2022. Entre el 31 de Septiembre y el 19 de Octubre vivimos
+            una temporada espectacular con casi un mes de playoffs apasionantes.
+          </p>
+          <Link to="hall-of-fame-t5">
+            <button className="btn">Info T5</button>
+          </Link>
+          <img
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/bannerD.png"
+            alt="background 2"
+          />
+        </article>
+      </div>
     </Wrapper>
   );
 };

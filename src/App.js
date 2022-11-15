@@ -24,6 +24,7 @@ import {
   AdminGroups,
   AdminClassification,
   Temp5PlayoffPage,
+  HallOfFamePageT5,
 } from "./pages/index";
 
 function App() {
@@ -42,6 +43,9 @@ function App() {
         <Route exact path="/hall-of-fame">
           <HallOfFamePage />
         </Route>
+        <Route exact path="/hall-of-fame-t5">
+          <HallOfFamePageT5 />
+        </Route>
         <Route exact path="/temporada-3">
           <Temp3 />
         </Route>
@@ -54,9 +58,9 @@ function App() {
         <Route exact path="/registrations-t5-extended">
           <RegisterT5 />
         </Route>
-        <Route exact path="/temporada-5">
+        {/* <Route exact path="/temporada-5">
           <Temp5 />
-        </Route>
+        </Route> */}
         <Route exact path="/info-temporada-5">
           <Temp5InfoPage />
         </Route>
