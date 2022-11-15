@@ -81,9 +81,10 @@ const HomePage = () => {
           alt="Liga Española"
         />
         <h2>
-          {timerComponents.length ? timerComponents : "Arranca la Jornada 6!"}
+          {timerComponents.length
+            ? timerComponents
+            : "La Temporada 5 ha terminado"}
         </h2>
-        <h4>El día 12/Octubre se publicarán las partidas de la Jornada 7.</h4>
 
         <div className="links">
           <ButtonModern
