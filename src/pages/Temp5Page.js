@@ -1,79 +1,82 @@
-import React, { useState, useEffect } from "react";
-import styled from "styled-components";
-import { Link } from "react-router-dom";
-import { eventsT5, next_matches_url, divisionsT5 } from "../utils/constants";
-import axios from "axios";
-import { MatchSummary } from "../components";
+import React, { useState, useEffect } from 'react'
+import styled from 'styled-components'
+import { Link } from 'react-router-dom'
+import { eventsT5, next_matches_url, divisionsT5 } from '../utils/constants'
+import axios from 'axios'
+import { MatchSummary } from '../components'
 
 const Temp5Page = () => {
-  const [nextMatchesLoading, setNextMatchesLoading] = useState(true);
-  const [nextMatchesError, setNextMatchesError] = useState(false);
-  const [nextMatches, setNextMatches] = useState([]);
+  const [nextMatchesLoading, setNextMatchesLoading] = useState(true)
+  const [nextMatchesError, setNextMatchesError] = useState(false)
+  const [nextMatches, setNextMatches] = useState([])
 
   useEffect(() => {
     async function fetchData() {
-      setNextMatchesLoading(true);
-      setNextMatchesError(false);
+      setNextMatchesLoading(true)
+      setNextMatchesError(false)
       try {
-        const response = await axios.get(next_matches_url);
-        setNextMatchesLoading(false);
+        const response = await axios.get(next_matches_url)
+        setNextMatchesLoading(false)
         if (response.status === 200) {
-          console.log(response.data);
-          setNextMatches(response.data);
+          console.log(response.data)
+          setNextMatches(response.data)
         } else {
-          setNextMatchesError(true);
+          setNextMatchesError(true)
         }
       } catch (error) {
-        setNextMatchesLoading(false);
-        setNextMatchesError(true);
+        setNextMatchesLoading(false)
+        setNextMatchesError(true)
       }
     }
-    fetchData();
-  }, []);
+    fetchData()
+  }, [])
 
-  const now = new Date(new Date().setHours(0, 0, 0, 0));
+  const now = new Date(new Date().setHours(0, 0, 0, 0))
   const filteredEvents = eventsT5.filter((event) => {
-    const eventDate = new Date(new Date(event.date).setHours(0, 0, 0, 0));
-    return eventDate.getTime() >= now.getTime();
-  });
+    const eventDate = new Date(new Date(event.date).setHours(0, 0, 0, 0))
+    return eventDate.getTime() >= now.getTime()
+  })
 
-  const first_event = filteredEvents[0].date;
-  console.log(first_event);
-  const first_event_date = new Date(new Date(first_event).setHours(0, 0, 0, 0));
+  const first_event =
+    filteredEvents && filteredEvents[0] ? filteredEvents[0].date : ''
+  console.log(first_event)
+  const first_event_date = first_event
+    ? new Date(new Date(first_event).setHours(0, 0, 0, 0))
+    : new Date()
 
-  console.log(now);
-  console.log(first_event_date);
-  console.log(now.getTime() === first_event_date.getTime());
+  console.log(now)
+  console.log(first_event_date)
+  console.log(now.getTime() === first_event_date.getTime())
 
   const getMonthName = (month) => {
-    if (month === 0) return "Ene";
-    if (month === 1) return "Feb";
-    if (month === 2) return "Mar";
-    if (month === 3) return "Abr";
-    if (month === 4) return "May";
-    if (month === 5) return "Jun";
-    if (month === 6) return "Jul";
-    if (month === 7) return "Ago";
-    if (month === 8) return "Sep";
-    if (month === 9) return "Oct";
-    if (month === 10) return "Nov";
-    if (month === 11) return "Dic";
-  };
+    if (month === 0) return 'Ene'
+    if (month === 1) return 'Feb'
+    if (month === 2) return 'Mar'
+    if (month === 3) return 'Abr'
+    if (month === 4) return 'May'
+    if (month === 5) return 'Jun'
+    if (month === 6) return 'Jul'
+    if (month === 7) return 'Ago'
+    if (month === 8) return 'Sep'
+    if (month === 9) return 'Oct'
+    if (month === 10) return 'Nov'
+    if (month === 11) return 'Dic'
+  }
 
-  console.log(filteredEvents);
+  console.log(filteredEvents)
   return (
     <Wrapper>
-      <div className="column-1">
+      <div className='column-1'>
         <article>
-          <h1 className="special-title">Calendario</h1>
-          <div className="timeline">
-            {filteredEvents.length > 0 ? <div className="line"></div> : ""}
+          <h1 className='special-title'>Calendario</h1>
+          <div className='timeline'>
+            {filteredEvents.length > 0 ? <div className='line'></div> : ''}
             <ul>
-              {filteredEvents.length === 0 ? <p>La liga ha terminado</p> : ""}
+              {filteredEvents.length === 0 ? <p>La liga ha terminado</p> : ''}
               {filteredEvents.length > 0 &&
               now.getTime() !== first_event_date.getTime() ? (
-                <li className="today">
-                  <span className="dot-today"></span>
+                <li className='today'>
+                  <span className='dot-today'></span>
                   <span>
                     <b>HOY</b>
                   </span>
@@ -83,24 +86,24 @@ const Temp5Page = () => {
                   <span>&nbsp;</span>
                 </li>
               ) : (
-                ""
+                ''
               )}
               {filteredEvents.map((event, index) => {
                 const event_date = new Date(
                   new Date(event.date).setHours(0, 0, 0, 0)
-                );
-                const today = now.getTime() === event_date.getTime();
+                )
+                const today = now.getTime() === event_date.getTime()
 
                 if (index > 3) {
-                  return "";
+                  return ''
                 }
                 return (
                   <li key={event.eventId}>
-                    <span className={today ? "dot-today" : "dot"}></span>
+                    <span className={today ? 'dot-today' : 'dot'}></span>
                     <span>
                       <b>
                         {today
-                          ? "HOY"
+                          ? 'HOY'
                           : `${new Date(event.date).getDate()}/${getMonthName(
                               new Date(event.date).getMonth()
                             )}`}
@@ -109,24 +112,24 @@ const Temp5Page = () => {
                     {event.eventDescs.map((desc, index) => {
                       return (
                         <span key={`${event.eventId}-${index}`}>{desc}</span>
-                      );
+                      )
                     })}
-                    {event.eventDescs.length === 1 ? <span>&nbsp;</span> : ""}
+                    {event.eventDescs.length === 1 ? <span>&nbsp;</span> : ''}
                     <span></span>
                   </li>
-                );
+                )
               })}
             </ul>
           </div>
         </article>
 
         <article>
-          <h1 className="special-title">Clasificaciones</h1>
-          <div className="divisions">
+          <h1 className='special-title'>Clasificaciones</h1>
+          <div className='divisions'>
             {divisionsT5.map((div) => {
               if (div.groups.length === 0) {
                 return (
-                  <div className="division" key={`division-${div.id}`}>
+                  <div className='division' key={`division-${div.id}`}>
                     <Link to={div.link}>
                       <img src={div.image} alt={div.name} />
                     </Link>
@@ -134,74 +137,74 @@ const Temp5Page = () => {
                       <span>{div.name}</span>
                     </Link>
                   </div>
-                );
+                )
               }
 
               return (
-                <div className="division" key={`division-${div.id}`}>
+                <div className='division' key={`division-${div.id}`}>
                   <img src={div.image} alt={div.name} />
                   <span>{div.name}</span>
-                  <div className="groups">
+                  <div className='groups'>
                     {div.groups.map((group, key) => {
                       return (
                         <div
-                          className="group"
+                          className='group'
                           key={`division-${div.id}-group-${key}`}
                         >
                           <Link to={group.link}>{group.name}</Link>
                         </div>
-                      );
+                      )
                     })}
                   </div>
                 </div>
-              );
+              )
             })}
           </div>
         </article>
       </div>
-      <div className="column-2">
+      <div className='column-2'>
         <article>
-          <div className="search-player"></div>
+          <div className='search-player'></div>
         </article>
         <article>
-          <Link to="playoffs-t5">
+          <Link to='playoffs-t5'>
             <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/playoffs_banner.png"
-              alt=""
-              style={{ width: "60%", border: "solid 2px var(--clr-primary)" }}
+              src='https://alexocampos.github.io/liga-espanhola-aoe2-static/playoffs/playoffs_banner.png'
+              alt=''
+              style={{ width: '60%', border: 'solid 2px var(--clr-primary)' }}
             />
           </Link>
         </article>
         <article>
-          <h1 className="special-title">Links</h1>
-          <div className="links">
+          <h1 className='special-title'>Links</h1>
+          <div className='links'>
             <ul>
               <li>
-                <Link to="info-temporada-5">&gt; Info T5</Link>
+                <Link to='info-temporada-5'>&gt; Info T5</Link>
               </li>
               <li>
                 <a
-                  href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
-                  target="_blank"
-                  rel="noreferrer"
+                  href='https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true'
+                  target='_blank'
+                  rel='noreferrer'
                 >
                   &gt; Handbook
                 </a>
               </li>
               <li>
                 <a
-                  href="https://aoe2cm.net/preset/XQmqK"
-                  target="_blank"
-                  rel="noreferrer"
+                  href='https://aoe2cm.net/preset/XQmqK'
+                  target='_blank'
+                  rel='noreferrer'
                 >
                   &gt; Pick mapas
                 </a>
               </li>
               <li>
                 <a
-                  href="https://www.aoe2cm.net/preset/ahTRl"
-                  target="_blank"
-                  rel="noreferrer"
+                  href='https://www.aoe2cm.net/preset/ahTRl'
+                  target='_blank'
+                  rel='noreferrer'
                 >
                   &gt; Pick civis
                 </a>
@@ -210,24 +213,24 @@ const Temp5Page = () => {
           </div>
         </article>
         <article>
-          <h1 className="special-title">Prox Partidas</h1>
-          <div className="next-games">
+          <h1 className='special-title'>Prox Partidas</h1>
+          <div className='next-games'>
             {nextMatchesLoading ? (
               <p>Cargando próximos partidos...</p>
             ) : (
               nextMatches.map((match) => {
                 return (
                   <MatchSummary key={`nextmatches-${match.id}`} {...match} />
-                );
+                )
               })
             )}
-            {nextMatchesError ? <p>Error cargando próximos partidos</p> : ""}
+            {nextMatchesError ? <p>Error cargando próximos partidos</p> : ''}
           </div>
         </article>
       </div>
     </Wrapper>
-  );
-};
+  )
+}
 
 const Wrapper = styled.section`
   display: flex;
@@ -407,5 +410,5 @@ const Wrapper = styled.section`
       margin: 0;
     }
   }
-`;
-export default Temp5Page;
+`
+export default Temp5Page
