@@ -22,7 +22,7 @@ const Nav = () => {
 
   useEffect(() => {
     if (activePage === -1) {
-      setTimeout(function () {
+      setTimeout(function() {
         const url = links.filter((link) => link.url === location.pathname);
 
         let activePageUrl = -1;
@@ -44,7 +44,7 @@ const Nav = () => {
             <div className="nav-header">
               <Link to="/">
                 <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_logo.png"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_loto_t6.png"
                   alt="Liga Española"
                 />
               </Link>
@@ -172,7 +172,7 @@ const NavContainer = styled.nav`
     margin: 0.5rem;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 992px) {
     .social {
       display: none;
     }

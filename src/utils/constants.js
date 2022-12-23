@@ -20,49 +20,57 @@ export const divisionesT3 = [
     id: 1,
     text: "1. Campeones",
     image: "campeones.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
   },
   {
     id: 2,
     text: "2. Mandobles",
     image: "mandobles.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
   },
   {
     id: 3,
     text: "3. Espadas largas",
     image: "espadas-largas.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
   },
   {
     id: 4,
     text: "4. Hombres de armas",
     image: "hombres-de-armas.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
   },
   {
     id: 5,
     text: "5. Alabarderos",
     image: "alabarderos.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
   },
   {
     id: 6,
     text: "6. Milicias",
     image: "milicias.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
   },
   {
     id: 7,
     text: "7. Piqueros",
     image: "piqueros.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
   },
   {
     id: 8,
     text: "8. Lanceros",
     image: "lanceros.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
   },
 ];
 
@@ -71,49 +79,57 @@ export const divisionesT4 = [
     id: 1,
     text: "1. Campeones",
     image: "campeones.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
   },
   {
     id: 2,
     text: "2. Mandobles",
     image: "mandobles.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
   },
   {
     id: 3,
     text: "3. Espadas largas",
     image: "espadas-largas.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
   },
   {
     id: 4,
     text: "4. Hombres de armas",
     image: "hombres-de-armas.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
   },
   {
     id: 5,
     text: "5. Alabarderos",
     image: "alabarderos.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
   },
   {
     id: 6,
     text: "6. Milicias",
     image: "milicias.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
   },
   {
     id: 7,
     text: "7. Piqueros",
     image: "piqueros.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
   },
   {
     id: 8,
     text: "8. Lanceros",
     image: "Lanceros.png",
-    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
+    link:
+      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
   },
 ];
 
@@ -744,6 +760,11 @@ export const clans = [
     image: "AoP.png",
   },
   {
+    id: 18,
+    name: "Alianza Atántica AoE",
+    image: "AAA.png",
+  },
+  {
     id: 13,
     name: "Banda Catalana",
     image: "BCT.png",
@@ -787,8 +808,8 @@ export const clans = [
   },
   {
     id: 14,
-    name: "Goth of the rings",
-    image: "GoT.png",
+    name: "Lanceros Esteparios",
+    image: "latest.png",
   },
 
   {
@@ -806,6 +827,11 @@ export const clans = [
     id: 8,
     name: "Indeseables",
     image: "IN.png",
+  },
+  {
+    id: 19,
+    name: "Multikill",
+    image: "MK.png",
   },
   {
     id: 3,
@@ -1359,6 +1385,59 @@ export const divisionsT5 = [
     ],
     champion: "EagleK",
     promotions: ["EagleK (PlayOff)", "SirEarendil (PlayOff)"],
+  },
+];
+
+export const eventsT6 = [
+  {
+    eventId: 1,
+    date: "2022-12-26T00:00:00.000Z",
+    eventDescs: ["Apertura inscripciones"],
+  },
+  {
+    eventId: 2,
+    date: "2023-01-15T00:00:00.000Z",
+    eventDescs: ["Cierre inscripciones"],
+  },
+  {
+    eventId: 3,
+    date: "2023-01-18T00:00:00.000Z",
+    eventDescs: ["Inicio J1"],
+  },
+  {
+    eventId: 4,
+    date: "2023-01-25T00:00:00.000Z",
+    eventDescs: ["Inicio J2"],
+  },
+  {
+    eventId: 5,
+    date: "2023-02-01T00:00:00.000Z",
+    eventDescs: ["Fin J1", "Inicio J3"],
+  },
+  {
+    eventId: 6,
+    date: "2023-02-08T00:00:00.000Z",
+    eventDescs: ["Fin J2", "Inicio J4"],
+  },
+  {
+    eventId: 7,
+    date: "2023-02-15T00:00:00.000Z",
+    eventDescs: ["Fin J3", "Inicio J5"],
+  },
+  {
+    eventId: 8,
+    date: "2023-02-22T00:00:00.000Z",
+    eventDescs: ["Fin J4", "Inicio J6 y J7"],
+  },
+  {
+    eventId: 10,
+    date: "2023-03-08T00:00:00.000Z",
+    eventDescs: ["Fin J6 y J7", "Arranque playoffs"],
+  },
+  {
+    eventId: 11,
+    date: "2023-03-22T00:00:00.000Z",
+    eventDescs: ["Fin playoffs"],
   },
 ];
 

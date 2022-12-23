@@ -1,207 +1,136 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
-import { useNavContext } from "../context/nav_context";
-import { ButtonModern } from "../components";
+import { ButtonModern, Calendar } from "../components";
+import { Parallax, ParallaxLayer } from "@react-spring/parallax";
+import { TfiAngleDown } from "react-icons/tfi";
+import { eventsT6 } from "../utils/constants";
 
 const HomePage = () => {
-  const registerDate = "2022-08-1 22:30:00";
-  const { closeNotification, closeNavbar } = useNavContext();
-  const twitterUrl = "https://twitter.com/Aoe2ESP";
-  const discordUrl = "https://discord.gg/ZXkABxKFq5";
-
-  useEffect(() => {
-    closeNotification();
-    // eslint-disable-next-line
-  }, []);
-
-  const calculateTimeLeft = () => {
-    const difference = +new Date(registerDate) - +new Date();
-    let timeLeft = {};
-
-    if (difference > 0) {
-      timeLeft = {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
-      };
-    }
-
-    return timeLeft;
-  };
-
-  const getIntervalDescription = (interval) => {
-    if (interval === "days") {
-      return "días";
-    }
-    if (interval === "hours") {
-      return "horas";
-    }
-    if (interval === "minutes") {
-      return "minutos";
-    }
-    if (interval === "seconds") {
-      return "segundos";
-    }
-  };
-
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
-
-  useEffect(() => {
-    setTimeout(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-  });
-
-  const timerComponents = [];
-
-  Object.keys(timeLeft).forEach((interval) => {
-    if (!timeLeft[interval]) {
-      return;
-    }
-
-    timerComponents.push(
-      <span key={`interval-${interval}`}>
-        {timeLeft[interval]} {getIntervalDescription(interval)}{" "}
-      </span>
-    );
-  });
-
-  useEffect(() => {
-    closeNavbar();
-    // eslint-disable-next-line
-  }, []);
-
   return (
     <Wrapper>
-      <div className="container">
-        <img
-          className="logo"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_logo.png"
-          alt="Liga Española"
-        />
-        <h2>
-          {timerComponents.length
-            ? timerComponents
-            : "La Temporada 5 ha terminado"}
-        </h2>
-        <h4>
-          Volveremos en Enero de 2023 con la T6. Atento a nuestras redes
-          sociales
-        </h4>
-
-        <div className="links">
-          <ButtonModern
-            text="HALL OF FAME"
-            link="/hall-of-fame"
-            marginTop="0.8rem"
-            marginBottom="0.8rem"
-            fontSize="1.8em"
-          />
-        </div>
-
-        <div className="social">
+      <Parallax pages={3.5} style={{ top: "10vh", left: "0", height: "90vh" }}>
+        <ParallaxLayer offset={0} speed={1.5}>
+          <div className="container">
+            <video
+              className="background-video"
+              src="https://static.vecteezy.com/system/resources/previews/005/160/760/mp4/orange-cloud-smoke-fire-sparks-rising-up-free-video.mp4"
+              muted
+              autoPlay
+              preload="auto"
+              loop
+              type="video/mp4"
+            ></video>
+          </div>
+        </ParallaxLayer>
+        <ParallaxLayer offset={0} speed={2.5}>
+          <div className="container">
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_loto_t6.png"
+              alt="logo liga española AoE2"
+              style={{
+                marginTop: "10vh",
+                width: "40vh",
+              }}
+              className="logo fade-slide-down-opacity-4"
+            />
+          </div>
+        </ParallaxLayer>
+        <ParallaxLayer
+          offset={0.99}
+          speed={0.5}
+          style={{
+            display: "flex",
+            justifyContent: "space-around",
+            alignItems: "center",
+            flexDirection: "column",
+          }}
+        >
+          <h1 className="special-title shake">Hemos vuelto!!!!</h1>
+          <h3>
+            La T6 viene cargada de novedades así que no te lo pienses más y....
+          </h3>
+          <div className="links">
+            <ButtonModern
+              text="APÚNTATE!"
+              link="/hall-of-fame"
+              marginTop="0.8rem"
+              marginBottom="0.8rem"
+              fontSize="1.8em"
+            />
+          </div>
+          <MoreNews>
+            <div className="bounce">
+              <TfiAngleDown size={42} />
+            </div>
+          </MoreNews>
+        </ParallaxLayer>
+        <ParallaxLayer
+          offset={1.5}
+          speed={0.5}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            color: "white",
+            backgroundColor: "var(--clr-grey-1)",
+            flexDirection: "column",
+          }}
+        >
+          <h1 className="dark-special-title">Calendario</h1>
+          <Calendar events={eventsT6} filterEvents={false} />
+        </ParallaxLayer>
+        <ParallaxLayer
+          offset={2.5}
+          speed={0.5}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            color: "white",
+            flexDirection: "column",
+          }}
+        >
+          <h1 className="dark-special-title">Pool de mapas</h1>
           <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/twitter.jpg"
-            alt="twitter"
-            onClick={() => window.open(twitterUrl, "_blank")}
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t5.png"
+            alt="pool mapas"
+            style={{ width: "80%" }}
           />
-          <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
-            alt="discord"
-            onClick={() => window.open(discordUrl, "_blank")}
-          />
-        </div>
-      </div>
-      <video
-        className="background-video"
-        src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video.mp4"
-        muted
-        autoPlay
-        preload="auto"
-        loop
-        type="video/mp4"
-      ></video>
+        </ParallaxLayer>
+      </Parallax>
     </Wrapper>
   );
 };
 
 const Wrapper = styled.main`
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin-top: 10vh;
+  background-color: var(--clr-red-light);
 
-  h2 {
-    color: var(--clr-grey-1);
-  }
-  h4 {
-    text-transform: none;
-  }
-
-  .message {
-    text-transform: none;
-    a {
-      color: var(--clr-green-light);
-    }
-    a:hover {
-      color: var(--clr-primary-light-2);
-    }
-  }
-
-  .background-video {
+  .container {
     width: 100%;
     height: 100vh;
-    object-fit: cover;
-    position: absolute;
-    z-index: -1;
-  }
-  .container {
-    margin-top: 8rem;
-    width: 100%;
     position: absolute;
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 8rem;
-
-    h2 {
-      margin-top: 2rem;
-      text-align: center;
-      text-transform: none;
-    }
-  }
-
-  .links {
-    margin-top: 5rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    * {
-      margin-left: 0.8rem;
-      margin-right: 0.8rem;
-    }
   }
 
   .logo {
     width: 20rem;
   }
-
-  .social {
-    margin-top: 5rem;
-    width: 60%;
-    display: flex;
-    justify-content: center;
-    img {
-      width: 3rem;
-      cursor: pointer;
-      margin: 0.5rem;
-      margin-left: 2rem;
-      margin-right: 2rem;
-    }
+  .background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -10;
+    position: absolute;
   }
+`;
+
+const MoreNews = styled.div`
+  position: relative;
+  bottom: 0;
 `;
 
 export default HomePage;

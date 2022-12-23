@@ -27,7 +27,7 @@
 
   --clr-grey-yellow: #4a4438;
 
-  --clr-white: #1A1A1D;
+  --clr-white: #000000;
   --clr-black: #000000;
   --clr-red-dark: #EB5757;
   --clr-red-light: #F7A399;
@@ -49,7 +49,7 @@
   --dark-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   --max-width: 1170px;
   --fixed-width: 620px;
-  --header-height: 10rem;
+  --header-height: 6rem;
 }
 
 
@@ -97,7 +97,6 @@ h3,
 h4,
 h5 {
   letter-spacing: var(--spacing);
-  text-transform: capitalize;
   line-height: 1.25;
   margin-bottom: 0.75rem;
 }
@@ -264,7 +263,18 @@ h1.special-title {
     3px 0 var(--clr-grey-1), 0 -3px var(--clr-grey-1);
 }
 
-h2.special-title {
+h1.dark-special-title {
+  margin-left: 1rem;
+  margin-top: 2rem;
+  padding-left: 1rem;
+  margin-bottom: 4rem;
+  font-family: "True Lies", sans-serif;
+  color: var(--clr-violet);
+  text-shadow: -3px 0 var(--clr-grey-10), 0 3px var(--clr-grey-10),
+    3px 0 var(--clr-grey-10), 0 -3px var(--clr-grey-10);
+}
+
+h2.dark-special-title {
   margin-left: 1rem;
   margin-top: 2rem;
   font-size: 1.8rem;
@@ -272,6 +282,61 @@ h2.special-title {
   margin-bottom: 4rem;
   font-family: "True Lies", sans-serif;
   color: var(--clr-violet);
-  text-shadow: -2px 0 var(--clr-grey-1), 0 2px var(--clr-grey-1),
-    2px 0 var(--clr-grey-1), 0 -2px var(--clr-grey-1);
+  text-shadow: -2px 0 var(--clr-grey-10), 0 2px var(--clr-grey-10),
+    2px 0 var(--clr-grey-10), 0 -2px var(--clr-grey-10);
+}
+
+/* ANIMATIONS */
+.fade-slide-down-opacity-2 {
+  animation: 2s cubic-bezier(0.12, 0.46, 0.14, 0.86) 0.5s 1 normal forwards running fade-slide-down;
+  opacity: 0
+}
+
+.fade-slide-down-opacity-4 {
+  animation: 4s cubic-bezier(0.12, 0.46, 0.14, 0.86) 0.5s 1 normal forwards running fade-slide-down;
+  opacity: 0
+}
+
+
+@keyframes fade-slide-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-4rem);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bounce {
+  animation: bounce 1.5s ease infinite;
+}
+
+.shake {
+  animation: shake 2s ease 3 forwards;
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-10px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(10px);
+  }
 }
