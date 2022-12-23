@@ -8,7 +8,7 @@ import { eventsT6 } from "../utils/constants";
 const HomePage = () => {
   return (
     <Wrapper>
-      <Parallax pages={3.5} style={{ top: "10vh", left: "0", height: "90vh" }}>
+      <Parallax pages={4.5} style={{ top: "10vh", left: "0", height: "90vh" }}>
         <ParallaxLayer offset={0} speed={1.5}>
           <div className="container">
             <video
@@ -77,7 +77,17 @@ const HomePage = () => {
           }}
         >
           <h1 className="dark-special-title">Calendario</h1>
+          <p style={{ color: "var(--clr-black)" }}>
+            Igual que la temporada anterior tendremos{" "}
+            <b>7 Jornadas + 2 semanas de PlayOffs</b>
+          </p>
           <Calendar events={eventsT6} filterEvents={false} />
+          <p style={{ color: "var(--clr-black)" }}>
+            Tendréis 2 semanas para jugar cada jornada (incluyendo la última,
+            que se publicará junto con la J6, por lo tanto{" "}
+            <u>las 2 últimas semanas deberéis de jugar la J6 y la J7</u>).
+          </p>
+          <p>En el inicio de cada jornada iremos revelando tu próximo rival.</p>
         </ParallaxLayer>
         <ParallaxLayer
           offset={2.5}
@@ -90,12 +100,166 @@ const HomePage = () => {
             flexDirection: "column",
           }}
         >
-          <h1 className="dark-special-title">Pool de mapas</h1>
-          <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t5.png"
-            alt="pool mapas"
-            style={{ width: "80%" }}
-          />
+          <h1 className="special-title">Pool de mapas</h1>
+          <Maps>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
+              />
+              <div>Arabia</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_acclivity.png"
+              />
+              <div>Acclivity</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_cattails.png"
+              />
+              <div>Cattails</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Estepa.png"
+              />
+              <div>Estepa</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Fortified-Clearing.png"
+              />
+              <div>Fortified Clearing</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png"
+              />
+              <div>Islas</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_TheBull.png"
+              />
+              <div>The Bull</div>
+            </Map>
+          </Maps>
+        </ParallaxLayer>
+        <ParallaxLayer
+          offset={3.5}
+          speed={0.8}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            color: "white",
+            backgroundColor: "var(--clr-grey-1)",
+            flexDirection: "column",
+          }}
+        >
+          <h1 className="dark-special-title">Divisiones</h1>
+          <p style={{ color: "var(--clr-black)" }}>
+            En la temporada anterior os ha gustado el formato así que hemos
+            tomado nota y lo repetiremos.{" "}
+            <u>
+              Grupos de 8 jugadores en los que se jugará todos contra todos.
+            </u>
+          </p>
+          <p>Los grupos estarán repartidos en las siguientes divisiones:</p>
+          <Divisions>
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/paladines.png"
+              alt="Paladines"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/campeones.png"
+              alt="Campeones"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/mandobles.png"
+              alt="Mandobles"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/espadas-largas.png"
+              alt="Espadas Largas"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/hombres-de-armas.png"
+              alt="Hombre de Armas"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png"
+              alt="Alabarderos"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/milicias.png"
+              alt="Milicias"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/piqueros.png"
+              alt="Piqueros"
+            />
+            <img
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/lanceros.png"
+              alt="Lanceros"
+            />
+          </Divisions>
+        </ParallaxLayer>
+        <ParallaxLayer
+          offset={4.5}
+          speed={0.5}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            color: "white",
+            flexDirection: "column",
+          }}
+        >
+          <h1 className="special-title">Otras normas</h1>
+          <div>
+            <p>
+              Por último, comentar que si vas a intentar hacer trampas o ser
+              poco deportivo, mejor no te apuntes. Aquí venimos a pasarlo bien y
+              disfrutar de nuestro amado AoE2.
+            </p>
+            <p>
+              Aún así siempre habrá alguno que se apunte igualmente y que la
+              líe, así que desde la Organización y con la ayuda de los Admin,
+              intentaremos estar atentos a todo aquel que haga trampas o cometa
+              cualquier tipo de falta de respeto, para expulsarlo tanto de la
+              temporada actual, como de las posteriores.
+            </p>
+          </div>
+          <div>
+            <p>
+              Desde la organización esperamos que disfrutes la temporada, lo
+              pases bien y conozcas a los maravillosos seres humanos que
+              formamos parte de esta nuestra comunidad.
+            </p>
+            <p>
+              Estamos poniendo nuestro máximo esfuerzo en intentar que todos los
+              jugadores lo paséis bien.
+            </p>
+            <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
+            <p>
+              <a
+                href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Handbook T6
+              </a>
+            </p>
+          </div>
         </ParallaxLayer>
       </Parallax>
     </Wrapper>
@@ -105,6 +269,14 @@ const HomePage = () => {
 const Wrapper = styled.main`
   margin-top: 10vh;
   background-color: var(--clr-red-light);
+  h3,
+  p {
+    margin: 0.4rem;
+  }
+
+  h3 {
+    margin: 1rem;
+  }
 
   .container {
     width: 100%;
@@ -131,6 +303,40 @@ const Wrapper = styled.main`
 const MoreNews = styled.div`
   position: relative;
   bottom: 0;
+`;
+
+const Maps = styled.div`
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+`;
+
+const Map = styled.div`
+  margin: 1rem;
+  img {
+    width: 16rem;
+  }
+  div {
+    transform: rotate(-28deg);
+    width: 6rem;
+    /* background-color: brown; */
+    position: relative;
+    top: -2rem;
+    left: 11rem;
+  }
+`;
+
+const Divisions = styled.div`
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  img {
+    width: 6rem;
+    margin: 0.5rem;
+    border-radius: 16px;
+  }
 `;
 
 export default HomePage;
