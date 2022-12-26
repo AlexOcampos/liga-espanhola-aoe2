@@ -2,7 +2,7 @@ import React from "react";
 import "./App.css";
 
 import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
-import { Navbar, Footer, Notification, Sidebar } from "./components";
+import { Navbar, Sidebar } from "./components";
 import {
   Error,
   Home,
@@ -11,7 +11,6 @@ import {
   Players,
   Temp3,
   Temp4,
-  Temp5,
   Temp5InfoPage,
   Temp5Regs,
   RegisterT5,
@@ -25,6 +24,8 @@ import {
   AdminClassification,
   Temp5PlayoffPage,
   HallOfFamePageT5,
+  RegisterT6Page,
+  RegisterT6OkPage,
 } from "./pages/index";
 
 function App() {
@@ -32,7 +33,7 @@ function App() {
     <Router>
       <Navbar />
       <Sidebar />
-      <Notification />
+      {/* <Notification /> */}
       <Switch>
         <Route exact path="/">
           <Home />
@@ -42,6 +43,12 @@ function App() {
         </Route>
         <Route exact path="/hall-of-fame">
           <HallOfFamePage />
+        </Route>
+        <Route exact path="/register">
+          <RegisterT6Page />
+        </Route>
+        <Route exact path="/register-ok">
+          <RegisterT6OkPage />
         </Route>
         <Route exact path="/hall-of-fame-t5">
           <HallOfFamePageT5 />

@@ -13,7 +13,7 @@ const HomePage = () => {
           <div className="container">
             <video
               className="background-video"
-              src="https://static.vecteezy.com/system/resources/previews/005/160/760/mp4/orange-cloud-smoke-fire-sparks-rising-up-free-video.mp4"
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
               muted
               autoPlay
               preload="auto"
@@ -52,7 +52,7 @@ const HomePage = () => {
           <div className="links">
             <ButtonModern
               text="APÚNTATE!"
-              link="/hall-of-fame"
+              link="/register"
               marginTop="0.8rem"
               marginBottom="0.8rem"
               fontSize="1.8em"

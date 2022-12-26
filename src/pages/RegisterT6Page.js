@@ -1,0 +1,289 @@
+import React, { useState, useEffect } from "react";
+import styled from "styled-components";
+import axios from "axios";
+import { FaArrowAltCircleRight } from "react-icons/fa";
+import { register_url, redirect_uri } from "../utils/constants";
+
+axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
+
+const RegisterT6Page = () => {
+  const [step, setStep] = useState(1);
+  const [discordUrl, setDiscordUrl] = useState("");
+
+  useEffect(async () => {
+    try {
+      const response = await axios.get(register_url);
+      console.log(response.data.url);
+      var url = new URL(
+        "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join"
+      );
+      var search_params = url.searchParams;
+      search_params.append("redirect_uri", redirect_uri);
+      url.search = search_params.toString();
+      var new_url = url.toString();
+      setDiscordUrl(new_url);
+      console.log(new_url);
+    } catch (error) {
+      console.error(`Error getting registration URL: ${error}`);
+    }
+  }, []);
+
+  return (
+    <Wrapper>
+      <div className="container">
+        <video
+          className="background-video"
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+          muted
+          autoPlay
+          preload="auto"
+          loop
+          type="video/mp4"
+        ></video>
+      </div>
+
+      {step === 1 ? (
+        <Content>
+          <p>Esta temporada es más fácil apuntarse.</p>
+          <p>Solo tendrás que iniciar sesión con Discord.</p>
+          <p>
+            Pero antes revisa que tienes tu cuenta de Steam conectada con
+            Discord.
+          </p>
+          <div className="register-options">
+            <div className="options-center icon swing">
+              <FaArrowAltCircleRight size={42} onClick={() => setStep(2)} />
+            </div>
+            <div className="options-right options">
+              <p onClick={() => setStep(7)}>Omitir tutorial</p>
+              <p onClick={() => setStep(7)}>No tengo el AoE2 en Steam</p>
+            </div>
+          </div>
+        </Content>
+      ) : (
+        ""
+      )}
+      {step === 2 ? (
+        <Content>
+          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_1.png" />
+          <div className="register-options">
+            <div className="options-center icon swing">
+              <FaArrowAltCircleRight size={42} onClick={() => setStep(3)} />
+            </div>
+            <div className="options-right options">
+              <p onClick={() => setStep(7)}>Omitir tutorial</p>
+              <p onClick={() => setStep(7)}>No tengo el AoE2 en Steam</p>
+            </div>
+          </div>
+        </Content>
+      ) : (
+        ""
+      )}
+      {step === 3 ? (
+        <Content>
+          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_2.png" />
+          <div className="register-options">
+            <div className="options-center icon swing">
+              <FaArrowAltCircleRight size={42} onClick={() => setStep(4)} />
+            </div>
+            <div className="options-right options">
+              <p onClick={() => setStep(7)}>Omitir tutorial</p>
+              <p onClick={() => setStep(7)}>No tengo el AoE2 en Steam</p>
+            </div>
+          </div>
+        </Content>
+      ) : (
+        ""
+      )}
+      {step === 4 ? (
+        <Content>
+          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_3.png" />
+          <div className="register-options">
+            <div className="options-center icon swing">
+              <FaArrowAltCircleRight size={42} onClick={() => setStep(5)} />
+            </div>
+            <div className="options-right options">
+              <p onClick={() => setStep(7)}>Omitir tutorial</p>
+              <p onClick={() => setStep(7)}>No tengo el AoE2 en Steam</p>
+            </div>
+          </div>
+        </Content>
+      ) : (
+        ""
+      )}
+      {step === 5 ? (
+        <Content>
+          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_4.png" />
+          <div className="register-options">
+            <div className="options-center icon swing">
+              <FaArrowAltCircleRight size={42} onClick={() => setStep(6)} />
+            </div>
+            <div className="options-right options">
+              <p onClick={() => setStep(7)}>Omitir tutorial</p>
+              <p onClick={() => setStep(7)}>No tengo el AoE2 en Steam</p>
+            </div>
+          </div>
+        </Content>
+      ) : (
+        ""
+      )}
+      {step === 6 ? (
+        <Content>
+          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_5.png" />
+          <div className="register-options">
+            <div className="options-center icon swing">
+              <FaArrowAltCircleRight size={42} onClick={() => setStep(7)} />
+            </div>
+            <div className="options-right options">
+              <p onClick={() => setStep(7)}>Omitir tutorial</p>
+              <p onClick={() => setStep(7)}>No tengo el AoE2 en Steam</p>
+            </div>
+          </div>
+        </Content>
+      ) : (
+        ""
+      )}
+      {step === 7 ? (
+        <Content>
+          <a href={discordUrl} rel="noopener noreferrer">
+            <DiscordIcon>
+              <img
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png"
+                alt="discord"
+              />
+              <span>Registro con Discord</span>
+            </DiscordIcon>
+          </a>
+        </Content>
+      ) : (
+        ""
+      )}
+    </Wrapper>
+  );
+};
+
+const Wrapper = styled.section`
+  .container {
+    width: 100%;
+    height: 88vh;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -10;
+    position: absolute;
+  }
+`;
+
+const Content = styled.div`
+  width: 100%;
+  height: 50vh;
+  margin-top: 25vh;
+  margin-bottom: 25vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  position: absolute;
+  font-size: 1.5rem;
+
+  a:hover {
+    color: var(--clr-grey-1);
+  }
+
+  img {
+    width: 55vw;
+    margin-bottom: 2rem;
+  }
+
+  .icon {
+    cursor: pointer;
+  }
+
+  .register-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
+  .options-center {
+  }
+  .options-right {
+    position: absolute;
+    right: 10rem;
+    font-size: 1rem;
+    text-decoration: underline;
+    text-align: right;
+
+    p {
+      cursor: pointer;
+    }
+  }
+
+  @media (max-width: 992px) {
+    padding: 1rem;
+
+    img {
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+
+    .register-options {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .options-center {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .options-right {
+      position: inherit;
+      right: 1rem;
+      width: 100%;
+    }
+  }
+`;
+
+const DiscordIcon = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 3rem;
+  cursor: pointer;
+
+  background-color: var(--clr-discord);
+  transition: color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  box-shadow: inset 0 0 0 0 var(--clr-discord-hover);
+
+  img {
+    width: 2.4rem;
+    margin: 0.3rem;
+  }
+  span {
+    height: 3rem;
+    margin: 0;
+    padding: 0.5rem;
+  }
+
+  :hover {
+    /* background-color: var(--clr-discord-hover); */
+    box-shadow: inset 100rem 0 0 0 var(--clr-discord-hover);
+  }
+`;
+
+export default RegisterT6Page;

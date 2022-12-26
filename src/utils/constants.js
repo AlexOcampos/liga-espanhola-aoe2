@@ -1445,8 +1445,10 @@ export const eventsT6 = [
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
 
-//export const backend_server = "http://127.0.0.1:5000";
-export const backend_server = "https://liga-espanhola-aoe2.herokuapp.com";
+export const frontend_server = "http://localhost:3000";
+//export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const backend_server = "http://127.0.0.1:5000";
+//export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;
 export const divisions_url = `${backend_server}/divisions/`;
 export const update_registrations_url = `${backend_server}/registration`;
@@ -1457,3 +1459,6 @@ export const next_matches_url = `${backend_server}/matches/next`;
 
 export const GROUP_PHASE_LEAGUE = 0;
 export const GROUP_PHASE_PLAYOFF = 1;
+
+export const register_url = `${backend_server}/leabe/1/auth/register`;
+export const redirect_uri = `${frontend_server}/register-ok`;

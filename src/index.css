@@ -27,6 +27,8 @@
 
   --clr-grey-yellow: #4a4438;
 
+  --clr-discord: #5865f2;
+  --clr-discord-hover: #7289da;
   --clr-white: #000000;
   --clr-black: #000000;
   --clr-red-dark: #EB5757;
@@ -338,5 +340,32 @@ h2.dark-special-title {
   60%,
   80% {
     transform: translateX(10px);
+  }
+}
+
+.swing {
+  transform-origin: top center;
+  animation: swing 2s ease infinite;
+}
+
+@keyframes swing {
+  20% {
+    transform: rotate(15deg);
+  }
+
+  40% {
+    transform: rotate(-10deg);
+  }
+
+  60% {
+    transform: rotate(5deg);
+  }
+
+  80% {
+    transform: rotate(-5deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
   }
 }

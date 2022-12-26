@@ -27,6 +27,7 @@ import MatchDetailSection from "./MatchDetailSection";
 import MatchAdmin from "./MatchAdmin";
 import PlayoffView from "./PlayoffView";
 import Calendar from "./Calendar";
+import Loading from "./Loading";
 
 export {
   Navbar,
@@ -58,4 +59,5 @@ export {
   AdminGroupRow,
   PlayoffView,
   Calendar,
+  Loading,
 };

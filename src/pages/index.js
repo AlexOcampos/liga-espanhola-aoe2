@@ -19,6 +19,8 @@ import Temp5Regs from "./Temp5RegistersPage";
 import AdminClassification from "./AdminClassification";
 import Temp5PlayoffPage from "./Temp5PlayoffPage";
 import HallOfFamePageT5 from "./HallOfFamePageT5";
+import RegisterT6Page from "./RegisterT6Page";
+import RegisterT6OkPage from "./RegisterT6OkPage";
 
 export {
   Home,
@@ -42,4 +44,6 @@ export {
   AdminClassification,
   Temp5PlayoffPage,
   HallOfFamePageT5,
+  RegisterT6Page,
+  RegisterT6OkPage,
 };
