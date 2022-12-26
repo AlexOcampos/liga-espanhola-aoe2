@@ -15,7 +15,7 @@ import FeaturedGamesPoster from "./FeaturedGamesPagePoster";
 import AdminHome from "./AdminHome";
 import AdminRegistrations from "./AdminRegistrations";
 import AdminGroups from "./AdminGroups";
-import Temp5Regs from "./Temp5RegistersPage";
+import Temp6Regs from "./Temp6RegistersPage";
 import AdminClassification from "./AdminClassification";
 import Temp5PlayoffPage from "./Temp5PlayoffPage";
 import HallOfFamePageT5 from "./HallOfFamePageT5";
@@ -41,7 +41,7 @@ export {
   AdminHome,
   AdminRegistrations,
   AdminGroups,
-  Temp5Regs,
+  Temp6Regs,
   AdminClassification,
   Temp5PlayoffPage,
   HallOfFamePageT5,

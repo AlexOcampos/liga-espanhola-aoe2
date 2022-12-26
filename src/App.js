@@ -12,7 +12,7 @@ import {
   Temp3,
   Temp4,
   Temp5InfoPage,
-  Temp5Regs,
+  Temp6Regs,
   RegisterT5,
   Match,
   FeaturedGames,
@@ -63,17 +63,17 @@ function App() {
         <Route exact path="/temporada-4">
           <Temp4 />
         </Route>
-        <Route exact path="/registrations-t5-extended">
+        {/*<Route exact path="/registrations-t5-extended">
           <RegisterT5 />
         </Route>
-        {/* <Route exact path="/temporada-5">
+         <Route exact path="/temporada-5">
           <Temp5 />
         </Route> */}
         <Route exact path="/info-temporada-5">
           <Temp5InfoPage />
         </Route>
-        <Route exact path="/registers-t5">
-          <Temp5Regs />
+        <Route exact path="/registers-t6">
+          <Temp6Regs />
         </Route>
         <Route exact path="/playoffs-t5">
           <Temp5PlayoffPage />

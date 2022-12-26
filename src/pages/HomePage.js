@@ -4,6 +4,7 @@ import { ButtonModern, Calendar } from "../components";
 import { Parallax, ParallaxLayer } from "@react-spring/parallax";
 import { TfiAngleDown } from "react-icons/tfi";
 import { eventsT6 } from "../utils/constants";
+import { Link } from "react-router-dom";
 
 const HomePage = () => {
   return (
@@ -57,6 +58,9 @@ const HomePage = () => {
               marginBottom="0.8rem"
               fontSize="1.8em"
             />
+          </div>
+          <div className="registers">
+            <Link to="registers-t6">Ver inscritos</Link>
           </div>
           <MoreNews>
             <div className="bounce">

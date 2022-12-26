@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import styled from "styled-components";
-import { clans } from "../utils/constants";
+import { clans, list_of_players } from "../utils/constants";
 
-const Temp5RegistersPage = () => {
+const Temp6RegistersPage = () => {
   const [regInProgress, setRegInProgress] = useState(true);
   const [regError, setRegError] = useState(false);
   const [regCompleted, setRegCompleted] = useState(false);
@@ -15,13 +15,13 @@ const Temp5RegistersPage = () => {
 
   const loadRegisters = async () => {
     setRegInProgress(true);
-    const url = "https://liga-espanhola-aoe2.herokuapp.com/registrations";
+    const url = list_of_players;
 
     try {
       setRegInProgress(true);
       const response = await axios.get(url);
       if (response.status === 200) {
-        setRegistrations(response.data);
+        setRegistrations(response.data.players);
         setRegInProgress(false);
         setRegCompleted(true);
         return true;
@@ -42,7 +42,7 @@ const Temp5RegistersPage = () => {
     <main>
       <Wrapper className="page section section-center">
         <article>
-          <h1>¿Preparados para la T5?</h1>
+          <h1>¿Preparados para la T6?</h1>
         </article>
 
         <article>
@@ -61,8 +61,15 @@ const Temp5RegistersPage = () => {
           <div className={`register-list ${regCompleted ? "" : "not-loaded"}`}>
             {registrations.map((registration) => {
               const clan = clans.filter(
-                (clan) => clan.id === registration.clan
+                (clan) => clan.id === registration.clanId
               );
+              if (clan.length === 0) {
+                clan.push({
+                  id: -1,
+                  name: "<No tengo clan>",
+                  image: "no-clan.png",
+                });
+              }
               const { image, name } = clan[0];
               if (registration.reg_status !== 3) {
                 return (
@@ -87,17 +94,17 @@ const Temp5RegistersPage = () => {
                         </a>
                       </p>
                       <p>
-                        {registration.reg_status === 1 ? (
+                        {registration.status === "NEW_USER" ? (
                           <span className="registry reg-pend">Pendiente</span>
                         ) : (
                           ""
                         )}
-                        {registration.reg_status === 4 ? (
+                        {registration.status === 4 ? (
                           <span className="registry reg-prog">En revisión</span>
                         ) : (
                           ""
                         )}
-                        {registration.reg_status === 2 ? (
+                        {registration.status === 2 ? (
                           <span className="registry reg-acep">Aceptado</span>
                         ) : (
                           ""
@@ -281,4 +288,4 @@ const Wrapper = styled.section`
     margin-bottom: 0.8rem;
   }
 `;
-export default Temp5RegistersPage;
+export default Temp6RegistersPage;

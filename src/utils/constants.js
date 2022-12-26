@@ -1460,6 +1460,9 @@ export const next_matches_url = `${backend_server}/matches/next`;
 export const GROUP_PHASE_LEAGUE = 0;
 export const GROUP_PHASE_PLAYOFF = 1;
 
+export const season_id = 6;
+
 export const register_url = `${backend_server}/leabe/1/auth/register`;
 export const redirect_uri = `${frontend_server}/register-ok`;
 export const update_user = `${backend_server}/leabe/1/user`;
+export const list_of_players = `${backend_server}/leabe/1/season/${season_id}/players`;
