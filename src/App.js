@@ -37,9 +37,6 @@ function App() {
       {/* <Notification /> */}
       <Switch>
         <Route exact path="/">
-          <T5HomePage />
-        </Route>
-        <Route exact path="/t6">
           <Home />
         </Route>
         <Route exact path="/about">

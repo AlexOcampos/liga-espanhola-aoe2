@@ -1391,7 +1391,7 @@ export const divisionsT5 = [
 export const eventsT6 = [
   {
     eventId: 1,
-    date: "2022-12-26T00:00:00.000Z",
+    date: "2022-12-27T00:00:00.000Z",
     eventDescs: ["Apertura inscripciones"],
   },
   {
