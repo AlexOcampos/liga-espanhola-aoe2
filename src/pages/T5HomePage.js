@@ -5,13 +5,14 @@ import { ButtonModern } from "../components";
 
 const HomePage = () => {
   const registerDate = "2022-08-1 22:30:00";
-  const { closeNotification, openNavbar } = useNavContext();
+  const { closeNotification, openNavbar, closeNavbar } = useNavContext();
   const twitterUrl = "https://twitter.com/Aoe2ESP";
   const discordUrl = "https://discord.gg/ZXkABxKFq5";
 
   useEffect(() => {
     openNavbar();
     closeNotification();
+    closeNavbar();
     // eslint-disable-next-line
   }, []);
 

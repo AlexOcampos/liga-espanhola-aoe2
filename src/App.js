@@ -26,6 +26,7 @@ import {
   HallOfFamePageT5,
   RegisterT6Page,
   RegisterT6OkPage,
+  T5HomePage,
 } from "./pages/index";
 
 function App() {
@@ -36,6 +37,9 @@ function App() {
       {/* <Notification /> */}
       <Switch>
         <Route exact path="/">
+          <T5HomePage />
+        </Route>
+        <Route exact path="/t6">
           <Home />
         </Route>
         <Route exact path="/about">

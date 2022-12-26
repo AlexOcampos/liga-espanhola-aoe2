@@ -82,8 +82,6 @@ const RegisterT6OkPage = () => {
 
   const updatePlayer = async () => {
     setLoading(true);
-
-    // TODO: actualizar datos del usuario
     try {
       const config = {
         headers: { Authorization: `Bearer ${accessToken}` },

@@ -21,6 +21,7 @@ import Temp5PlayoffPage from "./Temp5PlayoffPage";
 import HallOfFamePageT5 from "./HallOfFamePageT5";
 import RegisterT6Page from "./RegisterT6Page";
 import RegisterT6OkPage from "./RegisterT6OkPage";
+import T5HomePage from "./T5HomePage";
 
 export {
   Home,
@@ -46,4 +47,5 @@ export {
   HallOfFamePageT5,
   RegisterT6Page,
   RegisterT6OkPage,
+  T5HomePage,
 };
