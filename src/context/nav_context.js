@@ -7,12 +7,15 @@ import {
   NAVBAR_CLOSE,
   NOTIFICATION_OPEN,
   NOTIFICATION_CLOSE,
+  SET_AUTH_TOKENS,
 } from "../actions";
 
 const initialState = {
   isSidebarOpen: false,
   isNavbarOpen: true,
   isNotificationOpen: false,
+  accessToken: "",
+  refreshToken: "",
 };
 
 const NavContext = React.createContext();
@@ -47,6 +50,15 @@ export const NavProvider = ({ children }) => {
     dispatch({ type: NOTIFICATION_CLOSE });
   };
 
+  const setAuthTokens = (access_token, refresh_token) => {
+    localStorage.setItem("access_token", access_token);
+    localStorage.setItem("refresh_token", refresh_token);
+    dispatch({
+      type: SET_AUTH_TOKENS,
+      payload: { accessToken: access_token, refreshToken: refresh_token },
+    });
+  };
+
   return (
     <NavContext.Provider
       value={{
@@ -57,6 +69,7 @@ export const NavProvider = ({ children }) => {
         closeNavbar,
         openNotification,
         closeNotification,
+        setAuthTokens,
       }}
     >
       {children}

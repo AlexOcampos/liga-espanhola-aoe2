@@ -1462,3 +1462,4 @@ export const GROUP_PHASE_PLAYOFF = 1;
 
 export const register_url = `${backend_server}/leabe/1/auth/register`;
 export const redirect_uri = `${frontend_server}/register-ok`;
+export const update_user = `${backend_server}/leabe/1/user`;

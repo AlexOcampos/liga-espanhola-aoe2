@@ -2,9 +2,11 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { FaArrowAltCircleRight } from "react-icons/fa";
-import { register_url, redirect_uri } from "../utils/constants";
+import { register_url, redirect_uri, update_user } from "../utils/constants";
 import { useLocation, Link } from "react-router-dom";
 import { Loading, InputFieldText, ButtonModern } from "../components";
+
+import { useNavContext } from "../context/nav_context";
 
 const RegisterT6OkPage = () => {
   axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
@@ -15,6 +17,8 @@ const RegisterT6OkPage = () => {
   const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [playerDataReviewed, setPlayerDataReviewed] = useState(false);
   const [player, setPlayer] = useState();
+
+  const { accessToken, refreshToken, setAuthTokens } = useNavContext();
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -45,6 +49,8 @@ const RegisterT6OkPage = () => {
         console.log(response);
         if (response.status === 200) {
           setPlayer(response.data);
+          console.log(response.data); // DEBUG
+          setAuthTokens(response.data.access_token, response.data.access_token);
           setLoading(false);
         }
       } catch (error) {
@@ -66,12 +72,34 @@ const RegisterT6OkPage = () => {
     const name = e.target.name;
     const value = e.target.value;
     console.log(`name: ${name} | value: ${value}`);
-    // TODO: permitir actualizar campos
-    // TODO: validar que el AoE2profileId es correcto
+
+    if (name === "aoe2ProfileId") {
+      // TODO: validar que el AoE2profileId es correcto
+    }
+
+    setPlayer({ ...player, [name]: value });
   };
 
-  const updatePlayer = () => {
+  const updatePlayer = async () => {
+    setLoading(true);
+
     // TODO: actualizar datos del usuario
+    try {
+      const config = {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      };
+      const response = await axios.put(update_user, player, config);
+      if (response.status === 200) {
+        console.log("User updated");
+      }
+    } catch (error) {
+      console.log("error registering user");
+      setError(
+        "Error actualizando datos del usuario. Tu usuario ha sido registrado de todas formas."
+      );
+    }
+
+    setLoading(false);
     setPlayerDataReviewed(true);
   };
 
@@ -145,7 +173,7 @@ const RegisterT6OkPage = () => {
 
             <InputFieldText
               id={"aoe2ProfileId"}
-              name={"profileId"}
+              name={"aoe2ProfileId"}
               title={"AoE2 ProfileId"}
               onChange={handleChange}
               value={player.aoe2ProfileId}

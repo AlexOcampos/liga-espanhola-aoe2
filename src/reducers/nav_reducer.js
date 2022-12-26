@@ -5,6 +5,7 @@ import {
   NAVBAR_CLOSE,
   NOTIFICATION_OPEN,
   NOTIFICATION_CLOSE,
+  SET_AUTH_TOKENS,
 } from "../actions";
 
 const nav_reducer = (state, action) => {
@@ -27,6 +28,13 @@ const nav_reducer = (state, action) => {
   }
   if (action.type === NOTIFICATION_CLOSE) {
     return { ...state, isNotificationOpen: false };
+  }
+  if (action.type === SET_AUTH_TOKENS) {
+    return {
+      ...state,
+      accessToken: action.payload.accessToken,
+      refreshToken: action.payload.refreshToken,
+    };
   }
 
   throw new Error(`No Matching "${action.type}" - action type`);
