@@ -65,7 +65,10 @@ const RegisterT6Page = () => {
       )}
       {step === 2 ? (
         <Content>
-          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_1.png" />
+          <img
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_1.png"
+            alt="tutorial paso 1"
+          />
           <div className="register-options">
             <div className="options-center icon swing">
               <FaArrowAltCircleRight size={42} onClick={() => setStep(3)} />
@@ -81,7 +84,10 @@ const RegisterT6Page = () => {
       )}
       {step === 3 ? (
         <Content>
-          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_2.png" />
+          <img
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_2.png"
+            alt="tutorial paso 2"
+          />
           <div className="register-options">
             <div className="options-center icon swing">
               <FaArrowAltCircleRight size={42} onClick={() => setStep(4)} />
@@ -97,7 +103,10 @@ const RegisterT6Page = () => {
       )}
       {step === 4 ? (
         <Content>
-          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_3.png" />
+          <img
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_3.png"
+            alt="tutorial paso 3"
+          />
           <div className="register-options">
             <div className="options-center icon swing">
               <FaArrowAltCircleRight size={42} onClick={() => setStep(5)} />
@@ -113,7 +122,10 @@ const RegisterT6Page = () => {
       )}
       {step === 5 ? (
         <Content>
-          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_4.png" />
+          <img
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_4.png"
+            alt="tutorial paso 4"
+          />
           <div className="register-options">
             <div className="options-center icon swing">
               <FaArrowAltCircleRight size={42} onClick={() => setStep(6)} />
@@ -129,7 +141,10 @@ const RegisterT6Page = () => {
       )}
       {step === 6 ? (
         <Content>
-          <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_5.png" />
+          <img
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/tutorial/register_tutorial_5.png"
+            alt="tutorial paso 5"
+          />
           <div className="register-options">
             <div className="options-center icon swing">
               <FaArrowAltCircleRight size={42} onClick={() => setStep(7)} />

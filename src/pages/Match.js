@@ -20,8 +20,9 @@ const MatchPage = () => {
 
   // eslint-disable-next-line
   const [isAdmin, setIsAdmin] = useState(params.get("admin"));
-
+  // eslint-disable-next-line
   const [saveMatchInfoLoading, setSaveMatchInfoLoading] = useState();
+  // eslint-disable-next-line
   const [saveMatchInfoError, setSaveMatchInfoError] = useState();
   const [playerAClanImg, setPlayerAClanImg] = useState("");
   const [playerBClanImg, setPlayerBClanImg] = useState("");

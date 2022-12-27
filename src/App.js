@@ -13,7 +13,6 @@ import {
   Temp4,
   Temp5InfoPage,
   Temp6Regs,
-  RegisterT5,
   Match,
   FeaturedGames,
   FeaturedGamesPoster,
@@ -26,7 +25,6 @@ import {
   HallOfFamePageT5,
   RegisterT6Page,
   RegisterT6OkPage,
-  T5HomePage,
 } from "./pages/index";
 
 function App() {

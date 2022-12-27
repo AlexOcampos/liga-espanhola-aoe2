@@ -20,7 +20,7 @@ const RegistrationsItem = ({ registration }) => {
 
   useEffect(() => {
     if (saveBtnDone) {
-      setTimeout(function () {
+      setTimeout(function() {
         setSaveBtnDone(false);
         setSaveChangesButton(false);
       }, 3000);
@@ -127,7 +127,7 @@ const RegistrationsItem = ({ registration }) => {
                   <a
                     href="https://nordvpn.com/es/ip-lookup/"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     Geolocalizar
                   </a>
@@ -201,7 +201,11 @@ const RegistrationsItem = ({ registration }) => {
             </div>
 
             <div className="user-details-row">
-              <a href={registration.twitch} target="_blank" rel="noreferrer">
+              <a
+                href={registration.twitch}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   className="rss-icon"
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/twitch.png"
@@ -219,7 +223,11 @@ const RegistrationsItem = ({ registration }) => {
             </div>
 
             <div className="user-details-row">
-              <a href={registration.twitter} target="_blank" rel="noreferrer">
+              <a
+                href={registration.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   className="rss-icon"
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/twitter.jpg"
@@ -237,7 +245,11 @@ const RegistrationsItem = ({ registration }) => {
             </div>
 
             <div className="user-details-row">
-              <a href={registration.youtube} target="_blank" rel="noreferrer">
+              <a
+                href={registration.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   className="rss-icon"
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/youtube.png"

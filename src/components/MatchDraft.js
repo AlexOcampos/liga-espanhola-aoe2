@@ -61,7 +61,7 @@ Ganador: || xxxxx ||`;
           <a
             href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <button className="btn space-around">Handbook</button>
           </a>
@@ -91,7 +91,7 @@ Ganador: || xxxxx ||`;
             <a
               href="https://aoe2cm.net/preset/XQmqK"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <img
                 className="icon"
@@ -113,7 +113,7 @@ Ganador: || xxxxx ||`;
             <a
               href="https://www.aoe2cm.net/preset/ahTRl"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <img
                 className="icon"

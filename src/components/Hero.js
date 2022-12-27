@@ -15,7 +15,7 @@ const Hero = () => {
           <a
             href="https://play.toornament.com/es/tournaments/4625318064024363008/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <button className="btn">Info T1</button>
           </a>
@@ -33,7 +33,7 @@ const Hero = () => {
           <a
             href="https://play.toornament.com/es/tournaments/4818278716722511872/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <button className="btn">Info T2</button>
           </a>

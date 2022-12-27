@@ -19,7 +19,7 @@ const Temp5InfoPage = () => {
             <a
               href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Handbook T5
             </a>
@@ -45,21 +45,21 @@ const Temp5InfoPage = () => {
               <a
                 href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <button className="btn space-around">Handbook</button>
               </a>
               <a
                 href="https://aoe2cm.net/preset/XQmqK"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <button className="btn space-around">Pick mapas</button>
               </a>
               <a
                 href="https://www.aoe2cm.net/preset/ahTRl"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <button className="btn space-around">Pick civis</button>
               </a>
@@ -76,7 +76,7 @@ const Temp5InfoPage = () => {
             <a
               href="https://www.ageofempires.com/mods/details/95480/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <img
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t5.png"
@@ -89,7 +89,7 @@ const Temp5InfoPage = () => {
             <a
               href="https://www.ageofempires.com/mods/details/95480/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               id="infoBox-link"
             >
               [LEA] LigaEspanola
@@ -104,7 +104,7 @@ const Temp5InfoPage = () => {
               <a
                 href="https://liquipedia.net/ageofempires/Bypass"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 ByPass
               </a>{" "}
@@ -123,7 +123,13 @@ const Temp5InfoPage = () => {
               <li>1 mapa de agua (Team Islands)</li>
               <li>1 mapa nómada (African Clearance)</li>
               <li>1 mapa mixto (4 lakes)</li>
-              <li>1 mapa 😈 (hamburguer)</li>
+              <li>
+                1 mapa{" "}
+                <span role="img" aria-label="Troll">
+                  😈
+                </span>{" "}
+                (hamburguer)
+              </li>
             </ul>
           </div>
         </article>
@@ -154,7 +160,7 @@ const Temp5InfoPage = () => {
               <a
                 href="https://aoe2cm.net/preset/XQmqK"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Pick de mapas
               </a>
@@ -173,9 +179,13 @@ const Temp5InfoPage = () => {
           </div>
           <div>
             <p>
-              A Verlok se le olvidó traer ☕ y decidimos no inventar nada
-              extraño para el pick de civilizaciones, así que seguiremos con el
-              mismo formato de la T4 que creemos que gustó a todo el mundo.
+              A Verlok se le olvidó traer{" "}
+              <span role="img" aria-label="café">
+                ☕
+              </span>
+              y decidimos no inventar nada extraño para el pick de
+              civilizaciones, así que seguiremos con el mismo formato de la T4
+              que creemos que gustó a todo el mundo.
             </p>
             <img
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/web_civ_pick.png"
@@ -186,7 +196,7 @@ const Temp5InfoPage = () => {
               <a
                 href="https://www.aoe2cm.net/preset/ahTRl"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Pick de civis
               </a>
@@ -295,13 +305,16 @@ const Temp5InfoPage = () => {
               <a
                 href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Handbook T5
               </a>
             </p>
             <p className="highlightMessage" style={{ marginTop: "4rem" }}>
-              Besis hermos@s! 😘😘
+              Besis hermos@s!{" "}
+              <span role="img" aria-label="besos">
+                😘😘
+              </span>
             </p>
           </div>
         </article>

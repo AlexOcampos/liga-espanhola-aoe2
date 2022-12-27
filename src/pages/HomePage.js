@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import styled from "styled-components";
 import { ButtonModern, Calendar } from "../components";
 import { Parallax, ParallaxLayer } from "@react-spring/parallax";
@@ -110,6 +110,7 @@ const HomePage = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
+                alt="Arabia"
               />
               <div>Arabia</div>
             </Map>
@@ -117,6 +118,7 @@ const HomePage = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_acclivity.png"
+                alt="Acclivity"
               />
               <div>Acclivity</div>
             </Map>
@@ -124,6 +126,7 @@ const HomePage = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_cattails.png"
+                alt="Cattails"
               />
               <div>Cattails</div>
             </Map>
@@ -131,6 +134,7 @@ const HomePage = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Estepa.png"
+                alt="Estepa"
               />
               <div>Estepa</div>
             </Map>
@@ -138,6 +142,7 @@ const HomePage = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Fortified-Clearing.png"
+                alt="Fortified Clearing"
               />
               <div>Fortified Clearing</div>
             </Map>
@@ -145,6 +150,7 @@ const HomePage = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png"
+                alt="Islands"
               />
               <div>Islas</div>
             </Map>
@@ -152,6 +158,7 @@ const HomePage = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_TheBull.png"
+                alt="The Bull"
               />
               <div>The Bull</div>
             </Map>
@@ -258,7 +265,7 @@ const HomePage = () => {
               <a
                 href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Handbook T6
               </a>

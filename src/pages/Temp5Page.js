@@ -186,7 +186,7 @@ const Temp5Page = () => {
                 <a
                   href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   &gt; Handbook
                 </a>
@@ -195,7 +195,7 @@ const Temp5Page = () => {
                 <a
                   href="https://aoe2cm.net/preset/XQmqK"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   &gt; Pick mapas
                 </a>
@@ -204,7 +204,7 @@ const Temp5Page = () => {
                 <a
                   href="https://www.aoe2cm.net/preset/ahTRl"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   &gt; Pick civis
                 </a>

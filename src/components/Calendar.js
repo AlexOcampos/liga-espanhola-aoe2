@@ -12,13 +12,6 @@ const Calendar = ({ events, filterEvents }) => {
       })
     : events;
 
-  const first_event =
-    filteredEvents && filteredEvents[0] ? filteredEvents[0].date : "";
-
-  const first_event_date = first_event
-    ? new Date(new Date(first_event).setHours(0, 0, 0, 0))
-    : new Date();
-
   const getMonthName = (month) => {
     if (month === 0) return "Ene";
     if (month === 1) return "Feb";

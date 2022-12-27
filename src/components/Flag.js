@@ -93,7 +93,11 @@ const Flag = ({
         </div>
         <div>
           {playerAoe2netPrincipal ? (
-            <a href={playerAoe2netPrincipal} target="_blank" rel="noreferrer">
+            <a
+              href={playerAoe2netPrincipal}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 className="rss-icon"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
@@ -104,7 +108,11 @@ const Flag = ({
             ""
           )}
           {playerAoe2netSecondary1 ? (
-            <a href={playerAoe2netSecondary1} target="_blank" rel="noreferrer">
+            <a
+              href={playerAoe2netSecondary1}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 className="rss-icon"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
@@ -115,7 +123,11 @@ const Flag = ({
             ""
           )}
           {playerAoe2netSecondary2 ? (
-            <a href={playerAoe2netSecondary2} target="_blank" rel="noreferrer">
+            <a
+              href={playerAoe2netSecondary2}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img
                 className="rss-icon"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"

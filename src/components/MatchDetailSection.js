@@ -27,13 +27,21 @@ const MatchDetailSection = ({ match, divisionName }) => {
               <p className="draft-links">
                 Draft de mapas:
                 <br />
-                <a href={match.map_draft} target="_blank" rel="noreferrer">
+                <a
+                  href={match.map_draft}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {match.map_draft}
                 </a>
               </p>
               <p className="draft-links">
                 Draft de civis: <br />
-                <a href={match.civ_draft} target="_blank" rel="noreferrer">
+                <a
+                  href={match.civ_draft}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {match.civ_draft}
                 </a>
               </p>

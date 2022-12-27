@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import styled from "styled-components";
-import { divisionesT3 } from "../utils/constants";
-import { FiExternalLink } from "react-icons/fi";
 import "animate.css";
 
 const Loading = () => {

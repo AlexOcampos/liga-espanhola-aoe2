@@ -88,7 +88,7 @@ const Temp6RegistersPage = () => {
                         <a
                           href={registration.aoe2net_principal}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                         >
                           {registration.username}
                         </a>

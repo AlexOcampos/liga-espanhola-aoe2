@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
-import { FaArrowAltCircleRight } from "react-icons/fa";
 import { register_url, redirect_uri, update_user } from "../utils/constants";
 import { useLocation, Link } from "react-router-dom";
 import { Loading, InputFieldText, ButtonModern } from "../components";
@@ -18,7 +17,7 @@ const RegisterT6OkPage = () => {
   const [playerDataReviewed, setPlayerDataReviewed] = useState(false);
   const [player, setPlayer] = useState();
 
-  const { accessToken, refreshToken, setAuthTokens } = useNavContext();
+  const { accessToken, setAuthTokens } = useNavContext();
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
