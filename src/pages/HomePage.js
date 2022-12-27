@@ -168,6 +168,19 @@ const HomePage = () => {
               <div>The Bull</div>
             </Map>
           </Maps>
+          <p>
+            Suscríbete al mod{" "}
+            <a
+              href="https://www.ageofempires.com/mods/details/127187/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--clr-yellow-dark)" }}
+            >
+              [LEA] LigaEspanolaT6
+            </a>{" "}
+            para tenerlos en el juego.{" "}
+            <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
+          </p>
         </ParallaxLayer>
         <ParallaxLayer
           offset={3.5}
