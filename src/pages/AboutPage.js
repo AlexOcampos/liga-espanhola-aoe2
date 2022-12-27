@@ -13,20 +13,21 @@ const AboutPage = () => {
           <p>
             Dark Knight, Birras y Tapas, Clan Templario, NHN, Conquis,
             Forocoches, Chirimoyos, Gentuzas y VN son los clanes fundadores que
-            componen la Comunidad Española de Age of Empires 2.
+            junto con otros que se han ido uniendo posteriormente, componen la
+            Comunidad Española de Age of Empires 2.
           </p>
           <p>
             Nació como un punto de reunión donde entre todos organizamos torneos
-            por y para los miembros de los clanes que formamos parte de esto,
-            pero con el objetivo de recibir con los brazos abiertos a cualquier
-            otro clan u miembro de la comunidad española, con el objetivo de
-            expandir nuestro amado Age of Empires II.
+            por y para los miembros de la comunidad, pero con el objetivo de
+            recibir con los brazos abiertos a cualquier otro clan u miembro de
+            la comunidad española de nuestro amado Age of Empires II.
           </p>
           <p>
             Uno de nuestros grandes hitos ha sido lograr la organización de la
-            Liga Española de AoE2 que ya va por su 5ª temporada y cuenta con más
-            de 170 jugadores activos.
+            Liga Española de AoE2 que ya va por su 6ª temporada y cuenta con más
+            de 190 jugadores activos.
           </p>
+          <p>Otros torneos importantes son la Clan Wars o el TNE.</p>
           <p>Bienvenidos y 14!</p>
         </article>
         <img
