@@ -34,6 +34,11 @@ const HomePage = () => {
               }}
               className="logo fade-slide-down-opacity-4"
             />
+            <MoreNews2>
+              <div className="bounce fade-in-opacity">
+                <TfiAngleDown size={42} />
+              </div>
+            </MoreNews2>
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -314,6 +319,27 @@ const Wrapper = styled.main`
 const MoreNews = styled.div`
   position: relative;
   bottom: 0;
+`;
+
+const MoreNews2 = styled.div`
+  position: relative;
+  bottom: -6rem;
+
+  .fade-in-opacity {
+    animation: 4s cubic-bezier(0.12, 0.46, 0.14, 0.86) 4s 1 normal forwards
+      running fade-in;
+    opacity: 0;
+
+    @keyframes fade-in {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+  }
 `;
 
 const Maps = styled.div`

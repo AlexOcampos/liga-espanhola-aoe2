@@ -140,9 +140,9 @@ Ganador: || xxxxx ||`;
           <div className="infoBox" style={{ fontSize: "1rem" }}>
             Temas a tener en cuenta IMPORTANTES:
             <ul>
-              <li>> Acordaros de poner la partida PÚBLICA</li>
+              <li>&gt; Acordaros de poner la partida PÚBLICA</li>
               <li>
-                > Acordaros de uniros a un canal de voz de la liga. Es
+                &gt; Acordaros de uniros a un canal de voz de la liga. Es
                 OBLIGATORIO
               </li>
             </ul>
