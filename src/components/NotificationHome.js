@@ -9,10 +9,10 @@ const NotificationHome = ({ texts }) => {
           <div class="identifier"></div>
           <div class="text">
             {texts.map((text, index) => (
-              <p key={`notification-${index}`}>
+              <div key={`notification-${index}`}>
                 {text}
                 <hr />
-              </p>
+              </div>
             ))}
           </div>
         </div>
@@ -207,6 +207,24 @@ const Wrapper = styled.section`
     100% {
       opacity: 0;
       transform: scaleX(1);
+    }
+  }
+
+  @media (max-width: 992px) {
+    .identifier {
+      display: none;
+    }
+
+    .notification {
+      right: auto;
+      height: auto;
+      width: auto;
+      position: relative;
+    }
+    .text {
+      position: relative;
+      padding: 1rem;
+      margin-left: auto;
     }
   }
 `;

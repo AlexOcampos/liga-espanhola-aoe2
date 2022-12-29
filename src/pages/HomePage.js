@@ -457,6 +457,12 @@ const Wrapper = styled.main`
     height: 100vh;
     position: absolute;
     right: 0;
+
+    @media (max-width: 992px) {
+      display: flex;
+      justify-content: center;
+      right: auto;
+    }
   }
   .logo {
     width: 20rem;
