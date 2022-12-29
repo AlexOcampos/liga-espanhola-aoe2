@@ -6,6 +6,7 @@ import {
   NOTIFICATION_OPEN,
   NOTIFICATION_CLOSE,
   SET_AUTH_TOKENS,
+  REFRESH_USER,
 } from "../actions";
 
 const nav_reducer = (state, action) => {
@@ -34,6 +35,13 @@ const nav_reducer = (state, action) => {
       ...state,
       accessToken: action.payload.accessToken,
       refreshToken: action.payload.refreshToken,
+    };
+  }
+  if (action.type === REFRESH_USER) {
+    console.log(`saving user in the state`);
+    return {
+      ...state,
+      user: action.payload.user,
     };
   }
 

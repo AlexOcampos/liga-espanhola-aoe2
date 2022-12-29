@@ -1,5 +1,7 @@
 import React, { useContext, useReducer } from "react";
+import axios from "axios";
 import reducer from "../reducers/nav_reducer";
+import { get_user_url } from "../utils/constants";
 import {
   SIDEBAR_OPEN,
   SIDEBAR_CLOSE,
@@ -8,6 +10,7 @@ import {
   NOTIFICATION_OPEN,
   NOTIFICATION_CLOSE,
   SET_AUTH_TOKENS,
+  REFRESH_USER,
 } from "../actions";
 
 const initialState = {
@@ -16,6 +19,7 @@ const initialState = {
   isNotificationOpen: false,
   accessToken: "",
   refreshToken: "",
+  user: null,
 };
 
 const NavContext = React.createContext();
@@ -59,6 +63,48 @@ export const NavProvider = ({ children }) => {
     });
   };
 
+  const refreshUser = async () => {
+    console.log(`refreshUser :: access_token=${state.accessToken}`);
+
+    if (
+      !state.accessToken &&
+      !state.accessToken.length > 0 &&
+      !localStorage.getItem("access_token")
+    ) {
+      console.error(`User must login`);
+      return;
+    }
+
+    if (!state.accessToken && !state.accessToken.length > 0) {
+    }
+    var access_token = !state.accessToken
+      ? localStorage.getItem("access_token")
+      : state.accessToken;
+    var refresh_token = !state.refreshToken
+      ? localStorage.getItem("refresh_token")
+      : state.refreshToken;
+
+    console.log(
+      `access_token: ${access_token} | refresh_token: ${refresh_token}`
+    );
+
+    const config = {
+      headers: { Authorization: `Bearer ${access_token}` },
+    };
+
+    try {
+      const response = await axios.get(get_user_url, config);
+      const user = response.data;
+      //console.log(type(user));
+
+      localStorage.setItem("user", user.json());
+
+      dispatch({ type: REFRESH_USER, payload: user });
+    } catch (error) {
+      console.error(`Error getting user detail ${error}`);
+    }
+  };
+
   return (
     <NavContext.Provider
       value={{
@@ -70,6 +116,7 @@ export const NavProvider = ({ children }) => {
         openNotification,
         closeNotification,
         setAuthTokens,
+        refreshUser,
       }}
     >
       {children}
