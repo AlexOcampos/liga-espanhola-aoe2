@@ -1,33 +1,34 @@
-import Navbar from "./Navbar";
-import Footer from "./Footer";
-import Notification from "./Notification";
-import Hero from "./Hero";
-import Sidebar from "./Sidebar";
+import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
+import AdminGroupDragList from "./AdminGroupDragList";
+import AdminGroupItem from "./AdminGroupItem";
+import AdminGroupRow from "./AdminGroupRow";
+import AdminListView from "./AdminListView";
+import ButtonModern from "./ButtonModern";
+import Calendar from "./Calendar";
+import CivDraft from "./CivDraft";
 import FeaturedGame from "./FeaturedGame";
 import Filters from "./Filters";
-import Player from "./Player";
-import ListView from "./ListView";
-import GroupRow from "./GroupRow";
-import MatchSummary from "./MatchSummary";
-import MatchGame from "./MatchGame";
 import Flag from "./Flag";
-import MapDraft from "./MapDraft";
-import CivDraft from "./CivDraft";
-import ButtonModern from "./ButtonModern";
-import MatchDraft from "./MatchDraft";
+import Footer from "./Footer";
+import GroupRow from "./GroupRow";
+import Hero from "./Hero";
 import InputFieldText from "./InputFieldText";
-import RegistrationsList from "./RegistrationsList";
-import RegistrationsItem from "./RegistrationsItem";
-import AdminGroupDragList from "./AdminGroupDragList";
-import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
-import AdminGroupItem from "./AdminGroupItem";
-import AdminListView from "./AdminListView";
-import AdminGroupRow from "./AdminGroupRow";
-import MatchDetailSection from "./MatchDetailSection";
-import MatchAdmin from "./MatchAdmin";
-import PlayoffView from "./PlayoffView";
-import Calendar from "./Calendar";
+import ListView from "./ListView";
 import Loading from "./Loading";
+import MapDraft from "./MapDraft";
+import MatchAdmin from "./MatchAdmin";
+import MatchDetailSection from "./MatchDetailSection";
+import MatchDraft from "./MatchDraft";
+import MatchGame from "./MatchGame";
+import MatchSummary from "./MatchSummary";
+import Navbar from "./Navbar";
+import Notification from "./Notification";
+import NotificationHome from "./NotificationHome";
+import Player from "./Player";
+import PlayoffView from "./PlayoffView";
+import RegistrationsItem from "./RegistrationsItem";
+import RegistrationsList from "./RegistrationsList";
+import Sidebar from "./Sidebar";
 
 export {
   Navbar,
@@ -60,4 +61,5 @@ export {
   PlayoffView,
   Calendar,
   Loading,
+  NotificationHome,
 };

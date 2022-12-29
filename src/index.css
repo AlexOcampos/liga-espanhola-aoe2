@@ -53,6 +53,7 @@
   --max-width: 1170px;
   --fixed-width: 620px;
   --header-height: 6rem;
+  --animation-time: 5s;
 }
 
 
@@ -368,5 +369,21 @@ h2.dark-special-title {
 
   100% {
     transform: rotate(0deg);
+  }
+}
+
+
+.fade-in-opacity {
+  animation: 4.5s cubic-bezier(0.12, 0.46, 0.14, 0.86) 4s 1 normal forwards running fade-in;
+  opacity: 0;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
   }
 }

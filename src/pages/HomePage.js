@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import { ButtonModern, Calendar } from "../components";
+import { ButtonModern, Calendar, NotificationHome } from "../components";
 import { Parallax, ParallaxLayer } from "@react-spring/parallax";
 import { TfiAngleDown } from "react-icons/tfi";
 import { eventsT6 } from "../utils/constants";
@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 const HomePage = () => {
   return (
     <Wrapper>
-      <Parallax pages={4.5} style={{ top: "10vh", left: "0", height: "90vh" }}>
+      <Parallax pages={6.2} style={{ top: "10vh", left: "0", height: "90vh" }}>
         <ParallaxLayer offset={0} speed={1.5}>
           <div className="container">
             <video
@@ -39,6 +39,17 @@ const HomePage = () => {
                 <TfiAngleDown size={42} />
               </div>
             </MoreNews2>
+          </div>
+        </ParallaxLayer>
+        <ParallaxLayer offset={0} speed={3}>
+          <div className="container-notification fade-in-opacity">
+            <NotificationHome
+              texts={[
+                "Añadida info de drafts de mapas",
+                "Añadida info de premios",
+                "Añadido link al handbook",
+              ]}
+            />
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -74,7 +85,7 @@ const HomePage = () => {
           </MoreNews>
         </ParallaxLayer>
         <ParallaxLayer
-          offset={1.5}
+          offset={1.2}
           speed={0.5}
           style={{
             display: "flex",
@@ -100,7 +111,7 @@ const HomePage = () => {
         </ParallaxLayer>
         <ParallaxLayer
           offset={2.5}
-          speed={0.5}
+          speed={0.8}
           style={{
             display: "flex",
             justifyContent: "center",
@@ -109,7 +120,7 @@ const HomePage = () => {
             flexDirection: "column",
           }}
         >
-          <h1 className="special-title">Pool de mapas</h1>
+          <h1 className="special-title">Pool de mapas y Drafts</h1>
           <Maps>
             <Map>
               <img
@@ -181,6 +192,19 @@ const HomePage = () => {
             para tenerlos en el juego.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
           </p>
+          <Drafts>
+            <h2>Drafts de mapas y civis</h2>
+            <div className="links-drafts">
+              <button className="btn">
+                <a href="https://aoe2cm.net/preset/apulb">Draft de mapas PA3</a>
+              </button>
+              <button className="btn">
+                <a href="https://www.aoe2cm.net/preset/lDOuj">
+                  Draft de civis PA3
+                </a>
+              </button>
+            </div>
+          </Drafts>
         </ParallaxLayer>
         <ParallaxLayer
           offset={3.5}
@@ -243,7 +267,7 @@ const HomePage = () => {
           </Divisions>
         </ParallaxLayer>
         <ParallaxLayer
-          offset={4.5}
+          offset={4.2}
           speed={0.5}
           style={{
             display: "flex",
@@ -254,11 +278,11 @@ const HomePage = () => {
           }}
         >
           <h1 className="special-title">Otras normas</h1>
-          <div>
+          <div style={{ marginLeft: "2rem", marginRight: "2rem" }}>
             <p>
-              Por último, comentar que si vas a intentar hacer trampas o ser
-              poco deportivo, mejor no te apuntes. Aquí venimos a pasarlo bien y
-              disfrutar de nuestro amado AoE2.
+              Si vas a intentar hacer trampas o ser poco deportivo, mejor no te
+              apuntes. Aquí venimos a pasarlo bien y disfrutar de nuestro amado
+              AoE2.
             </p>
             <p>
               Aún así siempre habrá alguno que se apunte igualmente y que la
@@ -267,8 +291,6 @@ const HomePage = () => {
               cualquier tipo de falta de respeto, para expulsarlo tanto de la
               temporada actual, como de las posteriores.
             </p>
-          </div>
-          <div>
             <p>
               Desde la organización esperamos que disfrutes la temporada, lo
               pases bien y conozcas a los maravillosos seres humanos que
@@ -281,23 +303,136 @@ const HomePage = () => {
             <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
             <p>
               <a
-                href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=117135581056423744423&rtpof=true&sd=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Handbook T6
+                <button className="btn">Handbook T6</button>
               </a>
             </p>
           </div>
+        </ParallaxLayer>
+        <ParallaxLayer
+          offset={5.1}
+          speed={0.8}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            color: "white",
+            backgroundColor: "var(--clr-grey-1)",
+            flexDirection: "column",
+          }}
+        >
+          <h1 className="dark-special-title">Premios</h1>
+          <Prizes>
+            <div className="column-1">
+              <p>
+                Como sabéis, la intención es que la Comunidad siga creciendo y
+                la competitividad (sana) también. Por ello es bueno que haya
+                premios y para ello este año las donaciones las utilizaremos de
+                la siguiente manera (los % de los premios aún están por
+                determinar):
+              </p>
+              <ul>
+                <li>
+                  <b>Paladines</b>: Recibirán premio económico los 3 primeros
+                  clasificados
+                </li>
+                <li>
+                  <b>Campeones</b>: Recibirá premio económico el campeón
+                </li>
+                <li>
+                  <b>Mandobles</b>: Recibirá premio económico el campeón
+                </li>
+              </ul>
+              <p>
+                Para el resto de divisiones en lugar de recibir un premio
+                económico (el a medida que bajamos de división este es más
+                bajo), creemos que es un mejor premio el tener 1h de coaching
+                con un jugador top de la comunidad. En este caso el encargado
+                será <a href="https://www.twitch.tv/m0re_aoe">m0re_aoe</a> uno
+                de los mejores jugadores de la Comunidad Española que ha dado
+                muchas sorpresas este año. Estamos seguros que de su mano los
+                campeones de cada división darán un salto de calidad.
+              </p>
+            </div>
+            <div className="column-2">
+              <img
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/more.png"
+                alt="m0re"
+                className="img-more"
+              />
+            </div>
+          </Prizes>
         </ParallaxLayer>
       </Parallax>
     </Wrapper>
   );
 };
 
+const Prizes = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  p,
+  ul,
+  li {
+    color: var(--clr-black);
+  }
+
+  ul {
+    list-style-type: circle;
+    padding-left: 2rem;
+  }
+
+  a {
+    color: var(--clr-primary);
+  }
+
+  .column-1 {
+    width: 70%;
+  }
+  .column-2 {
+    width: 20%;
+  }
+  .img-more {
+    width: 8rem;
+  }
+
+  @media (max-width: 992px) {
+    margin-bottom: 2rem;
+    .column-1 {
+      width: 60%;
+    }
+    .column-2 {
+      width: 20%;
+    }
+  }
+`;
+
+const Drafts = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4rem;
+
+  .links-drafts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    button {
+      margin: 2rem;
+    }
+  }
+`;
+
 const Wrapper = styled.main`
   margin-top: 10vh;
   background-color: var(--clr-red-light);
+
   h3,
   p {
     margin: 0.4rem;
@@ -317,6 +452,12 @@ const Wrapper = styled.main`
     align-items: center;
   }
 
+  .container-notification {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    right: 0;
+  }
   .logo {
     width: 20rem;
   }
@@ -337,22 +478,6 @@ const MoreNews = styled.div`
 const MoreNews2 = styled.div`
   position: relative;
   bottom: -6rem;
-
-  .fade-in-opacity {
-    animation: 4s cubic-bezier(0.12, 0.46, 0.14, 0.86) 4s 1 normal forwards
-      running fade-in;
-    opacity: 0;
-
-    @keyframes fade-in {
-      0% {
-        opacity: 0;
-      }
-
-      100% {
-        opacity: 1;
-      }
-    }
-  }
 `;
 
 const Maps = styled.div`
