@@ -32,11 +32,11 @@ const Calendar = ({ events, filterEvents }) => {
       const eventDate = new Date(new Date(event.date).setHours(0, 0, 0, 0));
       return eventDate.getTime() === now.getTime();
     });
-    console.log(today);
+    //console.log(today);
     return today && today.length > 0 ? true : false;
   };
 
-  console.log(`todayHasEvent? ${todayHasEvent(filteredEvents)}`);
+  //console.log(`todayHasEvent? ${todayHasEvent(filteredEvents)}`);
   if (!todayHasEvent(filteredEvents)) {
     // Insert TODAY event
     filteredEvents.push({
@@ -46,7 +46,7 @@ const Calendar = ({ events, filterEvents }) => {
     });
   }
 
-  console.log(filteredEvents);
+  //console.log(filteredEvents);
 
   filteredEvents.sort(function(a, b) {
     return (
@@ -55,7 +55,7 @@ const Calendar = ({ events, filterEvents }) => {
     );
   });
 
-  console.log(filteredEvents);
+  //console.log(filteredEvents);
 
   return (
     <Wrapper>
