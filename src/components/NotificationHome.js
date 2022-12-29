@@ -4,10 +4,10 @@ import styled from "styled-components";
 const NotificationHome = ({ texts }) => {
   return (
     <Wrapper>
-      <div class="notification">
-        <div class="content">
-          <div class="identifier"></div>
-          <div class="text">
+      <div className="notification">
+        <div className="content">
+          <div className="identifier"></div>
+          <div className="text">
             {texts.map((text, index) => (
               <div key={`notification-${index}`}>
                 {text}
@@ -18,7 +18,7 @@ const NotificationHome = ({ texts }) => {
         </div>
       </div>
 
-      <div class="number">
+      <div className="number">
         <p></p>
       </div>
     </Wrapper>
