@@ -1445,10 +1445,10 @@ export const eventsT6 = [
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
 
-//export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
-//export const backend_server = "http://127.0.0.1:5000";
-export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
+export const frontend_server = "http://localhost:3000";
+//export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const backend_server = "http://127.0.0.1:5000";
+//export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;
 export const divisions_url = `${backend_server}/divisions/`;
 export const update_registrations_url = `${backend_server}/registration`;
@@ -1463,10 +1463,15 @@ export const GROUP_PHASE_PLAYOFF = 1;
 export const season_id = 6;
 
 export const register_url = `${backend_server}/leabe/1/auth/register`;
-export const redirect_uri = `${frontend_server}/register-ok`;
+export const login_url = `${backend_server}/leabe/1/auth/login`;
 export const update_user = `${backend_server}/leabe/1/user`;
 export const get_user_url = `${backend_server}/leabe/1/user`;
 export const list_of_players = `${backend_server}/leabe/1/season/${season_id}/players`;
 
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
+
+export const login_url_discord =
+  "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
+export const redirect_login_url = `${frontend_server}`;
+export const redirect_uri = `${frontend_server}/register-ok`;

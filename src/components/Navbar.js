@@ -2,7 +2,13 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FiMenu } from "react-icons/fi";
 import styled from "styled-components";
-import { links, discordUrl, twitterUrl } from "../utils/constants";
+import {
+  links,
+  discordUrl,
+  twitterUrl,
+  login_url_discord,
+  redirect_login_url,
+} from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { useLocation } from "react-router-dom";
 
@@ -10,13 +16,28 @@ const Nav = () => {
   const location = useLocation();
   const url = links.filter((link) => link.url === location.pathname);
 
+  var url_login = new URL(login_url_discord);
+  var search_params = url_login.searchParams;
+  search_params.append("redirect_uri", redirect_login_url);
+  url_login.search = search_params.toString();
+  const url_for_login_discord = url_login.toString();
+
   let activePageUrl = -1;
   if (url && url.length > 0) {
     activePageUrl = url[0].id;
   }
 
   const [activePage, setActivePage] = useState(activePageUrl);
-  const { openSidebar, isNavbarOpen, user, refreshUser } = useNavContext();
+
+  const {
+    openSidebar,
+    isNavbarOpen,
+    user,
+    refreshUser,
+    setUser,
+    accessToken,
+  } = useNavContext();
+  const [userInfo, setUserInfo] = useState(user);
 
   useEffect(() => {
     if (activePage === -1) {
@@ -34,18 +55,42 @@ const Nav = () => {
     // eslint-disable-next-line
   }, []);
 
-  useEffect(() => {
-    console.log(`My user1: ${user}`);
-    var userDetails = localStorage.getItem("user");
+  useEffect(async () => {
+    if (!userInfo) {
+      var userDetails = localStorage.getItem("user");
 
-    if (!userDetails) {
-      console.log(`Refresh user`);
-      refreshUser();
-    } else {
-      console.log(`My user: ${JSON.stringify(userDetails)}`);
-      console.log(userDetails);
+      if (!userDetails) {
+        /* console.log(`Navbar :: Refresh user`); */
+        await refreshUser();
+        /* console.log(`Navbar :: My user - refreshed:`);
+        console.log(userDetails); */
+      } else {
+        setUser(userDetails);
+        /* console.log(`Navbar :: My user:`);
+        console.log(userDetails);
+        console.log(user); */
+        setUserInfo(JSON.parse(userDetails));
+      }
     }
   }, []);
+
+  useEffect(async () => {
+    await refreshUser();
+  }, [accessToken]);
+
+  useEffect(() => {
+    if (user) {
+      let userDetails = user;
+
+      if (typeof userDetails === "string") {
+        userDetails = JSON.parse(user);
+      }
+
+      /* console.log(`Navbar :: user updated`);
+      console.log(user); */
+      setUserInfo(userDetails);
+    }
+  }, [user]);
 
   return (
     <NavBar style={{ display: `${isNavbarOpen ? "flex" : "none"}` }}>
@@ -72,16 +117,36 @@ const Nav = () => {
             </li>
           );
         })}
+        {userInfo && userInfo.isAdmin ? (
+          <li>
+            <Link to="/admin">Admin</Link>
+          </li>
+        ) : (
+          ""
+        )}
       </ul>
       <div className="other-options">
         <Social>
-          <button className="log-in-btn">
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_2.png"
-              alt="discord log in"
-            />
-            Iniciar sesión
-          </button>
+          {!userInfo ? (
+            <button
+              className="log-in-btn"
+              onClick={() => window.open(url_for_login_discord, "_blank")}
+            >
+              <img
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_2.png"
+                alt="discord log in"
+              />
+              Iniciar sesión
+            </button>
+          ) : (
+            <UserLogged>
+              <img src={userInfo.discordAvatarURL} alt={userInfo.username} />
+              <span>
+                {userInfo.username}
+                {userInfo.isAdmin ? " (admin)" : ""}
+              </span>
+            </UserLogged>
+          )}
           <img
             className="rrss"
             src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/twitter.jpg"
@@ -104,10 +169,6 @@ const Nav = () => {
 };
 
 const NavBar = styled.header`
-  .log-in-btn {
-    display: none !important;
-  }
-
   padding-left: 4rem;
   padding-right: 4rem;
   margin-top: 0.5rem;
@@ -186,6 +247,7 @@ const Social = styled.div`
   justify-content: center;
   align-items: center;
   .log-in-btn {
+    font-family: "Raleway";
     cursor: pointer;
     height: 1.8rem;
     padding-left: 0.4rem;
@@ -221,6 +283,31 @@ const Social = styled.div`
     .rrss {
       display: none;
     }
+  }
+`;
+
+const UserLogged = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--clr-discord);
+  border-radius: 1rem;
+  padding: 0.1rem;
+  transition: 0.5s;
+  cursor: pointer;
+
+  img {
+    width: 2.5rem;
+    border-radius: 1rem;
+    margin-right: 0.3rem;
+  }
+  span {
+    font-size: 0.7rem;
+  }
+
+  :hover {
+    background-color: var(--clr-discord-hover-light);
+    color: var(--clr-black);
   }
 `;
 

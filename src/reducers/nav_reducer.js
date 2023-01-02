@@ -7,6 +7,7 @@ import {
   NOTIFICATION_CLOSE,
   SET_AUTH_TOKENS,
   REFRESH_USER,
+  SET_USER,
 } from "../actions";
 
 const nav_reducer = (state, action) => {
@@ -38,14 +39,23 @@ const nav_reducer = (state, action) => {
     };
   }
   if (action.type === REFRESH_USER) {
-    console.log(`saving user in the state`);
+    /* console.log(`Reducer :: Refreshing user`);
+    console.log(action.payload); */
     return {
       ...state,
-      user: action.payload.user,
+      user: action.payload,
+    };
+  }
+  if (action.type === SET_USER) {
+    /* console.log(`Reducer :: saving user in the state`);
+    console.log(action.payload); */
+    return {
+      ...state,
+      user: action.payload,
     };
   }
 
-  throw new Error(`No Matching "${action.type}" - action type`);
+  throw new Error(`Nav Reducer :: No Matching "${action.type}" - action type`);
 };
 
 export default nav_reducer;

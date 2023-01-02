@@ -73,7 +73,7 @@ const Temp6RegistersPage = () => {
               const { image, name } = clan[0];
               if (registration.reg_status !== 3) {
                 return (
-                  <div className="row" key={registration.id}>
+                  <div className="row" key={`registration-${registration.id}`}>
                     <div className="row-content">
                       <p>
                         {image ? (

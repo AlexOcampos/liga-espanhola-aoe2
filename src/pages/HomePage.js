@@ -1,12 +1,67 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { ButtonModern, Calendar, NotificationHome } from "../components";
 import { Parallax, ParallaxLayer } from "@react-spring/parallax";
 import { TfiAngleDown } from "react-icons/tfi";
-import { eventsT6 } from "../utils/constants";
-import { Link } from "react-router-dom";
+import { eventsT6, login_url, redirect_login_url } from "../utils/constants";
+import { Link, useLocation } from "react-router-dom";
+import axios from "axios";
+import { useNavContext } from "../context/nav_context";
 
 const HomePage = () => {
+  const location = useLocation();
+  const [code, setCode] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState();
+  const { accessToken, setAuthTokens } = useNavContext();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    setCode(params.get("code"));
+    if (!params.get("code")) {
+      setError("¿Has iniciado sesión correctamente en Discord?");
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(async () => {
+    if (code && code.length > 0) {
+      setLoading(true);
+      setError(false);
+
+      // Append "code" to register URL
+      console.log(login_url);
+      var new_url = new URL(login_url.toString());
+      let params = new URLSearchParams(new_url.search);
+      params.set("code", code);
+      params.set("redirectUri", redirect_login_url);
+      new_url.search = params.toString();
+
+      console.log(new_url.toString());
+
+      // Login Player
+      try {
+        const response = await axios.get(new_url.toString());
+        console.log(response);
+        if (response.status === 200) {
+          console.log(response.data); // DEBUG
+          setAuthTokens(response.data.access_token, response.data.access_token);
+          setLoading(false);
+        }
+      } catch (error) {
+        if (error.response.status > 500) {
+          setError(`Se ha producido un error en el login (code=${4})`);
+        } else if (error.response.status === 409) {
+          setError("");
+          setLoading(false);
+        } else {
+          setError(`Se ha producido un inesperado (code=UNKNOW)`);
+        }
+        setLoading(false);
+      }
+    }
+  }, [code]);
+
   return (
     <Wrapper>
       <Parallax pages={6.2} style={{ top: "10vh", left: "0", height: "90vh" }}>
@@ -85,7 +140,7 @@ const HomePage = () => {
           </MoreNews>
         </ParallaxLayer>
         <ParallaxLayer
-          offset={1.2}
+          offset={1.5}
           speed={0.5}
           style={{
             display: "flex",
@@ -110,7 +165,7 @@ const HomePage = () => {
           <p>En el inicio de cada jornada iremos revelando tu próximo rival.</p>
         </ParallaxLayer>
         <ParallaxLayer
-          offset={2.5}
+          offset={2.6}
           speed={0.8}
           style={{
             display: "flex",
@@ -303,7 +358,7 @@ const HomePage = () => {
             <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
             <p>
               <a
-                href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=117135581056423744423&rtpof=true&sd=true"
+                href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >

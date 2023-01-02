@@ -32,3 +32,4 @@ export const SEASON_GRP_UPDATED = "SEASON_GRP_UPDATED";
 
 export const SET_AUTH_TOKENS = "SET_AUTH_TOKENS";
 export const REFRESH_USER = "REFRESH_USER";
+export const SET_USER = "SET_USER";

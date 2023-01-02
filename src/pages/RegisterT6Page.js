@@ -3,10 +3,13 @@ import styled from "styled-components";
 import axios from "axios";
 import { FaArrowAltCircleRight } from "react-icons/fa";
 import { register_url, redirect_uri } from "../utils/constants";
+import { useNavContext } from "../context/nav_context";
+import { Link } from "react-router-dom";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
 const RegisterT6Page = () => {
+  const { user } = useNavContext();
   const [step, setStep] = useState(1);
   const [discordUrl, setDiscordUrl] = useState("");
 
@@ -27,6 +30,31 @@ const RegisterT6Page = () => {
       console.error(`Error getting registration URL: ${error}`);
     }
   }, []);
+
+  if (user) {
+    return (
+      <Wrapper>
+        <div className="container">
+          <video
+            className="background-video"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+            muted
+            autoPlay
+            preload="auto"
+            loop
+            type="video/mp4"
+          ></video>
+        </div>
+
+        <Content>
+          <p>Ya estás registrado a la Liga.</p>
+          <div className="registers">
+            <Link to="registers-t6">Ver inscritos</Link>
+          </div>
+        </Content>
+      </Wrapper>
+    );
+  }
 
   return (
     <Wrapper>
@@ -178,6 +206,15 @@ const RegisterT6Page = () => {
 };
 
 const Wrapper = styled.section`
+  .registers {
+    text-decoration: underline;
+    transition: 0.5ms;
+  }
+
+  .registers a:hover {
+    color: var(--clr-primary-light-2);
+  }
+
   .container {
     width: 100%;
     height: 88vh;

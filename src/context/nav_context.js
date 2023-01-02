@@ -11,6 +11,7 @@ import {
   NOTIFICATION_CLOSE,
   SET_AUTH_TOKENS,
   REFRESH_USER,
+  SET_USER,
 } from "../actions";
 
 const initialState = {
@@ -64,7 +65,7 @@ export const NavProvider = ({ children }) => {
   };
 
   const refreshUser = async () => {
-    console.log(`refreshUser :: access_token=${state.accessToken}`);
+    /* console.log(`refreshUser :: access_token=${state.accessToken}`); */
 
     if (
       !state.accessToken &&
@@ -84,9 +85,9 @@ export const NavProvider = ({ children }) => {
       ? localStorage.getItem("refresh_token")
       : state.refreshToken;
 
-    console.log(
+    /* console.log(
       `access_token: ${access_token} | refresh_token: ${refresh_token}`
-    );
+    ); */
 
     const config = {
       headers: { Authorization: `Bearer ${access_token}` },
@@ -95,14 +96,19 @@ export const NavProvider = ({ children }) => {
     try {
       const response = await axios.get(get_user_url, config);
       const user = response.data;
-      //console.log(type(user));
+      /* console.log(`nav_context :: getUser response:`);
+      console.log(user); */
 
-      localStorage.setItem("user", user.json());
+      localStorage.setItem("user", JSON.stringify(user));
 
       dispatch({ type: REFRESH_USER, payload: user });
     } catch (error) {
       console.error(`Error getting user detail ${error}`);
     }
+  };
+
+  const setUser = (user) => {
+    dispatch({ type: SET_USER, payload: user });
   };
 
   return (
@@ -117,6 +123,7 @@ export const NavProvider = ({ children }) => {
         closeNotification,
         setAuthTokens,
         refreshUser,
+        setUser,
       }}
     >
       {children}
