@@ -100,9 +100,8 @@ const HomePage = () => {
           <div className="container-notification fade-in-opacity">
             <NotificationHome
               texts={[
-                "Añadida info de drafts de mapas",
-                "Añadida info de premios",
-                "Añadido link al handbook",
+                "Añadida opción de inicio de sesión",
+                "Añadida págian de perfil",
               ]}
             />
           </div>
