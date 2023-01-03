@@ -1451,7 +1451,7 @@ export const backend_server = "http://127.0.0.1:5000";
 //export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;
 export const divisions_url = `${backend_server}/divisions/`;
-export const update_registrations_url = `${backend_server}/registration`;
+
 export const season_group_url = `${backend_server}/classification/season/$SEASON_ID/division/$DIVISION_ID`;
 export const group_details_url = `${backend_server}/divisions/$DIVISION_ID/details`;
 export const match_detail_url = `${backend_server}/match`;
@@ -1467,6 +1467,8 @@ export const login_url = `${backend_server}/leabe/1/auth/login`;
 export const update_user = `${backend_server}/leabe/1/user`;
 export const get_user_url = `${backend_server}/leabe/1/user`;
 export const list_of_players = `${backend_server}/leabe/1/season/${season_id}/players`;
+export const list_of_players_admin = `${backend_server}/leabe/1/season/${season_id}/players/admin`;
+export const update_player_url_admin = `${backend_server}/leabe/1/season/${season_id}/players/admin`;
 
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";

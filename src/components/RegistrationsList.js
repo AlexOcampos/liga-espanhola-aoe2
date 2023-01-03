@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 
 import { useRegistrationsContext } from "../context/registrations_context";
@@ -6,32 +6,36 @@ import { useRegistrationsContext } from "../context/registrations_context";
 import RegistrationsItem from "./RegistrationsItem";
 
 const RegistrationsList = () => {
-  const { regInProgress, regError, regCompleted, registrations, filterRegisters, resetFilterRegisters, allRegistrations } =
-    useRegistrationsContext();
-  const [filterSelected, setFilterSelected] = useState(0);
+  const {
+    regInProgress,
+    regError,
+    regCompleted,
+    registrations,
+    filterRegisters,
+    resetFilterRegisters,
+    allRegistrations,
+  } = useRegistrationsContext();
+  const [filterSelected, setFilterSelected] = useState("");
 
-  const pending_regs = allRegistrations.filter(
-    (reg) => reg.reg_status === 1
-  ).length;
+  const pending_regs = allRegistrations.filter((reg) => reg.reg_status === 1)
+    .length;
   const in_revision_regs = allRegistrations.filter(
     (reg) => reg.reg_status === 4
   ).length;
-  const accepted_regs = allRegistrations.filter(
-    (reg) => reg.reg_status === 2
-  ).length;
-  const rejected_regs = allRegistrations.filter(
-    (reg) => reg.reg_status === 3
-  ).length;
+  const accepted_regs = allRegistrations.filter((reg) => reg.reg_status === 2)
+    .length;
+  const rejected_regs = allRegistrations.filter((reg) => reg.reg_status === 3)
+    .length;
 
   const setFilterRegisters = (status) => {
-    setFilterSelected(status)
-    filterRegisters(status)
-  }
+    setFilterSelected(status);
+    filterRegisters(status);
+  };
 
   const setResetFilterRegisters = () => {
-    setFilterSelected(0)
-    resetFilterRegisters()
-  }
+    setFilterSelected("");
+    resetFilterRegisters();
+  };
 
   return (
     <Wrapper>
@@ -48,76 +52,75 @@ const RegistrationsList = () => {
             <span className="small">
               ({pending_regs} pendientes de validar)
             </span>{" "}
-            <span className="small">
-              ({in_revision_regs} en revisión)
-            </span>{" "}
-            <span className="small">
-              ({accepted_regs} aceptados)
-            </span>{" "}
-            <span className="small">
-              ({rejected_regs} rechazados)
-            </span>
+            <span className="small">({in_revision_regs} en revisión)</span>{" "}
+            <span className="small">({accepted_regs} aceptados)</span>{" "}
+            <span className="small">({rejected_regs} rechazados)</span>
             <FiltersWrapper>
-            <span
-              className={`registry reg-pend ${
-                filterSelected === 1 ? "selected" : ""
-              }`}
-              onClick={(event) => setFilterRegisters(1)}
-            >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_pending.png"
-                alt="pending"
-              />
-            </span>
+              <span
+                className={`registry reg-pend ${
+                  filterSelected === "NEW_USER" ? "selected" : ""
+                }`}
+                onClick={(event) => setFilterRegisters("NEW_USER")}
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_pending.png"
+                  alt="pending"
+                />
+              </span>
 
-            <span
-              className={`registry reg-prog ${
-                filterSelected === 4 ? "selected" : ""
-              }`}
-              onClick={(event) => setFilterRegisters(4)}
-            >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
-                alt="pending"
-              />
-            </span>
+              <span
+                className={`registry reg-prog ${
+                  filterSelected === "REV_IN_PROGRESS" ? "selected" : ""
+                }`}
+                onClick={(event) => setFilterRegisters("REV_IN_PROGRESS")}
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
+                  alt="pending"
+                />
+              </span>
 
-            <span
-              className={`registry reg-acep ${
-                filterSelected === 2 ? "selected" : ""
-              }`}
-              onClick={(event) => setFilterRegisters(2)}
-            >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_approbed.png"
-                alt="pending"
-              />
-            </span>
+              <span
+                className={`registry reg-acep ${
+                  filterSelected === "APPROBED" ? "selected" : ""
+                }`}
+                onClick={(event) => setFilterRegisters("APPROBED")}
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_approbed.png"
+                  alt="pending"
+                />
+              </span>
 
-            <span
-              className={`registry reg-reje ${
-                filterSelected === 3 ? "selected" : ""
-              }`}
-              onClick={(event) => setFilterRegisters(3)}
-            >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
-                alt="pending"
-              />
-            </span>
+              <span
+                className={`registry reg-reje ${
+                  filterSelected === "REJECTED" ? "selected" : ""
+                }`}
+                onClick={(event) => setFilterRegisters("REJECTED")}
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
+                  alt="pending"
+                />
+              </span>
 
-            <span className="registry reg-pend" onClick={(event) => setResetFilterRegisters()}>Borrar filtros</span>
+              <span
+                className="registry reg-pend"
+                onClick={(event) => setResetFilterRegisters()}
+              >
+                Borrar filtros
+              </span>
             </FiltersWrapper>
           </div>
           {registrations.map((registration) => {
             return (
               <RegistrationsItem
                 registration={registration}
-                key={registration.id}
+                key={`registration-${registration.id}`}
               />
             );
           })}
@@ -170,7 +173,6 @@ const Wrapper = styled.article`
       transform: rotate(360deg);
     }
   }
-
 `;
 
 const FiltersWrapper = styled.div`
@@ -193,7 +195,7 @@ const FiltersWrapper = styled.div`
     .rss-icon {
       margin: 0;
     }
-    font-size: 0.8rem !important;    
+    font-size: 0.8rem !important;
   }
 
   .registry:hover {
@@ -219,6 +221,6 @@ const FiltersWrapper = styled.div`
   .reg-prog {
     background-color: var(--clr-orange-dark);
   }
-`
+`;
 
 export default RegistrationsList;

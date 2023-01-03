@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { InputFieldText, ButtonModern } from "../components";
-import { t5registerform, update_registrations_url } from "../utils/constants";
+import { t5registerform, update_player_url_admin } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import axios from "axios";
 
@@ -89,7 +89,7 @@ const RegisterT5 = () => {
   };
 
   const registerUser = async (registration) => {
-    const url = update_registrations_url;
+    const url = update_player_url_admin;
     console.log(registration);
 
     try {

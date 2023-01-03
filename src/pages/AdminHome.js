@@ -37,32 +37,13 @@ const AdminHome = () => {
               marginBottom="0.5rem"
               fontSize="1.2em"
             />
-            <ButtonModern
+            {/* <ButtonModern
               text="Grupos"
               link="/admin/groups"
               marginTop="0.5rem"
               marginBottom="0.5rem"
               fontSize="1.2em"
-            />
-          </div>
-
-          <div className="title secondary-title">
-            <h4>Clasificaciones y partidos</h4>
-            <div className="underline"></div>
-          </div>
-          <div className="options">
-            {divisions.map((div) => {
-              return (
-                <ButtonModern
-                  text={div.name}
-                  link={`/admin/classification/season/5/group/${div.id}`}
-                  marginTop="0.5rem"
-                  marginBottom="0.5rem"
-                  fontSize="1.0em"
-                  key={`button-division-${div.id}`}
-                />
-              );
-            })}
+            /> */}
           </div>
         </article>
       </Wrapper>

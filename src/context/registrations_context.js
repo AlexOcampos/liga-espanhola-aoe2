@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useContext, useEffect, useReducer } from "react";
 import reducer from "../reducers/registrations_reducer";
-import { registrations_url } from "../utils/constants";
+import { list_of_players_admin } from "../utils/constants";
 import {
   REG_LOADING_IN_PROGRESS,
   REG_LOADING_ERROR,
@@ -10,6 +10,7 @@ import {
   REG_FILTER,
   REG_RESET_FILTER,
 } from "../actions";
+import { useNavContext } from "../context/nav_context";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
@@ -26,16 +27,38 @@ const RegistrationsContext = React.createContext();
 export const RegistrationsProvider = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
+  const { accessToken } = useNavContext();
+
   const fetchRegistrations = async (url) => {
     dispatch({ type: REG_LOADING_IN_PROGRESS });
+    console.log(
+      `RegistrationsContext :: fetchRegistrations (access_token: ${accessToken})`
+    );
 
-    try {
-      const response = await axios.get(url);
-      const registrations = response.data;
-
-      dispatch({ type: REG_LOADING_COMPLETED, payload: registrations });
-    } catch (error) {
+    var access_token = accessToken || localStorage.getItem("access_token");
+    if (!access_token) {
+      console.error(
+        `RegistrationsContext :: fetchRegistrations -> it's necessary be loged`
+      );
       dispatch({ type: REG_LOADING_ERROR });
+    } else {
+      console.log(
+        `RegistrationsContext :: fetchRegistrations access_token=${access_token}`
+      );
+      try {
+        const config = {
+          headers: { Authorization: `Bearer ${access_token}` },
+        };
+        const response = await axios.get(url, config);
+        const registrations = response.data;
+
+        dispatch({
+          type: REG_LOADING_COMPLETED,
+          payload: registrations,
+        });
+      } catch (error) {
+        dispatch({ type: REG_LOADING_ERROR });
+      }
     }
   };
 
@@ -75,7 +98,7 @@ export const RegistrationsProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    fetchRegistrations(registrations_url);
+    fetchRegistrations(list_of_players_admin);
   }, []);
 
   return (

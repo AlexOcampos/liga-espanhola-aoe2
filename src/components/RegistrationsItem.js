@@ -2,13 +2,15 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { useRegistrationsContext } from "../context/registrations_context";
-import { clans, update_registrations_url } from "../utils/constants";
+import { clans, update_player_url_admin } from "../utils/constants";
+import { useNavContext } from "../context/nav_context";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
 const RegistrationsItem = ({ registration }) => {
   const { updateRegistration, handleChange } = useRegistrationsContext();
-  const clan = clans.filter((clan) => clan.id === registration.clan);
+  const clanId = registration.clanId ? registration.clanId : -1;
+  const clan = clans.filter((clan) => clan.id === clanId);
   const { image: imageClan, name: nameClan } = clan[0];
   const [image, setImage] = useState(imageClan);
   const [name, setName] = useState(nameClan);
@@ -17,6 +19,8 @@ const RegistrationsItem = ({ registration }) => {
   const [saveBtnInProgress, setSaveBtnInProgress] = useState(false);
   const [saveBtnDone, setSaveBtnDone] = useState(false);
   const [saveBtnError, setSaveBtnError] = useState(false);
+
+  const { accessToken } = useNavContext();
 
   useEffect(() => {
     if (saveBtnDone) {
@@ -35,29 +39,11 @@ const RegistrationsItem = ({ registration }) => {
   const handleRegStatusChange = (event, registration, status) => {
     setSaveChangesButton(true);
     let e = { target: {} };
-    e.target.name = "reg_status";
+    e.target.name = "status";
     e.target.value = status;
     handleChange(e, registration);
   };
 
-  const get_country_image = (country_selector) => {
-    var temp_country_image = "";
-    if (country_selector === 0) {
-      temp_country_image = "country_spain.png";
-    } else if (country_selector === 1) {
-      temp_country_image = "country_spain_moved.png";
-    } else {
-      temp_country_image = "country_guest.png";
-    }
-    return `https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/${temp_country_image}`;
-  };
-  const get_country_name = (country_selector) => {
-    return country_selector === 0
-      ? "Soy residente en España"
-      : country_selector === 1
-      ? "Soy español desplazado"
-      : "Soy un invitado";
-  };
   const selectClan = (clanId) => {
     console.log(`clanId: ${clanId}`);
     const clan = clans.filter((clan) => clan.id === clanId);
@@ -67,17 +53,30 @@ const RegistrationsItem = ({ registration }) => {
     setName(nameClan);
 
     setSaveChangesButton(true);
-    updateRegistration({ ...registration, clan: clanId });
+    updateRegistration({ ...registration, clanId: clanId });
     setShowClanSelector(false);
   };
 
   const saveRegister = async (registration) => {
     setSaveBtnInProgress(true);
-    const url = update_registrations_url;
+    const url = update_player_url_admin;
     try {
       console.log(`Saving....: ${registration.username}`);
       console.log(registration);
-      const response = await axios.put(url, registration);
+      var access_token = accessToken || localStorage.getItem("access_token");
+      if (!access_token) {
+        console.error(
+          `RegistrationsContext :: fetchRegistrations -> it's necessary be loged`
+        );
+        return false;
+      }
+      const config = {
+        headers: { Authorization: `Bearer ${access_token}` },
+      };
+      console.log(`Call..1..: ${registration.username}`);
+      var data = registration;
+      const response = await axios.put(url, data, config);
+      console.log(`Call..2..: ${registration.username}`);
       if (response.status === 200) {
         setSaveBtnInProgress(false);
         setSaveBtnError(false);
@@ -98,41 +97,28 @@ const RegistrationsItem = ({ registration }) => {
     }
   };
 
-  const country_image = get_country_image(registration.country_selector);
-  const country_explanation = get_country_name(registration.country_selector);
-
   return (
     <Wrapper>
       <div className="register">
-        {registration.time_created || registration.time_updated ? (
+        {registration.timeCreated || registration.timeUpdated ? (
           <div className="row">
-            {registration.time_created ? (
+            {registration.timeCreated ? (
               <div className="column">
-                <p>Registrado: {registration.time_created}</p>
+                <p>Registrado: {registration.timeCreated}</p>
               </div>
             ) : (
               ""
             )}
-            {registration.time_updated ? (
+            {registration.timeUpdated ? (
               <div className="column">
-                <p>Actualizado: {registration.time_updated}</p>
+                <p>Actualizado: {registration.timeUpdated}</p>
               </div>
             ) : (
               ""
             )}
-            {registration.register_ip ? (
+            {registration.aoe2Country ? (
               <div className="column">
-                <p>
-                  IP: {registration.register_ip} (
-                  <a
-                    href="https://nordvpn.com/es/ip-lookup/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Geolocalizar
-                  </a>
-                  )
-                </p>
+                <p>País: {registration.aoe2Country}</p>
               </div>
             ) : (
               ""
@@ -154,19 +140,26 @@ const RegistrationsItem = ({ registration }) => {
             ) : (
               `clan: ${registration.clan}`
             )}
-            {registration.clan_other_name ? (
-              <p>{registration.clan_other_name}</p>
+            {registration.discordAvatarURL ? (
+              <img
+                className="clan-logo"
+                src={registration.discordAvatarURL}
+                alt={registration.discordUsername}
+                title={registration.discordUsername}
+              />
             ) : (
-              ""
+              <p>Sin avatar de discord</p>
             )}
           </div>
           <div className="column">
             <div className="user-details">
-              <span>{registration.username}</span>
-              <img
-                src={country_image}
-                alt={country_explanation}
-                title={country_explanation}
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="username"
+                name="username"
+                value={registration.username ? registration.username : ""}
+                onChange={(event) => handleRegChange(event, registration)}
               />
             </div>
             <div className="user-details-row">
@@ -175,14 +168,7 @@ const RegistrationsItem = ({ registration }) => {
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
                 alt="discord"
               />{" "}
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="discord"
-                name="discord"
-                value={registration.discord ? registration.discord : ""}
-                onChange={(event) => handleRegChange(event, registration)}
-              />
+              <span>{registration.discordUsername}</span>
             </div>
             <div className="user-details-row">
               <img
@@ -200,7 +186,7 @@ const RegistrationsItem = ({ registration }) => {
               />
             </div>
 
-            <div className="user-details-row">
+            {/* <div className="user-details-row">
               <a
                 href={registration.twitch}
                 target="_blank"
@@ -264,11 +250,13 @@ const RegistrationsItem = ({ registration }) => {
                 name="youtube"
                 onChange={(event) => handleRegChange(event, registration)}
               />
-            </div>
+            </div> */}
           </div>
           <div className="column">
             <div className="user-details-row">
-              <a href={registration.aoe2net_principal}>
+              <a
+                href={`https://aoe2.net/#aoe2de-profile-${registration.aoe2ProfileId}`}
+              >
                 <img
                   className="rss-icon"
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
@@ -278,62 +266,28 @@ const RegistrationsItem = ({ registration }) => {
               <input
                 className="input-text-field"
                 type="text"
-                placeholder="AoE2net principal"
+                placeholder="AoE2net"
                 value={
-                  registration.aoe2net_principal
-                    ? registration.aoe2net_principal
-                    : ""
+                  registration.aoe2ProfileId ? registration.aoe2ProfileId : ""
                 }
-                name="aoe2net_principal"
+                name="aoe2ProfileId"
                 onChange={(event) => handleRegChange(event, registration)}
               />
             </div>
-
             <div className="user-details-row">
-              <a href={registration.aoe2net_secondary_1}>
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-                  alt="AoE2 Net"
-                />{" "}
-              </a>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="AoE2net secondary 1"
-                value={
-                  registration.aoe2net_secondary_1
-                    ? registration.aoe2net_secondary_1
-                    : ""
-                }
-                name="aoe2net_secondary_1"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-
-            <div className="user-details-row">
-              <a href={registration.aoe2net_secondary_2}>
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-                  alt="AoE2 Net"
-                />{" "}
-              </a>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="AoE2net secondary 2"
-                value={
-                  registration.aoe2net_secondary_2
-                    ? registration.aoe2net_secondary_2
-                    : ""
-                }
-                name="aoe2net_secondary_2"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
+              <div>
+                <p>
+                  <u>ELO en el momento del registro</u>
+                  <br />
+                  ELO registro: {registration.eloRegistry}
+                  <br />
+                  ELO medio: {registration.eloAvg}
+                </p>
+              </div>
             </div>
           </div>
           <div className="column">
+            <h5>No se puede utilizar todavía estos campos</h5>
             <p className="reg-condition">
               <input
                 type="checkbox"
@@ -372,31 +326,6 @@ const RegistrationsItem = ({ registration }) => {
               />{" "}
               ¿Está sancionado de otra temporada?
             </p>
-            <div className="reg-elo">
-              <label htmlFor="elo_registry">Elo Actual:</label>
-              <input
-                id="elo_registry"
-                className="input-text-field"
-                type="text"
-                placeholder="ELO actual"
-                value={
-                  registration.elo_registry ? registration.elo_registry : ""
-                }
-                name="elo_registry"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-              <br />
-              <label htmlFor="elo_avg">Elo Medio:</label>
-              <input
-                id="elo_avg"
-                className="input-text-field"
-                type="text"
-                placeholder="ELO medio"
-                value={registration.elo_avg ? registration.elo_avg : ""}
-                name="elo_avg"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
           </div>
         </div>
         <div className="row">
@@ -410,54 +339,6 @@ const RegistrationsItem = ({ registration }) => {
                 placeholder="Comentarios"
                 value={registration.comments ? registration.comments : ""}
                 name="comments"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-          </div>
-          <div className="column">
-            <div className="user-details-row-2">
-              <span>División T4: </span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="Division T4"
-                value={registration.division_t4 ? registration.division_t4 : ""}
-                name="division_t4"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-            <div className="user-details-row-2">
-              <span>Seed T4: </span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="Seed T4"
-                value={registration.seed_t4 ? registration.seed_t4 : ""}
-                name="seed_t4"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-            <div className="user-details-row-2">
-              <span>Posición T4: </span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="position T4"
-                value={registration.position_t4 ? registration.position_t4 : ""}
-                name="position_t4"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-          </div>
-          <div className="column">
-            <div className="user-details-row-2">
-              <span>Seed T5: </span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="Seed T5"
-                value={registration.seed_t5 ? registration.seed_t5 : ""}
-                name="seed_t5"
                 onChange={(event) => handleRegChange(event, registration)}
               />
             </div>
@@ -483,9 +364,11 @@ const RegistrationsItem = ({ registration }) => {
             )}
             <span
               className={`registry reg-pend ${
-                registration.reg_status === 1 ? "selected" : ""
+                registration.status === "NEW_USER" ? "selected" : ""
               }`}
-              onClick={(event) => handleRegStatusChange(event, registration, 1)}
+              onClick={(event) =>
+                handleRegStatusChange(event, registration, "NEW_USER")
+              }
             >
               <img
                 className="rss-icon"
@@ -496,40 +379,46 @@ const RegistrationsItem = ({ registration }) => {
 
             <span
               className={`registry reg-prog ${
-                registration.reg_status === 4 ? "selected" : ""
+                registration.status === "REV_IN_PROGRESS" ? "selected" : ""
               }`}
-              onClick={(event) => handleRegStatusChange(event, registration, 4)}
+              onClick={(event) =>
+                handleRegStatusChange(event, registration, "REV_IN_PROGRESS")
+              }
             >
               <img
                 className="rss-icon"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
-                alt="pending"
+                alt="in progress"
               />
             </span>
 
             <span
               className={`registry reg-acep ${
-                registration.reg_status === 2 ? "selected" : ""
+                registration.status === "APPROBED" ? "selected" : ""
               }`}
-              onClick={(event) => handleRegStatusChange(event, registration, 2)}
+              onClick={(event) =>
+                handleRegStatusChange(event, registration, "APPROBED")
+              }
             >
               <img
                 className="rss-icon"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_approbed.png"
-                alt="pending"
+                alt="approbed"
               />
             </span>
 
             <span
               className={`registry reg-reje ${
-                registration.reg_status === 3 ? "selected" : ""
+                registration.status === "REJECTED" ? "selected" : ""
               }`}
-              onClick={(event) => handleRegStatusChange(event, registration, 3)}
+              onClick={(event) =>
+                handleRegStatusChange(event, registration, "REJECTED")
+              }
             >
               <img
                 className="rss-icon"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
-                alt="pending"
+                alt="rejected"
               />
             </span>
           </div>
