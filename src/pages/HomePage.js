@@ -101,7 +101,7 @@ const HomePage = () => {
             <NotificationHome
               texts={[
                 "Añadida opción de inicio de sesión",
-                "Añadida págian de perfil",
+                "Añadida página de perfil",
               ]}
             />
           </div>

@@ -117,7 +117,7 @@ const Nav = () => {
             </li>
           );
         })}
-        {userInfo && userInfo.isAdmin ? (
+        {userInfo && userInfo.isAdmin && false ? (
           <li>
             <Link to="/admin">Admin</Link>
           </li>
@@ -130,7 +130,7 @@ const Nav = () => {
           {!userInfo ? (
             <button
               className="log-in-btn"
-              onClick={() => window.open(url_for_login_discord, "_blank")}
+              onClick={() => window.open(url_for_login_discord, "_self")}
             >
               <img
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_2.png"

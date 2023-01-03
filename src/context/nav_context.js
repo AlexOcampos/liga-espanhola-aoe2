@@ -81,9 +81,9 @@ export const NavProvider = ({ children }) => {
     var access_token = !state.accessToken
       ? localStorage.getItem("access_token")
       : state.accessToken;
-    var refresh_token = !state.refreshToken
+    /* var refresh_token = !state.refreshToken
       ? localStorage.getItem("refresh_token")
-      : state.refreshToken;
+      : state.refreshToken; */
 
     /* console.log(
       `access_token: ${access_token} | refresh_token: ${refresh_token}`

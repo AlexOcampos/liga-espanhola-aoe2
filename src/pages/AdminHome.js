@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import styled from "styled-components";
 import { ButtonModern } from "../components";
-import axios from "axios";
-import { divisions_url } from "../utils/constants";
 
 const AdminHome = () => {
-  const [divisions, setDivisions] = useState([]);
+  /* const [divisions, setDivisions] = useState([]);
 
   useEffect(() => {
     async function fetchData() {
@@ -19,7 +17,7 @@ const AdminHome = () => {
       }
     }
     fetchData();
-  }, []);
+  }, []); */
 
   return (
     <main>

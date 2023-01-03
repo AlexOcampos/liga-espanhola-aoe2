@@ -7,6 +7,12 @@
 
 ## Changelog
 
+### 5.1.0
+
+- Login
+- Profile page
+- Admin page
+
 ### 1.3.0
 
 - Admin page "featured games"

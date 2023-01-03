@@ -69,7 +69,7 @@ const Profile = () => {
     var data = { ...userInfo, username: username };
     const response = await axios.put(update_player_url, data, config);
 
-    if (response.status == 201) {
+    if (response.status === 201) {
       await refreshUser();
     }
 
@@ -96,7 +96,7 @@ const Profile = () => {
     var data = { ...userInfo, clanId: selectedClanId };
     const response = await axios.put(update_player_url, data, config);
 
-    if (response.status == 201) {
+    if (response.status === 201) {
       await refreshUser();
     }
 
@@ -115,7 +115,7 @@ const Profile = () => {
                   className={`clan-icon ${
                     clan.id === selectedClanId ? "clan-selected" : ""
                   }`}
-                  key={`clan-icon-${clan.id}`}
+                  key={`clan-icon-${clan.id}-${clanId}`}
                   onClick={() => setSelectedClanId(clan.id)}
                 >
                   <img
@@ -203,7 +203,11 @@ const Profile = () => {
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
               alt="AoE2 Net"
             />
-            <a href={`https://aoe2.net/#profile-${userInfo.aoe2ProfileId}`}>
+            <a
+              href={`https://aoe2.net/#profile-${userInfo.aoe2ProfileId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               AoE2.net
             </a>
           </div>
@@ -212,7 +216,11 @@ const Profile = () => {
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2insights.webp"
               alt="AoE2 Net"
             />
-            <a href={`aoe2insights.com/user/${userInfo.aoe2ProfileId}`}>
+            <a
+              href={`https://www.aoe2insights.com/user/${userInfo.aoe2ProfileId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               AoE2insights
             </a>
           </div>
