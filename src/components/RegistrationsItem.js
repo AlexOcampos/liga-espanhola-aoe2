@@ -58,6 +58,13 @@ const RegistrationsItem = ({ registration }) => {
   };
 
   const saveRegister = async (registration) => {
+    setSaveBtnInProgress(false);
+    setSaveBtnDone(false);
+    setSaveBtnError(true);
+    return false;
+  };
+
+  const saveRegister2 = async (registration) => {
     setSaveBtnInProgress(true);
     const url = update_player_url_admin;
     try {

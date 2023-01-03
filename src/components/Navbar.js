@@ -117,7 +117,7 @@ const Nav = () => {
             </li>
           );
         })}
-        {userInfo && userInfo.isAdmin && false ? (
+        {userInfo && userInfo.isAdmin ? (
           <li>
             <Link to="/admin">Admin</Link>
           </li>
