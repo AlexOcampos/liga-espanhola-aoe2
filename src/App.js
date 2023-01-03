@@ -25,6 +25,7 @@ import {
   HallOfFamePageT5,
   RegisterT6Page,
   RegisterT6OkPage,
+  Profile,
 } from "./pages/index";
 
 function App() {
@@ -36,6 +37,12 @@ function App() {
       <Switch>
         <Route exact path="/">
           <Home />
+        </Route>
+        <Route exact path="/profile">
+          <Profile />
+        </Route>
+        <Route exact path="/player/:playerId">
+          <Profile />
         </Route>
         <Route exact path="/about">
           <About />

@@ -140,11 +140,13 @@ const Nav = () => {
             </button>
           ) : (
             <UserLogged>
-              <img src={userInfo.discordAvatarURL} alt={userInfo.username} />
-              <span>
-                {userInfo.username}
-                {userInfo.isAdmin ? " (admin)" : ""}
-              </span>
+              <Link to="profile">
+                <img src={userInfo.discordAvatarURL} alt={userInfo.username} />
+                <span>
+                  {userInfo.username}
+                  {userInfo.isAdmin ? " (admin)" : ""}
+                </span>
+              </Link>
             </UserLogged>
           )}
           <img
@@ -296,6 +298,12 @@ const UserLogged = styled.div`
   transition: 0.5s;
   cursor: pointer;
 
+  a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
   img {
     width: 2.5rem;
     border-radius: 1rem;
@@ -303,10 +311,13 @@ const UserLogged = styled.div`
   }
   span {
     font-size: 0.7rem;
+    margin-right: 0.2rem;
   }
 
   :hover {
     background-color: var(--clr-discord-hover-light);
+  }
+  a:hover {
     color: var(--clr-black);
   }
 `;

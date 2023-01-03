@@ -73,10 +73,8 @@ const RegistrationsItem = ({ registration }) => {
       const config = {
         headers: { Authorization: `Bearer ${access_token}` },
       };
-      console.log(`Call..1..: ${registration.username}`);
       var data = registration;
       const response = await axios.put(url, data, config);
-      console.log(`Call..2..: ${registration.username}`);
       if (response.status === 200) {
         setSaveBtnInProgress(false);
         setSaveBtnError(false);

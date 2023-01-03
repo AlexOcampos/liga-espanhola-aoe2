@@ -22,6 +22,7 @@ import HallOfFamePageT5 from "./HallOfFamePageT5";
 import RegisterT6Page from "./RegisterT6Page";
 import RegisterT6OkPage from "./RegisterT6OkPage";
 import T5HomePage from "./T5HomePage";
+import Profile from "./Profile";
 
 export {
   Home,
@@ -48,4 +49,5 @@ export {
   RegisterT6Page,
   RegisterT6OkPage,
   T5HomePage,
+  Profile,
 };

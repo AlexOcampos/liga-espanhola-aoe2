@@ -1469,6 +1469,7 @@ export const get_user_url = `${backend_server}/leabe/1/user`;
 export const list_of_players = `${backend_server}/leabe/1/season/${season_id}/players`;
 export const list_of_players_admin = `${backend_server}/leabe/1/season/${season_id}/players/admin`;
 export const update_player_url_admin = `${backend_server}/leabe/1/season/${season_id}/players/admin`;
+export const update_player_url = `${backend_server}/leabe/1/user`;
 
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
