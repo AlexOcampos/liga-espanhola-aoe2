@@ -77,27 +77,46 @@ const Profile = () => {
   };
 
   const saveClan = async () => {
-    console.log(`close clan selector`);
+    console.log(
+      `saveClan :: close clan selector. Selected clanId: ${selectedClanId}`
+    ); // DEBUG
     const { id, name, image } = clans.filter(
       (clan) => clan.id === selectedClanId
     )[0];
+
+    console.log(
+      `saveClan :: Selected clan: id=${id} | name=${name} | image=${image}`
+    ); // DEBUG
     setClanImage(image);
     setClanName(name);
     setClanId(id);
 
     var access_token = accessToken || localStorage.getItem("access_token");
     if (!access_token) {
-      console.error(`saveUsername -> it's necessary be loged`);
+      console.error(`saveClan :: saveUsername -> it's necessary be loged`);
       return false;
     }
     const config = {
       headers: { Authorization: `Bearer ${access_token}` },
     };
     var data = { ...userInfo, clanId: selectedClanId };
+
+    console.log(
+      `saveClan :: Updating clan: ${JSON.stringify(
+        data
+      )} -> url:${update_player_url}`
+    );
     const response = await axios.put(update_player_url, data, config);
 
     if (response.status === 201) {
+      console.log(
+        `saveClan :: Call to PUT /user return 201 status: ${response.data}`
+      );
       await refreshUser();
+    } else {
+      console.log(
+        `saveClan :: Call to PUT /user return wrong status: ${response.status} -> ${response.data}`
+      );
     }
 
     setShowClanSelector(false);

@@ -65,7 +65,7 @@ export const NavProvider = ({ children }) => {
   };
 
   const refreshUser = async () => {
-    /* console.log(`refreshUser :: access_token=${state.accessToken}`); */
+    console.log(`refreshUser :: access_token=${state.accessToken}`);
 
     if (
       !state.accessToken &&
@@ -96,10 +96,14 @@ export const NavProvider = ({ children }) => {
     try {
       const response = await axios.get(get_user_url, config);
       const user = response.data;
-      /* console.log(`nav_context :: getUser response:`);
-      console.log(user); */
+
+      console.log(
+        `refreshUser :: getUser response (${response.status}) -> ${response.data}`
+      );
+      //console.log(user);
 
       localStorage.setItem("user", JSON.stringify(user));
+      console.log(`refreshUser :: user updated in localStorage`);
 
       dispatch({ type: REFRESH_USER, payload: user });
     } catch (error) {
