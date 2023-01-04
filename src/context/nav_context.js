@@ -98,7 +98,9 @@ export const NavProvider = ({ children }) => {
       const user = response.data;
 
       console.log(
-        `refreshUser :: getUser response (${response.status}) -> ${response.data}`
+        `refreshUser :: getUser response (${
+          response.status
+        }) -> ${JSON.stringify(response.data)}`
       );
       //console.log(user);
 

@@ -110,12 +110,16 @@ const Profile = () => {
 
     if (response.status === 201) {
       console.log(
-        `saveClan :: Call to PUT /user return 201 status: ${response.data}`
+        `saveClan :: Call to PUT /user return 201 status: ${JSON.stringify(
+          response.data
+        )}`
       );
       await refreshUser();
     } else {
       console.log(
-        `saveClan :: Call to PUT /user return wrong status: ${response.status} -> ${response.data}`
+        `saveClan :: Call to PUT /user return wrong status: ${
+          response.status
+        } -> ${JSON.stringify(response.data)}`
       );
     }
 
