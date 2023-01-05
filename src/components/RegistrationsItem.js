@@ -58,13 +58,6 @@ const RegistrationsItem = ({ registration }) => {
   };
 
   const saveRegister = async (registration) => {
-    setSaveBtnInProgress(false);
-    setSaveBtnDone(false);
-    setSaveBtnError(true);
-    return false;
-  };
-
-  const saveRegister2 = async (registration) => {
     setSaveBtnInProgress(true);
     const url = update_player_url_admin;
     try {
@@ -82,7 +75,7 @@ const RegistrationsItem = ({ registration }) => {
       };
       var data = registration;
       const response = await axios.put(url, data, config);
-      if (response.status === 200) {
+      if (response.status === 201) {
         setSaveBtnInProgress(false);
         setSaveBtnError(false);
         setSaveBtnDone(true);
@@ -91,7 +84,9 @@ const RegistrationsItem = ({ registration }) => {
         setSaveBtnInProgress(false);
         setSaveBtnDone(false);
         setSaveBtnError(true);
-        console.log(`(${response.status}) response: ${response.data}`);
+        console.log(
+          `(${response.status}) response: ${JSON.stringify(response.data)}`
+        );
         return false;
       }
     } catch (error) {
@@ -437,7 +432,7 @@ const RegistrationsItem = ({ registration }) => {
             return (
               <div
                 className="clan-icon"
-                key={`${registration.id}-clan-icon-${clan.id}`}
+                key={`${registration.userId}-clan-icon-${clan.id}`}
                 onClick={() => selectClan(clan.id)}
               >
                 <img

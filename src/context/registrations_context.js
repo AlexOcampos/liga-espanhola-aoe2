@@ -89,7 +89,7 @@ export const RegistrationsProvider = ({ children }) => {
       value = event.target.checked;
     }
 
-    // console.log(`{ ${name}: ${value} }`);
+    //console.log(`{ ${name}: ${value} }`);
 
     dispatch({
       type: REG_UPDATED,

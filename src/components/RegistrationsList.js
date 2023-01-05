@@ -120,7 +120,7 @@ const RegistrationsList = () => {
             return (
               <RegistrationsItem
                 registration={registration}
-                key={`registration-${registration.id}`}
+                key={`registration-${registration.userId}`}
               />
             );
           })}

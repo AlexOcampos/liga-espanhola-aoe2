@@ -45,7 +45,7 @@ const registrations_reducer = (state, action) => {
   }
   if (action.type === REG_UPDATED) {
     let tempRegistrations = state.registrations.map((registration) => {
-      if (registration.id === action.payload.registration.id) {
+      if (registration.userId === action.payload.registration.userId) {
         return { ...action.payload.registration };
       }
       return registration;
