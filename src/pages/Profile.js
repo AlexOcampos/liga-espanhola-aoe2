@@ -227,7 +227,7 @@ const Profile = () => {
               alt="AoE2 Net"
             />
             <a
-              href={`https://aoe2.net/#profile-${userInfo.aoe2ProfileId}`}
+              href={`https://aoe2.net/#aoe2de-profile-${userInfo.aoe2ProfileId}`}
               target="_blank"
               rel="noopener noreferrer"
             >
