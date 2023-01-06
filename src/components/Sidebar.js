@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
 import { FaTimes } from "react-icons/fa";
@@ -8,7 +8,22 @@ import styled from "styled-components";
 const Sidebar = () => {
   const twitterUrl = "https://twitter.com/Aoe2ESP";
   const discordUrl = "https://discord.gg/ZXkABxKFq5";
-  const { isSidebarOpen, closeSidebar } = useNavContext();
+  const { isSidebarOpen, closeSidebar, user } = useNavContext();
+  const [userInfo, setUserInfo] = useState(user);
+
+  useEffect(() => {
+    if (user) {
+      let userDetails = user;
+
+      if (typeof userDetails === "string") {
+        userDetails = JSON.parse(user);
+      }
+
+      /* console.log(`Navbar :: user updated`);
+      console.log(user); */
+      setUserInfo(userDetails);
+    }
+  }, [user]);
 
   return (
     <SidebarContainer>
@@ -34,6 +49,15 @@ const Sidebar = () => {
               </li>
             );
           })}
+          {userInfo && userInfo.isAdmin ? (
+            <li>
+              <Link to="/admin" onClick={closeSidebar}>
+                Admin
+              </Link>
+            </li>
+          ) : (
+            ""
+          )}
         </ul>
         <div className="social">
           <img
