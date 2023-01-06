@@ -29,6 +29,13 @@ const RegistrationsList = () => {
   const rejected_regs = allRegistrations.filter(
     (reg) => reg.status === "REJECTED"
   ).length;
+  const no_aoe2net_link = allRegistrations.filter((reg) => {
+    var regExp = /^\d+$/;
+    return (
+      (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
+      reg.status !== "REJECTED"
+    );
+  }).length;
 
   const setFilterRegisters = (status) => {
     setFilterSelected(status);
@@ -57,7 +64,10 @@ const RegistrationsList = () => {
             </span>{" "}
             <span className="small">({in_revision_regs} en revisión)</span>{" "}
             <span className="small">({accepted_regs} aceptados)</span>{" "}
-            <span className="small">({rejected_regs} rechazados)</span>
+            <span className="small">({rejected_regs} rechazados)</span>{" "}
+            <span className="small">
+              ({no_aoe2net_link} falta perfil aoe2net)
+            </span>
             <FiltersWrapper>
               <span
                 className={`registry reg-pend ${
@@ -109,6 +119,15 @@ const RegistrationsList = () => {
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
                   alt="pending"
                 />
+              </span>
+
+              <span
+                className={`registry reg-reje ${
+                  filterSelected === "NO_AOE2PROFILE" ? "selected" : ""
+                }`}
+                onClick={(event) => setFilterRegisters("NO_AOE2PROFILE")}
+              >
+                Sin perfil aoe2net
               </span>
 
               <span

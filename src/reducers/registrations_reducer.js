@@ -24,9 +24,17 @@ const registrations_reducer = (state, action) => {
     console.log(`filterState: ${action.payload.filterState}`);
     console.log(action.payload);
     console.log(state.allRegistrations);
-    const filtered_registrations = state.allRegistrations.filter(
-      (reg) => reg.status === action.payload.filterState
-    );
+
+    const filtered_registrations = state.allRegistrations.filter((reg) => {
+      if (action.payload.filterState === "NO_AOE2PROFILE") {
+        var regExp = /^\d+$/;
+        return (
+          (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
+          reg.status !== "REJECTED"
+        );
+      }
+      return reg.status === action.payload.filterState;
+    });
     console.log("results:");
     console.log(filtered_registrations);
     return {
