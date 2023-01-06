@@ -17,15 +17,18 @@ const RegistrationsList = () => {
   } = useRegistrationsContext();
   const [filterSelected, setFilterSelected] = useState("");
 
-  const pending_regs = allRegistrations.filter((reg) => reg.reg_status === 1)
-    .length;
-  const in_revision_regs = allRegistrations.filter(
-    (reg) => reg.reg_status === 4
+  const pending_regs = allRegistrations.filter(
+    (reg) => reg.status === "NEW_USER"
   ).length;
-  const accepted_regs = allRegistrations.filter((reg) => reg.reg_status === 2)
-    .length;
-  const rejected_regs = allRegistrations.filter((reg) => reg.reg_status === 3)
-    .length;
+  const in_revision_regs = allRegistrations.filter(
+    (reg) => reg.status === "REV_IN_PROGRESS"
+  ).length;
+  const accepted_regs = allRegistrations.filter(
+    (reg) => reg.status === "APPROBED"
+  ).length;
+  const rejected_regs = allRegistrations.filter(
+    (reg) => reg.status === "REJECTED"
+  ).length;
 
   const setFilterRegisters = (status) => {
     setFilterSelected(status);
