@@ -99,12 +99,12 @@ const Temp6RegistersPage = () => {
                         ) : (
                           ""
                         )}
-                        {registration.status === 4 ? (
+                        {registration.status === "REV_IN_PROGRESS" ? (
                           <span className="registry reg-prog">En revisión</span>
                         ) : (
                           ""
                         )}
-                        {registration.status === 2 ? (
+                        {registration.status === "APPROBED" ? (
                           <span className="registry reg-acep">Aceptado</span>
                         ) : (
                           ""
