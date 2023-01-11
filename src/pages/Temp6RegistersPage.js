@@ -8,6 +8,8 @@ const Temp6RegistersPage = () => {
   const [regError, setRegError] = useState(false);
   const [regCompleted, setRegCompleted] = useState(false);
   const [registrations, setRegistrations] = useState([]);
+  const [registrationsNum, setRegistrationsNum] = useState(0);
+  const [registrationsAcceptedNum, setRegistrationsAcceptedNum] = useState(0);
 
   useEffect(() => {
     loadRegisters();
@@ -21,7 +23,16 @@ const Temp6RegistersPage = () => {
       setRegInProgress(true);
       const response = await axios.get(url);
       if (response.status === 200) {
-        setRegistrations(response.data.players);
+        const regs = response.data.players
+          .filter((reg) => reg.status !== "REJECTED")
+          .sort((a, b) =>
+            a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
+          );
+        setRegistrations(regs);
+        setRegistrationsNum(regs.length);
+        setRegistrationsAcceptedNum(
+          regs.filter((reg) => reg.status !== "APPROBED").length
+        );
         setRegInProgress(false);
         setRegCompleted(true);
         return true;
@@ -48,7 +59,13 @@ const Temp6RegistersPage = () => {
         <article>
           <p>
             Los administradores iremos revisando las inscripciones pendientes.
-            Podrás ver el estado de tu inscripción siempre actualizado aquí:
+            Podrás ver el estado de tu inscripción siempre actualizado aquí.
+          </p>
+          <h4>Ya somos {registrationsNum} inscritos!!</h4>
+          <p>
+            (este número puede variar ya que aún quedan{" "}
+            {registrationsAcceptedNum} inscripciones por revisar por parte de la
+            organización).
           </p>
         </article>
         <article>
@@ -73,7 +90,10 @@ const Temp6RegistersPage = () => {
               const { image, name } = clan[0];
               if (registration.reg_status !== 3) {
                 return (
-                  <div className="row" key={`registration-${registration.id}`}>
+                  <div
+                    className={`row`}
+                    key={`registration-${registration.userId}`}
+                  >
                     <div className="row-content">
                       <p>
                         {image ? (
