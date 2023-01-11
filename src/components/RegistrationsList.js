@@ -59,15 +59,6 @@ const RegistrationsList = () => {
         <div className={`register-list ${regCompleted ? "" : "not-loaded"}`}>
           <div className="counter">
             {registrations.length} <span>registrados</span>{" "}
-            <span className="small">
-              ({pending_regs} pendientes de validar)
-            </span>{" "}
-            <span className="small">({in_revision_regs} en revisión)</span>{" "}
-            <span className="small">({accepted_regs} aceptados)</span>{" "}
-            <span className="small">({rejected_regs} rechazados)</span>{" "}
-            <span className="small">
-              ({no_aoe2net_link} falta perfil aoe2net)
-            </span>
             <FiltersWrapper>
               <span
                 className={`registry reg-pend ${
@@ -80,6 +71,7 @@ const RegistrationsList = () => {
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_pending.png"
                   alt="pending"
                 />
+                <span>{pending_regs}</span>
               </span>
 
               <span
@@ -93,6 +85,7 @@ const RegistrationsList = () => {
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
                   alt="pending"
                 />
+                <span>{in_revision_regs}</span>
               </span>
 
               <span
@@ -106,6 +99,7 @@ const RegistrationsList = () => {
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_approbed.png"
                   alt="pending"
                 />
+                <span>{accepted_regs}</span>
               </span>
 
               <span
@@ -119,6 +113,7 @@ const RegistrationsList = () => {
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
                   alt="pending"
                 />
+                <span>{rejected_regs}</span>
               </span>
 
               <span
@@ -127,7 +122,8 @@ const RegistrationsList = () => {
                 }`}
                 onClick={(event) => setFilterRegisters("NO_AOE2PROFILE")}
               >
-                Sin perfil aoe2net
+                <span>Sin perfil aoe2net</span>
+                <span>{no_aoe2net_link}</span>
               </span>
 
               <span
@@ -199,12 +195,13 @@ const Wrapper = styled.article`
 
 const FiltersWrapper = styled.div`
   display: flex;
-  height: 40px;
+  /* height: 40px; */
   .registry {
     cursor: pointer;
     border-radius: 16px;
     padding: 0.5rem;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     margin-left: 1rem;
@@ -214,10 +211,14 @@ const FiltersWrapper = styled.div`
     transition: filter 0.3s ease-in-out;
     cursor: pointer;
     background-color: var(--clr-black);
+    font-size: 1rem;
     .rss-icon {
       margin: 0;
     }
     font-size: 0.8rem !important;
+    span {
+      font-size: 0.8rem;
+    }
   }
 
   .registry:hover {
@@ -242,6 +243,17 @@ const FiltersWrapper = styled.div`
 
   .reg-prog {
     background-color: var(--clr-orange-dark);
+  }
+
+  @media (max-width: 992px) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+    .registry {
+      margin-left: 0.3rem;
+      margin-right: 0.3rem;
+    }
   }
 `;
 
