@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useContext, useEffect, useReducer } from "react";
 import reducer from "../reducers/registrations_reducer";
-import { list_of_players_admin } from "../utils/constants";
+import { list_of_players_admin, season_id } from "../utils/constants";
 import {
   REG_LOADING_IN_PROGRESS,
   REG_LOADING_ERROR,
@@ -28,6 +28,19 @@ export const RegistrationsProvider = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   const { accessToken } = useNavContext();
+
+  const updateObjectInArray = (array, newObject) => {
+    const index = array.findIndex(
+      (obj) =>
+        obj.seasonId === newObject.seasonId && obj.name === newObject.name
+    );
+    if (index !== -1) {
+      array.splice(index, 1, newObject);
+    } else {
+      array.push(newObject);
+    }
+    return array;
+  };
 
   const fetchRegistrations = async (url) => {
     dispatch({ type: REG_LOADING_IN_PROGRESS });
@@ -78,6 +91,8 @@ export const RegistrationsProvider = ({ children }) => {
     const name = event.target.name;
     var value = event.target.value;
 
+    var toRet = { registration: { ...registration } };
+
     const specialFields = [
       "cond_50games",
       "cond_10games_lastmonth",
@@ -87,13 +102,25 @@ export const RegistrationsProvider = ({ children }) => {
 
     if (specialFields.includes(name)) {
       value = event.target.checked;
+      toRet = { registration: { ...registration } };
+
+      toRet.registration.registerConditions = updateObjectInArray(
+        toRet.registration.registerConditions,
+        {
+          seasonId: season_id,
+          name: name,
+          value: value,
+        }
+      );
+    } else {
+      toRet = { registration: { ...registration, [name]: value } };
     }
 
-    //console.log(`{ ${name}: ${value} }`);
+    // console.log(`{ ${name}: ${value} }`);
 
     dispatch({
       type: REG_UPDATED,
-      payload: { registration: { ...registration, [name]: value } },
+      payload: toRet,
     });
   };
 

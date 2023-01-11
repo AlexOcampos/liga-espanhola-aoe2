@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { useRegistrationsContext } from "../context/registrations_context";
-import { clans, update_player_url_admin } from "../utils/constants";
+import { clans, update_player_url_admin, season_id } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
@@ -14,6 +14,29 @@ const RegistrationsItem = ({ registration }) => {
   const { image: imageClan, name: nameClan } = clan[0];
   const [image, setImage] = useState(imageClan);
   const [name, setName] = useState(nameClan);
+  const conditions = registration.registerConditions.filter(
+    (cond) => cond.seasonId === season_id
+  );
+  const cond_50 = conditions.filter((cond) => cond.name === "cond_50games");
+  const cond50games = cond_50 && cond_50.length > 0 ? cond_50[0].value : false;
+  const cond_10lastmonth = conditions.filter(
+    (cond) => cond.name === "cond_10games_lastmonth"
+  );
+  const cond10gamesLastMonth =
+    cond_10lastmonth && cond_10lastmonth.length > 0
+      ? cond_10lastmonth[0].value
+      : false;
+
+  const cond_3months = conditions.filter(
+    (cond) => cond.name === "cond_3months"
+  );
+  const cond3months =
+    cond_3months && cond_3months.length > 0 ? cond_3months[0].value : false;
+
+  const cond_bans = conditions.filter((cond) => cond.name === "cond_bans");
+  const condban =
+    cond_bans && cond_bans.length > 0 ? cond_bans[0].value : false;
+
   const [showClanSelector, setShowClanSelector] = useState(false);
   const [saveChangesButton, setSaveChangesButton] = useState(false);
   const [saveBtnInProgress, setSaveBtnInProgress] = useState(false);
@@ -287,11 +310,10 @@ const RegistrationsItem = ({ registration }) => {
             </div>
           </div>
           <div className="column">
-            <h5>No se puede utilizar todavía estos campos</h5>
             <p className="reg-condition">
               <input
                 type="checkbox"
-                defaultChecked={registration.cond_50games ? true : false}
+                defaultChecked={cond50games}
                 name="cond_50games"
                 onChange={(event) => handleRegChange(event, registration)}
               />{" "}
@@ -300,9 +322,7 @@ const RegistrationsItem = ({ registration }) => {
             <p className="reg-condition">
               <input
                 type="checkbox"
-                defaultChecked={
-                  registration.cond_10games_lastmonth ? true : false
-                }
+                defaultChecked={cond10gamesLastMonth}
                 name="cond_10games_lastmonth"
                 onChange={(event) => handleRegChange(event, registration)}
               />{" "}
@@ -311,7 +331,7 @@ const RegistrationsItem = ({ registration }) => {
             <p className="reg-condition">
               <input
                 type="checkbox"
-                defaultChecked={registration.cond_3months ? true : false}
+                defaultChecked={cond3months}
                 name="cond_3months"
                 onChange={(event) => handleRegChange(event, registration)}
               />{" "}
@@ -320,7 +340,7 @@ const RegistrationsItem = ({ registration }) => {
             <p className="reg-condition">
               <input
                 type="checkbox"
-                defaultChecked={registration.cond_bans ? true : false}
+                defaultChecked={condban}
                 name="cond_bans"
                 onChange={(event) => handleRegChange(event, registration)}
               />{" "}
