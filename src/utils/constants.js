@@ -760,6 +760,11 @@ export const clans = [
     image: "AoP.png",
   },
   {
+    id: 20,
+    name: "Ángeles Oscuros",
+    image: "AO.png",
+  },
+  {
     id: 18,
     name: "Alianza Atántica AoE",
     image: "AAA.png",
