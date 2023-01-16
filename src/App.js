@@ -18,9 +18,9 @@ import {
   FeaturedGamesPoster,
   Group,
   AdminHome,
+  AdminDivisions,
   AdminRegistrations,
-  AdminGroups,
-  AdminClassification,
+  AdminGroupPlayers,
   Temp5PlayoffPage,
   HallOfFamePageT5,
   RegisterT6Page,
@@ -98,7 +98,13 @@ function App() {
         <Route exact path="/admin/registrations">
           <AdminRegistrations />
         </Route>
-        <Route exact path="/admin/groups">
+        <Route exact path="/admin/divisions">
+          <AdminDivisions />
+        </Route>
+        <Route exact path="/admin/group/:groupId">
+          <AdminGroupPlayers />
+        </Route>
+        {/*< Route exact path="/admin/groups">
           <AdminGroups />
         </Route>
         <Route
@@ -106,7 +112,7 @@ function App() {
           path="/admin/classification/season/:seasonId/group/:groupId"
         >
           <AdminClassification />
-        </Route>
+        </Route> */}
         <Route exact path="/admin/featured-games">
           <FeaturedGamesPoster />
         </Route>

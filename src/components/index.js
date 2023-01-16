@@ -1,6 +1,7 @@
 import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
 import AdminGroupDragList from "./AdminGroupDragList";
 import AdminGroupItem from "./AdminGroupItem";
+import AdminGroupPlayerList from "./AdminGroupPlayerList";
 import AdminGroupRow from "./AdminGroupRow";
 import AdminListView from "./AdminListView";
 import ButtonModern from "./ButtonModern";
@@ -62,4 +63,5 @@ export {
   Calendar,
   Loading,
   NotificationHome,
+  AdminGroupPlayerList,
 };

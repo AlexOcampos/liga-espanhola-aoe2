@@ -58,13 +58,13 @@ const AdminHome = () => {
               marginBottom="0.5rem"
               fontSize="1.2em"
             />
-            {/* <ButtonModern
+            <ButtonModern
               text="Divisiones"
               link="/admin/divisions"
               marginTop="0.5rem"
               marginBottom="0.5rem"
               fontSize="1.2em"
-            /> */}
+            />
             {/* <ButtonModern
               text="Grupos"
               link="/admin/groups"

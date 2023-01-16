@@ -1475,6 +1475,9 @@ export const list_of_players = `${backend_server}/leabe/1/season/${season_id}/pl
 export const list_of_players_admin = `${backend_server}/leabe/1/season/${season_id}/players/admin`;
 export const update_player_url_admin = `${backend_server}/leabe/1/season/${season_id}/players/admin`;
 export const update_player_url = `${backend_server}/leabe/1/user`;
+export const list_of_divisions_url = `${backend_server}/leabe/1/season/${season_id}/divisions`;
+export const group_detail_url = `${backend_server}/leabe/1/season/${season_id}/groups/`;
+export const set_players_in_group_url = `${backend_server}/leabe/1/season/${season_id}/groups/:groupId/players`;
 
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
