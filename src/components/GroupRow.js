@@ -34,54 +34,56 @@ const GroupRow = (player) => {
         <div className="row" onClick={() => setMatchesDetail(!matchesDetail)}>
           <div className={`position ${cssPosition}`} />
           <div className="x1">{player.position}</div>
-          <div className="x3">{player.player}</div>
+          <div className="x3">{player.username}</div>
           <div className="x2">{player.points ? player.points : 0}</div>
-          <div className="x2">{`${
-            player.series_win ? player.series_win : 0
-          } - ${player.series_loose ? player.series_loose : 0}`}</div>
-          <div className="x2">{`${player.maps_win ? player.maps_win : 0} - ${
-            player.maps_loose ? player.maps_loose : 0
+          <div className="x2">{`${player.seriesWin ? player.seriesWin : 0} - ${
+            player.seriesLoose ? player.seriesLoose : 0
+          }`}</div>
+          <div className="x2">{`${player.mapsWin ? player.mapsWin : 0} - ${
+            player.mapsLoose ? player.mapsLoose : 0
           }`}</div>
           <div className="x3 matches-history">
-            {player.history.map((match, index) => {
-              var match_result = "hidden";
-              var match_result_summary = "?";
+            {player.history
+              ? player.history.map((match, index) => {
+                  var match_result = "hidden";
+                  var match_result_summary = "?";
 
-              if (match.status === "NOT_STARTED") {
-                match_result = "not-played";
-              }
+                  if (match.status === "NOT_STARTED") {
+                    match_result = "not-played";
+                  }
 
-              if (match.status === "FINISHED") {
-                if (
-                  player.registration_id === match.player_a_id &&
-                  match.player_a_result > match.player_b_result
-                ) {
-                  match_result = "win";
-                  match_result_summary = match.player_a_result;
-                } else if (
-                  player.registration_id === match.player_b_id &&
-                  match.player_b_result > match.player_a_result
-                ) {
-                  match_result = "win";
-                  match_result_summary = match.player_b_result;
-                } else {
-                  match_result = "defeat";
+                  if (match.status === "FINISHED") {
+                    if (
+                      player.registration_id === match.player_a_id &&
+                      match.player_a_result > match.player_b_result
+                    ) {
+                      match_result = "win";
+                      match_result_summary = match.player_a_result;
+                    } else if (
+                      player.registration_id === match.player_b_id &&
+                      match.player_b_result > match.player_a_result
+                    ) {
+                      match_result = "win";
+                      match_result_summary = match.player_b_result;
+                    } else {
+                      match_result = "defeat";
 
-                  player.registration_id === match.player_a_id
-                    ? (match_result_summary = match.player_a_result)
-                    : (match_result_summary = match.player_b_result);
-                }
-              }
+                      player.registration_id === match.player_a_id
+                        ? (match_result_summary = match.player_a_result)
+                        : (match_result_summary = match.player_b_result);
+                    }
+                  }
 
-              return (
-                <div
-                  key={`match-${match.id}-index`}
-                  className={`match ${match_result}`}
-                >
-                  {match_result_summary}
-                </div>
-              );
-            })}
+                  return (
+                    <div
+                      key={`match-${match.id}-index`}
+                      className={`match ${match_result}`}
+                    >
+                      {match_result_summary}
+                    </div>
+                  );
+                })
+              : ""}
           </div>
 
           {matchesDetail ? <FaAngleUp /> : <FaAngleDown />}
@@ -91,16 +93,18 @@ const GroupRow = (player) => {
             matchesDetail ? "detail-show" : "detail-hidden"
           }`}
         >
-          {player.history.map((match) => {
-            console.log("match:");
-            console.log(match);
-            return (
-              <MatchSummary
-                key={`matchsummary-${player.registration_id}-${match.id}`}
-                {...match}
-              />
-            );
-          })}
+          {player.history
+            ? player.history.map((match) => {
+                console.log("match:");
+                console.log(match);
+                return (
+                  <MatchSummary
+                    key={`matchsummary-${player.registration_id}-${match.id}`}
+                    {...match}
+                  />
+                );
+              })
+            : ""}
         </div>
         <hr />
       </>

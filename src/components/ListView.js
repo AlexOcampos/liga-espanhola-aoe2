@@ -1,56 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import styled from "styled-components";
-import { GroupRow, PlayoffView } from "../components";
-import { useSeasonDivisionContext } from "../context/season_division_context";
-import { GROUP_PHASE_PLAYOFF } from "../utils/constants";
+import { GroupRow } from "../components";
 
-const ListView = ({ divisionId, isAdmin }) => {
-  const isAdminParam = isAdmin ? true : false;
-  console.log(`isAdmin: ${isAdmin} | isAdminParam: ${isAdminParam}`);
-  const [showPlayoffs, setShowPlayoffs] = useState(isAdminParam);
-
-  const {
-    seasonGrpInProgress,
-    seasonGrpError,
-    divisionPlayers,
-    divisionId: divId,
-    updateDivisionId,
-  } = useSeasonDivisionContext();
-
-  useEffect(() => {
-    updateDivisionId(divisionId);
-    // eslint-disable-next-line
-  }, [divisionId]);
-
-  useEffect(() => {
-    if (!seasonGrpInProgress && !seasonGrpError && divisionPlayers.details) {
-      setShowPlayoffs(
-        divisionPlayers.details.current_phase === GROUP_PHASE_PLAYOFF ||
-          isAdminParam
-      );
-    }
-  }, [seasonGrpInProgress, seasonGrpError, divisionPlayers, isAdminParam]);
-
-  if (divId === null || seasonGrpInProgress) {
-    return <div>Loading...</div>;
-  }
-
-  if (seasonGrpError) {
+const ListView = ({ group }) => {
+  if (!group) {
     return <div>Ha ocurrido un error cargando la clasificación</div>;
+  } else {
+    console.log(group);
   }
 
-  console.log(divisionPlayers.details);
-
-  if (showPlayoffs) {
-    console.log(`Show playoffs`);
-    return <PlayoffView {...divisionPlayers.details} isAdmin={isAdminParam} />;
-  }
-
-  const lastPosition = divisionPlayers.length;
+  const lastPosition = group.players.length;
 
   return (
     <Wrapper>
-      {divId === 37 || divId === 38 ? (
+      {/* {divId === 37 || divId === 38 ? (
         <div className="infoBox">
           Debido a que en este grupo el número de jugadores es impares, cada
           jugador descansará 1 jornada.
@@ -60,7 +23,7 @@ const ListView = ({ divisionId, isAdmin }) => {
         </div>
       ) : (
         ""
-      )}
+      )} */}
       <div className="row header">
         <div className="x1">#</div>
         <div className="x3">Jugador</div>
@@ -78,7 +41,7 @@ const ListView = ({ divisionId, isAdmin }) => {
         <div className="x3 matches-history">Partidas</div>
       </div>
       <hr />
-      {divisionPlayers.map((player) => {
+      {group.players.map((player) => {
         //console.log("Player:");
         //console.log(player);
         return (

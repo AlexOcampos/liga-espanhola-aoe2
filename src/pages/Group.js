@@ -1,82 +1,101 @@
-import React, { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { useParams } from "react-router-dom";
+import { group_detail_url } from "../utils/constants";
 import styled from "styled-components";
-import { seasons } from "../utils/constants";
+import { season_id } from "../utils/constants";
 import { ListView } from "../components";
-import { SeasonDivisionProvider } from "../context/season_division_context";
 
 // URL: /season/:seasonId/group/:groupId
 const Group = () => {
   const { seasonId, groupId } = useParams();
-  const seasonFilter = seasons.filter((item) => parseInt(seasonId) === item.id);
-  let search = window.location.search;
-  let params = new URLSearchParams(search);
 
-  // eslint-disable-next-line
-  const [isAdmin, setIsAdmin] = useState(params.get("admin"));
+  const [groupInProgress, setGroupInProgress] = useState(false);
+  const [groupCompleted, setGroupCompleted] = useState(false);
+  const [groupError, setGroupError] = useState(false);
+  const [groupInfo, setGroupInfo] = useState();
 
   const season =
-    seasonFilter && seasonFilter.length > 0
-      ? seasonFilter[0]
-      : { id: -1, name: "Temporada no existe" };
+    parseInt(seasonId) !== season_id ? "La temporada no existe" : "";
 
-  // TODO: Refactor
-  const groupFilter = season.groups.filter(
-    (item) => parseInt(groupId) === item.id
-  );
-  const group =
-    groupFilter && groupFilter.length > 0
-      ? groupFilter[0]
-      : { id: -1, name: "Grupo no existe" };
+  const loadGroupDetails = async () => {
+    setGroupInProgress(true);
+    const url = `${group_detail_url}${groupId}`;
 
-  if (season.id === -1) {
+    try {
+      setGroupInProgress(true);
+      const response = await axios.get(url);
+      if (response.status === 200) {
+        setGroupInfo(response.data);
+
+        setGroupInProgress(false);
+        setGroupCompleted(true);
+        return true;
+      } else {
+        console.log(`(${response.status}) response: ${response.data}`);
+        setGroupInProgress(false);
+        setGroupError(true);
+        return false;
+      }
+    } catch (error) {
+      setGroupInProgress(false);
+      setGroupError(true);
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    if (!season) {
+      loadGroupDetails();
+    }
+  }, []);
+
+  if (groupInProgress || groupError || !groupCompleted) {
+    return (
+      <Wrapper>
+        <div className="loading">
+          <div className="lds-dual-ring"></div>
+        </div>
+      </Wrapper>
+    );
+  }
+
+  if (season || groupError || !groupInfo) {
     return (
       <main>
         <Wrapper className="page section section-center">
-          <div className="error">La temporada no existe</div>
+          <div className="error">La temporada o el grupo no existen.</div>
         </Wrapper>
       </main>
     );
   }
 
-  if (group.id === -1) {
-    return (
-      <main>
-        <Wrapper className="page section section-center">
-          <div className="error">La división no existe</div>
-        </Wrapper>
-      </main>
-    );
-  }
+  console.log(groupInfo);
 
-  const seasonLink = season.id === 5 ? "/temporada-5" : `/season/${season.id}`;
   return (
-    <main>
-      <SeasonDivisionProvider>
-        <Wrapper>
-          <article>
-            <p className="breadcrumb">
-              <span className="no-mobile">Liga Española</span>{" "}
-              <span className="separator no-mobile">&gt;</span>{" "}
-              <span>
-                <Link to={seasonLink}>{season.name}</Link>
-              </span>{" "}
-              <span className="separator">&gt;</span>
-              <span>{group.name}</span>
-              {group.group === 0 ? "" : <span className="separator">&gt;</span>}
-              {group.group === 0 ? "" : <span>Grupo {group.group}</span>}
-            </p>
-            <ListView divisionId={group.id} isAdmin={isAdmin} />
-          </article>
+    <Wrapper>
+      <article>
+        <p className="breadcrumb">
+          <span className="no-mobile">Liga Española</span>{" "}
+          <span className="separator no-mobile">&gt;</span>{" "}
+          <span>Temporada {seasonId}</span>
+          <span className="separator">&gt;</span>
+          <span>{groupInfo.divisionId}</span>
+          <span className="separator">&gt;</span>
+          <span>{groupInfo.name}</span>
+          {/* 
+          // TODO: mostrar link al resto de grupos 
+          */}
+        </p>
+        <ListView group={groupInfo} />
+      </article>
 
-          <img
-            className="background"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/bannerE.png"
-            alt="background 1"
-          />
-        </Wrapper>
-      </SeasonDivisionProvider>
-    </main>
+      <img
+        className="background"
+        src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/bannerE.png"
+        alt="background 1"
+      />
+    </Wrapper>
   );
 };
 
