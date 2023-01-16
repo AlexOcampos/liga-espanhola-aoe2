@@ -1,8 +1,10 @@
 import React from "react";
 import styled from "styled-components";
 import { ButtonModern } from "../components";
+import { useNavContext } from "../context/nav_context";
 
 const AdminHome = () => {
+  const { user } = useNavContext();
   /* const [divisions, setDivisions] = useState([]);
 
   useEffect(() => {
@@ -19,6 +21,23 @@ const AdminHome = () => {
     fetchData();
   }, []); */
 
+  if (!user) {
+    console.log(user);
+    return (
+      <Wrapper className="page section section-center">
+        Debes iniciar sesión para acceder a este perfil.
+      </Wrapper>
+    );
+  }
+
+  if (user.isAdmin !== 1) {
+    return (
+      <Wrapper className="page section section-center">
+        Lo siento majete pero estás intentando acceder a donde no debes.
+      </Wrapper>
+    );
+  }
+
   return (
     <main>
       <Wrapper className="page section section-center">
@@ -28,6 +47,10 @@ const AdminHome = () => {
             <div className="underline"></div>
           </div>
           <div className="options">
+            <p>Hola {user.username}, estás guapísimo como siempre :)</p>
+            <p>Que tengas un feliz día administrando la liga.</p>
+          </div>
+          <div className="options">
             <ButtonModern
               text="Inscripciones"
               link="/admin/registrations"
@@ -35,6 +58,13 @@ const AdminHome = () => {
               marginBottom="0.5rem"
               fontSize="1.2em"
             />
+            {/* <ButtonModern
+              text="Divisiones"
+              link="/admin/divisions"
+              marginTop="0.5rem"
+              marginBottom="0.5rem"
+              fontSize="1.2em"
+            /> */}
             {/* <ButtonModern
               text="Grupos"
               link="/admin/groups"

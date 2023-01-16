@@ -98,12 +98,7 @@ const HomePage = () => {
         </ParallaxLayer>
         <ParallaxLayer offset={0} speed={3}>
           <div className="container-notification fade-in-opacity">
-            <NotificationHome
-              texts={[
-                "Añadida opción de inicio de sesión",
-                "Añadida página de perfil",
-              ]}
-            />
+            <NotificationHome texts={["El 18 empieza la Liga!"]} />
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -116,7 +111,7 @@ const HomePage = () => {
             flexDirection: "column",
           }}
         >
-          <h1 className="special-title shake">Hemos vuelto!!!!</h1>
+          {/* <h1 className="special-title shake">Hemos vuelto!!!!</h1>
           <h3>
             La T6 viene cargada de novedades así que no te lo pienses más y....
           </h3>
@@ -128,7 +123,12 @@ const HomePage = () => {
               marginBottom="0.8rem"
               fontSize="1.8em"
             />
-          </div>
+          </div> */}
+          <h1 className="special-title shake">El 18 arrancamos!!!</h1>
+          <h3>
+            Estamos trabajando en preparar los grupos. El día 17 a las 23:59
+            publicaremos toda la información.
+          </h3>
           <div className="registers">
             <Link to="registers-t6">Ver inscritos</Link>
           </div>
