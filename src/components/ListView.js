@@ -5,8 +5,6 @@ import { GroupRow } from "../components";
 const ListView = ({ group }) => {
   if (!group) {
     return <div>Ha ocurrido un error cargando la clasificación</div>;
-  } else {
-    console.log(group);
   }
 
   const lastPosition = group.players.length;
@@ -46,7 +44,7 @@ const ListView = ({ group }) => {
         //console.log(player);
         return (
           <GroupRow
-            key={`GroupRow-${player.registration_id}-${player.position}`}
+            key={`GroupRow-${player.playerId}-${player.position}`}
             {...player}
             lastPosition={lastPosition}
           />

@@ -70,8 +70,6 @@ const Group = () => {
     );
   }
 
-  console.log(groupInfo);
-
   return (
     <Wrapper>
       <article>
