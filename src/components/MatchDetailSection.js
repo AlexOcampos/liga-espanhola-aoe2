@@ -13,7 +13,7 @@ const MatchDetailSection = ({ match, divisionName }) => {
             <div>
               <div>
                 {match.match_date
-                  ? new Date(match.match_date).toLocaleString("es-ES", {
+                  ? new Date(match.matchDate).toLocaleString("es-ES", {
                       timeZone: "Europe/Madrid",
                     })
                   : "Pendiente fecha"}
@@ -23,26 +23,30 @@ const MatchDetailSection = ({ match, divisionName }) => {
             </div>
           ) : (
             <div>
-              <h1>{`${match.player_a_result} ${match.player_a_aw} : ${match.player_b_result}  ${match.player_b_aw}`}</h1>
+              <h1>{`${match.playerAresult} ${
+                match.playerAaw ? match.playerAaw : ""
+              } : ${match.playerBresult}  ${
+                match.playerBaw ? match.playerBaw : ""
+              }`}</h1>
               <p className="draft-links">
                 Draft de mapas:
                 <br />
                 <a
-                  href={match.map_draft}
+                  href={match.mapDraft}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {match.map_draft}
+                  {match.mapDraft}
                 </a>
               </p>
               <p className="draft-links">
                 Draft de civis: <br />
                 <a
-                  href={match.civ_draft}
+                  href={match.civDraft}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {match.civ_draft}
+                  {match.civDraft}
                 </a>
               </p>
               <textarea

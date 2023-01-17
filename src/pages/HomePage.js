@@ -1,12 +1,18 @@
-import React, { useState, useEffect } from "react";
+import { Parallax, ParallaxLayer } from "@react-spring/parallax";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import { TfiAngleDown } from "react-icons/tfi";
+import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
 import { ButtonModern, Calendar, NotificationHome } from "../components";
-import { Parallax, ParallaxLayer } from "@react-spring/parallax";
-import { TfiAngleDown } from "react-icons/tfi";
-import { eventsT6, login_url, redirect_login_url } from "../utils/constants";
-import { Link, useLocation } from "react-router-dom";
-import axios from "axios";
 import { useNavContext } from "../context/nav_context";
+import {
+  eventsT6,
+  list_of_divisions_url,
+  login_url,
+  redirect_login_url,
+  season_id,
+} from "../utils/constants";
 
 const HomePage = () => {
   const location = useLocation();
@@ -14,6 +20,42 @@ const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
   const { accessToken, setAuthTokens } = useNavContext();
+
+  const [divisionsInProgress, setDivisionsInProgress] = useState(true);
+  const [divisionsError, setDivisionsError] = useState(false);
+  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
+  const [divisions, setDivisions] = useState([]);
+
+  useEffect(() => {
+    loadDivisions();
+  }, []);
+
+  const loadDivisions = async () => {
+    const url = list_of_divisions_url;
+
+    try {
+      setDivisionsInProgress(true);
+      const response = await axios.get(url);
+      if (response.status === 200) {
+        const divs = response.data.sort((a, b) =>
+          a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
+        );
+        setDivisions(divs);
+        setDivisionsInProgress(false);
+        setDivisionsCompleted(true);
+        return true;
+      } else {
+        console.log(`(${response.status}) response: ${response.data}`);
+        setDivisionsInProgress(false);
+        setDivisionsError(true);
+        return false;
+      }
+    } catch (error) {
+      setDivisionsInProgress(false);
+      setDivisionsError(true);
+      return false;
+    }
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -126,11 +168,50 @@ const HomePage = () => {
               fontSize="1.8em"
             />
           </div> */}
-          <h1 className="special-title shake">El 18 arrancamos!!!</h1>
-          <h3>
-            Estamos trabajando en preparar los grupos. El día 17 a las 23:59
-            publicaremos toda la información.
-          </h3>
+          <h3>Divisiones</h3>
+          <div>
+            {divisionsInProgress ? (
+              <div className="loading">
+                <div className="lds-dual-ring"></div>
+              </div>
+            ) : (
+              ""
+            )}
+            {divisionsError ? (
+              <div className="error">
+                Ha ocurrido un error cargando las divisiones
+              </div>
+            ) : (
+              ""
+            )}
+            {divisionsCompleted
+              ? divisions.map((division) => {
+                  return (
+                    <Division key={division.divisionId}>
+                      <img src={division.image} alt={division.name} />
+                      <div className="div-name">
+                        <span>{division.name}</span>
+                      </div>
+                      <div className="group-list">
+                        {division.groups.map((group) => {
+                          return (
+                            <span
+                              key={`${division.divisionId}-${group.groupId}`}
+                            >
+                              <Link
+                                to={`/season/${season_id}/group/${group.groupId}`}
+                              >
+                                {group.name}
+                              </Link>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </Division>
+                  );
+                })
+              : ""}
+          </div>
           <div className="registers">
             <Link to="registers-t6">Ver inscritos</Link>
           </div>
@@ -573,6 +654,37 @@ const Divisions = styled.div`
     width: 6rem;
     margin: 0.5rem;
     border-radius: 16px;
+  }
+`;
+
+const Division = styled.div`
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--clr-grey-1);
+  border-radius: 8px;
+  padding: 1rem;
+  img {
+    width: 4rem;
+    height: 4rem;
+  }
+  span {
+    margin: 1.5rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .div-name {
+    min-width: 10rem;
+  }
+
+  .group-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    span {
+      margin-top: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
   }
 `;
 

@@ -28,8 +28,6 @@ const Flag = ({
   flagColor,
   playerDiscord,
   playerAoe2netPrincipal,
-  playerAoe2netSecondary1,
-  playerAoe2netSecondary2,
 }) => {
   const haloPlayerColor = haloColor ? haloColor : "#EB5757";
   const rgbHalo1 = convertHex(haloPlayerColor, 0.5);
@@ -47,7 +45,7 @@ const Flag = ({
         ></div>
         <img
           className="lea-logo"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_logo.png"
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_loto_t6.png"
           alt="Liga Española"
         />
         {playerClan && playerClan.length > 1 ? (
@@ -93,47 +91,34 @@ const Flag = ({
         </div>
         <div>
           {playerAoe2netPrincipal ? (
-            <a
-              href={playerAoe2netPrincipal}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-                alt="AoE2 Net"
-              />
-            </a>
-          ) : (
-            ""
-          )}
-          {playerAoe2netSecondary1 ? (
-            <a
-              href={playerAoe2netSecondary1}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-                alt="AoE2 Net"
-              />
-            </a>
-          ) : (
-            ""
-          )}
-          {playerAoe2netSecondary2 ? (
-            <a
-              href={playerAoe2netSecondary2}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-                alt="AoE2 Net"
-              />
-            </a>
+            <div>
+              <div className="info-user">
+                <img
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
+                  alt="AoE2 Net"
+                />
+                <a
+                  href={`https://aoe2.net/#aoe2de-profile-${playerAoe2netPrincipal}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  AoE2.net
+                </a>
+              </div>
+              <div className="info-user">
+                <img
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2insights.webp"
+                  alt="AoE2 Net"
+                />
+                <a
+                  href={`https://www.aoe2insights.com/user/${playerAoe2netPrincipal}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  AoE2insights
+                </a>
+              </div>
+            </div>
           ) : (
             ""
           )}
@@ -148,6 +133,21 @@ const Wrapper = styled.section`
   margin: 64px;
   transform: scale(1.5);
   overflow: hidden;
+
+  .info-user {
+    /* width: 12rem; */
+    display: flex;
+    align-items: center;
+    margin: 1rem;
+    img {
+      width: 1.2rem;
+    }
+    a,
+    span {
+      margin-left: 0.3rem;
+    }
+  }
+
   .other-data {
     font-size: 12px;
     z-index: 10;

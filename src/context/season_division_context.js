@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useContext, useEffect, useReducer } from "react";
 import reducer from "../reducers/season_division_reducer";
-import { season_group_url, group_details_url } from "../utils/constants";
+import { group_detail_url } from "../utils/constants";
 import {
   SEASON_GRP_LOADING_IN_PROGRESS,
   SEASON_GRP_LOADING_ERROR,
@@ -29,11 +29,11 @@ export const SeasonDivisionProvider = ({ children }) => {
     if (!state.divisionId || !state.season) {
       return;
     }
-    const url = season_group_url
+    const url = group_detail_url
       .replace("$SEASON_ID", state.season)
       .replace("$DIVISION_ID", state.divisionId);
 
-    const url_details = group_details_url.replace(
+    const url_details = group_detail_url.replace(
       "$DIVISION_ID",
       state.divisionId
     );

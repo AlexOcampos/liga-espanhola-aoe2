@@ -54,29 +54,29 @@ const GroupRow = (player) => {
 
                   if (match.status === "FINISHED") {
                     if (
-                      player.registration_id === match.player_a_id &&
-                      match.player_a_result > match.player_b_result
+                      player.playerId === match.playerAid &&
+                      match.playerAresult > match.playerBresult
                     ) {
                       match_result = "win";
-                      match_result_summary = match.player_a_result;
+                      match_result_summary = match.playerAresult;
                     } else if (
-                      player.registration_id === match.player_b_id &&
-                      match.player_b_result > match.player_a_result
+                      player.playerId === match.player_b_id &&
+                      match.playerBresult > match.playerAresult
                     ) {
                       match_result = "win";
-                      match_result_summary = match.player_b_result;
+                      match_result_summary = match.playerBresult;
                     } else {
                       match_result = "defeat";
 
-                      player.registration_id === match.player_a_id
-                        ? (match_result_summary = match.player_a_result)
-                        : (match_result_summary = match.player_b_result);
+                      player.playerId === match.playerAid
+                        ? (match_result_summary = match.playerAresult)
+                        : (match_result_summary = match.playerBresult);
                     }
                   }
 
                   return (
                     <div
-                      key={`match-${match.id}-index`}
+                      key={`match-${match.matchId}-index`}
                       className={`match ${match_result}`}
                     >
                       {match_result_summary}
@@ -95,11 +95,9 @@ const GroupRow = (player) => {
         >
           {player.history
             ? player.history.map((match) => {
-                console.log("match:");
-                console.log(match);
                 return (
                   <MatchSummary
-                    key={`matchsummary-${player.registration_id}-${match.id}`}
+                    key={`matchsummary-${player.playerId}-${match.matchId}`}
                     {...match}
                   />
                 );

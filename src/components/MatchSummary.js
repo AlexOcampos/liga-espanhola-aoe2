@@ -3,23 +3,25 @@ import { Link } from "react-router-dom";
 import styled from "styled-components";
 
 const MatchSummary = ({
-  id,
+  matchId,
   status,
-  match_date,
-  player_a_username,
-  player_a_result,
-  player_a_aw,
-  player_b_username,
-  player_b_result,
-  player_b_aw,
+  matchDate,
+  playerAusername,
+  playerAresult,
+  playerAaw,
+  playerBusername,
+  playerBresult,
+  playerBaw,
 }) => {
-  const winnerA = player_a_result > player_b_result || player_a_aw.length > 0;
-  const winnerB = player_b_result > player_a_result || player_b_aw.length > 0;
+  const winnerA =
+    playerAresult > playerBresult || (playerAaw && playerAaw.length > 0);
+  const winnerB =
+    playerBresult > playerAresult || (playerBaw && playerBaw.length > 0);
 
   const notPlayed = status === "NOT_STARTED";
-  const matchDate =
-    match_date && match_date != null ? (
-      new Date(match_date).toLocaleString("es-ES", {
+  const match_date =
+    matchDate && matchDate != null ? (
+      new Date(matchDate).toLocaleString("es-ES", {
         timeZone: "Europe/Madrid",
       })
     ) : (
@@ -28,12 +30,12 @@ const MatchSummary = ({
 
   if (status === "HIDDEN") {
     return (
-      <WrapperPending className={`matchId-${id}`}>
+      <WrapperPending className={`matchId-${matchId}`}>
         Partida no publicada todavía.
       </WrapperPending>
     );
   }
-  if (player_a_username === "DESCANSA" || player_b_username === "DESCANSA") {
+  if (playerAusername === "DESCANSA" || playerBusername === "DESCANSA") {
     return (
       <WrapperBye>
         <b>Jornada de DESCANSO</b>
@@ -42,21 +44,21 @@ const MatchSummary = ({
   }
   return (
     <Wrapper>
-      <Link to={`/match/${id}`}>
+      <Link to={`/match/${matchId}`}>
         <div
           className={`match-row  ${
             status === "NOT_STARTED" ? "date-game" : "no-date"
           }`}
         >
-          {status === "NOT_STARTED" ? <b>{matchDate}</b> : ""}
+          {status === "NOT_STARTED" ? <b>{match_date}</b> : ""}
         </div>
         <div className="match-row">
           <span className={winnerA ? "winner-player" : ""}>
-            {player_a_username}
+            {playerAusername}
           </span>
           {!notPlayed ? (
             <span className={winnerA ? "winner" : "looser"}>
-              {player_a_aw} {player_a_result}
+              {playerAaw} {playerAresult}
             </span>
           ) : (
             ""
@@ -64,11 +66,11 @@ const MatchSummary = ({
         </div>
         <div className="match-row">
           <span className={winnerB ? "winner-player" : ""}>
-            {player_b_username}
+            {playerBusername}
           </span>
           {!notPlayed ? (
             <span className={winnerB ? "winner" : "looser"}>
-              {player_b_aw} {player_b_result}
+              {playerBaw} {playerBresult}
             </span>
           ) : (
             ""

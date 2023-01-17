@@ -10,28 +10,28 @@ const MatchDraft = ({ match, divisionName }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const images = [
-    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t5.png",
+    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png",
   ];
 
-  const template = `${matchInfo.player_a_username} || 0 - 0 || ${
-    matchInfo.player_b_username
+  const template = `${matchInfo.playerAusername} || 0 - 0 || ${
+    matchInfo.playerBusername
   } ${divisionName ? ` (${divisionName})` : ""}
 Draft de mapas: https://www.aoe2cm.net/spectate/xxxxxx
 Draft de civis: https://www.aoe2cm.net/spectate/xxxxxx
 
 Mapa 1: xxxxx
-Civ ${matchInfo.player_a_username}: xxxxx
-Civ ${matchInfo.player_b_username}: xxxxx
+Civ ${matchInfo.playerAusername}: xxxxx
+Civ ${matchInfo.playerBusername}: xxxxx
 Ganador: || xxxxx ||
 
 Mapa 2: xxxxx
-Civ ${matchInfo.player_a_username}: xxxxx
-Civ ${matchInfo.player_b_username}: xxxxx
+Civ ${matchInfo.playerAusername}: xxxxx
+Civ ${matchInfo.playerBusername}: xxxxx
 Ganador: || xxxxx ||
 
 Mapa 3: xxxxx
-Civ ${matchInfo.player_a_username}: xxxxx
-Civ ${matchInfo.player_b_username}: xxxxx
+Civ ${matchInfo.playerAusername}: xxxxx
+Civ ${matchInfo.playerBusername}: xxxxx
 Ganador: || xxxxx ||`;
 
   const [matchTemplate, setMatchTemplate] = useState(template);
@@ -52,14 +52,14 @@ Ganador: || xxxxx ||`;
             <span>Pool mapas</span>
             <figure>
               <img
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t5.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png"
                 alt="pool mapas"
               />
             </figure>
           </div>
 
           <a
-            href="https://docs.google.com/document/d/1Ke2XnHp1fUVNx5ykehunuPAZw5NqVEHq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+            href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -89,7 +89,7 @@ Ganador: || xxxxx ||`;
           </span>
           <p className="draft-link">
             <a
-              href="https://aoe2cm.net/preset/XQmqK"
+              href="https://aoe2cm.net/preset/apulb"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -100,8 +100,8 @@ Ganador: || xxxxx ||`;
               />
               Draft de mapas
             </a>
-            (Anfitrión: {matchInfo.player_a_username}; Invitado:{" "}
-            {matchInfo.player_b_username})
+            (Anfitrión: {matchInfo.playerAusername}; Invitado:{" "}
+            {matchInfo.playerBusername})
           </p>
         </article>
         <article>
@@ -111,7 +111,7 @@ Ganador: || xxxxx ||`;
 
           <p className="draft-link">
             <a
-              href="https://www.aoe2cm.net/preset/ahTRl"
+              href="https://www.aoe2cm.net/preset/lDOuj"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -122,8 +122,8 @@ Ganador: || xxxxx ||`;
               />
               Draft de civis
             </a>
-            (Anfitrión: {matchInfo.player_a_username}; Invitado:{" "}
-            {matchInfo.player_b_username})
+            (Anfitrión: {matchInfo.playerAusername}; Invitado:{" "}
+            {matchInfo.playerBusername})
           </p>
         </article>
 
@@ -132,8 +132,8 @@ Ganador: || xxxxx ||`;
           <div className="infoBox" style={{ fontSize: "1rem" }}>
             Orden de juego de los mapas:
             <ul>
-              <li>1º) HM de {matchInfo.player_a_username}</li>
-              <li>2º) HM de {matchInfo.player_b_username}</li>
+              <li>1º) HM de {matchInfo.playerAusername}</li>
+              <li>2º) HM de {matchInfo.playerBusername}</li>
               <li>3º) Último mapa elegido por descarte</li>
             </ul>
           </div>
@@ -153,7 +153,7 @@ Ganador: || xxxxx ||`;
         <article>
           <p>
             Una vez hayais terminado de jugar,{" "}
-            <b>{matchInfo.player_a_username}</b> debe subir al canal de discord
+            <b>{matchInfo.playerAusername}</b> debe subir al canal de discord
             las recs y reportar los resultados. Utiliza la siguiente plantilla:
           </p>
         </article>

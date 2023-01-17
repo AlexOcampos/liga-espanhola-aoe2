@@ -39,7 +39,7 @@ const MatchPage = () => {
       setMatchInfoError(false);
       try {
         const response = await axios.get(
-          `${match_detail_url}/${matchIdentifier}`
+          `${match_detail_url.replace(":matchId", matchIdentifier)}`
         );
         setMatchInfoLoading(false);
         if (response.status === 200) {
@@ -58,26 +58,15 @@ const MatchPage = () => {
 
   useEffect(() => {
     if (match) {
-      var filtered_seasons = seasons.filter((s) => s.id === match.season);
-      if (filtered_seasons && filtered_seasons.length > 0) {
-        setSeasonName(filtered_seasons[0].name);
-
-        var filtered_divs = filtered_seasons[0].groups.filter(
-          (div) => div.id === match.division_id
-        );
-        if (filtered_divs && filtered_divs.length > 0) {
-          setDivisionName(
-            `${filtered_divs[0].name} > Grupo ${filtered_divs[0].group}`
-          );
-        }
-      }
+      setSeasonName(`Temporada ${match.seasonId}`);
+      setDivisionName(`${match.divisionName} > ${match.groupName}`);
 
       // player clan images
-      var clanPlayerAFil = clans.filter((c) => c.id === match.player_a_clan);
+      var clanPlayerAFil = clans.filter((c) => c.id === match.playerAclan);
       if (clanPlayerAFil && clanPlayerAFil.length > 0) {
         setPlayerAClanImg(clanPlayerAFil[0].image);
       }
-      var clanPlayerBFil = clans.filter((c) => c.id === match.player_b_clan);
+      var clanPlayerBFil = clans.filter((c) => c.id === match.playerBclan);
       if (clanPlayerBFil && clanPlayerBFil.length > 0) {
         setPlayerBClanImg(clanPlayerBFil[0].image);
       }
@@ -155,9 +144,7 @@ const MatchPage = () => {
     );
   }
 
-  const seasonLink =
-    match.season === 5 ? "/temporada-5" : `/season/${match.season}`;
-  const groupLink = `/season/${match.season}/group/${match.division_id}`;
+  const groupLink = `/season/${match.seasonId}/group/${match.groupId}`;
 
   return (
     <main>
@@ -167,23 +154,20 @@ const MatchPage = () => {
             <span className="no-mobile">
               Liga Española <span className="separator">&gt;</span>{" "}
             </span>
-            <span>
-              <Link to={seasonLink}>{seasonName}</Link>
-            </span>{" "}
-            <span className="separator">&gt;</span>
+            <span>{seasonName}</span> <span className="separator">&gt;</span>
             <span>
               <Link to={groupLink}>{divisionName}</Link>
             </span>
             <span className="separator">&gt;</span>
             <span>
-              {match.player_a_username} vs {match.player_b_username}
+              {match.playerAusername} vs {match.playerBusername}
             </span>
           </p>
 
           <div className="row-2">
             <div className="flag">
               <Flag
-                playerName={match.player_a_username}
+                playerName={match.playerAusername}
                 playerImg={
                   playerAClanImg
                     ? `https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${playerAClanImg}`
@@ -192,10 +176,8 @@ const MatchPage = () => {
                 playerClan=""
                 haloColor="#6bb621"
                 flagColor="#e4ec8b"
-                playerDiscord={match.player_a_discord}
-                playerAoe2netPrincipal={match.player_a_aoe2net_principal}
-                playerAoe2netSecondary1={match.player_a_aoe2net_secondary_1}
-                playerAoe2netSecondary2={match.player_a_aoe2net_secondary_2}
+                playerDiscord={match.playerAdiscordUsername}
+                playerAoe2netPrincipal={match.playerAaoe2ProfileId}
               />
             </div>
 
@@ -221,17 +203,15 @@ const MatchPage = () => {
 
             <div className="flag">
               <Flag
-                playerName={match.player_b_username}
+                playerName={match.playerBusername}
                 playerImg={
                   playerBClanImg
                     ? `https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${playerBClanImg}`
                     : ""
                 }
                 flagColor="#F7A399"
-                playerDiscord={match.player_b_discord}
-                playerAoe2netPrincipal={match.player_b_aoe2net_principal}
-                playerAoe2netSecondary1={match.player_b_aoe2net_secondary_1}
-                playerAoe2netSecondary2={match.player_b_aoe2net_secondary_2}
+                playerDiscord={match.playerBdiscordUsername}
+                playerAoe2netPrincipal={match.playerBaoe2ProfileId}
               />
             </div>
           </div>
