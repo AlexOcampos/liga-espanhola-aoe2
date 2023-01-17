@@ -24,7 +24,7 @@ const GroupRow = (player) => {
   const [matchesDetail, setMatchesDetail] = useState(false);
   const cssPosition = getPositionCSSClass(player.position, player.lastPosition);
 
-  if (player.player === "DESCANSA") {
+  if (player.username === "DESCANSA") {
     return "";
   }
 
