@@ -78,8 +78,8 @@ const Group = () => {
           <span className="separator no-mobile">&gt;</span>{" "}
           <span>Temporada {seasonId}</span>
           <span className="separator">&gt;</span>
-          <span>{groupInfo.divisionId}</span>
-          <span className="separator">&gt;</span>
+          {/* <span>{groupInfo.divisionId}</span>
+          <span className="separator">&gt;</span> */}
           <span>{groupInfo.name}</span>
           {/* 
           // TODO: mostrar link al resto de grupos 
