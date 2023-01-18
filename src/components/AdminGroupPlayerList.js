@@ -44,6 +44,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
         const gName = response.data.name;
         setGroupName(gName);
         setRegistersInGroup(players);
+        setNumRegistersInGroup(players.length);
         setGroupInProgress(false);
         setGroupCompleted(true);
         return true;
@@ -236,10 +237,11 @@ const AdminGroupPlayerList = ({ groupId }) => {
                   key={`player-${
                     player.userId ? player.userId : player.playerId
                   }`}
-                  onClick={() => removePlayerFromGroup(player)}
                 >
-                  <TfiClose />
-                  <span>{player.username}</span>
+                  <TfiClose onClick={() => removePlayerFromGroup(player)} />
+                  <span onClick={() => removePlayerFromGroup(player)}>
+                    {player.username}
+                  </span>
                 </Player>
               );
             })}
@@ -256,10 +258,11 @@ const AdminGroupPlayerList = ({ groupId }) => {
                   key={`player-${
                     player.userId ? player.userId : player.playerId
                   }`}
-                  onClick={() => addPlayerInGroup(player)}
                 >
-                  <TfiPlus />
-                  <span>{player.username}</span>
+                  <TfiPlus onClick={() => addPlayerInGroup(player)} />
+                  <span onClick={() => addPlayerInGroup(player)}>
+                    {player.username}
+                  </span>
                 </Player>
               );
             })}
@@ -295,10 +298,13 @@ const Column = styled.div`
 `;
 
 const Player = styled.div`
-  cursor: pointer;
   display: flex;
   align-items: center;
-  :hover {
+  * {
+    cursor: pointer;
+  }
+
+  *:hover {
     color: var(--clr-primary-light-3);
   }
 
