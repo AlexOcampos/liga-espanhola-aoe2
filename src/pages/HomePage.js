@@ -140,9 +140,7 @@ const HomePage = () => {
         </ParallaxLayer>
         <ParallaxLayer offset={0} speed={3}>
           <div className="container-notification fade-in-opacity">
-            <NotificationHome
-              texts={["El 18 empieza la Liga!", "Atentos a nuestro Discord"]}
-            />
+            <NotificationHome texts={["Arranca la Jornada 1!!"]} />
           </div>
         </ParallaxLayer>
         <ParallaxLayer
