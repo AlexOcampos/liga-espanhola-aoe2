@@ -94,14 +94,16 @@ const GroupRow = (player) => {
           }`}
         >
           {player.history
-            ? player.history.map((match) => {
-                return (
-                  <MatchSummary
-                    key={`matchsummary-${player.playerId}-${match.matchId}`}
-                    {...match}
-                  />
-                );
-              })
+            ? player.history
+                .sort((a, b) => (a.leagueDay > b.leagueDay ? 1 : -1))
+                .map((match) => {
+                  return (
+                    <MatchSummary
+                      key={`matchsummary-${player.playerId}-${match.matchId}`}
+                      {...match}
+                    />
+                  );
+                })
             : ""}
         </div>
         <hr />

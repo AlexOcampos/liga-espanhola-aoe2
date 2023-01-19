@@ -169,7 +169,7 @@ const HomePage = () => {
             />
           </div> */}
           <h3>Divisiones</h3>
-          <div>
+          <DivisionList>
             {divisionsInProgress ? (
               <div className="loading">
                 <div className="lds-dual-ring"></div>
@@ -189,9 +189,9 @@ const HomePage = () => {
                   return (
                     <Division key={division.divisionId}>
                       <img src={division.image} alt={division.name} />
-                      <div className="div-name">
+                      {/* <div className="div-name">
                         <span>{division.name}</span>
-                      </div>
+                      </div> */}
                       <div className="group-list">
                         {division.groups.map((group) => {
                           return (
@@ -211,7 +211,7 @@ const HomePage = () => {
                   );
                 })
               : ""}
-          </div>
+          </DivisionList>
           <div className="registers">
             <Link to="registers-t6">Ver inscritos</Link>
           </div>
@@ -659,15 +659,18 @@ const Divisions = styled.div`
 
 const Division = styled.div`
   display: flex;
+  flex-direction: column;
   align-items: center;
-  border: 1px solid var(--clr-grey-1);
+  justify-content: center;
   border-radius: 8px;
   padding: 1rem;
+
   img {
     width: 4rem;
     height: 4rem;
   }
   span {
+    width: 100%;
     margin: 1.5rem;
     display: flex;
     align-items: center;
@@ -679,12 +682,28 @@ const Division = styled.div`
 
   .group-list {
     display: flex;
+    flex-direction: column;
     align-items: center;
     flex-wrap: wrap;
     span {
       margin-top: 0.3rem;
       margin-bottom: 0.3rem;
     }
+  }
+
+  @media (max-width: 992px) {
+    width: 30vw;
+  }
+`;
+
+const DivisionList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+
+  @media (max-width: 992px) {
+    justify-content: space-between;
   }
 `;
 
