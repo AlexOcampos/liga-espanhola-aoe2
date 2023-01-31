@@ -115,7 +115,7 @@ const Flag = ({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  AoE2insights
+                  insights
                 </a>
               </div>
             </div>
@@ -131,7 +131,7 @@ const Flag = ({
 const Wrapper = styled.section`
   position: relative;
   margin: 64px;
-  transform: scale(1.5);
+  transform: scale(1.2);
   overflow: hidden;
 
   .info-user {
@@ -139,6 +139,7 @@ const Wrapper = styled.section`
     display: flex;
     align-items: center;
     margin: 1rem;
+    font-size: 10px;
     img {
       width: 1.2rem;
     }
@@ -155,6 +156,7 @@ const Wrapper = styled.section`
       display: flex;
       align-items: center;
       margin-top: 1rem;
+      justify-content: center;
     }
   }
 

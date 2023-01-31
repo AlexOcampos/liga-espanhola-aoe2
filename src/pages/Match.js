@@ -3,9 +3,15 @@ import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
 import axios from "axios";
 
-import { Flag, MatchDetailSection, MatchAdmin } from "../components";
+import {
+  Flag,
+  MatchDetailSection,
+  MatchAdmin,
+  MatchDetailManage,
+  MatchDetailSpectator,
+} from "../components";
 
-import { seasons, match_detail_url, clans } from "../utils/constants";
+import { match_detail_url, clans } from "../utils/constants";
 
 const MatchPage = () => {
   const { matchId } = useParams();
@@ -17,6 +23,8 @@ const MatchPage = () => {
   const [matchInfoError, setMatchInfoError] = useState();
   let search = window.location.search;
   let params = new URLSearchParams(search);
+
+  const [isPlayer, setIsPlayer] = useState(true);
 
   // eslint-disable-next-line
   const [isAdmin, setIsAdmin] = useState(params.get("admin"));
@@ -168,11 +176,7 @@ const MatchPage = () => {
             <div className="flag">
               <Flag
                 playerName={match.playerAusername}
-                playerImg={
-                  playerAClanImg
-                    ? `https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${playerAClanImg}`
-                    : ""
-                }
+                playerImg={match.playerAdiscordAvatarURL}
                 playerClan=""
                 haloColor="#6bb621"
                 flagColor="#e4ec8b"
@@ -181,34 +185,18 @@ const MatchPage = () => {
               />
             </div>
 
-            <div className="no-mobile">
-              {isAdmin ? (
-                <MatchAdmin
-                  match={match}
-                  isAdmin={isAdmin}
-                  setMatch={setMatch}
-                  saveMatch={saveMatch}
-                  divisionName={divisionName}
-                />
+            <div className="no-mobile info-match">
+              {isAdmin || isPlayer ? (
+                <MatchDetailManage match={match} />
               ) : (
-                <MatchDetailSection
-                  match={match}
-                  isAdmin={isAdmin}
-                  setMatch={setMatch}
-                  saveMatch={saveMatch}
-                  divisionName={divisionName}
-                />
+                <MatchDetailSpectator match={match} />
               )}
             </div>
 
             <div className="flag">
               <Flag
                 playerName={match.playerBusername}
-                playerImg={
-                  playerBClanImg
-                    ? `https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${playerBClanImg}`
-                    : ""
-                }
+                playerImg={match.playerBdiscordAvatarURL}
                 flagColor="#F7A399"
                 playerDiscord={match.playerBdiscordUsername}
                 playerAoe2netPrincipal={match.playerBaoe2ProfileId}
@@ -216,8 +204,12 @@ const MatchPage = () => {
             </div>
           </div>
           <div className="row-2 no-web">
-            <div>
-              {isAdmin ? (
+            {isAdmin || isPlayer ? (
+              <MatchDetailManage match={match} />
+            ) : (
+              <MatchDetailSpectator match={match} />
+            )}
+            {/* {isAdmin ? (
                 <MatchAdmin
                   match={match}
                   isAdmin={isAdmin}
@@ -233,16 +225,9 @@ const MatchPage = () => {
                   saveMatch={saveMatch}
                   divisionName={divisionName}
                 />
-              )}
-            </div>
+              )} */}
           </div>
         </article>
-
-        <img
-          className="background"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/bannerE.png"
-          alt="background 1"
-        />
       </Wrapper>
     </main>
   );
@@ -271,10 +256,15 @@ const Wrapper = styled.section`
   .row-2 {
     display: flex;
     justify-content: space-between;
-    width: 100%;
+    width: 98vw;
   }
 
   .flag {
+    width: 25vw;
+  }
+
+  .info-match {
+    width: 50vw;
   }
 
   .background {
@@ -341,6 +331,12 @@ const Wrapper = styled.section`
       display: flex;
       justify-content: center;
       width: 100%;
+
+      border: 1px solid white;
+    }
+
+    .flag {
+      width: 50vw;
     }
   }
 `;

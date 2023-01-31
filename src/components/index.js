@@ -11,6 +11,8 @@ import FeaturedGame from "./FeaturedGame";
 import Filters from "./Filters";
 import Flag from "./Flag";
 import Footer from "./Footer";
+import GameIdManagement from "./GameIdManagement";
+import GameResultsManagement from "./GameResultsManagement";
 import GroupRow from "./GroupRow";
 import Hero from "./Hero";
 import InputFieldText from "./InputFieldText";
@@ -18,7 +20,9 @@ import ListView from "./ListView";
 import Loading from "./Loading";
 import MapDraft from "./MapDraft";
 import MatchAdmin from "./MatchAdmin";
+import MatchDetailManage from "./MatchDetailManage";
 import MatchDetailSection from "./MatchDetailSection";
+import MatchDetailSpectator from "./MatchDetailSpectator";
 import MatchDraft from "./MatchDraft";
 import MatchGame from "./MatchGame";
 import MatchSummary from "./MatchSummary";
@@ -61,7 +65,11 @@ export {
   AdminGroupRow,
   PlayoffView,
   Calendar,
+  GameIdManagement,
   Loading,
   NotificationHome,
   AdminGroupPlayerList,
+  MatchDetailManage,
+  MatchDetailSpectator,
+  GameResultsManagement,
 };
