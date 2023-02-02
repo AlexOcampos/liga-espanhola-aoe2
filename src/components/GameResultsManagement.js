@@ -3,7 +3,8 @@ import styled from "styled-components";
 import { TfiClose } from "react-icons/tfi";
 import { static_server, civs } from "../utils/constants";
 
-const GameResultsManagement = ({ matchInfo }) => {
+const GameResultsManagement = ({ params }) => {
+  const { matchInfo, setMatchInfo } = params;
   const [gameStep, setGameStep] = useState(0);
   const [showMapSelector, setShowMapSelector] = useState(false);
   const [showCivASelector, setShowCivASelector] = useState(false);
@@ -41,31 +42,56 @@ const GameResultsManagement = ({ matchInfo }) => {
       gameRec: "",
     },
   ];
-  const [games, setGames] = useState(gamesTemplate);
-  const [civA, setCivA] = useState(
-    games[gameStep].gameCivA ? games[gameStep].gameCivA : `generic_civ`
-  );
-  const [civB, setCivB] = useState(
-    games[gameStep].gameCivB ? games[gameStep].gameCivB : `generic_civ`
-  );
-  const [map, setMap] = useState(
-    games[gameStep].map ? games[gameStep].map : `cm_generic`
-  );
-  const [winner, setWinner] = useState(games[gameStep].gameWinner);
+
+  const [games, setGames] = useState([]);
+  const [civA, setCivA] = useState(`generic_civ`);
+  const [civB, setCivB] = useState(`generic_civ`);
+  const [map, setMap] = useState(`cm_generic`);
+  const [winner, setWinner] = useState("");
+
+  const initializeGames = (games, template) => {
+    var toRet = [...template];
+
+    for (var game in toRet) {
+      for (var temp in games) {
+        if (game.gameId === temp.gameId) {
+          game.gameAoe2Id = temp.gameAoe2Id;
+          game.gameWinner = temp.gameWinner;
+          game.gameCivA = temp.gameCivA;
+          game.gameCivB = temp.gameCivB;
+          game.map = temp.map;
+          game.gameRec = temp.gameRec;
+          break;
+        }
+      }
+    }
+    return toRet;
+  };
 
   useEffect(() => {
-    setCivA(
-      games[gameStep].gameCivA ? games[gameStep].gameCivA : `generic_civ`
-    );
-    setCivB(
-      games[gameStep].gameCivB ? games[gameStep].gameCivB : `generic_civ`
-    );
-    setMap(games[gameStep].map ? games[gameStep].map : `cm_generic`);
-    setWinner(games[gameStep].gameWinner);
+    var temp = initializeGames(games, gamesTemplate);
+    setGames([...temp]);
+    setCivA(temp[gameStep].gameCivA ? temp[gameStep].gameCivA : `generic_civ`);
+    setCivB(temp[gameStep].gameCivB ? temp[gameStep].gameCivB : `generic_civ`);
+    setMap(temp[gameStep].map ? temp[gameStep].map : `cm_generic`);
+    setWinner(temp[gameStep].gameWinner);
+  }, []);
+
+  useEffect(() => {
+    if (games && games.length > 0) {
+      setCivA(
+        games[gameStep].gameCivA ? games[gameStep].gameCivA : `generic_civ`
+      );
+      setCivB(
+        games[gameStep].gameCivB ? games[gameStep].gameCivB : `generic_civ`
+      );
+      setMap(games[gameStep].map ? games[gameStep].map : `cm_generic`);
+      setWinner(games[gameStep].gameWinner);
+    }
   }, [gameStep]);
 
   useEffect(() => {
-    if (gameStep >= 0 && games && games[gameStep]) {
+    if (gameStep >= 0 && games && games.length > 0 && games[gameStep]) {
       var tempGames = games;
       var game = tempGames[gameStep];
       if (
@@ -82,7 +108,8 @@ const GameResultsManagement = ({ matchInfo }) => {
         game.map = map;
         game.gameWinner = winner;
         tempGames[gameStep] = game;
-        setGames(tempGames);
+        setGames([...tempGames]);
+        setMatchInfo({ ...matchInfo, games: [...tempGames] });
       }
     }
   }, [civA, civB, map, winner]);
@@ -116,14 +143,20 @@ const GameResultsManagement = ({ matchInfo }) => {
             <h3>Selecciona el mapa</h3>
             <div className="map-list">
               <div className="map-item" onClick={() => selectMap("LEA_arabia")}>
-                <img src={`${static_server}/maps/LEA_arabia.png`} />
+                <img
+                  src={`${static_server}/maps/LEA_arabia.png`}
+                  alt="arabia"
+                />
                 <span>Arabia</span>
               </div>
               <div
                 className="map-item"
                 onClick={() => selectMap("LEA_acclivity")}
               >
-                <img src={`${static_server}/maps/LEA_acclivity.png`} />
+                <img
+                  src={`${static_server}/maps/LEA_acclivity.png`}
+                  alt="acclivity"
+                />
                 <span>Acclivity</span>
               </div>
 
@@ -131,12 +164,18 @@ const GameResultsManagement = ({ matchInfo }) => {
                 className="map-item"
                 onClick={() => selectMap("LEA_cattails")}
               >
-                <img src={`${static_server}/maps/LEA_cattails.png`} />
+                <img
+                  src={`${static_server}/maps/LEA_cattails.png`}
+                  alt="cattails"
+                />
                 <span>Cattails</span>
               </div>
 
               <div className="map-item" onClick={() => selectMap("LEA_Estepa")}>
-                <img src={`${static_server}/maps/LEA_Estepa.png`} />
+                <img
+                  src={`${static_server}/maps/LEA_Estepa.png`}
+                  alt="estepa"
+                />
                 <span>Estepa</span>
               </div>
 
@@ -144,7 +183,10 @@ const GameResultsManagement = ({ matchInfo }) => {
                 className="map-item"
                 onClick={() => selectMap("LEA_Fortified-Clearing")}
               >
-                <img src={`${static_server}/maps/LEA_Fortified-Clearing.png`} />
+                <img
+                  src={`${static_server}/maps/LEA_Fortified-Clearing.png`}
+                  alt="fortified clearing"
+                />
                 <span>Fortified Clearing</span>
               </div>
 
@@ -152,7 +194,10 @@ const GameResultsManagement = ({ matchInfo }) => {
                 className="map-item"
                 onClick={() => selectMap("LEA_Islands")}
               >
-                <img src={`${static_server}/maps/LEA_Islands.png`} />
+                <img
+                  src={`${static_server}/maps/LEA_Islands.png`}
+                  alt="islands"
+                />
                 <span>Islands</span>
               </div>
 
@@ -160,7 +205,10 @@ const GameResultsManagement = ({ matchInfo }) => {
                 className="map-item"
                 onClick={() => selectMap("LEA_TheBull")}
               >
-                <img src={`${static_server}/maps/LEA_TheBull.png`} />
+                <img
+                  src={`${static_server}/maps/LEA_TheBull.png`}
+                  alt="the bull"
+                />
                 <span>The Bull</span>
               </div>
             </div>
@@ -188,6 +236,7 @@ const GameResultsManagement = ({ matchInfo }) => {
                 >
                   <img
                     src={`${static_server}/civs/${civ.name.toLocaleLowerCase()}.png`}
+                    alt={civ.name}
                   />
                   <span>{civ.name}</span>
                 </div>
@@ -217,6 +266,7 @@ const GameResultsManagement = ({ matchInfo }) => {
                 >
                   <img
                     src={`${static_server}/civs/${civ.name.toLocaleLowerCase()}.png`}
+                    alt={civ.name}
                   />
                   <span>{civ.name}</span>
                 </div>

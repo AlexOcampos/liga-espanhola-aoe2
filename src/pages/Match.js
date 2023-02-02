@@ -128,7 +128,7 @@ const MatchPage = () => {
     );
   }
 
-  console.log(match);
+  // console.log(match);
 
   if (!match) {
     return (

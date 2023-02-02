@@ -1,19 +1,26 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import DateTimePicker from "react-datetime-picker/dist/entry.nostyle";
 import { draftT6 } from "../utils/constants";
 import { SvgLoader, SvgProxy } from "react-svgmt";
-import { Link } from "react-router-dom";
 import Lightbox from "react-image-lightbox";
 import "react-image-lightbox/style.css";
+import _ from "lodash";
 
 import { GameIdManagement, GameResultsManagement } from "../components";
 
 const MatchDetailManage = ({ match }) => {
   const [matchInfo, setMatchInfo] = useState(match);
+  const [previousMatchInfo, setPreviousMatchInfo] = useState(match);
   const [step, setStep] = useState(2);
   const [showErrorDraftMap, setShowErrorDraftMap] = useState("");
   const [showErrorDraftCiv, setShowErrorDraftCiv] = useState("");
+  const [mapDraft, setMapDraft] = useState(
+    matchInfo.mapDraft ? matchInfo.mapDraft : ""
+  );
+  const [civDraft, setCivDraft] = useState(
+    matchInfo.civDraft ? matchInfo.civDraft : ""
+  );
   const [photoIndex, setPhotoIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -21,267 +28,260 @@ const MatchDetailManage = ({ match }) => {
     "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png",
   ];
 
-  const submitMatch = () => {
-    console.log(`save match: ${JSON.stringify(matchInfo)}`);
+  const submitMatch = (updatedMatch) => {
+    console.log(`save match: ${JSON.stringify(updatedMatch)}`);
 
     //saveMatch(matchInfo);
   };
 
-  const onBlurDraft = (setShowErrorDraft, field) => {
-    console.log(matchInfo[field]);
-    console.log(matchInfo[field] === null);
-    console.log(matchInfo[field] == null);
-    if (
-      matchInfo[field] === null ||
-      !matchInfo[field] ||
-      matchInfo[field].length === 0
-    ) {
+  const onBlurDraft = (setShowErrorDraft, value) => {
+    if (value === null || value.length === 0) {
       setShowErrorDraft("* Este campo no puede quedar vacío.");
       return;
     }
 
-    // Allowed formats: https://aoe2cm.net/draft/sbWUs, https://aoe2cm.net/draft/sbWUs, https://www.aoe2cm.net/draft/sbWUs, https://www.aoe2cm.net/draft/sbWUs
+    // Allowed formats: https://aoe2cm.net/draft/sbWUs, https://aoe2cm.net/spectate/sbWUs, https://www.aoe2cm.net/draft/sbWUs, https://www.aoe2cm.net/spectate/sbWUs
     const regex = /https:\/\/(www\.)*aoe2cm\.net\/(draft|spectate)\//gm;
 
-    var m = regex.exec(matchInfo[field]);
+    var m = regex.exec(value);
     if (m !== null) {
       console.log("expresion ok");
       console.log(m);
       setShowErrorDraft("");
     } else {
       setShowErrorDraft(
-        "* El formato de la URL es incorrecto. Por favor copia la URL del draft y pégala aquí."
+        "* El formato de la URL es incorrecto. Por favor copia la URL del draft y pégala aquí. Debería ser algo parecido a: https://aoe2cm.net/draft/xxxxx o https://www.aoe2cm.net/spectate/xxxx"
       );
     }
   };
 
-  const saveDate = () => {
-    console.log("saving date");
-    setStep(2);
-    //setStep(matchInfo.matchDate ? 2 : 1);
+  const updateMatchInfo = () => {
+    // compare previousMatchInfo with matchInfo
+    if (
+      _.isEqual(previousMatchInfo, matchInfo) &&
+      _.isEqual(previousMatchInfo.games, matchInfo.games)
+    ) {
+      console.log("NO-UPDATE! la info de la partida es la misma");
+      console.log(previousMatchInfo.games[0]);
+      console.log(matchInfo.games[0]);
+    } else {
+      console.log("UPDATE!!!! se ha actualizado la info de la partida.");
+      console.log(matchInfo);
+
+      /* 
+      This logic it's a bit tricky. We have to make an entire copy of each object and array:
+      https://beta.reactjs.org/learn/updating-arrays-in-state 
+      TODO: check Immer to do it easier
+      */
+      setPreviousMatchInfo({
+        ...matchInfo,
+        games: matchInfo.games.map((game) => {
+          return { ...game };
+        }),
+      });
+    }
   };
 
-  if (step === 1) {
-    return (
-      <Wrapper>
-        <Date>
-          <h2>FECHA</h2>
-          <p>
-            Una vez hayais acordado fecha, que uno lo publique aquí por favor:
-          </p>
-          <DateTimePicker
-            className="date-picker"
-            onChange={(value) => {
-              if (value) {
-                setMatchInfo({
-                  ...matchInfo,
-                  matchDate: value.toISOString(),
-                });
-              }
-            }}
-            value={
-              matchInfo.matchDate && matchInfo.matchDate.length > 0
-                ? new Date(matchInfo.matchDate)
-                : ""
-            }
-            disabled={false}
-          />
-          <button className="btn" onClick={() => saveDate}>
-            Publicar fecha
-          </button>
-        </Date>
-      </Wrapper>
-    );
-  }
-  if (step === 2) {
-    return (
-      <Wrapper>
-        <Date>
-          <h2>FECHA</h2>
-          <DateTimePicker
-            className="date-picker"
-            onChange={(value) => {
-              if (value) {
-                setMatchInfo({
-                  ...matchInfo,
-                  matchDate: value.toISOString(),
-                });
-              }
-            }}
-            value={
-              matchInfo.matchDate && matchInfo.matchDate.length > 0
-                ? new Date(matchInfo.matchDate)
-                : ""
-            }
-            disabled={false}
-          />
-        </Date>
-        <Drafts>
-          <h2>ANTES DE EMPEZAR...</h2>
-          <p>A continuación un resumen de los pasos para jugar:</p>
-          <h3>Info útil</h3>
-          <p>Info que te puede ser útil:</p>
-          <div className="usefull-info">
-            <div
-              className="usefull-info-image"
-              onClick={() => {
-                console.log("isOpen");
-                setIsOpen(true);
-              }}
-            >
-              <span>Pool mapas</span>
-              <figure>
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png"
-                  alt="pool mapas"
-                />
-              </figure>
-            </div>
+  useEffect(() => {
+    updateMatchInfo();
+  }, [matchInfo]);
 
-            <a
-              href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button className="btn space-around">Handbook</button>
-            </a>
+  useEffect(() => {
+    // Allowed formats: https://aoe2cm.net/draft/sbWUs, https://aoe2cm.net/draft/sbWUs, https://www.aoe2cm.net/draft/sbWUs, https://www.aoe2cm.net/draft/sbWUs
+    const regex = /https:\/\/(www\.)*aoe2cm\.net\/(draft|spectate)\//gm;
+
+    var map = regex.exec(mapDraft);
+    var civ = regex.exec(civDraft);
+    if (map !== null || civ !== null) {
+      console.log(">>> actualizados drafts");
+      setMatchInfo({ ...matchInfo, mapDraft: mapDraft, civDraft: civDraft });
+    }
+  }, [civDraft, mapDraft]);
+
+  return (
+    <Wrapper>
+      <MatchDate>
+        <h2>FECHA</h2>
+        <DateTimePicker
+          className="date-picker"
+          onChange={(value) => {
+            if (value) {
+              setMatchInfo({
+                ...matchInfo,
+                match_date: value.toISOString(),
+              });
+            }
+          }}
+          value={
+            matchInfo.match_date && matchInfo.match_date.length > 0
+              ? new Date(matchInfo.match_date)
+              : ""
+          }
+          disabled={false}
+        />
+      </MatchDate>
+      <Drafts>
+        <h2>ANTES DE EMPEZAR...</h2>
+        <p>A continuación un resumen de los pasos para jugar:</p>
+        <h3>Info útil</h3>
+        <p>Info que te puede ser útil:</p>
+        <div className="usefull-info">
+          <div
+            className="usefull-info-image"
+            onClick={() => {
+              console.log("isOpen");
+              setIsOpen(true);
+            }}
+          >
+            <span>Pool mapas</span>
+            <figure>
+              <img
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png"
+                alt="pool mapas"
+              />
+            </figure>
           </div>
-          {isOpen && (
-            <Lightbox
-              mainSrc={images[photoIndex]}
-              nextSrc={images[(photoIndex + 1) % images.length]}
-              prevSrc={images[(photoIndex + images.length - 1) % images.length]}
-              onCloseRequest={() => setIsOpen(false)}
-              onMovePrevRequest={() =>
-                setPhotoIndex((photoIndex + images.length - 1) % images.length)
-              }
-              onMoveNextRequest={() =>
-                setPhotoIndex((photoIndex + 1) % images.length)
-              }
-            />
-          )}
-          <h3>1º Draft de mapas</h3>
+
           <a
-            href="https://aoe2cm.net/preset/apulb"
+            href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
             target="_blank"
             rel="noopener noreferrer"
-            className="draft"
           >
-            {draftT6.draft.mapTurns.map((turn) => {
-              const color =
-                turn.player === "playerA"
-                  ? "var(--clr-playerA)"
-                  : "var(--clr-playerB)";
-              var icon = "";
-
-              if (turn.action === "PICK") {
-                icon =
-                  "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/map-pick.svg";
-              }
-
-              if (turn.action === "BAN") {
-                icon =
-                  "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
-              }
-
-              return (
-                <div key={`draft-map-turn-${turn.turn}`}>
-                  <SvgLoader path={icon}>
-                    <SvgProxy selector={"path"} stroke={color} fill={color} />
-                    <SvgProxy selector={"rect"} stroke={color} />
-                  </SvgLoader>
-                </div>
-              );
-            })}
+            <button className="btn space-around">Handbook</button>
           </a>
-          (<b>Anfitrión:</b> {matchInfo.playerAusername}; <b>Invitado:</b>{" "}
-          {matchInfo.playerBusername})
-          <input
-            className="input-text-field-big"
-            type="text"
-            placeholder="https://www.aoe2cm.net/spectate/xxxxxx"
-            value={matchInfo.mapDraft ? matchInfo.mapDraft : ""}
-            name="map_pick"
-            onChange={(event) =>
-              setMatchInfo({ ...matchInfo, mapDraft: event.target.value })
+        </div>
+        {isOpen && (
+          <Lightbox
+            mainSrc={images[photoIndex]}
+            nextSrc={images[(photoIndex + 1) % images.length]}
+            prevSrc={images[(photoIndex + images.length - 1) % images.length]}
+            onCloseRequest={() => setIsOpen(false)}
+            onMovePrevRequest={() =>
+              setPhotoIndex((photoIndex + images.length - 1) % images.length)
             }
-            onBlur={() => onBlurDraft(setShowErrorDraftMap, "mapDraft")}
-          />
-          <p className="error-msg">{showErrorDraftMap}</p>
-          <h3>2º Draft de civis</h3>
-          <a
-            href="https://www.aoe2cm.net/preset/lDOuj"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="draft"
-          >
-            {draftT6.draft.civTurns.map((turn) => {
-              const color =
-                turn.player === "playerA"
-                  ? "var(--clr-playerA)"
-                  : "var(--clr-playerB)";
-              var icon = "";
-
-              if (turn.action === "PICK") {
-                icon =
-                  "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/civ-pick.svg";
-              }
-
-              if (turn.action === "BAN") {
-                icon =
-                  "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
-              }
-
-              if (turn.action === "SNIPE") {
-                icon =
-                  "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
-              }
-
-              return (
-                <div key={`draft-civ-turn-${turn.turn}`}>
-                  <SvgLoader path={icon}>
-                    <SvgProxy selector={"path"} stroke={color} fill={color} />
-                    <SvgProxy selector={"rect"} stroke={color} />
-                    <SvgProxy selector={"circle"} stroke={color} />
-                  </SvgLoader>
-                </div>
-              );
-            })}
-          </a>
-          (<b>Anfitrión:</b> {matchInfo.playerAusername}; <b>Invitado:</b>{" "}
-          {matchInfo.playerBusername})
-          <input
-            className="input-text-field-big"
-            type="text"
-            placeholder="https://www.aoe2cm.net/spectate/xxxxxx"
-            value={matchInfo.mapCiv ? matchInfo.mapCiv : ""}
-            name="civ_pick"
-            onChange={(event) =>
-              setMatchInfo({ ...matchInfo, mapCiv: event.target.value })
+            onMoveNextRequest={() =>
+              setPhotoIndex((photoIndex + 1) % images.length)
             }
           />
-        </Drafts>
-        <Games>
-          <h2>A JUGAR!</h2>
+        )}
+        <h3>1º Draft de mapas</h3>
+        <a
+          href="https://aoe2cm.net/preset/apulb"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="draft"
+        >
+          {draftT6.draft.mapTurns.map((turn) => {
+            const color =
+              turn.player === "playerA"
+                ? "var(--clr-playerA)"
+                : "var(--clr-playerB)";
+            var icon = "";
 
-          <article>
-            <div className="infoBox" style={{ fontSize: "1rem" }}>
-              Temas a tener en cuenta IMPORTANTES:
-              <ul>
-                <li>&gt; Poned la partida PÚBLICA</li>
-                <li>&gt; Uníos a un canal de voz de la liga. Es OBLIGATORIO</li>
-              </ul>
-            </div>
-          </article>
-          <GameIdManagement matchInfo={matchInfo} />
-        </Games>
-        <Results>
-          <h2>PUBLICAR RESULTADOS</h2>
-          <GameResultsManagement matchInfo={matchInfo} />
-        </Results>
-      </Wrapper>
-    );
-  }
+            if (turn.action === "PICK") {
+              icon =
+                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/map-pick.svg";
+            }
+
+            if (turn.action === "BAN") {
+              icon =
+                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
+            }
+
+            return (
+              <div key={`draft-map-turn-${turn.turn}`}>
+                <SvgLoader path={icon}>
+                  <SvgProxy selector={"path"} stroke={color} fill={color} />
+                  <SvgProxy selector={"rect"} stroke={color} />
+                </SvgLoader>
+              </div>
+            );
+          })}
+        </a>
+        (<b>Anfitrión:</b> {matchInfo.playerAusername}; <b>Invitado:</b>{" "}
+        {matchInfo.playerBusername})
+        <input
+          className="input-text-field-big"
+          type="text"
+          placeholder="https://www.aoe2cm.net/spectate/xxxxxx"
+          value={mapDraft}
+          name="map_pick"
+          onChange={(event) => setMapDraft(event.target.value)}
+          onBlur={() => onBlurDraft(setShowErrorDraftMap, mapDraft)}
+        />
+        <p className="error-msg">{showErrorDraftMap}</p>
+        <h3>2º Draft de civis</h3>
+        <a
+          href="https://www.aoe2cm.net/preset/lDOuj"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="draft"
+        >
+          {draftT6.draft.civTurns.map((turn) => {
+            const color =
+              turn.player === "playerA"
+                ? "var(--clr-playerA)"
+                : "var(--clr-playerB)";
+            var icon = "";
+
+            if (turn.action === "PICK") {
+              icon =
+                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/civ-pick.svg";
+            }
+
+            if (turn.action === "BAN") {
+              icon =
+                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
+            }
+
+            if (turn.action === "SNIPE") {
+              icon =
+                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
+            }
+
+            return (
+              <div key={`draft-civ-turn-${turn.turn}`}>
+                <SvgLoader path={icon}>
+                  <SvgProxy selector={"path"} stroke={color} fill={color} />
+                  <SvgProxy selector={"rect"} stroke={color} />
+                  <SvgProxy selector={"circle"} stroke={color} />
+                </SvgLoader>
+              </div>
+            );
+          })}
+        </a>
+        (<b>Anfitrión:</b> {matchInfo.playerAusername}; <b>Invitado:</b>{" "}
+        {matchInfo.playerBusername})
+        <input
+          className="input-text-field-big"
+          type="text"
+          placeholder="https://www.aoe2cm.net/spectate/xxxxxx"
+          value={civDraft}
+          name="civ_pick"
+          onChange={(event) => setCivDraft(event.target.value)}
+          onBlur={() => onBlurDraft(setShowErrorDraftCiv, civDraft)}
+        />
+        <p className="error-msg">{showErrorDraftCiv}</p>
+      </Drafts>
+      <Games>
+        <h2>A JUGAR!</h2>
+        <article>
+          <div className="infoBox" style={{ fontSize: "1rem" }}>
+            Temas a tener en cuenta IMPORTANTES:
+            <ul>
+              <li>&gt; Poned la partida PÚBLICA</li>
+              <li>&gt; Uníos a un canal de voz de la liga. Es OBLIGATORIO</li>
+            </ul>
+          </div>
+        </article>
+        <GameIdManagement params={{ matchInfo, setMatchInfo }} />
+      </Games>
+      <Results>
+        <h2>PUBLICAR RESULTADOS</h2>
+        <GameResultsManagement params={{ matchInfo, setMatchInfo }} />
+      </Results>
+    </Wrapper>
+  );
 };
 
 const Wrapper = styled.section`
@@ -290,7 +290,7 @@ const Wrapper = styled.section`
   }
 `;
 
-const Date = styled.section`
+const MatchDate = styled.section`
   display: flex;
   flex-direction: column;
 
