@@ -2,60 +2,65 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { TfiCheck, TfiAlert } from "react-icons/tfi";
 import _ from "lodash";
+import { useMatchContext } from "../context/match_context";
 
-const GameIdManagement = ({ params }) => {
-  const { matchInfo, setMatchInfo } = params;
+const GameIdManagement = () => {
+  const {
+    match,
+    gameIds,
+    updateMatchGameIds,
+    loading,
+    error,
+  } = useMatchContext();
   const [games, setGames] = useState([]);
   const [errorLock, setErrorLock] = useState(false);
   var gamesTemplate = [
     {
-      gameId: 1,
+      sequence: 1,
       gameAoe2Id: "",
-      gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
-      gameRec: "",
-      description: `HM ${matchInfo.playerAusername}`,
-      error: "",
+      description: `HM ${match.playerAusername}`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
     },
     {
-      gameId: 2,
+      sequence: 2,
       gameAoe2Id: "",
-      gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
-      gameRec: "",
-      description: `HM ${matchInfo.playerBusername}`,
-      error: "",
+      description: `HM ${match.playerBusername}`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
     },
     {
-      gameId: 3,
+      sequence: 3,
       gameAoe2Id: "",
-      gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
-      gameRec: "",
-      description: `3º mapa`,
-      error: "",
+      description: `3º mapa`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
     },
   ];
 
+  const compareGameIds = (games1, games2) => {
+    const fields = ["gameAoe2Id", "sequence"];
+
+    if (games1.length !== games2.length) {
+      return false;
+    }
+
+    var index = 0;
+    for (var index = 0; index < games1.length; index++) {
+      const game1 = games1[index];
+      const game2 = games2[index];
+      for (const field of fields) {
+        if (!(game1[field] === game2[field])) {
+          return false;
+        }
+      }
+    }
+    return true;
+  };
+
   const initializeGames = (games, template) => {
-    var toRet = template;
-    for (var game in toRet) {
-      for (var temp in games) {
-        if (game.gameId === temp.gameId) {
-          game.gameAoe2Id = temp.gameAoe2Id;
-          game.gameWinner = temp.gameWinner;
-          game.gameCivA = temp.gameCivA;
-          game.gameCivB = temp.gameCivB;
-          game.map = temp.map;
-          game.gameRec = temp.gameRec;
-          game.description = temp.description; // this field will be omited in BE. It's used only for frontal purposes
-          game.error = temp.error; // this field will be omited in BE. It's used only for frontal purposes
+    var toRet = [...template];
+    for (var index = 0; index < toRet.length; index++) {
+      for (const temp of games) {
+        if (toRet[index].sequence === temp.sequence) {
+          toRet[index].gameAoe2Id = temp.gameAoe2Id;
           break;
         }
       }
@@ -64,29 +69,29 @@ const GameIdManagement = ({ params }) => {
   };
 
   useEffect(() => {
-    console.log("let's initialize GameIdManagement");
-    console.log(games);
-    var temp = initializeGames(games, gamesTemplate);
-    setGames([...temp]);
+    if (!loading && !error) {
+      var temp = initializeGames(gameIds, gamesTemplate);
+      setGames([...temp]);
+    }
   }, []);
 
   useEffect(() => {
-    if (
-      games.length > 0 &&
-      !_.isEqual(games, gamesTemplate) &&
-      //JSON.stringify(games) !== JSON.stringify(gamesTemplate) &&
-      !errorLock
-    ) {
-      console.log("games UPDATED");
-      console.log(games);
-      setMatchInfo({ ...matchInfo, games: [...games] });
+    if (!loading && !error) {
+      var temp = initializeGames(gameIds, gamesTemplate);
+      setGames([...temp]);
+    }
+  }, [gameIds, loading, error, match]);
+
+  useEffect(() => {
+    if (games.length > 0 && !compareGameIds(games, gameIds) && !errorLock) {
+      updateMatchGameIds([...games]);
     }
   }, [games]);
 
   const onChangeValue = (value, game) => {
     if (value && value.length > 0) {
       const nextGames = games.map((g, i) => {
-        if (g.gameId === game.gameId) {
+        if (g.sequence === game.sequence) {
           var game_temp = g;
           game_temp.gameAoe2Id = value;
 
@@ -119,6 +124,15 @@ const GameIdManagement = ({ params }) => {
     }
   };
 
+  if (loading) {
+    return <div>Cargando...</div>;
+  }
+  if (error) {
+    return (
+      <div>Se ha producido un error cargando la información de la partida</div>
+    );
+  }
+
   return (
     <Wrapper>
       <p className="infoBox" style={{ display: "none" }}>
@@ -142,7 +156,7 @@ const GameIdManagement = ({ params }) => {
 
       {games.map((game) => {
         return (
-          <div className="game" key={`map-aoeId-${game.gameId}`}>
+          <div className="game" key={`map-aoeId-${game.sequence}`}>
             <div className="map">{game.description}</div>
             {/* // TODO: MAPA CARGADO DINÁMICAMENTE DEL DRAFT
             <div className="map">
@@ -157,7 +171,7 @@ const GameIdManagement = ({ params }) => {
               placeholder="aoe2de://x/xxxxxxxxxxx"
               value={game.gameAoe2Id ? game.gameAoe2Id : ""}
               onChange={(event) => onChangeValue(event.target.value, game)}
-              name={`gameAoe2Id-${game.gameId}`}
+              name={`gameAoe2Id-${game.sequence}`}
             />
             {game.error ? (
               <div className="game-icon-status">

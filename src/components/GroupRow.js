@@ -52,7 +52,10 @@ const GroupRow = (player) => {
                     match_result = "not-played";
                   }
 
-                  if (match.status === "FINISHED") {
+                  if (
+                    match.status === "FINISHED" ||
+                    match.status === "REVIEWED"
+                  ) {
                     if (
                       player.playerId === match.playerAid &&
                       match.playerAresult > match.playerBresult

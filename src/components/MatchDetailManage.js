@@ -6,20 +6,21 @@ import { SvgLoader, SvgProxy } from "react-svgmt";
 import Lightbox from "react-image-lightbox";
 import "react-image-lightbox/style.css";
 import _ from "lodash";
+import { useMatchContext } from "../context/match_context";
 
 import { GameIdManagement, GameResultsManagement } from "../components";
 
-const MatchDetailManage = ({ match }) => {
-  const [matchInfo, setMatchInfo] = useState(match);
-  const [previousMatchInfo, setPreviousMatchInfo] = useState(match);
+const MatchDetailManage = () => {
+  const { fetchMatch, loading, error, match, updateMatch } = useMatchContext();
+  const [previousMatch, setPreviousMatch] = useState(match);
   const [step, setStep] = useState(2);
   const [showErrorDraftMap, setShowErrorDraftMap] = useState("");
   const [showErrorDraftCiv, setShowErrorDraftCiv] = useState("");
   const [mapDraft, setMapDraft] = useState(
-    matchInfo.mapDraft ? matchInfo.mapDraft : ""
+    match.mapDraft ? match.mapDraft : ""
   );
   const [civDraft, setCivDraft] = useState(
-    matchInfo.civDraft ? matchInfo.civDraft : ""
+    match.civDraft ? match.civDraft : ""
   );
   const [photoIndex, setPhotoIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +32,7 @@ const MatchDetailManage = ({ match }) => {
   const submitMatch = (updatedMatch) => {
     console.log(`save match: ${JSON.stringify(updatedMatch)}`);
 
-    //saveMatch(matchInfo);
+    //saveMatch(match);
   };
 
   const onBlurDraft = (setShowErrorDraft, value) => {
@@ -55,27 +56,33 @@ const MatchDetailManage = ({ match }) => {
     }
   };
 
-  const updateMatchInfo = () => {
-    // compare previousMatchInfo with matchInfo
+  const updatematch = () => {
+    // compare previousmatch with match
     if (
-      _.isEqual(previousMatchInfo, matchInfo) &&
-      _.isEqual(previousMatchInfo.games, matchInfo.games)
+      _.isEqual(previousMatch, match) &&
+      _.isEqual(previousMatch.games, match.games)
     ) {
-      console.log("NO-UPDATE! la info de la partida es la misma");
-      console.log(previousMatchInfo.games[0]);
-      console.log(matchInfo.games[0]);
+      /* console.log("NO-UPDATE! la info de la partida es la misma");
+      console.log(previousMatch.games[0]);
+      console.log(match.games[0]); */
     } else {
-      console.log("UPDATE!!!! se ha actualizado la info de la partida.");
-      console.log(matchInfo);
+      //console.log("UPDATE!!!! se ha actualizado la info de la partida.");
+      //console.log(match);
 
       /* 
       This logic it's a bit tricky. We have to make an entire copy of each object and array:
       https://beta.reactjs.org/learn/updating-arrays-in-state 
       TODO: check Immer to do it easier
       */
-      setPreviousMatchInfo({
-        ...matchInfo,
-        games: matchInfo.games.map((game) => {
+      setPreviousMatch({
+        ...match,
+        games: match.games.map((game) => {
+          return { ...game };
+        }),
+      });
+      updateMatch({
+        ...match,
+        games: match.games.map((game) => {
           return { ...game };
         }),
       });
@@ -83,8 +90,8 @@ const MatchDetailManage = ({ match }) => {
   };
 
   useEffect(() => {
-    updateMatchInfo();
-  }, [matchInfo]);
+    updatematch();
+  }, [match]);
 
   useEffect(() => {
     // Allowed formats: https://aoe2cm.net/draft/sbWUs, https://aoe2cm.net/draft/sbWUs, https://www.aoe2cm.net/draft/sbWUs, https://www.aoe2cm.net/draft/sbWUs
@@ -93,8 +100,8 @@ const MatchDetailManage = ({ match }) => {
     var map = regex.exec(mapDraft);
     var civ = regex.exec(civDraft);
     if (map !== null || civ !== null) {
-      console.log(">>> actualizados drafts");
-      setMatchInfo({ ...matchInfo, mapDraft: mapDraft, civDraft: civDraft });
+      //console.log(">>> actualizados drafts");
+      updatematch({ ...match, mapDraft: mapDraft, civDraft: civDraft });
     }
   }, [civDraft, mapDraft]);
 
@@ -106,15 +113,15 @@ const MatchDetailManage = ({ match }) => {
           className="date-picker"
           onChange={(value) => {
             if (value) {
-              setMatchInfo({
-                ...matchInfo,
-                match_date: value.toISOString(),
+              updateMatch({
+                ...match,
+                matchDate: value.toISOString(),
               });
             }
           }}
           value={
-            matchInfo.match_date && matchInfo.match_date.length > 0
-              ? new Date(matchInfo.match_date)
+            match.matchDate && match.matchDate.length > 0
+              ? new Date(match.matchDate)
               : ""
           }
           disabled={false}
@@ -198,8 +205,8 @@ const MatchDetailManage = ({ match }) => {
             );
           })}
         </a>
-        (<b>Anfitrión:</b> {matchInfo.playerAusername}; <b>Invitado:</b>{" "}
-        {matchInfo.playerBusername})
+        (<b>Anfitrión:</b> {match.playerAusername}; <b>Invitado:</b>{" "}
+        {match.playerBusername})
         <input
           className="input-text-field-big"
           type="text"
@@ -250,8 +257,8 @@ const MatchDetailManage = ({ match }) => {
             );
           })}
         </a>
-        (<b>Anfitrión:</b> {matchInfo.playerAusername}; <b>Invitado:</b>{" "}
-        {matchInfo.playerBusername})
+        (<b>Anfitrión:</b> {match.playerAusername}; <b>Invitado:</b>{" "}
+        {match.playerBusername})
         <input
           className="input-text-field-big"
           type="text"
@@ -274,11 +281,11 @@ const MatchDetailManage = ({ match }) => {
             </ul>
           </div>
         </article>
-        <GameIdManagement params={{ matchInfo, setMatchInfo }} />
+        <GameIdManagement />
       </Games>
       <Results>
         <h2>PUBLICAR RESULTADOS</h2>
-        <GameResultsManagement params={{ matchInfo, setMatchInfo }} />
+        <GameResultsManagement />
       </Results>
     </Wrapper>
   );

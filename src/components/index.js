@@ -20,6 +20,7 @@ import ListView from "./ListView";
 import Loading from "./Loading";
 import MapDraft from "./MapDraft";
 import MatchAdmin from "./MatchAdmin";
+import MatchDetail from "./MatchDetail";
 import MatchDetailManage from "./MatchDetailManage";
 import MatchDetailSection from "./MatchDetailSection";
 import MatchDetailSpectator from "./MatchDetailSpectator";
@@ -72,4 +73,5 @@ export {
   MatchDetailManage,
   MatchDetailSpectator,
   GameResultsManagement,
+  MatchDetail,
 };

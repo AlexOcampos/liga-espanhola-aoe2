@@ -855,6 +855,11 @@ export const clans = [
     image: "TdBar.png",
   },
   {
+    id: 21,
+    name: "VITA",
+    image: "vita.png",
+  },
+  {
     id: 17,
     name: "VPKT",
     image: "VPKT.png",

@@ -2,9 +2,10 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { TfiClose } from "react-icons/tfi";
 import { static_server, civs } from "../utils/constants";
+import { useMatchContext } from "../context/match_context";
 
-const GameResultsManagement = ({ params }) => {
-  const { matchInfo, setMatchInfo } = params;
+const GameResultsManagement = () => {
+  const { loading, error, match, updateMatch } = useMatchContext();
   const [gameStep, setGameStep] = useState(0);
   const [showMapSelector, setShowMapSelector] = useState(false);
   const [showCivASelector, setShowCivASelector] = useState(false);
@@ -15,7 +16,7 @@ const GameResultsManagement = ({ params }) => {
   );
   var gamesTemplate = [
     {
-      gameId: 1,
+      sequence: 1,
       gameAoe2Id: "",
       gameWinner: "",
       gameCivA: "",
@@ -24,7 +25,7 @@ const GameResultsManagement = ({ params }) => {
       gameRec: "",
     },
     {
-      gameId: 2,
+      sequence: 2,
       gameAoe2Id: "",
       gameWinner: "",
       gameCivA: "",
@@ -33,7 +34,7 @@ const GameResultsManagement = ({ params }) => {
       gameRec: "",
     },
     {
-      gameId: 3,
+      sequence: 3,
       gameAoe2Id: "",
       gameWinner: "",
       gameCivA: "",
@@ -52,15 +53,15 @@ const GameResultsManagement = ({ params }) => {
   const initializeGames = (games, template) => {
     var toRet = [...template];
 
-    for (var game in toRet) {
-      for (var temp in games) {
-        if (game.gameId === temp.gameId) {
-          game.gameAoe2Id = temp.gameAoe2Id;
-          game.gameWinner = temp.gameWinner;
-          game.gameCivA = temp.gameCivA;
-          game.gameCivB = temp.gameCivB;
-          game.map = temp.map;
-          game.gameRec = temp.gameRec;
+    for (var index = 0; index < toRet.length; index++) {
+      for (const temp of games) {
+        if (toRet[index].sequence === temp.sequence) {
+          toRet[index].gameAoe2Id = temp.gameAoe2Id;
+          toRet[index].gameWinner = temp.gameWinner;
+          toRet[index].gameCivA = temp.gameCivA;
+          toRet[index].gameCivB = temp.gameCivB;
+          toRet[index].map = temp.map;
+          toRet[index].gameRec = temp.gameRec;
           break;
         }
       }
@@ -69,16 +70,22 @@ const GameResultsManagement = ({ params }) => {
   };
 
   useEffect(() => {
-    var temp = initializeGames(games, gamesTemplate);
-    setGames([...temp]);
-    setCivA(temp[gameStep].gameCivA ? temp[gameStep].gameCivA : `generic_civ`);
-    setCivB(temp[gameStep].gameCivB ? temp[gameStep].gameCivB : `generic_civ`);
-    setMap(temp[gameStep].map ? temp[gameStep].map : `cm_generic`);
-    setWinner(temp[gameStep].gameWinner);
+    if (!loading && !error) {
+      var temp = initializeGames(match.games, gamesTemplate);
+      setGames([...temp]);
+      setCivA(
+        temp[gameStep].gameCivA ? temp[gameStep].gameCivA : `generic_civ`
+      );
+      setCivB(
+        temp[gameStep].gameCivB ? temp[gameStep].gameCivB : `generic_civ`
+      );
+      setMap(temp[gameStep].map ? temp[gameStep].map : `cm_generic`);
+      setWinner(temp[gameStep].gameWinner);
+    }
   }, []);
 
   useEffect(() => {
-    if (games && games.length > 0) {
+    if (!loading && !error && games && games.length > 0) {
       setCivA(
         games[gameStep].gameCivA ? games[gameStep].gameCivA : `generic_civ`
       );
@@ -91,25 +98,29 @@ const GameResultsManagement = ({ params }) => {
   }, [gameStep]);
 
   useEffect(() => {
-    if (gameStep >= 0 && games && games.length > 0 && games[gameStep]) {
+    if (
+      !loading &&
+      !error &&
+      gameStep >= 0 &&
+      games &&
+      games.length > 0 &&
+      games[gameStep]
+    ) {
       var tempGames = games;
-      var game = tempGames[gameStep];
+      var game = { ...tempGames[gameStep] };
       if (
         game.gameCivA !== civA ||
         game.gameCivB !== civB ||
         game.map !== map ||
         game.gameWinner !== winner
       ) {
-        console.log(
-          "some values of the result has changed. Let's update the game"
-        );
         game.gameCivA = civA;
         game.gameCivB = civB;
         game.map = map;
         game.gameWinner = winner;
         tempGames[gameStep] = game;
         setGames([...tempGames]);
-        setMatchInfo({ ...matchInfo, games: [...tempGames] });
+        updateMatch({ ...match, games: [...tempGames] });
       }
     }
   }, [civA, civB, map, winner]);
@@ -128,6 +139,15 @@ const GameResultsManagement = ({ params }) => {
     setCivB(civName);
     setShowCivBSelector(false);
   };
+
+  if (loading) {
+    return <div>Cargando...</div>;
+  }
+  if (error) {
+    return (
+      <div>Se ha producido un error cargando la información de la partida</div>
+    );
+  }
 
   return (
     <Wrapper>
@@ -331,19 +351,19 @@ const GameResultsManagement = ({ params }) => {
               <div className="winner-selector">
                 <div
                   className={`winner-selector-player ${
-                    winner === matchInfo.playerAid ? "winner-selected" : ""
+                    winner === match.playerAid ? "winner-selected" : ""
                   }`}
-                  onClick={() => setWinner(matchInfo.playerAid)}
+                  onClick={() => setWinner(match.playerAid)}
                 >
-                  {matchInfo.playerAusername}
+                  {match.playerAusername}
                 </div>
                 <div
                   className={`winner-selector-player ${
-                    winner === matchInfo.playerBid ? "winner-selected" : ""
+                    winner === match.playerBid ? "winner-selected" : ""
                   }`}
-                  onClick={() => setWinner(matchInfo.playerBid)}
+                  onClick={() => setWinner(match.playerBid)}
                 >
-                  {matchInfo.playerBusername}
+                  {match.playerBusername}
                 </div>
               </div>
             </div>
@@ -440,7 +460,6 @@ const MapSelector = styled.div`
     }
   }
 `;
-
 const CivSelector = styled.div`
   position: fixed; /* Sit on top of the page content */
   /*display: none; /*Hidden by default */
@@ -525,7 +544,6 @@ const CivSelector = styled.div`
     }
   }
 `;
-
 const GamesHeader = styled.div`
   display: flex;
   justify-content: center;
@@ -546,7 +564,6 @@ const GamesHeader = styled.div`
     border-bottom: 2px solid var(--clr-primary);
   }
 `;
-
 const GamesResult = styled.div`
   width: 100%;
   display: flex;
