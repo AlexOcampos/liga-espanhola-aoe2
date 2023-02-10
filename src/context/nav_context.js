@@ -110,6 +110,13 @@ export const NavProvider = ({ children }) => {
       dispatch({ type: REFRESH_USER, payload: user });
     } catch (error) {
       console.error(`Error getting user detail ${error}`);
+      if (error.response.status) {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("refresh_token");
+        localStorage.removeItem("user");
+        dispatch({ type: REFRESH_USER, payload: null });
+      }
+      console.error(error.response.status);
     }
   };
 
