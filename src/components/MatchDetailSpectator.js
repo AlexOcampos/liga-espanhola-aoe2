@@ -1,16 +1,37 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { TfiCrown, TfiEye } from "react-icons/tfi";
+import { useMatchContext } from "../context/match_context";
 
-const MatchDetailSpectator = ({ match }) => {
+const MatchDetailSpectator = () => {
   const [showSpoiler, setShowSpoiler] = useState(false);
+  const { loading, error, match, gameIds } = useMatchContext();
 
   const switchSpoiler = (state) => {
     setShowSpoiler(!state);
   };
+
+  if (loading) {
+    return (
+      <Wrapper>
+        <div className="loading">
+          <div className="lds-dual-ring"></div>
+        </div>
+      </Wrapper>
+    );
+  }
+
+  if (error) {
+    return (
+      <Wrapper>
+        <div>Ha ocurrido un error cargando el partido.</div>
+      </Wrapper>
+    );
+  }
+
   return (
     <Wrapper>
-      <Date>
+      <DateWrapper>
         <h2>FECHA</h2>
         <p>
           {match.matchDate
@@ -19,7 +40,7 @@ const MatchDetailSpectator = ({ match }) => {
               })
             : "Pendiente fecha"}
         </p>
-      </Date>
+      </DateWrapper>
       <Drafts>
         <h2>DRAFTS</h2>
         <p className="draft-link">
@@ -68,24 +89,21 @@ const MatchDetailSpectator = ({ match }) => {
       <Games>
         <h2>PARTIDAS</h2>
         <div className="games">
-          <div className="game">
-            <span className="game-no">1</span>
-            <span>
-              <i>Pendiente</i>
-            </span>
-          </div>
-          <div className="game">
-            <span className="game-no">2</span>
-            <span>
-              <i>Pendiente</i>
-            </span>
-          </div>
-          <div className="game">
-            <span className="game-no">3</span>
-            <span>
-              <i>Pendiente</i>
-            </span>
-          </div>
+          {gameIds.length === 0 ? (
+            <div>No hay info de los ids de partidas disponible</div>
+          ) : (
+            ""
+          )}
+          {gameIds.map((game) => {
+            return (
+              <div className="game" key={`gameId-${game.sequence}`}>
+                <span className="game-no">{game.sequence}</span>
+                <span>
+                  <i>{game.gameAoe2Id ? game.gameAoe2Id : "Pendiente"}</i>
+                </span>
+              </div>
+            );
+          })}
         </div>
       </Games>
       <Results>
@@ -108,53 +126,59 @@ const MatchDetailSpectator = ({ match }) => {
         )}
         {showSpoiler ? (
           <div className="games">
-            <ResultsGame>
-              <div className="winner">
-                <TfiCrown />
-              </div>
-              <div className="player-name">{match.playerAusername}</div>
-              <div className="civ">
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/civs/aztecs.png"
-                  alt="aztecs"
-                />
-              </div>
-              <div className="map">
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
-                  alt="arabia"
-                />
-              </div>
-              <div className="civ">
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/civs/aztecs.png"
-                  alt="aztecs"
-                />
-              </div>
-              <div className="player-name">{match.playerBusername}</div>
-              <div className="winner">
-                <TfiCrown />
-              </div>
-            </ResultsGame>
-            <ResultsGame>
-              <div className="winner">
-                <TfiCrown />
-              </div>
-              <div className="player-name">{match.playerAusername}</div>
-              <div className="civ">?</div>
-              <div className="map">
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
-                  alt="arabia"
-                />
-              </div>
-              <div className="civ">?</div>
-              <div className="player-name">{match.playerBusername}</div>
-              <div className="winner">
-                <TfiCrown />
-              </div>
-            </ResultsGame>
-            <ResultsGame>Not played yet</ResultsGame>
+            {match.games.map((game) => {
+              return (
+                <ResultsGame key={`game-result-${game.sequence}`}>
+                  <div className="winner">
+                    {game.gameWinner === match.playerAid ? <TfiCrown /> : ""}
+                  </div>
+                  <div className="player-name">{match.playerAusername}</div>
+                  <div className="civ">
+                    <img
+                      src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/civs/${
+                        game.gameCivA ? game.gameCivA : "generic_civ"
+                      }.png`}
+                      alt={game.gameCivA}
+                    />
+                  </div>
+                  <div className="map">
+                    <img
+                      src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/${
+                        game.map ? game.map : "cm_generic"
+                      }.png`}
+                      alt={game.map}
+                    />
+                  </div>
+                  <div className="civ">
+                    <img
+                      src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/civs/${
+                        game.gameCivB ? game.gameCivB : "generic_civ"
+                      }.png`}
+                      alt={game.gameCivB}
+                    />
+                  </div>
+                  <div className="player-name">{match.playerBusername}</div>
+                  <div className="winner">
+                    {game.gameWinner === match.playerBid ? <TfiCrown /> : ""}
+                  </div>
+                </ResultsGame>
+              );
+            })}
+            {match.games.length < 1 ? (
+              <ResultsGame>Not played yet</ResultsGame>
+            ) : (
+              ""
+            )}
+            {match.games.length < 2 ? (
+              <ResultsGame>Not played yet</ResultsGame>
+            ) : (
+              ""
+            )}
+            {match.games.length < 3 ? (
+              <ResultsGame>Not played yet</ResultsGame>
+            ) : (
+              ""
+            )}
           </div>
         ) : (
           ""
@@ -170,7 +194,7 @@ const Wrapper = styled.div`
   }
 `;
 
-const Date = styled.section`
+const DateWrapper = styled.section`
   margin-top: 3rem;
 `;
 
@@ -255,6 +279,7 @@ const ResultsGame = styled.div`
 
   .map img {
     width: 8rem;
+    z-index: -10;
   }
 
   @media (max-width: 800px) {
