@@ -29,12 +29,6 @@ const MatchDetailManage = () => {
     "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png",
   ];
 
-  const submitMatch = (updatedMatch) => {
-    console.log(`save match: ${JSON.stringify(updatedMatch)}`);
-
-    //saveMatch(match);
-  };
-
   const onBlurDraft = (setShowErrorDraft, value) => {
     if (value === null || value.length === 0) {
       setShowErrorDraft("* Este campo no puede quedar vacío.");
@@ -63,11 +57,11 @@ const MatchDetailManage = () => {
       _.isEqual(previousMatch.games, match.games)
     ) {
       /* console.log("NO-UPDATE! la info de la partida es la misma");
-      console.log(previousMatch.games[0]);
-      console.log(match.games[0]); */
+      console.log(previousMatch);
+      console.log(match); */
     } else {
-      //console.log("UPDATE!!!! se ha actualizado la info de la partida.");
-      //console.log(match);
+      /* console.log("UPDATE!!!! se ha actualizado la info de la partida.");
+      console.log(match); */
 
       /* 
       This logic it's a bit tricky. We have to make an entire copy of each object and array:
@@ -100,8 +94,8 @@ const MatchDetailManage = () => {
     var map = regex.exec(mapDraft);
     var civ = regex.exec(civDraft);
     if (map !== null || civ !== null) {
-      //console.log(">>> actualizados drafts");
-      updatematch({ ...match, mapDraft: mapDraft, civDraft: civDraft });
+      /* console.log(">>> actualizados drafts"); */
+      updateMatch({ ...match, mapDraft: mapDraft, civDraft: civDraft });
     }
   }, [civDraft, mapDraft]);
 
