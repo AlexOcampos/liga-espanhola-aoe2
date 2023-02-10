@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
+import { useNavContext } from "../context/nav_context";
 import { useMatchContext } from "../context/match_context";
 import { Flag, MatchDetailManage, MatchDetailSpectator } from "../components";
 
 const MatchDetail = ({ matchId }) => {
+  const { user } = useNavContext();
   const [seasonName, setSeasonName] = useState();
   const [divisionName, setDivisionName] = useState();
   const { fetchMatch, loading, error, match } = useMatchContext();
   let search = window.location.search;
   let params = new URLSearchParams(search);
-  const isAdmin = params.get("admin");
-  const [isPlayer, setIsPlayer] = useState(true); // TODO: Check if it's a player
+  const [isPlayer, setIsPlayer] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     fetchMatch(matchId);
@@ -22,7 +24,17 @@ const MatchDetail = ({ matchId }) => {
       setSeasonName(`Temporada ${match.seasonId}`);
       setDivisionName(`${match.divisionName} > ${match.groupName}`);
     }
-  }, [match]);
+
+    if (user && match) {
+      if (user.userId === match.playerAid || user.userId === match.playerBid) {
+        setIsPlayer(true);
+      }
+
+      if (user.isAdmin === 1) {
+        setIsAdmin(true);
+      }
+    }
+  }, [user, match]);
 
   if (loading) {
     return (
