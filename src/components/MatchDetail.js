@@ -115,7 +115,7 @@ const MatchDetail = ({ matchId }) => {
               {isAdmin || isPlayer ? (
                 <MatchDetailManage />
               ) : (
-                <MatchDetailSpectator match={match} />
+                <MatchDetailSpectator />
               )}
             </div>
 
@@ -130,10 +130,10 @@ const MatchDetail = ({ matchId }) => {
             </div>
           </div>
           <div className="row-2 no-web">
-            {isAdmin || isPlayer ? (
-              <MatchDetailManage match={match} />
+            {isAdmin || (isPlayer && match.status !== "REVIEWED") ? (
+              <MatchDetailManage />
             ) : (
-              <MatchDetailSpectator match={match} />
+              <MatchDetailSpectator />
             )}
           </div>
         </article>
@@ -240,8 +240,6 @@ const Wrapper = styled.section`
       display: flex;
       justify-content: center;
       width: 100%;
-
-      border: 1px solid white;
     }
 
     .flag {

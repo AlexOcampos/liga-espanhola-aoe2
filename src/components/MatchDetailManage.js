@@ -101,6 +101,11 @@ const MatchDetailManage = () => {
 
   return (
     <Wrapper>
+      <div className="result">
+        <span className="aw">{match.playerAaw}</span> {match.playerAresult}
+        {" : "}
+        {match.playerBresult} <span className="aw">{match.playerBaw}</span>
+      </div>
       <MatchDate>
         <h2>FECHA</h2>
         <DateTimePicker
