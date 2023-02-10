@@ -63,7 +63,7 @@ const GroupRow = (player) => {
                       match_result = "win";
                       match_result_summary = match.playerAresult;
                     } else if (
-                      player.playerId === match.player_b_id &&
+                      player.playerId === match.playerBid &&
                       match.playerBresult > match.playerAresult
                     ) {
                       match_result = "win";
