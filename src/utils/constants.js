@@ -1669,13 +1669,13 @@ export const civs = [
     name: "Indians",
     uniqueUnits: ["ElephantArcher", "ImperialCamelRider"],
     uniqueTechs: ["Sultans", "Shatagni"],
-  }, */
+  }, 
   {
     id: 99,
     name: "Indians",
     uniqueUnits: ["ElephantArcher", "ImperialCamelRider"],
     uniqueTechs: ["Sultans", "Shatagni"],
-  },
+  },*/
   {
     id: 19,
     name: "Italians",
