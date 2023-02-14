@@ -1441,11 +1441,16 @@ export const eventsT6 = [
   },
   {
     eventId: 10,
+    date: "2023-03-01T00:00:00.000Z",
+    eventDescs: ["Fin J5"],
+  },
+  {
+    eventId: 11,
     date: "2023-03-08T00:00:00.000Z",
     eventDescs: ["Fin J6 y J7", "Arranque playoffs"],
   },
   {
-    eventId: 11,
+    eventId: 12,
     date: "2023-03-22T00:00:00.000Z",
     eventDescs: ["Fin playoffs"],
   },
