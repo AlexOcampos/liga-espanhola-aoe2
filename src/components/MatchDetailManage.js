@@ -7,13 +7,17 @@ import Lightbox from "react-image-lightbox";
 import "react-image-lightbox/style.css";
 import _ from "lodash";
 import { useMatchContext } from "../context/match_context";
-
+import {
+  AW_PLAYER_A,
+  AW_PLAYER_B,
+  AW_BOTH_PLAYERS,
+  AW_REMOVE,
+} from "../utils/constants";
 import { GameIdManagement, GameResultsManagement } from "../components";
 
-const MatchDetailManage = () => {
-  const { fetchMatch, loading, error, match, updateMatch } = useMatchContext();
+const MatchDetailManage = ({ isAdmin }) => {
+  const { loading, error, match, updateMatch } = useMatchContext();
   const [previousMatch, setPreviousMatch] = useState(match);
-  const [step, setStep] = useState(2);
   const [showErrorDraftMap, setShowErrorDraftMap] = useState("");
   const [showErrorDraftCiv, setShowErrorDraftCiv] = useState("");
   const [mapDraft, setMapDraft] = useState(
@@ -47,6 +51,49 @@ const MatchDetailManage = () => {
       setShowErrorDraft(
         "* El formato de la URL es incorrecto. Por favor copia la URL del draft y pégala aquí. Debería ser algo parecido a: https://aoe2cm.net/draft/xxxxx o https://www.aoe2cm.net/spectate/xxxx"
       );
+    }
+  };
+
+  const awOptionSelected = (option) => {
+    if (option === AW_PLAYER_A) {
+      updateMatch({
+        ...match,
+        playerAaw: "AW",
+        playerBaw: "",
+        playerAresult: 3,
+        playerBresult: 0,
+        status: "REVIEWED",
+      });
+    }
+    if (option === AW_PLAYER_B) {
+      updateMatch({
+        ...match,
+        playerAaw: "",
+        playerBaw: "AW",
+        playerAresult: 0,
+        playerBresult: 3,
+        status: "REVIEWED",
+      });
+    }
+    if (option === AW_BOTH_PLAYERS) {
+      updateMatch({
+        ...match,
+        playerAaw: "AL",
+        playerBaw: "AL",
+        playerAresult: 0,
+        playerBresult: 0,
+        status: "REVIEWED",
+      });
+    }
+    if (option === AW_REMOVE) {
+      updateMatch({
+        ...match,
+        playerAaw: "",
+        playerBaw: "",
+        playerAresult: 0,
+        playerBresult: 0,
+        status: "NOT_STARTED",
+      });
     }
   };
 
@@ -99,6 +146,13 @@ const MatchDetailManage = () => {
     }
   }, [civDraft, mapDraft]);
 
+  if (loading) {
+    return <Wrapper>Loading data...</Wrapper>;
+  }
+  if (error) {
+    return <Wrapper>Error cargando la info de la partida.</Wrapper>;
+  }
+
   return (
     <Wrapper>
       <div className="result">
@@ -107,6 +161,63 @@ const MatchDetailManage = () => {
         {match.playerBresult} <span className="aw">{match.playerBaw}</span>
       </div>
       <MatchDate>
+        {isAdmin ? (
+          <AdminOptions>
+            <h4>Opciones de Admin</h4>
+            <div className="match-status">
+              <h5>Estado de la partida</h5>
+              <p>Actual: {match.status}</p>
+              <button className="btn">Marcar como REVISADO</button>
+              <i>
+                El estado REVISADO supone que el admin ha realizado una revisión
+                y está toda la información de la partida bien cubierta. Desde
+                ese momento la partida ya no podrá ser editada por los jugadores
+                y en caso de error solo un admin podrá modificarla.
+              </i>
+            </div>
+
+            <div className="aw-options">
+              <h5>Admin Wins</h5>
+              <div
+                className={`aw-selector ${
+                  match.playerAaw === "AW" ? "aw-selected" : ""
+                }`}
+                onClick={() => awOptionSelected(AW_PLAYER_A)}
+              >
+                AW para {match.playerAusername}
+              </div>
+              <div
+                className={`aw-selector ${
+                  match.playerBaw === "AW" ? "aw-selected" : ""
+                }`}
+                onClick={() => awOptionSelected(AW_PLAYER_B)}
+              >
+                AW para {match.playerBusername}
+              </div>
+              <div
+                className={`aw-selector ${
+                  match.playerAaw === "AL" && match.playerBaw === "AL"
+                    ? "aw-selected"
+                    : ""
+                }`}
+                onClick={() => awOptionSelected(AW_BOTH_PLAYERS)}
+              >
+                AL ambos jugadores
+              </div>
+              <div
+                className={`aw-selector`}
+                onClick={() => awOptionSelected(AW_REMOVE)}
+              >
+                <span role="img" aria-label="tache">
+                  ❌
+                </span>{" "}
+                Borrar AWs y dejar pendiente
+              </div>
+            </div>
+          </AdminOptions>
+        ) : (
+          ""
+        )}
         <h2>FECHA</h2>
         <DateTimePicker
           className="date-picker"
@@ -293,6 +404,50 @@ const MatchDetailManage = () => {
 const Wrapper = styled.section`
   width: 100%;
   @media (max-width: 800px) {
+  }
+`;
+
+const AdminOptions = styled.div`
+  background-color: var(--clr-dark-violet);
+  padding: 1rem;
+  margin-bottom: 2rem;
+
+  .aw-options {
+    border: 1px solid var(--clr-grey-1);
+    border-style: dashed solid;
+    padding: 0.7rem;
+  }
+
+  .aw-selector {
+    margin: 1.4rem;
+    border: solid 1px var(--clr-grey-1);
+    padding: 0.6rem;
+    color: var(--clr-grey-1);
+    cursor: pointer;
+  }
+
+  .aw-selector:hover {
+    background-color: var(--clr-grey-1);
+    color: var(--clr-black);
+  }
+
+  .aw-selected {
+    background-color: var(--clr-grey-1);
+    color: var(--clr-black);
+  }
+  .match-status {
+    border: 1px solid var(--clr-grey-1);
+    border-style: dashed solid;
+    padding: 0.7rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    .btn {
+      margin: 0.4rem;
+    }
   }
 `;
 

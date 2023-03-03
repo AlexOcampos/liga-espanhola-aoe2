@@ -31,7 +31,7 @@ import Navbar from "./Navbar";
 import Notification from "./Notification";
 import NotificationHome from "./NotificationHome";
 import Player from "./Player";
-import PlayoffView from "./PlayoffView";
+import PlayoffsView from "./PlayoffsView";
 import RegistrationsItem from "./RegistrationsItem";
 import RegistrationsList from "./RegistrationsList";
 import Sidebar from "./Sidebar";
@@ -64,7 +64,7 @@ export {
   AdminGroupItem,
   AdminListView,
   AdminGroupRow,
-  PlayoffView,
+  PlayoffsView,
   Calendar,
   GameIdManagement,
   Loading,

@@ -20,6 +20,10 @@ const MatchDetail = ({ matchId }) => {
   }, []);
 
   useEffect(() => {
+    fetchMatch(matchId);
+  }, [matchId]);
+
+  useEffect(() => {
     if (match) {
       setSeasonName(`Temporada ${match.seasonId}`);
       setDivisionName(`${match.divisionName} > ${match.groupName}`);
@@ -111,9 +115,9 @@ const MatchDetail = ({ matchId }) => {
               />
             </div>
 
-            <div className="no-mobile info-match">
-              {isAdmin || isPlayer ? (
-                <MatchDetailManage />
+            <div className="row-2 no-mobile">
+              {isAdmin || (isPlayer && match.status !== "REVIEWED") ? (
+                <MatchDetailManage isAdmin={isAdmin} />
               ) : (
                 <MatchDetailSpectator />
               )}
@@ -131,7 +135,7 @@ const MatchDetail = ({ matchId }) => {
           </div>
           <div className="row-2 no-web">
             {isAdmin || (isPlayer && match.status !== "REVIEWED") ? (
-              <MatchDetailManage />
+              <MatchDetailManage isAdmin={isAdmin} />
             ) : (
               <MatchDetailSpectator />
             )}

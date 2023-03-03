@@ -1851,10 +1851,10 @@ export const players_detailed_url =
 
 export const static_server =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static";
-//export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
-//export const backend_server = "http://127.0.0.1:5000";
-export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
+export const frontend_server = "http://localhost:3000";
+//export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const backend_server = "http://127.0.0.1:5000";
+//export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;
 export const divisions_url = `${backend_server}/divisions/`;
 
@@ -1874,7 +1874,8 @@ export const list_of_players_admin = `${backend_server}/leabe/1/season/${season_
 export const update_player_url_admin = `${backend_server}/leabe/1/season/${season_id}/players/admin`;
 export const update_player_url = `${backend_server}/leabe/1/user`;
 export const list_of_divisions_url = `${backend_server}/leabe/1/season/${season_id}/divisions`;
-export const group_detail_url = `${backend_server}/leabe/1/season/${season_id}/groups/`;
+export const group_detail_url = `${backend_server}/leabe/1/season/${season_id}/groups/:groupId/classification`;
+export const group_playoffs_url = `${backend_server}/leabe/1/season/${season_id}/groups/:groupId/matches`;
 export const set_players_in_group_url = `${backend_server}/leabe/1/season/${season_id}/groups/:groupId/players`;
 export const match_detail_url = `${backend_server}/leabe/1/season/${season_id}/matches/:matchId`;
 
@@ -1885,3 +1886,8 @@ export const login_url_discord =
   "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
 export const redirect_login_url = `${frontend_server}`;
 export const redirect_uri = `${frontend_server}/register-ok`;
+
+export const AW_PLAYER_A = 0;
+export const AW_PLAYER_B = 1;
+export const AW_BOTH_PLAYERS = 2;
+export const AW_REMOVE = -1;

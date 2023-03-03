@@ -14,9 +14,9 @@ const MatchSummary = ({
   playerBaw,
 }) => {
   const winnerA =
-    playerAresult > playerBresult || (playerAaw && playerAaw.length > 0);
+    playerAresult > playerBresult || (playerAaw && playerAaw === "AW");
   const winnerB =
-    playerBresult > playerAresult || (playerBaw && playerBaw.length > 0);
+    playerBresult > playerAresult || (playerBaw && playerBaw === "AW");
 
   const notPlayed = status === "NOT_STARTED";
   const match_date =

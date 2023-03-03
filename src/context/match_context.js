@@ -51,6 +51,16 @@ export const MatchProvider = ({ children }) => {
 
   const updateAutomFields = (match) => {
     var toRet = { ...match };
+
+    if (
+      match.playerAaw === "AW" ||
+      match.playerAaw === "AL" ||
+      match.playerBaw === "AW" ||
+      match.playerBaw === "AL"
+    ) {
+      return toRet;
+    }
+
     // update State
     let counterWins = 0;
     let counterPlayerA = 0;

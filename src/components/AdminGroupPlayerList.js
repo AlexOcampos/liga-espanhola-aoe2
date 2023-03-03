@@ -31,7 +31,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
 
   const loadGroupDetails = async () => {
     setGroupInProgress(true);
-    const url = `${group_detail_url}${groupId}`;
+    const url = `${group_detail_url.replace(":groupId", groupId)}`;
 
     try {
       setGroupInProgress(true);
