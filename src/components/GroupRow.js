@@ -80,6 +80,14 @@ const GroupRow = (player) => {
                     }
                   }
 
+                  if (
+                    match.playerAusername === "DESCANSA" ||
+                    match.playerBusername === "DESCANSA"
+                  ) {
+                    match_result = "rest-game";
+                    match_result_summary = "-";
+                  }
+
                   return (
                     <div
                       key={`match-${match.matchId}-index`}
@@ -200,6 +208,10 @@ const Wrapper = styled.section`
 
   .not-played {
     background-color: var(--clr-grey-4);
+  }
+
+  .rest-game {
+    background-color: var(--clr-grey-9);
   }
 
   .hidden {

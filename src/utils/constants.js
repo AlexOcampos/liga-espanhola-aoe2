@@ -1988,8 +1988,8 @@ export const players_detailed_url =
 
 export const static_server =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static";
-export const frontend_server = "http://localhost:3000";
-//export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+//export const frontend_server = "http://localhost:3000";
+export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 //export const backend_server = "http://127.0.0.1:5000";
 export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;

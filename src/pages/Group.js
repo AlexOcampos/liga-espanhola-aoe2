@@ -11,10 +11,11 @@ import { season_id } from "../utils/constants";
 import { ListView, PlayoffsView } from "../components";
 import { Link } from "react-router-dom";
 
-// URL: /season/:seasonId/group/:groupId+
+// URL: /season/:seasonId/group/:groupId
 const Group = () => {
   const { seasonId, groupId } = useParams();
 
+  const [groupIdentifier, setGroupIdentifier] = useState(groupId);
   const [groupInProgress, setGroupInProgress] = useState(false);
   const [groupCompleted, setGroupCompleted] = useState(false);
   const [groupError, setGroupError] = useState(false);
@@ -44,7 +45,7 @@ const Group = () => {
       const response = await axios.get(url);
       if (response.status === 200) {
         var division = response.data.filter((div) =>
-          div.groups.some((group) => group.groupId === groupId)
+          div.groups.some((group) => group.groupId === groupIdentifier)
         );
 
         setDivisionsInfo(division[0]);
@@ -67,7 +68,7 @@ const Group = () => {
 
   const loadGroupDetails = async () => {
     setGroupInProgress(true);
-    const url = `${group_detail_url.replace(":groupId", groupId)}`;
+    const url = `${group_detail_url.replace(":groupId", groupIdentifier)}`;
 
     try {
       setGroupInProgress(true);
@@ -93,7 +94,7 @@ const Group = () => {
 
   const loadPlayoffMatches = async () => {
     setPlayoffsInProgress(true);
-    const url = `${group_playoffs_url.replace(":groupId", groupId)}`;
+    const url = `${group_playoffs_url.replace(":groupId", groupIdentifier)}`;
 
     try {
       setPlayoffsInProgress(true);
@@ -123,7 +124,7 @@ const Group = () => {
       loadDivisionDetails();
       loadPlayoffMatches();
     }
-  }, []);
+  }, [groupIdentifier]);
 
   if (
     groupInProgress ||
@@ -175,10 +176,13 @@ const Group = () => {
                 <div
                   key={group.groupId}
                   className={`group-sel ${
-                    group.groupId === groupId ? "selected" : ""
+                    group.groupId === groupIdentifier ? "selected" : ""
                   }`}
                 >
-                  <Link to={`/season/${season_id}/group/${group.groupId}`}>
+                  <Link
+                    to={`/season/${season_id}/group/${group.groupId}`}
+                    onClick={() => setGroupIdentifier(group.groupId)}
+                  >
                     {group.name}
                   </Link>
                 </div>

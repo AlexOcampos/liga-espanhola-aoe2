@@ -11,7 +11,7 @@ const ListView = ({ group }) => {
 
   return (
     <Wrapper>
-      {group.groupId === "3dbc1815-2302-4388-b2e9-ab37856fc845" ||
+      {/* {group.groupId === "3dbc1815-2302-4388-b2e9-ab37856fc845" ||
       group.groupId === "e4b7ace1-fa91-4389-acba-ecab3844c65a" ? (
         <div className="infoBox">
           Debido a que en este grupo el número de jugadores es impares, cada
@@ -22,7 +22,7 @@ const ListView = ({ group }) => {
         </div>
       ) : (
         ""
-      )}
+      )} */}
       <div className="row header">
         <div className="x1">#</div>
         <div className="x3">Jugador</div>
