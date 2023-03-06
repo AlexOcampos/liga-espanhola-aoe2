@@ -108,6 +108,23 @@ const MatchDetailSpectator = () => {
       </Games>
       <Results>
         <h2>RESULTADOS</h2>
+        <div style={{ marginBottom: "2rem" }}>
+          Sistema de competición: <b>{match.gamesFormat}</b> (
+          {match.gamesFormat === "PA3" ? (
+            <i>Se juegan los 3 mapas siempre</i>
+          ) : (
+            ""
+          )}
+          {match.gamesFormat === "BO5" ? (
+            <i>
+              Se juega al mejor de 5, es decir, el primero en ganar 3 mapas
+              gana.
+            </i>
+          ) : (
+            ""
+          )}
+          )
+        </div>
         <div
           className="spoiler-options"
           onClick={() => switchSpoiler(showSpoiler)}

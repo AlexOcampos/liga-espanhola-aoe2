@@ -14,7 +14,7 @@ const GameIdManagement = () => {
   } = useMatchContext();
   const [games, setGames] = useState([]);
   const [errorLock, setErrorLock] = useState(false);
-  var gamesTemplate = [
+  var gamesTemplate_PA3 = [
     {
       sequence: 1,
       gameAoe2Id: "",
@@ -31,6 +31,39 @@ const GameIdManagement = () => {
       sequence: 3,
       gameAoe2Id: "",
       description: `3º mapa`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
+    },
+  ];
+
+  var gamesTemplate_BO5 = [
+    {
+      sequence: 1,
+      gameAoe2Id: "",
+      description: `HM ${match.playerAusername}`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
+    },
+    {
+      sequence: 2,
+      gameAoe2Id: "",
+      description: `HM ${match.playerBusername}`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
+    },
+    {
+      sequence: 3,
+      gameAoe2Id: "",
+      description: `Mapa neutro`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
+    },
+    {
+      sequence: 4,
+      gameAoe2Id: "",
+      description: `HM del que vaya perdiendo`, // this field will be omited in BE. It's used only for frontal purposes
+      error: "", // this field will be omited in BE. It's used only for frontal purposes
+    },
+    {
+      sequence: 5,
+      gameAoe2Id: "",
+      description: `Último mapa que queda`, // this field will be omited in BE. It's used only for frontal purposes
       error: "", // this field will be omited in BE. It's used only for frontal purposes
     },
   ];
@@ -70,14 +103,24 @@ const GameIdManagement = () => {
 
   useEffect(() => {
     if (!loading && !error) {
-      var temp = initializeGames(gameIds, gamesTemplate);
+      var temp = {};
+      if (match.gamesFormat === "PA3") {
+        temp = initializeGames(gameIds, gamesTemplate_PA3);
+      } else {
+        temp = initializeGames(gameIds, gamesTemplate_BO5);
+      }
       setGames([...temp]);
     }
   }, []);
 
   useEffect(() => {
     if (!loading && !error) {
-      var temp = initializeGames(gameIds, gamesTemplate);
+      var temp = {};
+      if (match.gamesFormat === "PA3") {
+        temp = initializeGames(gameIds, gamesTemplate_PA3);
+      } else {
+        temp = initializeGames(gameIds, gamesTemplate_BO5);
+      }
       setGames([...temp]);
     }
   }, [gameIds, loading, error, match]);

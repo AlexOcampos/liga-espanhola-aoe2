@@ -14,7 +14,7 @@ const GameResultsManagement = () => {
   const civilizations = civs.sort((a, b) =>
     a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
   );
-  var gamesTemplate = [
+  var gamesTemplate_PA3 = [
     {
       sequence: 1,
       gameAoe2Id: "",
@@ -35,6 +35,54 @@ const GameResultsManagement = () => {
     },
     {
       sequence: 3,
+      gameAoe2Id: "",
+      gameWinner: "",
+      gameCivA: "",
+      gameCivB: "",
+      map: "",
+      gameRec: "",
+    },
+  ];
+
+  var gamesTemplate_BO5 = [
+    {
+      sequence: 1,
+      gameAoe2Id: "",
+      gameWinner: "",
+      gameCivA: "",
+      gameCivB: "",
+      map: "",
+      gameRec: "",
+    },
+    {
+      sequence: 2,
+      gameAoe2Id: "",
+      gameWinner: "",
+      gameCivA: "",
+      gameCivB: "",
+      map: "",
+      gameRec: "",
+    },
+    {
+      sequence: 3,
+      gameAoe2Id: "",
+      gameWinner: "",
+      gameCivA: "",
+      gameCivB: "",
+      map: "",
+      gameRec: "",
+    },
+    {
+      sequence: 4,
+      gameAoe2Id: "",
+      gameWinner: "",
+      gameCivA: "",
+      gameCivB: "",
+      map: "",
+      gameRec: "",
+    },
+    {
+      sequence: 5,
       gameAoe2Id: "",
       gameWinner: "",
       gameCivA: "",
@@ -71,6 +119,13 @@ const GameResultsManagement = () => {
 
   useEffect(() => {
     if (!loading && !error) {
+      var gamesTemplate = {};
+      if (match.gamesFormat === "PA3") {
+        gamesTemplate = gamesTemplate_PA3;
+      } else {
+        gamesTemplate = gamesTemplate_BO5;
+      }
+
       var temp = initializeGames(match.games, gamesTemplate);
       setGames([...temp]);
       setCivA(
@@ -297,26 +352,61 @@ const GameResultsManagement = () => {
       ) : (
         ""
       )}
-      <GamesHeader>
-        <div
-          className={`game-selector ${gameStep === 0 ? "active" : ""}`}
-          onClick={() => setGameStep(0)}
-        >
-          mapa 1
-        </div>
-        <div
-          className={`game-selector ${gameStep === 1 ? "active" : ""}`}
-          onClick={() => setGameStep(1)}
-        >
-          mapa 2
-        </div>
-        <div
-          className={`game-selector ${gameStep === 2 ? "active" : ""}`}
-          onClick={() => setGameStep(2)}
-        >
-          mapa 3
-        </div>
-      </GamesHeader>
+      {match.gamesFormat === "PA3" ? (
+        <GamesHeader>
+          <div
+            className={`game-selector ${gameStep === 0 ? "active" : ""}`}
+            onClick={() => setGameStep(0)}
+          >
+            mapa 1
+          </div>
+          <div
+            className={`game-selector ${gameStep === 1 ? "active" : ""}`}
+            onClick={() => setGameStep(1)}
+          >
+            mapa 2
+          </div>
+          <div
+            className={`game-selector ${gameStep === 2 ? "active" : ""}`}
+            onClick={() => setGameStep(2)}
+          >
+            mapa 3
+          </div>
+        </GamesHeader>
+      ) : (
+        <GamesHeader>
+          <div
+            className={`game-selector ${gameStep === 0 ? "active" : ""}`}
+            onClick={() => setGameStep(0)}
+          >
+            mapa 1
+          </div>
+          <div
+            className={`game-selector ${gameStep === 1 ? "active" : ""}`}
+            onClick={() => setGameStep(1)}
+          >
+            mapa 2
+          </div>
+          <div
+            className={`game-selector ${gameStep === 2 ? "active" : ""}`}
+            onClick={() => setGameStep(2)}
+          >
+            mapa 3
+          </div>
+          <div
+            className={`game-selector ${gameStep === 3 ? "active" : ""}`}
+            onClick={() => setGameStep(3)}
+          >
+            mapa 4
+          </div>
+          <div
+            className={`game-selector ${gameStep === 4 ? "active" : ""}`}
+            onClick={() => setGameStep(4)}
+          >
+            mapa 5
+          </div>
+        </GamesHeader>
+      )}
       <GamesResult>
         <div className="game">
           <div className="row">
@@ -554,6 +644,7 @@ const GamesHeader = styled.div`
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
     height: 6rem;
     margin-right: 3rem;
     margin-bottom: 3rem;
@@ -562,6 +653,13 @@ const GamesHeader = styled.div`
 
   .active {
     border-bottom: 2px solid var(--clr-primary);
+  }
+  @media (max-width: 450px) {
+    justify-content: flex-start;
+    .game-selector {
+      margin-right: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
   }
 `;
 const GamesResult = styled.div`
@@ -633,6 +731,12 @@ const GamesResult = styled.div`
   .winner-selected {
     color: var(--clr-player-winner);
     border: 1px solid var(--clr-dark-violet);
+  }
+
+  @media (max-width: 450px) {
+    .row {
+      border: none;
+    }
   }
 `;
 

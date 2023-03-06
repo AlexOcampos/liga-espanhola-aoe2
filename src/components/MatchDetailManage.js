@@ -20,6 +20,7 @@ const MatchDetailManage = ({ isAdmin }) => {
   const [previousMatch, setPreviousMatch] = useState(match);
   const [showErrorDraftMap, setShowErrorDraftMap] = useState("");
   const [showErrorDraftCiv, setShowErrorDraftCiv] = useState("");
+  const [gamesFormatSystem, setGamesFormatSystem] = useState();
   const [mapDraft, setMapDraft] = useState(
     match.mapDraft ? match.mapDraft : ""
   );
@@ -132,6 +133,12 @@ const MatchDetailManage = ({ isAdmin }) => {
 
   useEffect(() => {
     updatematch();
+    if (match && match.gamesFormat === "BO5") {
+      setGamesFormatSystem(draftT6.draft_BO5);
+    }
+    if (match && match.gamesFormat === "PA3") {
+      setGamesFormatSystem(draftT6.draft_PA3);
+    }
   }, [match]);
 
   useEffect(() => {
@@ -283,37 +290,39 @@ const MatchDetailManage = ({ isAdmin }) => {
         )}
         <h3>1º Draft de mapas</h3>
         <a
-          href="https://aoe2cm.net/preset/apulb"
+          href={gamesFormatSystem ? gamesFormatSystem.mapLink : ""}
           target="_blank"
           rel="noopener noreferrer"
           className="draft"
         >
-          {draftT6.draft.mapTurns.map((turn) => {
-            const color =
-              turn.player === "playerA"
-                ? "var(--clr-playerA)"
-                : "var(--clr-playerB)";
-            var icon = "";
+          {gamesFormatSystem
+            ? gamesFormatSystem.mapTurns.map((turn) => {
+                const color =
+                  turn.player === "playerA"
+                    ? "var(--clr-playerA)"
+                    : "var(--clr-playerB)";
+                var icon = "";
 
-            if (turn.action === "PICK") {
-              icon =
-                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/map-pick.svg";
-            }
+                if (turn.action === "PICK") {
+                  icon =
+                    "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/map-pick.svg";
+                }
 
-            if (turn.action === "BAN") {
-              icon =
-                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
-            }
+                if (turn.action === "BAN") {
+                  icon =
+                    "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
+                }
 
-            return (
-              <div key={`draft-map-turn-${turn.turn}`}>
-                <SvgLoader path={icon}>
-                  <SvgProxy selector={"path"} stroke={color} fill={color} />
-                  <SvgProxy selector={"rect"} stroke={color} />
-                </SvgLoader>
-              </div>
-            );
-          })}
+                return (
+                  <div key={`draft-map-turn-${turn.turn}`}>
+                    <SvgLoader path={icon}>
+                      <SvgProxy selector={"path"} stroke={color} fill={color} />
+                      <SvgProxy selector={"rect"} stroke={color} />
+                    </SvgLoader>
+                  </div>
+                );
+              })
+            : ""}
         </a>
         (<b>Anfitrión:</b> {match.playerAusername}; <b>Invitado:</b>{" "}
         {match.playerBusername})
@@ -329,43 +338,45 @@ const MatchDetailManage = ({ isAdmin }) => {
         <p className="error-msg">{showErrorDraftMap}</p>
         <h3>2º Draft de civis</h3>
         <a
-          href="https://www.aoe2cm.net/preset/lDOuj"
+          href={gamesFormatSystem ? gamesFormatSystem.civLink : ""}
           target="_blank"
           rel="noopener noreferrer"
           className="draft"
         >
-          {draftT6.draft.civTurns.map((turn) => {
-            const color =
-              turn.player === "playerA"
-                ? "var(--clr-playerA)"
-                : "var(--clr-playerB)";
-            var icon = "";
+          {gamesFormatSystem
+            ? gamesFormatSystem.civTurns.map((turn) => {
+                const color =
+                  turn.player === "playerA"
+                    ? "var(--clr-playerA)"
+                    : "var(--clr-playerB)";
+                var icon = "";
 
-            if (turn.action === "PICK") {
-              icon =
-                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/civ-pick.svg";
-            }
+                if (turn.action === "PICK") {
+                  icon =
+                    "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/civ-pick.svg";
+                }
 
-            if (turn.action === "BAN") {
-              icon =
-                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
-            }
+                if (turn.action === "BAN") {
+                  icon =
+                    "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
+                }
 
-            if (turn.action === "SNIPE") {
-              icon =
-                "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
-            }
+                if (turn.action === "SNIPE") {
+                  icon =
+                    "https://alexocampos.github.io/liga-espanhola-aoe2-static/draft/ban.svg";
+                }
 
-            return (
-              <div key={`draft-civ-turn-${turn.turn}`}>
-                <SvgLoader path={icon}>
-                  <SvgProxy selector={"path"} stroke={color} fill={color} />
-                  <SvgProxy selector={"rect"} stroke={color} />
-                  <SvgProxy selector={"circle"} stroke={color} />
-                </SvgLoader>
-              </div>
-            );
-          })}
+                return (
+                  <div key={`draft-civ-turn-${turn.turn}`}>
+                    <SvgLoader path={icon}>
+                      <SvgProxy selector={"path"} stroke={color} fill={color} />
+                      <SvgProxy selector={"rect"} stroke={color} />
+                      <SvgProxy selector={"circle"} stroke={color} />
+                    </SvgLoader>
+                  </div>
+                );
+              })
+            : ""}
         </a>
         (<b>Anfitrión:</b> {match.playerAusername}; <b>Invitado:</b>{" "}
         {match.playerBusername})
@@ -391,6 +402,23 @@ const MatchDetailManage = ({ isAdmin }) => {
             </ul>
           </div>
         </article>
+        <div style={{ marginBottom: "2rem" }}>
+          Sistema de competición: <b>{match.gamesFormat}</b> (
+          {match.gamesFormat === "PA3" ? (
+            <i>Se juegan los 3 mapas siempre</i>
+          ) : (
+            ""
+          )}
+          {match.gamesFormat === "BO5" ? (
+            <i>
+              Se juega al mejor de 5, es decir, el primero en ganar 3 mapas
+              gana.
+            </i>
+          ) : (
+            ""
+          )}
+          )
+        </div>
         <GameIdManagement />
       </Games>
       <Results>
@@ -774,6 +802,7 @@ const Drafts = styled.section`
   .draft {
     display: flex;
     cursor: pointer;
+    flex-wrap: wrap;
   }
 
   .error-msg {
