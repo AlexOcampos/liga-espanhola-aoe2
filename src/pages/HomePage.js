@@ -343,6 +343,12 @@ const HomePage = () => {
                   Draft de civis PA3
                 </a>
               </button>
+              <button className="btn">
+                <a href="https://aoe2cm.net/preset/USXTi">Draft de mapas BO5</a>
+              </button>
+              <button className="btn">
+                <a href="https://aoe2cm.net/preset/qyxdd">Draft de civis BO5</a>
+              </button>
             </div>
           </Drafts>
         </ParallaxLayer>
