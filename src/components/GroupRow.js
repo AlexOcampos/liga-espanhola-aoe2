@@ -45,6 +45,9 @@ const GroupRow = (player) => {
           <div className="x3 matches-history">
             {player.history
               ? player.history.map((match, index) => {
+                  if (match.phase !== "REGULAR_LEAGUE") {
+                    return "";
+                  }
                   var match_result = "hidden";
                   var match_result_summary = "?";
 
@@ -100,6 +103,9 @@ const GroupRow = (player) => {
             ? player.history
                 .sort((a, b) => (a.leagueDay > b.leagueDay ? 1 : -1))
                 .map((match) => {
+                  if (match.phase !== "REGULAR_LEAGUE") {
+                    return "";
+                  }
                   return (
                     <MatchSummary
                       key={`matchsummary-${player.playerId}-${match.matchId}`}
