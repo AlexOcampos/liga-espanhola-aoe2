@@ -188,6 +188,7 @@ const AdminMatches = () => {
       matchDate: "",
       phase: selectedPhase,
       gamesFormat: selectedMatchSystem,
+      playoffType: selectedPlayoffPhase,
       status: "NOT_STARTED",
       playerAid: selectedPlayerA,
       playerBid: selectedPlayerB,

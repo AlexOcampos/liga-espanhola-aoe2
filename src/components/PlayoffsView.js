@@ -6,10 +6,15 @@ const PlayoffsView = ({ playoffs }) => {
   console.log(playoffs);
   return (
     <Wrapper>
-      Playoffs View component
       {playoffs.map((match) => {
         return (
-          <MatchSummary key={`matchsummary-${match.matchId}`} {...match} />
+          <div key={`match-${match.matchId}`} className="match-component">
+            <h4>
+              {match.phase === "PLAYOFF" ? "Playoff de " : ""}
+              {match.playoffType ? match.playoffType.toLowerCase() : ""}
+            </h4>
+            <MatchSummary {...match} />
+          </div>
         );
       })}
     </Wrapper>
@@ -18,6 +23,11 @@ const PlayoffsView = ({ playoffs }) => {
 
 const Wrapper = styled.div`
   width: 100%;
+
+  .match-component {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
 `;
 
 export default PlayoffsView;
