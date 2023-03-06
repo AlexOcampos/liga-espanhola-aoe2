@@ -1878,6 +1878,7 @@ export const group_detail_url = `${backend_server}/leabe/1/season/${season_id}/g
 export const group_playoffs_url = `${backend_server}/leabe/1/season/${season_id}/groups/:groupId/matches`;
 export const set_players_in_group_url = `${backend_server}/leabe/1/season/${season_id}/groups/:groupId/players`;
 export const match_detail_url = `${backend_server}/leabe/1/season/${season_id}/matches/:matchId`;
+export const match_creation_url = `${backend_server}/leabe/1/season/${season_id}/matches/admin`;
 
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
@@ -1891,3 +1892,8 @@ export const AW_PLAYER_A = 0;
 export const AW_PLAYER_B = 1;
 export const AW_BOTH_PLAYERS = 2;
 export const AW_REMOVE = -1;
+
+export const MATCH_PHASE_TYPE_REGULAR_LEAGUE = "REGULAR_LEAGUE";
+export const MATCH_PHASE_TYPE_PLAYOFF = "PLAYOFF";
+export const MATCH_FORMAT_PA3 = "PA3";
+export const MATCH_FORMAT_BO5 = "BO5";

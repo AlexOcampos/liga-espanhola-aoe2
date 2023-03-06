@@ -51,6 +51,7 @@ const AdminHome = () => {
             <p>Que tengas un feliz día administrando la liga.</p>
           </div>
           <div className="options">
+            <p>Gestionar las inscripciones de jugadores de la T6:</p>
             <ButtonModern
               text="Inscripciones"
               link="/admin/registrations"
@@ -58,9 +59,20 @@ const AdminHome = () => {
               marginBottom="0.5rem"
               fontSize="1.2em"
             />
+
+            <p>Editar configuración de divisiones (players por grupo):</p>
             <ButtonModern
               text="Divisiones"
               link="/admin/divisions"
+              marginTop="0.5rem"
+              marginBottom="0.5rem"
+              fontSize="1.2em"
+            />
+
+            <p>Crear partidos manualmente:</p>
+            <ButtonModern
+              text="Crear Partidos"
+              link="/admin/matches"
               marginTop="0.5rem"
               marginBottom="0.5rem"
               fontSize="1.2em"

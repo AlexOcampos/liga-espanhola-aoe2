@@ -4,6 +4,7 @@ import AdminDivisions from "./AdminDivisions";
 import AdminGroupPlayers from "./AdminGroupPlayers";
 import AdminGroups from "./AdminGroups"; // remove?
 import AdminHome from "./AdminHome";
+import AdminMatches from "./AdminMatches";
 import AdminRegistrations from "./AdminRegistrations";
 import Error from "./ErrorPage";
 import FeaturedGames from "./FeaturedGamesPage";
@@ -45,6 +46,7 @@ export {
   AdminRegistrations,
   AdminDivisions,
   AdminGroups,
+  AdminMatches,
   Temp6Regs,
   AdminClassification,
   Temp5PlayoffPage,
