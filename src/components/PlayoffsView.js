@@ -6,6 +6,11 @@ const PlayoffsView = ({ playoffs }) => {
   console.log(playoffs);
   return (
     <Wrapper>
+      {playoffs.length === 0 ? (
+        <p>Todavía no se han creado las partidas de playoffs</p>
+      ) : (
+        ""
+      )}
       {playoffs.map((match) => {
         return (
           <div key={`match-${match.matchId}`} className="match-component">
