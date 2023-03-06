@@ -165,9 +165,6 @@ const Group = () => {
           <span>{divisionsInfo.name}</span>
           <span className="separator">&gt;</span>
           <span>{groupInfo.name}</span>
-          {/* 
-          // TODO: mostrar link al resto de grupos 
-          */}
         </p>
         <GroupInfo>
           <div className="groups-list">
@@ -275,6 +272,7 @@ const GroupInfo = styled.div`
     width: 70%;
     display: flex;
     justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
   .group-sel {
@@ -282,6 +280,10 @@ const GroupInfo = styled.div`
     padding: 0.7rem;
     border-radius: 8px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    display: flex;
+    align-items: center;
   }
   .selected {
     background-color: var(--clr-grey-1);
@@ -295,6 +297,12 @@ const GroupInfo = styled.div`
     width: 30%;
     display: flex;
     justify-content: flex-end;
+  }
+
+  @media (max-width: 550px) {
+    .group-sel {
+      padding: 0.4rem;
+    }
   }
 `;
 
