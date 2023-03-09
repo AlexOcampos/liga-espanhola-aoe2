@@ -5,7 +5,7 @@ import { useParams } from "react-router-dom";
 import { clans, update_player_url, match_list } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
-import { MatchSummary } from "../components";
+import { MatchSummary, Flag } from "../components";
 
 const Profile = () => {
   const { user, accessToken, refreshUser } = useNavContext();
@@ -248,7 +248,7 @@ const Profile = () => {
           </div>
         </div>
         <div className="row">
-          <div className="info-user">
+          <div className="info-user-field">
             <img
               className="rss-icon"
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
@@ -256,7 +256,7 @@ const Profile = () => {
             />{" "}
             <span>{userInfo.discordUsername}</span>
           </div>
-          <div className="info-user">
+          <div className="info-user-field">
             <img
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
               alt="AoE2 Net"
@@ -269,7 +269,7 @@ const Profile = () => {
               AoE2.net
             </a>
           </div>
-          <div className="info-user">
+          <div className="info-user-field">
             <img
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2insights.webp"
               alt="AoE2 Net"
@@ -282,13 +282,26 @@ const Profile = () => {
               AoE2insights
             </a>
           </div>
-          <div className="info-user">
+          <div className="info-user-field">
             <img
               src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${clanImage}`}
               alt={clanName}
             />
             <span>{clanName}</span>
           </div>
+        </div>
+
+        <div className="flag">
+          <h4>Estandarte</h4>
+          <Flag
+            playerName={userInfo.username}
+            playerImg={userInfo.discordAvatarURL}
+            playerClan=""
+            haloColor="#6bb621"
+            flagColor="#e4ec8b"
+            playerDiscord={userInfo.discordUsername}
+            playerAoe2netPrincipal={userInfo.aoe2ProfileId}
+          />
         </div>
       </Column1>
       <Column2>
@@ -307,7 +320,7 @@ const Profile = () => {
             : ""}
         </div>
         <div className="row-statistics">
-          <h4>Temporada 6</h4>
+          <h4>TEMPORADA 6</h4>
           {matchesInProgress ? (
             <div className="loading">
               <div className="lds-dual-ring"></div>
@@ -406,6 +419,10 @@ const Column1 = styled.div`
   display: flex;
   flex-direction: column;
 
+  .flag {
+    width: 25vw;
+  }
+
   .row {
     flex-wrap: wrap;
     margin-bottom: 2rem;
@@ -453,7 +470,7 @@ const Column1 = styled.div`
     display: none !important;
   }
 
-  .info-user {
+  .info-user-field {
     width: 12rem;
     display: flex;
     align-items: center;
