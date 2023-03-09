@@ -2016,6 +2016,7 @@ export const group_playoffs_url = `${backend_server}/leabe/1/season/${season_id}
 export const set_players_in_group_url = `${backend_server}/leabe/1/season/${season_id}/groups/:groupId/players`;
 export const match_detail_url = `${backend_server}/leabe/1/season/${season_id}/matches/:matchId`;
 export const match_creation_url = `${backend_server}/leabe/1/season/${season_id}/matches/admin`;
+export const match_list = `${backend_server}/leabe/1/season/${season_id}/matches`;
 
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";

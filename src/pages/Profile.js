@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { useNavContext } from "../context/nav_context";
 import { useParams } from "react-router-dom";
-import { clans, update_player_url } from "../utils/constants";
+import { clans, update_player_url, match_list } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
 
@@ -18,6 +18,9 @@ const Profile = () => {
   const [showSaveUsername, setShowSaveUsername] = useState(false);
   const [showClanSelector, setShowClanSelector] = useState(false);
   const [selectedClanId, setSelectedClanId] = useState(-1);
+  const [matchesInProgress, setMatchesInProgress] = useState(false);
+  const [matchesError, setMatchesError] = useState(false);
+  const [matches, setMatches] = useState([]);
 
   useEffect(() => {
     if (playerId) {
@@ -44,7 +47,37 @@ const Profile = () => {
     setClanId(id);
     setSelectedClanId(id);
     setUsername(userInfo && userInfo.username ? userInfo.username : "");
+
+    loadMatches();
   }, [userInfo]);
+
+  const loadMatches = async () => {
+    const url = match_list;
+
+    try {
+      setMatchesInProgress(true);
+      setMatchesError(false);
+      const response = await axios.get(url);
+      if (response.status === 200) {
+        const matches_list = response.data.sort((a, b) =>
+          a.leagueDay > b.leagueDay ? 1 : -1
+        );
+        setMatches(matches_list);
+        setMatchesInProgress(false);
+        setMatchesError(false);
+        return true;
+      } else {
+        console.log(`(${response.status}) response: ${response.data}`);
+        setMatchesInProgress(false);
+        setMatchesError(true);
+        return false;
+      }
+    } catch (error) {
+      setMatchesInProgress(false);
+      setMatchesError(true);
+      return false;
+    }
+  };
 
   const handleUsernameChange = (event) => {
     var newUsername = event.target.value;
@@ -165,6 +198,7 @@ const Profile = () => {
       </Wrapper>
     );
   }
+
   return (
     <Wrapper>
       <Column1>
@@ -273,15 +307,23 @@ const Profile = () => {
         </div>
         <div className="row-statistics">
           <h4>Temporada 6</h4>
-          <p>
-            Aqui mostraremos los resultados de las partidas y los próximos
-            encuentros de esta temporada
-          </p>
-          <h4>Temporada 5</h4>
-          <p>
-            Aquí mostraremos los resultados de la anterior temporada en caso de
-            haber participado.
-          </p>
+
+          {matchesInProgress ? (
+            <div className="loading">
+              <div className="lds-dual-ring"></div>
+            </div>
+          ) : (
+            ""
+          )}
+          {matchesError ? (
+            <p>Ha ocurrido un error cargando el listado de partidos</p>
+          ) : (
+            ""
+          )}
+
+          {/* {matches.map(match => {
+            return ...
+          })} */}
         </div>
       </Column2>
     </Wrapper>

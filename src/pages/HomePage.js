@@ -142,8 +142,8 @@ const HomePage = () => {
           <div className="container-notification fade-in-opacity">
             <NotificationHome
               texts={[
-                "Arranca las Jornada 6 y 7!!",
-                "Tenéis hasta el 8 de Marzo para jugar!",
+                "Arrancan los playoffs!",
+                "Atentos al discord para saber con detalle vuestro calendario.",
               ]}
             />
           </div>
