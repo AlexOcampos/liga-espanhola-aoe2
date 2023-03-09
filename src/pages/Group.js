@@ -168,23 +168,25 @@ const Group = () => {
         </p>
         <GroupInfo>
           <div className="groups-list">
-            {divisionsInfo.groups.map((group) => {
-              return (
-                <div
-                  key={group.groupId}
-                  className={`group-sel ${
-                    group.groupId === groupIdentifier ? "selected" : ""
-                  }`}
-                >
-                  <Link
-                    to={`/season/${season_id}/group/${group.groupId}`}
-                    onClick={() => setGroupIdentifier(group.groupId)}
-                  >
-                    {group.name}
-                  </Link>
-                </div>
-              );
-            })}
+            {isRegularLeague
+              ? divisionsInfo.groups.map((group) => {
+                  return (
+                    <div
+                      key={group.groupId}
+                      className={`group-sel ${
+                        group.groupId === groupIdentifier ? "selected" : ""
+                      }`}
+                    >
+                      <Link
+                        to={`/season/${season_id}/group/${group.groupId}`}
+                        onClick={() => setGroupIdentifier(group.groupId)}
+                      >
+                        {group.name}
+                      </Link>
+                    </div>
+                  );
+                })
+              : ""}
           </div>
           <div className="phase-selector">
             <div
