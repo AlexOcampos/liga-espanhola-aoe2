@@ -5,6 +5,7 @@ import { useParams } from "react-router-dom";
 import { clans, update_player_url, match_list } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
+import { MatchSummary } from "../components";
 
 const Profile = () => {
   const { user, accessToken, refreshUser } = useNavContext();
@@ -57,7 +58,7 @@ const Profile = () => {
     try {
       setMatchesInProgress(true);
       setMatchesError(false);
-      const response = await axios.get(url);
+      const response = await axios.get(`${url}?playerId=${userInfo.userId}`);
       if (response.status === 200) {
         const matches_list = response.data.sort((a, b) =>
           a.leagueDay > b.leagueDay ? 1 : -1
@@ -307,7 +308,6 @@ const Profile = () => {
         </div>
         <div className="row-statistics">
           <h4>Temporada 6</h4>
-
           {matchesInProgress ? (
             <div className="loading">
               <div className="lds-dual-ring"></div>
@@ -320,10 +320,51 @@ const Profile = () => {
           ) : (
             ""
           )}
-
-          {/* {matches.map(match => {
-            return ...
-          })} */}
+          <MatchesList>
+            <h5>Playoffs</h5>
+            <div className="list">
+              {matches.filter((match) => match.phase === "PLAYOFF").length < 1
+                ? "No hay partidas de playoff"
+                : ""}
+              {matches
+                .filter((match) => match.phase === "PLAYOFF")
+                .sort((a, b) => (a.leagueDay > b.leagueDay ? 1 : -1))
+                .map((match) => {
+                  return (
+                    <div
+                      className="match"
+                      key={`${userInfo.userId}-matches-${match.matchId}`}
+                    >
+                      <span>{`Jornada ${match.leagueDay}`}</span>
+                      <MatchSummary {...match} />
+                    </div>
+                  );
+                })}
+            </div>
+          </MatchesList>
+          <MatchesList>
+            <h5>Liga</h5>
+            <div className="list">
+              {matches.filter((match) => match.phase === "REGULAR_LEAGUE")
+                .length < 1
+                ? "No hay partidas de liga"
+                : ""}
+              {matches
+                .filter((match) => match.phase === "REGULAR_LEAGUE")
+                .sort((a, b) => (a.leagueDay > b.leagueDay ? 1 : -1))
+                .map((match) => {
+                  return (
+                    <div
+                      className="match"
+                      key={`${userInfo.userId}-matches-${match.matchId}`}
+                    >
+                      <span>{`Jornada ${match.leagueDay}`}</span>
+                      <MatchSummary {...match} />
+                    </div>
+                  );
+                })}
+            </div>
+          </MatchesList>
         </div>
       </Column2>
     </Wrapper>
@@ -505,6 +546,17 @@ const ClanSelector = styled.div`
   }
   .clan-selected {
     background-color: var(--clr-primary-light-4);
+  }
+`;
+
+const MatchesList = styled.div`
+  h5 {
+    margin-top: 2rem;
+  }
+  .list {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 `;
 
