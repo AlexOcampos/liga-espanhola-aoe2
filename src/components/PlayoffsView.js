@@ -11,17 +11,21 @@ const PlayoffsView = ({ playoffs }) => {
       ) : (
         ""
       )}
-      {playoffs.map((match) => {
-        return (
-          <div key={`match-${match.matchId}`} className="match-component">
-            <h4>
-              {match.phase === "PLAYOFF" ? "Playoff de " : ""}
-              {match.playoffType ? match.playoffType.toLowerCase() : ""}
-            </h4>
-            <MatchSummary {...match} />
-          </div>
-        );
-      })}
+      {playoffs
+        .sort((a, b) =>
+          a.playoffType.toLowerCase() > b.playoffType.toLowerCase() ? 1 : -1
+        )
+        .map((match) => {
+          return (
+            <div key={`match-${match.matchId}`} className="match-component">
+              <h4>
+                {match.phase === "PLAYOFF" ? "Playoff de " : ""}
+                {match.playoffType ? match.playoffType.toLowerCase() : ""}
+              </h4>
+              <MatchSummary {...match} />
+            </div>
+          );
+        })}
     </Wrapper>
   );
 };
