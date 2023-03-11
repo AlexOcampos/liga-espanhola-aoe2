@@ -9,32 +9,80 @@ import { match_detail_url } from "../utils/constants";
 import _ from "lodash";
 import axios from "axios";
 
-var gamesTemplate = [
+var gamesTemplate_PA3 = [
   {
     sequence: 1,
     gameAoe2Id: "",
     gameWinner: "",
-    gameCivA: "",
-    gameCivB: "",
-    map: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
     gameRec: "",
   },
   {
     sequence: 2,
     gameAoe2Id: "",
     gameWinner: "",
-    gameCivA: "",
-    gameCivB: "",
-    map: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
     gameRec: "",
   },
   {
     sequence: 3,
     gameAoe2Id: "",
     gameWinner: "",
-    gameCivA: "",
-    gameCivB: "",
-    map: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+];
+
+var gamesTemplate_BO5 = [
+  {
+    sequence: 1,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 2,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 3,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 4,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 5,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
     gameRec: "",
   },
 ];
@@ -107,9 +155,13 @@ const doPut = async (matchInfo) => {
 
 const updateMatch = (match) => {
   console.log("Updating match");
+  const maxLength = match.gamesFormat === "PA3" ? 3 : 5;
+
+  var gamesTemplate =
+    match.gamesFormat === "PA3" ? gamesTemplate_PA3 : gamesTemplate_BO5;
 
   var gamesInfo = [...gamesTemplate];
-  if (match.match.games && match.match.games.length === 3) {
+  if (match.match.games && match.match.games.length === maxLength) {
     gamesInfo = mergeGames(match.match.games, gamesInfo, [
       "gameWinner",
       "gameCivA",
@@ -118,7 +170,7 @@ const updateMatch = (match) => {
       "gameRec",
     ]);
   }
-  if (match.gameIds && match.gameIds.length === 3) {
+  if (match.gameIds && match.gameIds.length === maxLength) {
     gamesInfo = mergeGames(match.gameIds, gamesTemplate, ["gameAoe2Id"]);
   }
 

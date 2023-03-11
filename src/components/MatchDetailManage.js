@@ -253,7 +253,6 @@ const MatchDetailManage = ({ isAdmin }) => {
           <div
             className="usefull-info-image"
             onClick={() => {
-              console.log("isOpen");
               setIsOpen(true);
             }}
           >

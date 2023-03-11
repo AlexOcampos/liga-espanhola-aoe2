@@ -9,6 +9,7 @@ import {
   MATCH_LOADING_COMPLETED,
   MATCH_LOADING_ERROR,
 } from "../actions";
+import _ from "lodash";
 
 const initialState = {
   loading: false,
@@ -24,28 +25,45 @@ export const MatchProvider = ({ children }) => {
 
   const fetchMatch = async (matchId) => {
     console.log("match_context :: fetchMatch");
-    const url = `${match_detail_url.replace(":matchId", matchId)}`;
-    dispatch({ type: MATCH_LOADING_IN_PROGRESS });
+    if (
+      matchId &&
+      !state.loading &&
+      (!state.match || state.match.matchId !== matchId)
+    ) {
+      //console.log(`MatchContext :: Loading match data ${matchId}`);
+      const url = `${match_detail_url.replace(":matchId", matchId)}`;
+      dispatch({
+        type: MATCH_LOADING_IN_PROGRESS,
+      });
 
-    try {
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        //console.log(response.data);
-        var infoMatch = {
-          match: { ...response.data },
-          gameIds: [
-            ...response.data.games.map((game) => {
-              return { sequence: game.sequence, gameAoe2Id: game.gameAoe2Id };
-            }),
-          ],
-        };
-        //console.log(infoMatch);
-        dispatch({ type: MATCH_LOADING_COMPLETED, payload: { ...infoMatch } });
-      } else {
+      try {
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          //console.log(response.data);
+          var infoMatch = {
+            match: { ...response.data },
+            gameIds: [
+              ...response.data.games.map((game) => {
+                return {
+                  sequence: game.sequence,
+                  gameAoe2Id: game.gameAoe2Id,
+                };
+              }),
+            ],
+          };
+          //console.log(infoMatch);
+          dispatch({
+            type: MATCH_LOADING_COMPLETED,
+            payload: { ...infoMatch },
+          });
+        } else {
+          dispatch({
+            type: MATCH_LOADING_ERROR,
+          });
+        }
+      } catch (error) {
         dispatch({ type: MATCH_LOADING_ERROR });
       }
-    } catch (error) {
-      dispatch({ type: MATCH_LOADING_ERROR });
     }
   };
 
@@ -62,6 +80,7 @@ export const MatchProvider = ({ children }) => {
     }
 
     // update State
+    const maxCounterWins = match.gamesFormat === "PA3" ? 3 : 5;
     let counterWins = 0;
     let counterPlayerA = 0;
     let counterPlayerB = 0;
@@ -77,7 +96,7 @@ export const MatchProvider = ({ children }) => {
     }
 
     if (
-      counterWins === 3 &&
+      counterWins === maxCounterWins &&
       toRet.status !== "REVIEWED" &&
       toRet.status !== "FINISHED"
     ) {
@@ -102,10 +121,18 @@ export const MatchProvider = ({ children }) => {
     console.log("match_context :: updateMatch");
     console.log(match);
     console.log(state);
-    dispatch({
-      type: UPDATE_MATCH,
-      payload: { match: updateAutomFields(match) },
-    });
+
+    if (
+      _.isEqual(state.match, match) &&
+      _.isEqual(state.match.games, match.games)
+    ) {
+      // console.log("no update");
+    } else {
+      dispatch({
+        type: UPDATE_MATCH,
+        payload: { match: updateAutomFields(match) },
+      });
+    }
   };
 
   return (

@@ -19,27 +19,27 @@ const GameResultsManagement = () => {
       sequence: 1,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
     {
       sequence: 2,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
     {
       sequence: 3,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
   ];
@@ -49,45 +49,45 @@ const GameResultsManagement = () => {
       sequence: 1,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
     {
       sequence: 2,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
     {
       sequence: 3,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
     {
       sequence: 4,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
     {
       sequence: 5,
       gameAoe2Id: "",
       gameWinner: "",
-      gameCivA: "",
-      gameCivB: "",
-      map: "",
+      gameCivA: "generic_civ",
+      gameCivB: "generic_civ",
+      map: "cm_generic",
       gameRec: "",
     },
   ];
@@ -121,8 +121,10 @@ const GameResultsManagement = () => {
     if (!loading && !error) {
       var gamesTemplate = {};
       if (match.gamesFormat === "PA3") {
+        //console.log("Using PA3 template");
         gamesTemplate = gamesTemplate_PA3;
       } else {
+        //console.log("Using BO5 template");
         gamesTemplate = gamesTemplate_BO5;
       }
 
