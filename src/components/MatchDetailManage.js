@@ -174,7 +174,17 @@ const MatchDetailManage = ({ isAdmin }) => {
             <div className="match-status">
               <h5>Estado de la partida</h5>
               <p>Actual: {match.status}</p>
-              <button className="btn">Marcar como REVISADO</button>
+              <button
+                className="btn"
+                onClick={() =>
+                  updateMatch({
+                    ...match,
+                    status: "REVIEWED",
+                  })
+                }
+              >
+                Marcar como REVISADO
+              </button>
               <i>
                 El estado REVISADO supone que el admin ha realizado una revisión
                 y está toda la información de la partida bien cubierta. Desde

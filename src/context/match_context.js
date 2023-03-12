@@ -80,31 +80,34 @@ export const MatchProvider = ({ children }) => {
     }
 
     // update State
-    const maxCounterWins = match.gamesFormat === "PA3" ? 3 : 5;
-    let counterWins = 0;
-    let counterPlayerA = 0;
-    let counterPlayerB = 0;
+    const maxCounterWins = 3;
+    const maxGames = match.gamesFormat === "PA3" ? 3 : 5;
+    let counterWinsA = 0;
+    let counterWinsB = 0;
+    let games = 0;
     for (var i = 0; i < match.games.length; i++) {
       if (match.games[i].gameWinner === match.playerAid) {
-        counterPlayerA = counterPlayerA + 1;
-        counterWins = counterWins + 1;
+        games = games + 1;
+        counterWinsA = counterWinsA + 1;
       }
       if (match.games[i].gameWinner === match.playerBid) {
-        counterPlayerB = counterPlayerB + 1;
-        counterWins = counterWins + 1;
+        games = games + 1;
+        counterWinsB = counterWinsB + 1;
       }
     }
 
     if (
-      counterWins === maxCounterWins &&
+      (counterWinsA === maxCounterWins ||
+        counterWinsB === maxCounterWins ||
+        games === maxGames) &&
       toRet.status !== "REVIEWED" &&
       toRet.status !== "FINISHED"
     ) {
       toRet.status = "FINISHED";
     }
 
-    toRet.playerAresult = counterPlayerA;
-    toRet.playerBresult = counterPlayerB;
+    toRet.playerAresult = counterWinsA;
+    toRet.playerBresult = counterWinsB;
 
     return toRet;
   };
