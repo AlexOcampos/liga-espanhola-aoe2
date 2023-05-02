@@ -37,10 +37,10 @@ function App() {
       <Sidebar />
       {/* <Notification /> */}
       <Switch>
-        <Route exact path="/">
+        <Route exact path="/announcement">
           <BigAnnouncement />
         </Route>
-        <Route exact path="/new-home">
+        <Route exact path="/">
           <Home />
         </Route>
         <Route exact path="/profile">
