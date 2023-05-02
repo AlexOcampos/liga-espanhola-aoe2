@@ -85,7 +85,7 @@ const BigAnnouncement = () => {
         <h2>
           {timerComponents.length
             ? timerComponents
-            : "La Temporada 5 ha terminado"}
+            : "Se viene la Temporada 7. Abrimos inscripciones en breve"}
         </h2>
         <h4>Atento a nuestras redes sociales</h4>
 
