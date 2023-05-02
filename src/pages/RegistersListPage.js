@@ -127,17 +127,23 @@ const RegistersListPage = () => {
                         </a>
                       </p>
                       <p>
-                        {registration.status === "NEW_USER" ? (
+                        {registration.seasonInfo.filter(
+                          (s) => s.seasonId === current_season
+                        )[0].status === NEW_USER ? (
                           <span className="registry reg-pend">Pendiente</span>
                         ) : (
                           ""
                         )}
-                        {registration.status === "REV_IN_PROGRESS" ? (
+                        {registration.seasonInfo.filter(
+                          (s) => s.seasonId === current_season
+                        )[0].status === REV_IN_PROGRESS ? (
                           <span className="registry reg-prog">En revisión</span>
                         ) : (
                           ""
                         )}
-                        {registration.status === "APPROBED" ? (
+                        {registration.seasonInfo.filter(
+                          (s) => s.seasonId === current_season
+                        )[0].status === APPROBED ? (
                           <span className="registry reg-acep">Aceptado</span>
                         ) : (
                           ""
