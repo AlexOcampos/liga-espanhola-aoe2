@@ -377,6 +377,18 @@ const RegistrationsItem = ({ registration }) => {
           <div className="column-1"></div>
           <div className="column">
             <div className="user-details-row-2">
+              <span>Comentarios T6: </span>
+
+              <textarea
+                className="input-text-field-large"
+                type="text"
+                placeholder="Comentarios T6"
+                value={registration.comments ? registration.comments : ""}
+                name="comments"
+                readOnly={true}
+              />
+            </div>
+            <div className="user-details-row-2">
               <span>Comentarios: </span>
               <textarea
                 className="input-text-field-large"
