@@ -19,13 +19,13 @@ import Profile from "./Profile";
 import RegisterT5 from "./RegisterT5Page";
 import RegisterT6OkPage from "./RegisterT6OkPage";
 import RegisterT6Page from "./RegisterT6Page";
-import T5HomePage from "./T5HomePage";
+import BigAnnouncement from "./BigAnnouncement";
 import Temp3 from "./Temp3Page";
 import Temp4 from "./Temp4Page";
 import Temp5InfoPage from "./Temp5InfoPage";
 import Temp5 from "./Temp5Page";
 import Temp5PlayoffPage from "./Temp5PlayoffPage";
-import Temp6Regs from "./Temp6RegistersPage";
+import RegistersListPage from "./RegistersListPage";
 
 export {
   Home,
@@ -47,13 +47,13 @@ export {
   AdminDivisions,
   AdminGroups,
   AdminMatches,
-  Temp6Regs,
+  RegistersListPage,
   AdminClassification,
   Temp5PlayoffPage,
   HallOfFamePageT5,
   RegisterT6Page,
   RegisterT6OkPage,
-  T5HomePage,
+  BigAnnouncement,
   Profile,
   AdminGroupPlayers,
 };

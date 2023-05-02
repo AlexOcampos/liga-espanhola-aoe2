@@ -12,7 +12,7 @@ import {
   Temp3,
   Temp4,
   Temp5InfoPage,
-  Temp6Regs,
+  RegistersListPage,
   Match,
   FeaturedGames,
   FeaturedGamesPoster,
@@ -26,6 +26,7 @@ import {
   HallOfFamePageT5,
   RegisterT6Page,
   RegisterT6OkPage,
+  BigAnnouncement,
   Profile,
 } from "./pages/index";
 
@@ -37,6 +38,9 @@ function App() {
       {/* <Notification /> */}
       <Switch>
         <Route exact path="/">
+          <BigAnnouncement />
+        </Route>
+        <Route exact path="/new-home">
           <Home />
         </Route>
         <Route exact path="/profile">
@@ -51,7 +55,7 @@ function App() {
         <Route exact path="/hall-of-fame">
           <HallOfFamePage />
         </Route>
-        <Route exact path="/register-extra-time">
+        <Route exact path="/register">
           <RegisterT6Page />
         </Route>
         <Route exact path="/register-ok">
@@ -78,8 +82,8 @@ function App() {
         <Route exact path="/info-temporada-5">
           <Temp5InfoPage />
         </Route>
-        <Route exact path="/registers-t6">
-          <Temp6Regs />
+        <Route exact path="/registers/:seasonId">
+          <RegistersListPage />
         </Route>
         <Route exact path="/playoffs-t5">
           <Temp5PlayoffPage />

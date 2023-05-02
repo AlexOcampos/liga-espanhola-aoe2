@@ -4,6 +4,13 @@ import axios from "axios";
 import { useRegistrationsContext } from "../context/registrations_context";
 import { clans, update_player_url_admin, season_id } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import {
+  current_season,
+  NEW_USER,
+  REV_IN_PROGRESS,
+  APPROBED,
+  REJECTED,
+} from "../utils/constants";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
@@ -56,7 +63,16 @@ const RegistrationsItem = ({ registration }) => {
 
   const handleRegChange = (event, registration) => {
     setSaveChangesButton(true);
-    handleChange(event, registration);
+    var new_reg = { ...registration };
+
+    for (var i = 0; i < new_reg.seasonInfo.length; i++) {
+      if (new_reg.seasonInfo[i].seasonId === current_season) {
+        new_reg.seasonInfo[i][event.target.name] = event.target.value;
+      }
+    }
+    console.log(new_reg);
+
+    handleChange(event, new_reg);
   };
 
   const handleRegStatusChange = (event, registration, status) => {
@@ -64,7 +80,16 @@ const RegistrationsItem = ({ registration }) => {
     let e = { target: {} };
     e.target.name = "status";
     e.target.value = status;
-    handleChange(e, registration);
+
+    var new_reg = { ...registration };
+
+    for (var i = 0; i < new_reg.seasonInfo.length; i++) {
+      if (new_reg.seasonInfo[i].seasonId === current_season) {
+        new_reg.seasonInfo[i].status = status;
+      }
+    }
+
+    handleChange(e, new_reg);
   };
 
   const selectClan = (clanId) => {
@@ -357,7 +382,15 @@ const RegistrationsItem = ({ registration }) => {
                 className="input-text-field-large"
                 type="text"
                 placeholder="Comentarios"
-                value={registration.comments ? registration.comments : ""}
+                value={
+                  registration.seasonInfo.filter(
+                    (s) => s.seasonId === current_season
+                  )[0].comments
+                    ? registration.seasonInfo.filter(
+                        (s) => s.seasonId === current_season
+                      )[0].comments
+                    : ""
+                }
                 name="comments"
                 onChange={(event) => handleRegChange(event, registration)}
               />
@@ -384,10 +417,14 @@ const RegistrationsItem = ({ registration }) => {
             )}
             <span
               className={`registry reg-pend ${
-                registration.status === "NEW_USER" ? "selected" : ""
+                registration.seasonInfo.filter(
+                  (s) => s.seasonId === current_season
+                )[0].status === NEW_USER
+                  ? "selected"
+                  : ""
               }`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, "NEW_USER")
+                handleRegStatusChange(event, registration, NEW_USER)
               }
             >
               <img
@@ -399,10 +436,14 @@ const RegistrationsItem = ({ registration }) => {
 
             <span
               className={`registry reg-prog ${
-                registration.status === "REV_IN_PROGRESS" ? "selected" : ""
+                registration.seasonInfo.filter(
+                  (s) => s.seasonId === current_season
+                )[0].status === REV_IN_PROGRESS
+                  ? "selected"
+                  : ""
               }`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, "REV_IN_PROGRESS")
+                handleRegStatusChange(event, registration, REV_IN_PROGRESS)
               }
             >
               <img
@@ -414,10 +455,14 @@ const RegistrationsItem = ({ registration }) => {
 
             <span
               className={`registry reg-acep ${
-                registration.status === "APPROBED" ? "selected" : ""
+                registration.seasonInfo.filter(
+                  (s) => s.seasonId === current_season
+                )[0].status === APPROBED
+                  ? "selected"
+                  : ""
               }`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, "APPROBED")
+                handleRegStatusChange(event, registration, APPROBED)
               }
             >
               <img
@@ -429,10 +474,14 @@ const RegistrationsItem = ({ registration }) => {
 
             <span
               className={`registry reg-reje ${
-                registration.status === "REJECTED" ? "selected" : ""
+                registration.seasonInfo.filter(
+                  (s) => s.seasonId === current_season
+                )[0].status === REJECTED
+                  ? "selected"
+                  : ""
               }`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, "REJECTED")
+                handleRegStatusChange(event, registration, REJECTED)
               }
             >
               <img

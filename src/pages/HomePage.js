@@ -7,7 +7,8 @@ import styled from "styled-components";
 import { ButtonModern, Calendar, NotificationHome } from "../components";
 import { useNavContext } from "../context/nav_context";
 import {
-  eventsT6,
+  current_season,
+  eventsT7,
   list_of_divisions_url,
   login_url,
   redirect_login_url,
@@ -19,6 +20,7 @@ const HomePage = () => {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
+  const [closed, setClosed] = useState(true);
   const { accessToken, setAuthTokens } = useNavContext();
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(true);
@@ -111,7 +113,7 @@ const HomePage = () => {
           <div className="container">
             <video
               className="background-video"
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v3.mp4"
               muted
               autoPlay
               preload="auto"
@@ -123,7 +125,7 @@ const HomePage = () => {
         <ParallaxLayer offset={0} speed={2.5}>
           <div className="container">
             <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_loto_t6.png"
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
               alt="logo liga española AoE2"
               style={{
                 marginTop: "10vh",
@@ -140,12 +142,7 @@ const HomePage = () => {
         </ParallaxLayer>
         <ParallaxLayer offset={0} speed={3}>
           <div className="container-notification fade-in-opacity">
-            <NotificationHome
-              texts={[
-                "Arrancan los playoffs!",
-                "Atentos al discord para saber con detalle vuestro calendario.",
-              ]}
-            />
+            <NotificationHome texts={["Inscripciones abiertas. Apúntate!!"]} />
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -158,9 +155,9 @@ const HomePage = () => {
             flexDirection: "column",
           }}
         >
-          {/* <h1 className="special-title shake">Hemos vuelto!!!!</h1>
+          <h1 className="special-title shake">Hemos vuelto!!!!</h1>
           <h3>
-            La T6 viene cargada de novedades así que no te lo pienses más y....
+            La T7 viene cargada de novedades así que no te lo pienses más y....
           </h3>
           <div className="links">
             <ButtonModern
@@ -170,8 +167,8 @@ const HomePage = () => {
               marginBottom="0.8rem"
               fontSize="1.8em"
             />
-          </div> */}
-          <h3>Divisiones</h3>
+          </div>
+          {/* <h3>Divisiones</h3> */}
           <DivisionList>
             {divisionsInProgress ? (
               <div className="loading">
@@ -216,7 +213,7 @@ const HomePage = () => {
               : ""}
           </DivisionList>
           <div className="registers">
-            <Link to="registers-t6">Ver inscritos</Link>
+            <Link to={`/registers/${current_season}`}>Ver inscritos</Link>
           </div>
           <MoreNews>
             <div className="bounce">
@@ -239,13 +236,18 @@ const HomePage = () => {
           <h1 className="dark-special-title">Calendario</h1>
           <p style={{ color: "var(--clr-black)" }}>
             Igual que la temporada anterior tendremos{" "}
-            <b>7 Jornadas + 2 semanas de PlayOffs</b>
+            <b>7 Jornadas + 2 semanas de PlayOffs</b>.
           </p>
-          <Calendar events={eventsT6} filterEvents={false} />
           <p style={{ color: "var(--clr-black)" }}>
-            Tendréis 2 semanas para jugar cada jornada (incluyendo la última,
-            que se publicará junto con la J6, por lo tanto{" "}
-            <u>las 2 últimas semanas deberéis de jugar la J6 y la J7</u>).
+            Microsoft suele hacer mantenimientos los miércoles, por lo que esta
+            temporada el <b>inicio y fin de las jornadas será los Martes</b>.
+          </p>
+          <Calendar events={eventsT7} filterEvents={false} />
+          <p style={{ color: "var(--clr-black)" }}>
+            Tendréis 2 semanas para jugar cada jornada. <br />
+            Esta temporada, como novedad,{" "}
+            <b>se publicarán las jornadas 5, 6 y 7 juntas</b> para que tengáis 3
+            semanas para jugar 3 jornadas.
           </p>
           <p>En el inicio de cada jornada iremos revelando tu próximo rival.</p>
         </ParallaxLayer>
@@ -265,61 +267,61 @@ const HomePage = () => {
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
-                alt="Arabia"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="LEA_secret"
               />
-              <div>Arabia</div>
+              <div>Viernes 05/Mayo</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_acclivity.png"
-                alt="Acclivity"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="LEA_secret"
               />
-              <div>Acclivity</div>
+              <div>Domingo 07/Mayo</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_cattails.png"
-                alt="Cattails"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="LEA_secret"
               />
-              <div>Cattails</div>
+              <div>Martes 09/Mayo</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Estepa.png"
-                alt="Estepa"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="LEA_secret"
               />
-              <div>Estepa</div>
+              <div>Jueves 11/Mayo</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Fortified-Clearing.png"
-                alt="Fortified Clearing"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="LEA_secret"
               />
-              <div>Fortified Clearing</div>
+              <div>Sábado 13/Mayo</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png"
-                alt="Islands"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="LEA_secret"
               />
-              <div>Islas</div>
+              <div>Lunes 15/Mayo</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_TheBull.png"
-                alt="The Bull"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="LEA_secret"
               />
-              <div>The Bull</div>
+              <div>Votación 16/Mayo</div>
             </Map>
           </Maps>
-          <p>
+          {/* <p>
             Suscríbete al mod{" "}
             <a
               href="https://www.ageofempires.com/mods/details/127187/"
@@ -331,8 +333,9 @@ const HomePage = () => {
             </a>{" "}
             para tenerlos en el juego.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
-          </p>
-          <Drafts>
+          </p> */}
+          <p>El 16/Mayo se publicará el mod con todos los mapas de la T7</p>
+          {/* <Drafts>
             <h2>Drafts de mapas y civis</h2>
             <div className="links-drafts">
               <button className="btn">
@@ -350,7 +353,7 @@ const HomePage = () => {
                 <a href="https://aoe2cm.net/preset/qyxdd">Draft de civis BO5</a>
               </button>
             </div>
-          </Drafts>
+          </Drafts> */}
         </ParallaxLayer>
         <ParallaxLayer
           offset={3.5}
@@ -446,7 +449,7 @@ const HomePage = () => {
               Estamos poniendo nuestro máximo esfuerzo en intentar que todos los
               jugadores lo paséis bien.
             </p>
-            <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
+            {/* <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
             <p>
               <a
                 href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
@@ -455,7 +458,7 @@ const HomePage = () => {
               >
                 <button className="btn">Handbook T6</button>
               </a>
-            </p>
+            </p> */}
           </div>
         </ParallaxLayer>
         <ParallaxLayer

@@ -32,7 +32,7 @@ const Sidebar = () => {
       >
         <div className="sidebar-header">
           <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_loto_t6.png"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
             alt="Liga Española"
           />
           <button className="close-btn" type="button" onClick={closeSidebar}>

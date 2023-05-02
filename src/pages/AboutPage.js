@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { current_season } from "../utils/constants";
 
 const AboutPage = () => {
   return (
@@ -24,8 +25,8 @@ const AboutPage = () => {
           </p>
           <p>
             Uno de nuestros grandes hitos ha sido lograr la organización de la
-            Liga Española de AoE2 que ya va por su 6ª temporada y cuenta con más
-            de 190 jugadores activos.
+            Liga Española de AoE2 que ya va por su {current_season}ª temporada y
+            cuenta con más de 150 jugadores activos.
           </p>
           <p>Otros torneos importantes son la Clan Wars o el TNE.</p>
           <p>Bienvenidos y 14!</p>

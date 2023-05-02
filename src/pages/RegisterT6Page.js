@@ -2,9 +2,20 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { FaArrowAltCircleRight } from "react-icons/fa";
-import { register_url, redirect_uri } from "../utils/constants";
+import {
+  register_url,
+  redirect_uri,
+  api_register_season,
+  season_id,
+} from "../utils/constants";
+import {
+  register_ok_title,
+  register_ok_description_part_01,
+  register_ok_description_part_02,
+} from "../utils/texts";
 import { useNavContext } from "../context/nav_context";
 import { Link } from "react-router-dom";
+import { Loading } from "../components";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
@@ -12,6 +23,10 @@ const RegisterT6Page = () => {
   const { user } = useNavContext();
   const [step, setStep] = useState(1);
   const [discordUrl, setDiscordUrl] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [registerCompleted, setRegisterCompleted] = useState(false);
+  const [error, setError] = useState();
+  const { accessToken, setAuthTokens } = useNavContext();
 
   useEffect(async () => {
     try {
@@ -31,6 +46,106 @@ const RegisterT6Page = () => {
     }
   }, []);
 
+  const registerInSeason = async (seasonId) => {
+    setLoading(true);
+    setError("");
+    setRegisterCompleted(false);
+    try {
+      var access_token = accessToken || localStorage.getItem("access_token");
+      const config = {
+        headers: { Authorization: `Bearer ${access_token}` },
+      };
+
+      const player_season = {
+        seasonId: season_id,
+        player: true,
+        streamer: false,
+      };
+
+      const response = await axios.put(
+        api_register_season(seasonId),
+        player_season,
+        config
+      );
+      if (response.status === 200) {
+        console.log("User updated");
+        setError("");
+        setRegisterCompleted(true);
+      }
+    } catch (error) {
+      console.log("error registering user");
+      setError("Error actualizando datos del usuario. Inténtalo de nuevo.");
+      setRegisterCompleted(false);
+    }
+
+    setLoading(false);
+  };
+
+  console.log(user);
+
+  if (error) {
+    return (
+      <Wrapper>
+        <div className="container">
+          <video
+            className="background-video"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+            muted
+            autoPlay
+            preload="auto"
+            loop
+            type="video/mp4"
+          ></video>
+        </div>
+
+        <Content>
+          <p>{error}</p>
+          <span className="btn" onClick={() => registerInSeason(season_id)}>
+            Registrarme como jugador
+          </span>
+        </Content>
+      </Wrapper>
+    );
+  }
+
+  if (
+    user &&
+    ((user.seasonInfo &&
+      user.seasonInfo.filter((s) => s.seasonId === season_id).length > 0) ||
+      registerCompleted)
+  ) {
+    return (
+      <Wrapper>
+        <div className="container">
+          <video
+            className="background-video"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+            muted
+            autoPlay
+            preload="auto"
+            loop
+            type="video/mp4"
+          ></video>
+        </div>
+
+        <Content>
+          <div className="info">
+            <h2>Estás inscrito!! {register_ok_title}</h2>
+            <p>{register_ok_description_part_01}</p>
+            <p>{register_ok_description_part_02}</p>
+            <Link to={"/"}>
+              <button className="btn space-around">Volver a la Home</button>
+            </Link>
+          </div>
+        </Content>
+      </Wrapper>
+    );
+  }
+
+  if (loading) {
+    return <Loading />;
+  }
+
   if (user) {
     return (
       <Wrapper>
@@ -47,10 +162,10 @@ const RegisterT6Page = () => {
         </div>
 
         <Content>
-          <p>Ya estás registrado a la Liga.</p>
-          <div className="registers">
-            <Link to="registers-t6">Ver inscritos</Link>
-          </div>
+          <p>¿Serás tan valiente para inscribirte en la liga? No creo, ¿NO? </p>
+          <span className="btn" onClick={() => registerInSeason(season_id)}>
+            Inscríbeme!!!
+          </span>
         </Content>
       </Wrapper>
     );
@@ -245,6 +360,11 @@ const Content = styled.div`
   align-items: center;
   position: absolute;
   font-size: 1.5rem;
+
+  .info {
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
 
   a:hover {
     color: var(--clr-grey-1);

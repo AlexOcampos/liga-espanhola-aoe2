@@ -2,6 +2,11 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { register_url, redirect_uri, update_user } from "../utils/constants";
+import {
+  register_ok_title,
+  register_ok_description_part_01,
+  register_ok_description_part_02,
+} from "../utils/texts";
 import { useLocation, Link } from "react-router-dom";
 import { Loading, InputFieldText, ButtonModern } from "../components";
 
@@ -132,22 +137,18 @@ const RegisterT6OkPage = () => {
         ) : (
           ""
         )}
-        {alreadyRegistered ? (
+        {/* {alreadyRegistered ? (
           <div className="info">
-            <h2>USUARIO YA REGISTRADO</h2>
-            <p>El usuario ya está registrado para la T6</p>
+            <h2>USUARIO REGISTRADO</h2>
+            <p>El usuario está registrado para la T7</p>
             <Link to={"/"}>
               <button className="btn space-around">Volver a la Home</button>
             </Link>
           </div>
         ) : (
           ""
-        )}
-        {!loading &&
-        !error &&
-        !alreadyRegistered &&
-        !playerDataReviewed &&
-        player ? (
+        )} */}
+        {!loading && !error && !playerDataReviewed && player ? (
           <div>
             <h2>Enhorabuena! Ya estás registrado!</h2>
             <p>Revisa que todos los datos estén correctos por favor:</p>
@@ -176,27 +177,28 @@ const RegisterT6OkPage = () => {
               value={player.aoe2ProfileId}
               readonly={false}
             />
-            <ButtonModern
-              text="Confirmar datos"
-              marginLeft="2rem"
-              fontSize="0.8em"
-              onClick={updatePlayer}
-            />
+            {player.aoe2ProfileId &&
+            player.aoe2ProfileId.length > 0 &&
+            player.username &&
+            player.username.length > 0 ? (
+              <ButtonModern
+                text="Confirmar datos"
+                marginLeft="2rem"
+                fontSize="0.8em"
+                onClick={updatePlayer}
+              />
+            ) : (
+              ""
+            )}
           </div>
         ) : (
           ""
         )}
         {!loading && !error && !alreadyRegistered && playerDataReviewed ? (
           <div className="info">
-            <h2>Empezamos el 18 de Enero</h2>
-            <p>
-              La T6 de la LEA comienza el 18 de Enero, así que preparate para
-              una dura temporada.
-            </p>
-            <p>
-              En los próximos días iremos actualizando la web con más novedades,
-              así que estate atento al Discord oficial.
-            </p>
+            <h2>{register_ok_title}</h2>
+            <p>{register_ok_description_part_01}</p>
+            <p>{register_ok_description_part_02}</p>
             <Link to={"/"}>
               <button className="btn space-around">Volver a la Home</button>
             </Link>

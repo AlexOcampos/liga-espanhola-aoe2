@@ -112,11 +112,14 @@ export const RegistrationsProvider = ({ children }) => {
           value: value,
         }
       );
+    }
+    if (["comments", "status"].includes(name)) {
+      // no changes
     } else {
       toRet = { registration: { ...registration, [name]: value } };
     }
 
-    // console.log(`{ ${name}: ${value} }`);
+    //console.log(`{ ${name}: ${value} }`);
 
     dispatch({
       type: REG_UPDATED,

@@ -1,37 +1,50 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import styled from "styled-components";
-import { clans, list_of_players } from "../utils/constants";
+import { useParams } from "react-router-dom";
+import {
+  clans,
+  current_season,
+  api_list_of_players,
+  NEW_USER,
+  REV_IN_PROGRESS,
+  APPROBED,
+  REJECTED,
+} from "../utils/constants";
 
-const Temp6RegistersPage = () => {
+const RegistersListPage = () => {
+  const { seasonId } = useParams();
+
   const [regInProgress, setRegInProgress] = useState(true);
   const [regError, setRegError] = useState(false);
   const [regCompleted, setRegCompleted] = useState(false);
   const [registrations, setRegistrations] = useState([]);
   const [registrationsNum, setRegistrationsNum] = useState(0);
   const [registrationsAcceptedNum, setRegistrationsAcceptedNum] = useState(0);
+  const [currentSeasonId, setCurrentSeasonId] = useState(seasonId);
 
   useEffect(() => {
     loadRegisters();
+    setCurrentSeasonId(seasonId);
   }, []);
 
   const loadRegisters = async () => {
     setRegInProgress(true);
-    const url = list_of_players;
+    const url = api_list_of_players(currentSeasonId);
 
     try {
       setRegInProgress(true);
       const response = await axios.get(url);
       if (response.status === 200) {
         const regs = response.data.players
-          .filter((reg) => reg.status !== "REJECTED")
+          .filter((reg) => reg.status !== REJECTED)
           .sort((a, b) =>
             a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
           );
         setRegistrations(regs);
         setRegistrationsNum(regs.length);
         setRegistrationsAcceptedNum(
-          regs.filter((reg) => reg.status !== "APPROBED").length
+          regs.filter((reg) => reg.status !== APPROBED).length
         );
         setRegInProgress(false);
         setRegCompleted(true);
@@ -53,7 +66,7 @@ const Temp6RegistersPage = () => {
     <main>
       <Wrapper className="page section section-center">
         <article>
-          <h1>¿Preparados para la T6?</h1>
+          <h1>¿Preparados para la T{current_season}?</h1>
         </article>
 
         <article>
@@ -308,4 +321,4 @@ const Wrapper = styled.section`
     margin-bottom: 0.8rem;
   }
 `;
-export default Temp6RegistersPage;
+export default RegistersListPage;

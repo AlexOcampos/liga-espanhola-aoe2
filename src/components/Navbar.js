@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { FiMenu } from "react-icons/fi";
 import styled from "styled-components";
 import {
@@ -10,7 +10,6 @@ import {
   redirect_login_url,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
-import { useLocation } from "react-router-dom";
 
 const Nav = () => {
   const location = useLocation();
@@ -38,6 +37,19 @@ const Nav = () => {
     accessToken,
   } = useNavContext();
   const [userInfo, setUserInfo] = useState(user);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const password = params.get("password");
+    var passwordLS = localStorage.getItem("user");
+    if (
+      (password && password === "t7") ||
+      (passwordLS && passwordLS === "t7")
+    ) {
+      console.log("Bienvenido al area de pruebas");
+    } else {
+    }
+  }, []);
 
   useEffect(() => {
     if (activePage === -1) {
@@ -97,7 +109,7 @@ const Nav = () => {
       <div className="nav-header">
         <Link to="/">
           <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_loto_t6.png"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
             alt="Liga Española"
           />
         </Link>

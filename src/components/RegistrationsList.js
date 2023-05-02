@@ -1,9 +1,19 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 
+import {
+  current_season,
+  NEW_USER,
+  REV_IN_PROGRESS,
+  APPROBED,
+  REJECTED,
+} from "../utils/constants";
 import { useRegistrationsContext } from "../context/registrations_context";
 
 import RegistrationsItem from "./RegistrationsItem";
+
+// Other filters
+const NO_AOE2PROFILE = "NO_AOE2PROFILE";
 
 const RegistrationsList = () => {
   const {
@@ -18,22 +28,36 @@ const RegistrationsList = () => {
   const [filterSelected, setFilterSelected] = useState("");
 
   const pending_regs = allRegistrations.filter(
-    (reg) => reg.status === "NEW_USER"
+    (reg) =>
+      reg.seasonInfo.filter(
+        (s) => s.seasonId === current_season && s.status === NEW_USER
+      ).length > 0
   ).length;
   const in_revision_regs = allRegistrations.filter(
-    (reg) => reg.status === "REV_IN_PROGRESS"
+    (reg) =>
+      reg.seasonInfo.filter(
+        (s) => s.seasonId === current_season && s.status === REV_IN_PROGRESS
+      ).length > 0
   ).length;
   const accepted_regs = allRegistrations.filter(
-    (reg) => reg.status === "APPROBED"
+    (reg) =>
+      reg.seasonInfo.filter(
+        (s) => s.seasonId === current_season && s.status === APPROBED
+      ).length > 0
   ).length;
   const rejected_regs = allRegistrations.filter(
-    (reg) => reg.status === "REJECTED"
+    (reg) =>
+      reg.seasonInfo.filter(
+        (s) => s.seasonId === current_season && s.status === REJECTED
+      ).length > 0
   ).length;
   const no_aoe2net_link = allRegistrations.filter((reg) => {
     var regExp = /^\d+$/;
     return (
       (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
-      reg.status !== "REJECTED"
+      reg.seasonInfo.filter(
+        (s) => s.seasonId === current_season && s.status !== REJECTED
+      ).length > 0
     );
   }).length;
 
@@ -62,9 +86,9 @@ const RegistrationsList = () => {
             <FiltersWrapper>
               <span
                 className={`registry reg-pend ${
-                  filterSelected === "NEW_USER" ? "selected" : ""
+                  filterSelected === NEW_USER ? "selected" : ""
                 }`}
-                onClick={(event) => setFilterRegisters("NEW_USER")}
+                onClick={(event) => setFilterRegisters(NEW_USER)}
               >
                 <img
                   className="rss-icon"
@@ -76,9 +100,9 @@ const RegistrationsList = () => {
 
               <span
                 className={`registry reg-prog ${
-                  filterSelected === "REV_IN_PROGRESS" ? "selected" : ""
+                  filterSelected === REV_IN_PROGRESS ? "selected" : ""
                 }`}
-                onClick={(event) => setFilterRegisters("REV_IN_PROGRESS")}
+                onClick={(event) => setFilterRegisters(REV_IN_PROGRESS)}
               >
                 <img
                   className="rss-icon"
@@ -90,9 +114,9 @@ const RegistrationsList = () => {
 
               <span
                 className={`registry reg-acep ${
-                  filterSelected === "APPROBED" ? "selected" : ""
+                  filterSelected === APPROBED ? "selected" : ""
                 }`}
-                onClick={(event) => setFilterRegisters("APPROBED")}
+                onClick={(event) => setFilterRegisters(APPROBED)}
               >
                 <img
                   className="rss-icon"
@@ -104,9 +128,9 @@ const RegistrationsList = () => {
 
               <span
                 className={`registry reg-reje ${
-                  filterSelected === "REJECTED" ? "selected" : ""
+                  filterSelected === REJECTED ? "selected" : ""
                 }`}
-                onClick={(event) => setFilterRegisters("REJECTED")}
+                onClick={(event) => setFilterRegisters(REJECTED)}
               >
                 <img
                   className="rss-icon"
@@ -118,9 +142,9 @@ const RegistrationsList = () => {
 
               <span
                 className={`registry reg-reje ${
-                  filterSelected === "NO_AOE2PROFILE" ? "selected" : ""
+                  filterSelected === NO_AOE2PROFILE ? "selected" : ""
                 }`}
-                onClick={(event) => setFilterRegisters("NO_AOE2PROFILE")}
+                onClick={(event) => setFilterRegisters(NO_AOE2PROFILE)}
               >
                 <span>Sin perfil aoe2net</span>
                 <span>{no_aoe2net_link}</span>

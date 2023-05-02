@@ -3,8 +3,8 @@ import styled from "styled-components";
 import { useNavContext } from "../context/nav_context";
 import { ButtonModern } from "../components";
 
-const HomePage = () => {
-  const registerDate = "2022-08-1 22:30:00";
+const BigAnnouncement = () => {
+  const registerDate = "2023-05-2 23:59:00";
   const { closeNotification, openNavbar, closeNavbar } = useNavContext();
   const twitterUrl = "https://twitter.com/Aoe2ESP";
   const discordUrl = "https://discord.gg/ZXkABxKFq5";
@@ -79,7 +79,7 @@ const HomePage = () => {
       <div className="container">
         <img
           className="logo"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_logo.png"
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
           alt="Liga Española"
         />
         <h2>
@@ -87,20 +87,17 @@ const HomePage = () => {
             ? timerComponents
             : "La Temporada 5 ha terminado"}
         </h2>
-        <h4>
-          Volveremos en Enero de 2023 con la T6. Atento a nuestras redes
-          sociales
-        </h4>
+        <h4>Atento a nuestras redes sociales</h4>
 
-        <div className="links">
+        {/* <div className="links">
           <ButtonModern
             text="HALL OF FAME"
             link="/hall-of-fame"
             marginTop="0.8rem"
             marginBottom="0.8rem"
             fontSize="1.8em"
-          />
-        </div>
+          /> 
+        </div>*/}
 
         <div className="social">
           <img
@@ -206,4 +203,4 @@ const Wrapper = styled.main`
   }
 `;
 
-export default HomePage;
+export default BigAnnouncement;

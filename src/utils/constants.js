@@ -1982,6 +1982,64 @@ export const civs = [
   },
 ];
 
+export const eventsT7 = [
+  {
+    eventId: 1,
+    date: "2023-05-03T00:00:00.000Z",
+    eventDescs: ["Apertura inscripciones"],
+  },
+  {
+    eventId: 2,
+    date: "2023-05-27T00:00:00.000Z",
+    eventDescs: ["Cierre inscripciones"],
+  },
+  {
+    eventId: 3,
+    date: "2023-05-30T00:00:00.000Z",
+    eventDescs: ["Inicio J1"],
+  },
+  {
+    eventId: 4,
+    date: "2023-06-06T00:00:00.000Z",
+    eventDescs: ["Inicio J2"],
+  },
+  {
+    eventId: 5,
+    date: "2023-06-13T00:00:00.000Z",
+    eventDescs: ["Fin J1", "Inicio J3"],
+  },
+  {
+    eventId: 6,
+    date: "2023-06-20T00:00:00.000Z",
+    eventDescs: ["Fin J2", "Inicio J4"],
+  },
+  {
+    eventId: 7,
+    date: "2023-07-04T00:00:00.000Z",
+    eventDescs: ["Fin J3", "Inicio J5, J6 y J7"],
+  },
+  {
+    eventId: 8,
+    date: "2023-07-11T00:00:00.000Z",
+    eventDescs: ["Fin J4"],
+  },
+  {
+    eventId: 10,
+    date: "2023-07-18T00:00:00.000Z",
+    eventDescs: ["-"],
+  },
+  {
+    eventId: 11,
+    date: "2023-07-25T00:00:00.000Z",
+    eventDescs: ["Fin J5, J6 y J7", "Arranque playoffs"],
+  },
+  {
+    eventId: 12,
+    date: "2023-08-08T00:00:00.000Z",
+    eventDescs: ["Fin playoffs"],
+  },
+];
+
 //export const players_detailed_url = "http://127.0.0.1:5000/players-detailed";
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
@@ -2000,9 +2058,10 @@ export const next_matches_url = `${backend_server}/matches/next`;
 export const GROUP_PHASE_LEAGUE = 0;
 export const GROUP_PHASE_PLAYOFF = 1;
 
-export const season_id = 6;
+export const season_id = 7;
+export const current_season = 7;
 
-export const register_url = `${backend_server}/leabe/1/auth/register`;
+export const register_url = `${backend_server}/leabe/1/auth/register/${season_id}`;
 export const login_url = `${backend_server}/leabe/1/auth/login`;
 export const update_user = `${backend_server}/leabe/1/user`;
 export const get_user_url = `${backend_server}/leabe/1/user`;
@@ -2017,7 +2076,15 @@ export const set_players_in_group_url = `${backend_server}/leabe/1/season/${seas
 export const match_detail_url = `${backend_server}/leabe/1/season/${season_id}/matches/:matchId`;
 export const match_creation_url = `${backend_server}/leabe/1/season/${season_id}/matches/admin`;
 export const match_list = `${backend_server}/leabe/1/season/${season_id}/matches`;
+export const register_season_url = `${backend_server}/leabe/1/user/season/${season_id}/register`;
 
+// API with seasonId parameter
+export const api_register_season = (seasonId) =>
+  `${backend_server}/leabe/1/user/season/${seasonId}/register`;
+export const api_list_of_players = (seasonId) =>
+  `${backend_server}/leabe/1/season/${seasonId}/players`;
+
+// Constants
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
 
@@ -2035,3 +2102,9 @@ export const MATCH_PHASE_TYPE_REGULAR_LEAGUE = "REGULAR_LEAGUE";
 export const MATCH_PHASE_TYPE_PLAYOFF = "PLAYOFF";
 export const MATCH_FORMAT_PA3 = "PA3";
 export const MATCH_FORMAT_BO5 = "BO5";
+
+// Player Status
+export const NEW_USER = "NEW_USER";
+export const REV_IN_PROGRESS = "REV_IN_PROGRESS";
+export const APPROBED = "APPROBED";
+export const REJECTED = "REJECTED";
