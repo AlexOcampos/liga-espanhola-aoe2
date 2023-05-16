@@ -267,58 +267,58 @@ const HomePage = () => {
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="LEA_secret"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
+                alt="LEA_Arabia"
               />
-              <div>Viernes 05/Mayo</div>
+              <div>Arabia KotD5</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="LEA_secret"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Koala.png"
+                alt="LEA_Koala"
               />
-              <div>Domingo 07/Mayo</div>
+              <div>Koala</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="LEA_secret"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Nomada.png"
+                alt="LEA_Nomada"
               />
-              <div>Martes 09/Mayo</div>
+              <div>Nómada</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="LEA_secret"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Northern_Islands.png"
+                alt="LEA_Northern_islands"
               />
-              <div>Jueves 11/Mayo</div>
+              <div>Northern Islands</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="LEA_secret"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Arena.png"
+                alt="LEA_Arena"
               />
-              <div>Sábado 13/Mayo</div>
+              <div>Arena</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="LEA_secret"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Shoals.png"
+                alt="LEA_Shoals"
               />
-              <div>Lunes 15/Mayo</div>
+              <div>Shoals</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="LEA_secret"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Sunburn.png"
+                alt="LEA_Sunburn"
               />
-              <div>Votación 16/Mayo</div>
+              <div>Sunburn</div>
             </Map>
           </Maps>
           {/* <p>
