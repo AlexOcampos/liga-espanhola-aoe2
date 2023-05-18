@@ -321,20 +321,19 @@ const HomePage = () => {
               <div>Sunburn</div>
             </Map>
           </Maps>
-          {/* <p>
+          <p>
             Suscríbete al mod{" "}
             <a
-              href="https://www.ageofempires.com/mods/details/127187/"
+              href="https://www.ageofempires.com/mods/details/167475/"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "var(--clr-yellow-dark)" }}
             >
-              [LEA] LigaEspanolaT6
+              LEA LigaEspanolaT7
             </a>{" "}
             para tenerlos en el juego.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
-          </p> */}
-          <p>El 16/Mayo se publicará el mod con todos los mapas de la T7</p>
+          </p>
           {/* <Drafts>
             <h2>Drafts de mapas y civis</h2>
             <div className="links-drafts">
