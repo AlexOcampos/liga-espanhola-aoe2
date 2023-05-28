@@ -184,14 +184,12 @@ const HomePage = () => {
             ) : (
               ""
             )}
-            {divisionsCompleted
+            <p>En breve publicaremos toda la info.</p>
+            {/* {divisionsCompleted
               ? divisions.map((division) => {
                   return (
                     <Division key={division.divisionId}>
                       <img src={division.image} alt={division.name} />
-                      {/* <div className="div-name">
-                        <span>{division.name}</span>
-                      </div> */}
                       <div className="group-list">
                         {division.groups.map((group) => {
                           return (
@@ -210,7 +208,7 @@ const HomePage = () => {
                     </Division>
                   );
                 })
-              : ""}
+              : ""} */}
           </DivisionList>
           <div className="registers">
             <Link to={`/registers/${current_season}`}>Ver inscritos</Link>
