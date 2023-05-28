@@ -155,7 +155,7 @@ const HomePage = () => {
             flexDirection: "column",
           }}
         >
-          <h1 className="special-title shake">Hemos vuelto!!!!</h1>
+          {/* <h1 className="special-title shake">Hemos vuelto!!!!</h1>
           <h3>
             La T7 viene cargada de novedades así que no te lo pienses más y....
           </h3>
@@ -167,8 +167,8 @@ const HomePage = () => {
               marginBottom="0.8rem"
               fontSize="1.8em"
             />
-          </div>
-          {/* <h3>Divisiones</h3> */}
+          </div> */}
+          <h3>Divisiones</h3>
           <DivisionList>
             {divisionsInProgress ? (
               <div className="loading">
@@ -334,25 +334,25 @@ const HomePage = () => {
             para tenerlos en el juego.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
           </p>
-          {/* <Drafts>
+          <Drafts>
             <h2>Drafts de mapas y civis</h2>
             <div className="links-drafts">
               <button className="btn">
-                <a href="https://aoe2cm.net/preset/apulb">Draft de mapas PA3</a>
+                <a href="https://aoe2cm.net/preset/JRGwM">Draft de mapas PA3</a>
               </button>
               <button className="btn">
                 <a href="https://www.aoe2cm.net/preset/lDOuj">
                   Draft de civis PA3
                 </a>
               </button>
-              <button className="btn">
+              {/* <button className="btn">
                 <a href="https://aoe2cm.net/preset/USXTi">Draft de mapas BO5</a>
               </button>
               <button className="btn">
                 <a href="https://aoe2cm.net/preset/qyxdd">Draft de civis BO5</a>
-              </button>
+              </button> */}
             </div>
-          </Drafts> */}
+          </Drafts>
         </ParallaxLayer>
         <ParallaxLayer
           offset={3.5}

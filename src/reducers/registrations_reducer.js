@@ -7,6 +7,8 @@ import {
   REG_RESET_FILTER,
 } from "../actions";
 
+import { current_season } from "../utils/constants";
+
 const registrations_reducer = (state, action) => {
   if (action.type === REG_LOADING_IN_PROGRESS) {
     return { ...state, regInProgress: true };
@@ -33,7 +35,15 @@ const registrations_reducer = (state, action) => {
           reg.status !== "REJECTED"
         );
       }
-      return reg.status === action.payload.filterState;
+
+      return (
+        reg.seasonInfo.filter(
+          (s) =>
+            s.seasonId === current_season &&
+            s.status === action.payload.filterState
+        ).length > 0
+      );
+      //return reg.status === action.payload.filterState;
     });
     console.log("results:");
     console.log(filtered_registrations);

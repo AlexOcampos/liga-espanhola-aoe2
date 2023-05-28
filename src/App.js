@@ -55,7 +55,7 @@ function App() {
         <Route exact path="/hall-of-fame">
           <HallOfFamePage />
         </Route>
-        <Route exact path="/register">
+        <Route exact path="/register-extended-t7">
           <RegisterT6Page />
         </Route>
         <Route exact path="/register-ok">
