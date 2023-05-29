@@ -13,7 +13,11 @@ const PlayoffsView = ({ playoffs }) => {
       )}
       {playoffs
         .sort((a, b) =>
-          a.playoffType.toLowerCase() > b.playoffType.toLowerCase() ? 1 : -1
+          a.playoffType &&
+          a.playoffType.toLowerCase() > b.playoffType &&
+          b.playoffType.toLowerCase()
+            ? 1
+            : -1
         )
         .map((match) => {
           return (

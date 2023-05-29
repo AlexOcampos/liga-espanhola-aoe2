@@ -21,7 +21,7 @@ const Group = () => {
   const [groupError, setGroupError] = useState(false);
   const [groupInfo, setGroupInfo] = useState();
 
-  const [isRegularLeague, setIsRegularLeague] = useState(false);
+  const [isRegularLeague, setIsRegularLeague] = useState(true);
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
