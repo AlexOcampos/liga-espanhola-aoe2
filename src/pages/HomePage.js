@@ -184,8 +184,8 @@ const HomePage = () => {
             ) : (
               ""
             )}
-            <p>En breve publicaremos toda la info.</p>
-            {/* {divisionsCompleted
+            {/* <p>En breve publicaremos toda la info.</p> */}
+            {divisionsCompleted
               ? divisions.map((division) => {
                   return (
                     <Division key={division.divisionId}>
@@ -208,7 +208,7 @@ const HomePage = () => {
                     </Division>
                   );
                 })
-              : ""} */}
+              : ""}
           </DivisionList>
           <div className="registers">
             <Link to={`/registers/${current_season}`}>Ver inscritos</Link>
