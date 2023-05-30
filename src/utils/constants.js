@@ -1715,6 +1715,265 @@ export const draftT6 = {
   },
 };
 
+export const draftT7 = {
+  draft_PA3: {
+    mapLink: "https://aoe2cm.net/preset/JRGwM",
+    mapTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 7,
+        player: "playerB",
+        action: "PICK",
+      },
+    ],
+    civLink: "https://www.aoe2cm.net/preset/lDOuj",
+    civTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 7,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 8,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 9,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 10,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 11,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 12,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 13,
+        player: "playerA",
+        action: "SNIPE",
+      },
+      {
+        turn: 14,
+        player: "playerB",
+        action: "SNIPE",
+      },
+    ],
+  },
+  draft_BO5: {
+    mapLink: "",
+    mapTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 7,
+        player: "playerB",
+        action: "PICK",
+      },
+    ],
+    civLink: "https://aoe2cm.net/preset/qyxdd",
+    civTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 7,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 8,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 9,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 10,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 11,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 12,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 13,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 14,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 15,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 16,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 17,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 18,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 19,
+        player: "playerA",
+        action: "SNIPE",
+      },
+      {
+        turn: 20,
+        player: "playerB",
+        action: "SNIPE",
+      },
+    ],
+  },
+};
+
 export const civs = [
   {
     id: 15,

@@ -10,7 +10,7 @@ const MatchDraft = ({ match, divisionName }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const images = [
-    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png",
+    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t7.png",
   ];
 
   const template = `${matchInfo.playerAusername} || 0 - 0 || ${
@@ -52,14 +52,14 @@ Ganador: || xxxxx ||`;
             <span>Pool mapas</span>
             <figure>
               <img
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t7.png"
                 alt="pool mapas"
               />
             </figure>
           </div>
 
           <a
-            href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+            href="https://docs.google.com/document/d/14ztVrO-8fSY5Mfn_tHre5ueHB7WSZBIq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
             target="_blank"
             rel="noopener noreferrer"
           >

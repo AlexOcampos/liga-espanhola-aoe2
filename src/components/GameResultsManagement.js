@@ -226,67 +226,52 @@ const GameResultsManagement = () => {
                 />
                 <span>Arabia</span>
               </div>
-              <div
-                className="map-item"
-                onClick={() => selectMap("LEA_acclivity")}
-              >
+              <div className="map-item" onClick={() => selectMap("LEA_Koala")}>
+                <img src={`${static_server}/maps/LEA_Koala.png`} alt="Koala" />
+                <span>Koala</span>
+              </div>
+
+              <div className="map-item" onClick={() => selectMap("LEA_Nomada")}>
                 <img
-                  src={`${static_server}/maps/LEA_acclivity.png`}
-                  alt="acclivity"
+                  src={`${static_server}/maps/LEA_Nomada.png`}
+                  alt="Nómada"
                 />
-                <span>Acclivity</span>
+                <span>Nómada</span>
               </div>
 
               <div
                 className="map-item"
-                onClick={() => selectMap("LEA_cattails")}
+                onClick={() => selectMap("LEA_Northern_Islands")}
               >
                 <img
-                  src={`${static_server}/maps/LEA_cattails.png`}
-                  alt="cattails"
+                  src={`${static_server}/maps/LEA_Northern_Islands.png`}
+                  alt="Northern Islands"
                 />
-                <span>Cattails</span>
+                <span>Northern Islands</span>
               </div>
 
-              <div className="map-item" onClick={() => selectMap("LEA_Estepa")}>
-                <img
-                  src={`${static_server}/maps/LEA_Estepa.png`}
-                  alt="estepa"
-                />
-                <span>Estepa</span>
+              <div className="map-item" onClick={() => selectMap("LEA_Arena")}>
+                <img src={`${static_server}/maps/LEA_Arena.png`} alt="Arena" />
+                <span>Arena</span>
               </div>
 
-              <div
-                className="map-item"
-                onClick={() => selectMap("LEA_Fortified-Clearing")}
-              >
+              <div className="map-item" onClick={() => selectMap("LEA_Shoals")}>
                 <img
-                  src={`${static_server}/maps/LEA_Fortified-Clearing.png`}
-                  alt="fortified clearing"
+                  src={`${static_server}/maps/LEA_Shoals.png`}
+                  alt="Shoals"
                 />
-                <span>Fortified Clearing</span>
+                <span>Shoals</span>
               </div>
 
               <div
                 className="map-item"
-                onClick={() => selectMap("LEA_Islands")}
+                onClick={() => selectMap("LEA_Sunburn")}
               >
                 <img
-                  src={`${static_server}/maps/LEA_Islands.png`}
-                  alt="islands"
+                  src={`${static_server}/maps/LEA_Sunburn.png`}
+                  alt="Sunburn"
                 />
-                <span>Islands</span>
-              </div>
-
-              <div
-                className="map-item"
-                onClick={() => selectMap("LEA_TheBull")}
-              >
-                <img
-                  src={`${static_server}/maps/LEA_TheBull.png`}
-                  alt="the bull"
-                />
-                <span>The Bull</span>
+                <span>Sunburn</span>
               </div>
             </div>
           </div>

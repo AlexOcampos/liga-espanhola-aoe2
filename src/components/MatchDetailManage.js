@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import DateTimePicker from "react-datetime-picker/dist/entry.nostyle";
-import { draftT6 } from "../utils/constants";
+import { draftT7 } from "../utils/constants";
 import { SvgLoader, SvgProxy } from "react-svgmt";
 import Lightbox from "react-image-lightbox";
 import "react-image-lightbox/style.css";
@@ -31,7 +31,7 @@ const MatchDetailManage = ({ isAdmin }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const images = [
-    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png",
+    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t7.png",
   ];
 
   const onBlurDraft = (setShowErrorDraft, value) => {
@@ -134,10 +134,10 @@ const MatchDetailManage = ({ isAdmin }) => {
   useEffect(() => {
     updatematch();
     if (match && match.gamesFormat === "BO5") {
-      setGamesFormatSystem(draftT6.draft_BO5);
+      setGamesFormatSystem(draftT7.draft_BO5);
     }
     if (match && match.gamesFormat === "PA3") {
-      setGamesFormatSystem(draftT6.draft_PA3);
+      setGamesFormatSystem(draftT7.draft_PA3);
     }
   }, [match]);
 
@@ -269,14 +269,14 @@ const MatchDetailManage = ({ isAdmin }) => {
             <span>Pool mapas</span>
             <figure>
               <img
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t6.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/map_pool_t7.png"
                 alt="pool mapas"
               />
             </figure>
           </div>
 
           <a
-            href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+            href="https://docs.google.com/document/d/14ztVrO-8fSY5Mfn_tHre5ueHB7WSZBIq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
             target="_blank"
             rel="noopener noreferrer"
           >

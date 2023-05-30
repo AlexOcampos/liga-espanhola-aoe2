@@ -13,6 +13,7 @@ import {
   login_url,
   redirect_login_url,
   season_id,
+  draftT7,
 } from "../utils/constants";
 
 const HomePage = () => {
@@ -142,7 +143,12 @@ const HomePage = () => {
         </ParallaxLayer>
         <ParallaxLayer offset={0} speed={3}>
           <div className="container-notification fade-in-opacity">
-            <NotificationHome texts={["Inscripciones abiertas. Apúntate!!"]} />
+            <NotificationHome
+              texts={[
+                "Arranca la J1",
+                "Tienes hasta el 7/Jun para acordar fecha",
+              ]}
+            />
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -336,18 +342,16 @@ const HomePage = () => {
             <h2>Drafts de mapas y civis</h2>
             <div className="links-drafts">
               <button className="btn">
-                <a href="https://aoe2cm.net/preset/JRGwM">Draft de mapas PA3</a>
+                <a href={draftT7.draft_PA3.mapLink}>Draft de mapas PA3</a>
               </button>
               <button className="btn">
-                <a href="https://www.aoe2cm.net/preset/lDOuj">
-                  Draft de civis PA3
-                </a>
+                <a href={draftT7.draft_PA3.civLink}>Draft de civis PA3</a>
               </button>
               {/* <button className="btn">
-                <a href="https://aoe2cm.net/preset/USXTi">Draft de mapas BO5</a>
+                <a href={draftT7.draft_BO5.mapLink}>Draft de mapas BO5</a>
               </button>
               <button className="btn">
-                <a href="https://aoe2cm.net/preset/qyxdd">Draft de civis BO5</a>
+                <a href={draftT7.draft_BO5.civLink}>Draft de civis BO5</a>
               </button> */}
             </div>
           </Drafts>
@@ -446,16 +450,16 @@ const HomePage = () => {
               Estamos poniendo nuestro máximo esfuerzo en intentar que todos los
               jugadores lo paséis bien.
             </p>
-            {/* <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
+            <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
             <p>
               <a
-                href="https://docs.google.com/document/d/1ae3yomf445q4ctS9fNKVOHs1md9tE8up/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                href="https://docs.google.com/document/d/14ztVrO-8fSY5Mfn_tHre5ueHB7WSZBIq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <button className="btn">Handbook T6</button>
+                <button className="btn">Handbook T7</button>
               </a>
-            </p> */}
+            </p>
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -483,13 +487,19 @@ const HomePage = () => {
               <ul>
                 <li>
                   <b>Paladines</b>: Recibirán premio económico los 3 primeros
-                  clasificados
+                  clasificados. El primero recibirá también un cepillo eléctrico
+                  cortesía de{" "}
+                  <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
                 </li>
                 <li>
-                  <b>Campeones</b>: Recibirá premio económico el campeón
+                  <b>Campeones</b>: Recibirá premio económico el campeón y un
+                  cepillo eléctrico cortesía de{" "}
+                  <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
                 </li>
                 <li>
-                  <b>Mandobles</b>: Recibirá premio económico el campeón
+                  <b>Mandobles</b>: Recibirá premio económico el campeón y un
+                  cepillo eléctrico cortesía de{" "}
+                  <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
                 </li>
               </ul>
               <p>
@@ -501,6 +511,10 @@ const HomePage = () => {
                 de los mejores jugadores de la Comunidad Española que ha dado
                 muchas sorpresas este año. Estamos seguros que de su mano los
                 campeones de cada división darán un salto de calidad.
+              </p>
+              <p>
+                Además recibirán también un cepillo eléctrio cortesía de{" "}
+                <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
               </p>
             </div>
             <div className="column-2">
