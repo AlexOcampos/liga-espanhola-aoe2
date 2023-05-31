@@ -4,6 +4,9 @@ import {
   MATCH_LOADING_IN_PROGRESS,
   MATCH_LOADING_COMPLETED,
   MATCH_LOADING_ERROR,
+  MATCH_UPDATING_IN_PROGRESS,
+  MATCH_UPDATING_COMPLETED,
+  MATCH_UPDATING_ERROR,
 } from "../actions";
 import { match_detail_url } from "../utils/constants";
 import _ from "lodash";
@@ -155,13 +158,17 @@ const doPut = async (matchInfo) => {
 
 const updateMatch = (match) => {
   console.log("Updating match");
-  const maxLength = match.gamesFormat === "PA3" ? 3 : 5;
+  console.log(match);
+  const maxLength = match.match.gamesFormat === "PA3" ? 3 : 5;
+  console.log(maxLength);
+  console.log(match.match.games.length);
 
   var gamesTemplate =
-    match.gamesFormat === "PA3" ? gamesTemplate_PA3 : gamesTemplate_BO5;
+    match.match.gamesFormat === "PA3" ? gamesTemplate_PA3 : gamesTemplate_BO5;
 
   var gamesInfo = [...gamesTemplate];
   if (match.match.games && match.match.games.length === maxLength) {
+    console.log(`match_reducer :: updateMatch - punto 1`);
     gamesInfo = mergeGames(match.match.games, gamesInfo, [
       "gameWinner",
       "gameCivA",
@@ -169,9 +176,14 @@ const updateMatch = (match) => {
       "map",
       "gameRec",
     ]);
+    console.log(match.match.games);
+    console.log(gamesInfo);
   }
   if (match.gameIds && match.gameIds.length === maxLength) {
+    console.log(`match_reducer :: updateMatch - punto 2`);
     gamesInfo = mergeGames(match.gameIds, gamesTemplate, ["gameAoe2Id"]);
+    console.log(match.match.games);
+    console.log(gamesInfo);
   }
 
   let matchInfo = { ...match.match, games: gamesInfo };
@@ -196,20 +208,39 @@ const match_reducer = (state, action) => {
   if (action.type === MATCH_LOADING_ERROR) {
     return { ...state, loading: false, error: true };
   }
+  if (action.type === MATCH_UPDATING_IN_PROGRESS) {
+    return {
+      ...state,
+      updating: true,
+      updatingError: false,
+      match: { ...action.payload.match },
+    };
+  }
+  if (action.type === MATCH_UPDATING_ERROR) {
+    return { ...state, updating: false, updatingError: true };
+  }
+  if (action.type === MATCH_UPDATING_COMPLETED) {
+    return {
+      ...state,
+      updating: false,
+      updatingError: false,
+      match: { ...action.payload.match },
+    };
+  }
   if (action.type === UPDATE_MATCH) {
     console.log("UPDATE_MATCH :: lets compare ");
     if (
       !_.isEqual(state.match, action.payload.match) ||
       !compareGames(state.match.games, action.payload.match.games)
     ) {
-      //console.log("# reducer :: UPDATE!!!! info general de la partida."); // DEBUG
-      //console.log(action.payload.match); // DEBUG
+      console.log("# reducer :: UPDATE!!!! info general de la partida."); // DEBUG
+      console.log(action.payload.match); // DEBUG
 
       updateMatch({ ...state, match: { ...action.payload.match } });
       return { ...state, match: { ...action.payload.match } };
     } else {
-      //console.log("# reducer :: NO-UPDATE"); // DEBUG
-      //console.log(action.payload.match); // DEBUG
+      console.log("# reducer :: NO-UPDATE"); // DEBUG
+      console.log(action.payload.match); // DEBUG
     }
     return { ...state };
   }

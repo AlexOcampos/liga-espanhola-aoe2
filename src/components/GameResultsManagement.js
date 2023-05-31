@@ -176,6 +176,7 @@ const GameResultsManagement = () => {
         game.map = map;
         game.gameWinner = winner;
         tempGames[gameStep] = game;
+        //console.log(`GameResultsManagement :: map: ${map}`);
         setGames([...tempGames]);
         updateMatch({ ...match, games: [...tempGames] });
       }
@@ -183,6 +184,7 @@ const GameResultsManagement = () => {
   }, [civA, civB, map, winner]);
 
   const selectMap = (mapName) => {
+    //console.log(`Selected Map: ${mapName}`);
     setMap(mapName);
     setShowMapSelector(false);
   };
