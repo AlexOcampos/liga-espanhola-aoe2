@@ -4,7 +4,12 @@ import React, { useEffect, useState } from "react";
 import { TfiAngleDown } from "react-icons/tfi";
 import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
-import { ButtonModern, Calendar, NotificationHome } from "../components";
+import {
+  ButtonModern,
+  Calendar,
+  NotificationHome,
+  MatchSummary,
+} from "../components";
 import { useNavContext } from "../context/nav_context";
 import {
   current_season,
@@ -14,6 +19,7 @@ import {
   redirect_login_url,
   season_id,
   draftT7,
+  match_list,
 } from "../utils/constants";
 
 const HomePage = () => {
@@ -29,8 +35,14 @@ const HomePage = () => {
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
 
+  const [matchesInProgress, setMatchesInProgress] = useState(true);
+  const [matchesError, setMatchesError] = useState(false);
+  const [matchesCompleted, setMatchesCompleted] = useState(false);
+  const [matches, setMatches] = useState([]);
+
   useEffect(() => {
     loadDivisions();
+    loadMatches();
   }, []);
 
   const loadDivisions = async () => {
@@ -56,6 +68,48 @@ const HomePage = () => {
     } catch (error) {
       setDivisionsInProgress(false);
       setDivisionsError(true);
+      return false;
+    }
+  };
+
+  const loadMatches = async () => {
+    // Obtener la fecha actual
+    var currentDate = new Date();
+
+    // Establecer la hora a las 00:00
+    currentDate.setHours(0, 0, 0, 0);
+    currentDate.setDate(currentDate.getDate() - 1);
+
+    // Obtener la fecha actual + 3 días
+    var endDate = new Date(currentDate);
+    endDate.setDate(currentDate.getDate() + 3);
+
+    // Formatear las fechas en formato ISO 8601
+    var currentDateISO = currentDate.toISOString();
+    var endDateISO = endDate.toISOString();
+
+    const url = `${match_list}?startDate=${currentDateISO}&endDate=${endDateISO}`;
+
+    try {
+      setMatchesInProgress(true);
+      const response = await axios.get(url);
+      if (response.status === 200) {
+        const matches_list = response.data.sort((a, b) =>
+          a.matchDate.toLowerCase() > b.matchDate.toLowerCase() ? 1 : -1
+        );
+        setMatches(matches_list);
+        setMatchesInProgress(false);
+        setMatchesCompleted(true);
+        return true;
+      } else {
+        console.log(`(${response.status}) response: ${response.data}`);
+        setMatchesInProgress(false);
+        setMatchesError(true);
+        return false;
+      }
+    } catch (error) {
+      setMatchesInProgress(false);
+      setMatchesError(true);
       return false;
     }
   };
@@ -174,6 +228,38 @@ const HomePage = () => {
               fontSize="1.8em"
             />
           </div> */}
+          <h3>Próximos partidos</h3>
+          <MatchCalendar>
+            {matchesInProgress ? (
+              <div className="loading">
+                <div className="lds-dual-ring"></div>
+              </div>
+            ) : (
+              ""
+            )}
+            {matchesError ? (
+              <div className="error">
+                Ha ocurrido un error cargando los próximos partidos
+              </div>
+            ) : (
+              ""
+            )}
+            {matchesCompleted ? (
+              <div className="matches-list">
+                {matches.map((match) => {
+                  return (
+                    <MatchSummary
+                      key={`matchsummary-${match.matchId}`}
+                      {...match}
+                      spoiler={false}
+                    />
+                  );
+                })}
+              </div>
+            ) : (
+              ""
+            )}
+          </MatchCalendar>
           <h3>Divisiones</h3>
           <DivisionList>
             {divisionsInProgress ? (
@@ -190,6 +276,7 @@ const HomePage = () => {
             ) : (
               ""
             )}
+
             {/* <p>En breve publicaremos toda la info.</p> */}
             {divisionsCompleted
               ? divisions.map((division) => {
@@ -727,6 +814,22 @@ const DivisionList = styled.div`
 
   @media (max-width: 992px) {
     justify-content: space-between;
+  }
+`;
+
+const MatchCalendar = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+
+  .matches-list {
+    height: 10rem;
+    width: 100%;
+    overflow: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 `;
 

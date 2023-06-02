@@ -12,11 +12,16 @@ const MatchSummary = ({
   playerBusername,
   playerBresult,
   playerBaw,
+  spoiler,
 }) => {
+  const showSpoiler =
+    spoiler === undefined || spoiler === null || spoiler ? true : false;
   const winnerA =
-    playerAresult > playerBresult || (playerAaw && playerAaw === "AW");
+    showSpoiler &&
+    (playerAresult > playerBresult || (playerAaw && playerAaw === "AW"));
   const winnerB =
-    playerBresult > playerAresult || (playerBaw && playerBaw === "AW");
+    showSpoiler &&
+    (playerBresult > playerAresult || (playerBaw && playerBaw === "AW"));
 
   const notPlayed = status === "NOT_STARTED";
   const match_date =
@@ -58,7 +63,9 @@ const MatchSummary = ({
           </span>
           {!notPlayed ? (
             <span className={winnerA ? "winner" : "looser"}>
-              {playerAaw} {playerAresult}
+              {showSpoiler
+                ? `${playerAaw ? playerAaw : ""} ${playerAresult}`
+                : "?"}
             </span>
           ) : (
             ""
@@ -70,7 +77,9 @@ const MatchSummary = ({
           </span>
           {!notPlayed ? (
             <span className={winnerB ? "winner" : "looser"}>
-              {playerBaw} {playerBresult}
+              {showSpoiler
+                ? `${playerBaw ? playerBaw : ""} ${playerBresult}`
+                : "?"}
             </span>
           ) : (
             ""
