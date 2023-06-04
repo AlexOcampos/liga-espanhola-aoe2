@@ -428,7 +428,30 @@ const MatchDetailManage = ({ isAdmin }) => {
           )}
           )
         </div>
-        <GameIdManagement />
+        <div>
+          <p>Orden de juego de las partidas:</p>
+          {match.gamesFormat === "PA3" ? (
+            <ul>
+              <li>1. HM {match.playerAusername}</li>
+              <li>2. HM {match.playerBusername}</li>
+              <li>3. 3º mapa</li>
+            </ul>
+          ) : (
+            ""
+          )}
+          {match.gamesFormat === "Bo5" ? (
+            <ul>
+              <li>1. HM {match.playerAusername}</li>
+              <li>2. HM {match.playerBusername}</li>
+              <li>3. Mapa neutro</li>
+              <li>4. HM del que vaya perdiendo</li>
+              <li>5. Último mapa que queda</li>
+            </ul>
+          ) : (
+            ""
+          )}
+        </div>
+        {/* <GameIdManagement /> */}
       </Games>
       <Results>
         <h2>PUBLICAR RESULTADOS</h2>
