@@ -157,7 +157,7 @@ const doPut = async (matchInfo) => {
 };
 
 const updateMatch = (match) => {
-  console.log("Updating match");
+  console.log("match_reducer :: Updating match");
   console.log(match);
   const maxLength = match.match.gamesFormat === "PA3" ? 3 : 5;
   console.log(maxLength);
@@ -224,7 +224,7 @@ const match_reducer = (state, action) => {
       ...state,
       updating: false,
       updatingError: false,
-      match: { ...action.payload.match },
+      match: { ...action.payload },
     };
   }
   if (action.type === UPDATE_MATCH) {

@@ -176,7 +176,7 @@ const GameResultsManagement = () => {
         game.map = map;
         game.gameWinner = winner;
         tempGames[gameStep] = game;
-        //console.log(`GameResultsManagement :: map: ${map}`);
+        //console.log(`GameResultsManagement :: updating games`);
         setGames([...tempGames]);
         updateMatch({ ...match, games: [...tempGames] });
       }

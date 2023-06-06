@@ -98,41 +98,7 @@ const MatchDetailManage = ({ isAdmin }) => {
     }
   };
 
-  const updatematch = () => {
-    // compare previousmatch with match
-    if (
-      _.isEqual(previousMatch, match) &&
-      _.isEqual(previousMatch.games, match.games)
-    ) {
-      /* console.log("NO-UPDATE! la info de la partida es la misma");
-      console.log(previousMatch);
-      console.log(match); */
-    } else {
-      /* console.log("UPDATE!!!! se ha actualizado la info de la partida.");
-      console.log(match); */
-
-      /* 
-      This logic it's a bit tricky. We have to make an entire copy of each object and array:
-      https://beta.reactjs.org/learn/updating-arrays-in-state 
-      TODO: check Immer to do it easier
-      */
-      setPreviousMatch({
-        ...match,
-        games: match.games.map((game) => {
-          return { ...game };
-        }),
-      });
-      updateMatch({
-        ...match,
-        games: match.games.map((game) => {
-          return { ...game };
-        }),
-      });
-    }
-  };
-
   useEffect(() => {
-    updatematch();
     if (match && match.gamesFormat === "BO5") {
       setGamesFormatSystem(draftT7.draft_BO5);
     }

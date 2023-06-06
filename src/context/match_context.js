@@ -196,13 +196,18 @@ export const MatchProvider = ({ children }) => {
 
   const updateMatchInfo = async (match) => {
     if (!state.loading) {
-      console.log("updateMatchInfo");
+      //console.log("****************** updateMatchInfo ******************");
       console.log(match);
       console.log(state);
       const maxLength = match.gamesFormat === "PA3" ? 3 : 5;
 
       var gamesTemplate =
         match.gamesFormat === "PA3" ? gamesTemplate_PA3 : gamesTemplate_BO5;
+
+      /* console.log(
+        `updateMatchInfo :: gameFormat=${match.gamesFormat} => maxLength=${maxLength}`
+      );
+      console.log(gamesTemplate); */
 
       var gamesInfo = [...gamesTemplate];
       if (match.games && match.games.length === maxLength) {
@@ -242,7 +247,8 @@ export const MatchProvider = ({ children }) => {
           config
         );
         if (response.status === 201) {
-          //console.log(response.data);
+          console.log(`updateMatchInfo :: info actualizada`);
+          console.log(response.data);
           var infoMatch = {
             match: { ...response.data },
             gameIds: [
@@ -334,14 +340,14 @@ export const MatchProvider = ({ children }) => {
       _.isEqual(state.match, match) &&
       _.isEqual(state.match.games, match.games)
     ) {
-      console.log("match_context.updateMatch :: no update");
+      console.log(">>>> match_context.updateMatch :: no update");
     } else {
-      console.log("match_context.updateMatch :: update");
-      //updateMatchInfo(updateAutomFields(match));
-      dispatch({
+      console.log(">>>> match_context.updateMatch :: update");
+      updateMatchInfo(updateAutomFields(match));
+      /* dispatch({
         type: UPDATE_MATCH,
         payload: { match: updateAutomFields(match) },
-      });
+      }); */
     }
   };
 
