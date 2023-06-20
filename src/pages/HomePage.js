@@ -199,8 +199,8 @@ const HomePage = () => {
           <div className="container-notification fade-in-opacity">
             <NotificationHome
               texts={[
-                "Arranca la J1",
-                "Tienes hasta el 7/Jun para acordar fecha",
+                "Arranca la J4",
+                "Tienes hasta el 5/Jul para acordar fecha",
               ]}
             />
           </div>
