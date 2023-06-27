@@ -2274,27 +2274,27 @@ export const eventsT7 = [
   },
   {
     eventId: 7,
-    date: "2023-07-04T00:00:00.000Z",
+    date: "2023-06-27T00:00:00.000Z",
     eventDescs: ["Fin J3", "Inicio J5, J6 y J7"],
   },
   {
     eventId: 8,
-    date: "2023-07-11T00:00:00.000Z",
+    date: "2023-07-04T00:00:00.000Z",
     eventDescs: ["Fin J4"],
   },
   {
     eventId: 10,
-    date: "2023-07-18T00:00:00.000Z",
+    date: "2023-07-11T00:00:00.000Z",
     eventDescs: ["-"],
   },
   {
     eventId: 11,
-    date: "2023-07-25T00:00:00.000Z",
+    date: "2023-07-18T00:00:00.000Z",
     eventDescs: ["Fin J5, J6 y J7", "Arranque playoffs"],
   },
   {
     eventId: 12,
-    date: "2023-08-08T00:00:00.000Z",
+    date: "2023-08-01T00:00:00.000Z",
     eventDescs: ["Fin playoffs"],
   },
 ];
