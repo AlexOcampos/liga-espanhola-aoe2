@@ -2,7 +2,12 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { useNavContext } from "../context/nav_context";
 import { useParams } from "react-router-dom";
-import { clans, update_player_url, match_list } from "../utils/constants";
+import {
+  clans,
+  update_player_url,
+  match_list,
+  current_season,
+} from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
 import { MatchSummary, Flag } from "../components";
@@ -320,7 +325,7 @@ const Profile = () => {
             : ""}
         </div>
         <div className="row-statistics">
-          <h4>TEMPORADA 6</h4>
+          <h4>TEMPORADA ${current_season}</h4>
           {matchesInProgress ? (
             <div className="loading">
               <div className="lds-dual-ring"></div>
