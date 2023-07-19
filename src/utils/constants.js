@@ -1571,7 +1571,7 @@ export const draftT6 = {
     ],
   },
   draft_BO5: {
-    mapLink: "https://aoe2cm.net/preset/USXTi",
+    mapLink: "https://aoe2cm.net/preset/LMsRJ",
     mapTurns: [
       {
         turn: 1,

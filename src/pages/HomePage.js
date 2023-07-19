@@ -429,12 +429,12 @@ const HomePage = () => {
               <button className="btn">
                 <a href={draftT7.draft_PA3.civLink}>Draft de civis PA3</a>
               </button>
-              {/* <button className="btn">
+              <button className="btn">
                 <a href={draftT7.draft_BO5.mapLink}>Draft de mapas BO5</a>
               </button>
               <button className="btn">
                 <a href={draftT7.draft_BO5.civLink}>Draft de civis BO5</a>
-              </button> */}
+              </button>
             </div>
           </Drafts>
         </ParallaxLayer>
