@@ -325,7 +325,7 @@ const Profile = () => {
             : ""}
         </div>
         <div className="row-statistics">
-          <h4>TEMPORADA ${current_season}</h4>
+          <h4>TEMPORADA {current_season}</h4>
           {matchesInProgress ? (
             <div className="loading">
               <div className="lds-dual-ring"></div>
