@@ -1,11 +1,53 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Hero } from "../components";
-const ErrorPage = () => {
+
+import axios from "axios";
+
+const HallOfFamePage = () => {
+  const [tournaments, setTournaments] = useState([]);
+
+  useEffect(() => {
+    axios
+      .get("https://lea-be-3-b751e0637183.herokuapp.com/api/v1/tournament/")
+      .then((response) => {
+        const sortedTournaments = response.data.sort((a, b) => {
+          return new Date(b.startDate) - new Date(a.startDate);
+        });
+        setTournaments(sortedTournaments);
+      })
+      .catch((error) => console.error("Error fetching data:", error));
+  }, []);
+
+  const groupTournamentsByYear = (tournaments) => {
+    return tournaments.reduce((acc, tournament) => {
+      const year = tournament.startDate
+        ? new Date(tournament.startDate).getFullYear()
+        : "Próximos torneos";
+      if (!acc[year]) {
+        acc[year] = [];
+      }
+      acc[year].push(tournament);
+      return acc;
+    }, {});
+  };
+
+  const tournamentGroups = groupTournamentsByYear(tournaments);
+
   return (
-    <Wrapper>
-      <Hero />
-    </Wrapper>
+    <div>
+      <h1>Hall of Fame</h1>
+      {Object.keys(tournamentGroups).map((year) => (
+        <div key={year}>
+          <h2>{year}</h2>
+          <ul>
+            {tournamentGroups[year].map((tournament) => (
+              <li key={tournament.tournamentId}>{tournament.name}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 };
 
@@ -26,4 +68,4 @@ const Wrapper = styled.main`
   }
 `;
 
-export default ErrorPage;
+export default HallOfFamePage;

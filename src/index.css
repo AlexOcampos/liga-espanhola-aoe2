@@ -21,7 +21,7 @@
   --clr-grey-6: hsl(210, 22%, 49%);
   --clr-grey-7: hsl(209, 28%, 39%);
   --clr-grey-8: hsl(209, 34%, 30%);
-  --clr-grey-9: hsl(211, 39%, 23%);
+  --clr-grey-9: #414141;
   --clr-grey-10: #404040;
   --test: #1d2b3a;
 
@@ -30,7 +30,7 @@
   --clr-discord: #5865f2;
   --clr-discord-hover: #7289da;
   --clr-discord-hover-light: #b0badc;
-  --clr-white: #000000;
+  --clr-white: #FFFFFF;
   --clr-black: #000000;
   --clr-red-dark: #EB5757;
   --clr-red-light: #c66156;
@@ -55,6 +55,9 @@
   --fixed-width: 620px;
   --header-height: 6rem;
   --animation-time: 5s;
+
+  /* New styles */
+  --background: #121212;
 }
 
 
@@ -77,7 +80,7 @@ Global Styles
 }
 body {
   font-family: "Raleway";
-  background: var(--clr-white);
+  background: var(--background) !important;
   color: var(--clr-grey-1);
   line-height: 1.5;
   font-size: 0.875rem;
@@ -215,6 +218,45 @@ p {
 }
 .btn a:hover {
   color: var(--clr-white);
+}
+
+.btn2 {
+  padding: 0.8rem;
+  background-color: rgba(0, 0, 0, 0);
+  width: 10rem;
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  transition: var(--transition);
+  font-size: 0.875rem;
+  cursor: pointer;
+  color: var(--clr-white);
+  border: 1px solid var(--clr-white);
+  border-radius: 0.8rem;
+}
+
+.btn2 > * {
+  margin: 0.4rem;
+}
+
+.btn2:hover {
+  background-color: var(--clr-white);
+  color: var(--clr-black);
+
+}
+
+.btn2 a {
+  cursor: pointer;
+  color: var(--clr-white);
+}
+
+.btn2:hover a {
+  cursor: pointer;
+  color: var(--clr-black);
+}
+
+.btn2 a:hover {
+  color: var(--clr-black);
 }
 
 .title {
@@ -403,3 +445,5 @@ h2.dark-special-title {
   transition: border-color 0.2s;
   font-size: 16px;
 }
+
+

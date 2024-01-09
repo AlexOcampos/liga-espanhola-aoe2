@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
-import DateTimePicker from "react-datetime-picker/dist/entry.nostyle";
 import { ButtonModern } from ".";
 import ToggleButton from "react-toggle-button";
 
@@ -58,25 +57,7 @@ Ganador: xxxxx`;
 
         <h2>Fecha</h2>
         <div className="date-edition">
-          <div>
-            <DateTimePicker
-              className="date-picker"
-              onChange={(value) => {
-                if (value) {
-                  setMatchInfo({
-                    ...matchInfo,
-                    match_date: value.toISOString(),
-                  });
-                }
-              }}
-              value={
-                matchInfo.match_date && matchInfo.match_date.length > 0
-                  ? new Date(matchInfo.match_date)
-                  : ""
-              }
-              disabled={false}
-            />
-          </div>
+          <div>Date picker</div>
         </div>
 
         <h2>Resultado</h2>

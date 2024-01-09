@@ -123,42 +123,48 @@ const HomePage = () => {
     }
   }, []);
 
-  useEffect(async () => {
-    if (code && code.length > 0) {
-      setLoading(true);
-      setError(false);
+  useEffect(() => {
+    async function fetchData(code) {
+      if (code && code.length > 0) {
+        setLoading(true);
+        setError(false);
 
-      // Append "code" to register URL
-      console.log(login_url);
-      var new_url = new URL(login_url.toString());
-      let params = new URLSearchParams(new_url.search);
-      params.set("code", code);
-      params.set("redirectUri", redirect_login_url);
-      new_url.search = params.toString();
+        // Append "code" to register URL
+        console.log(login_url);
+        var new_url = new URL(login_url.toString());
+        let params = new URLSearchParams(new_url.search);
+        params.set("code", code);
+        params.set("redirectUri", redirect_login_url);
+        new_url.search = params.toString();
 
-      console.log(new_url.toString());
+        console.log(new_url.toString());
 
-      // Login Player
-      try {
-        const response = await axios.get(new_url.toString());
-        console.log(response);
-        if (response.status === 200) {
-          console.log(response.data); // DEBUG
-          setAuthTokens(response.data.access_token, response.data.access_token);
+        // Login Player
+        try {
+          const response = await axios.get(new_url.toString());
+          console.log(response);
+          if (response.status === 200) {
+            console.log(response.data); // DEBUG
+            setAuthTokens(
+              response.data.access_token,
+              response.data.access_token
+            );
+            setLoading(false);
+          }
+        } catch (error) {
+          if (error.response.status > 500) {
+            setError(`Se ha producido un error en el login (code=${4})`);
+          } else if (error.response.status === 409) {
+            setError("");
+            setLoading(false);
+          } else {
+            setError(`Se ha producido un inesperado (code=UNKNOW)`);
+          }
           setLoading(false);
         }
-      } catch (error) {
-        if (error.response.status > 500) {
-          setError(`Se ha producido un error en el login (code=${4})`);
-        } else if (error.response.status === 409) {
-          setError("");
-          setLoading(false);
-        } else {
-          setError(`Se ha producido un inesperado (code=UNKNOW)`);
-        }
-        setLoading(false);
       }
     }
+    fetchData(code);
   }, [code]);
 
   return (

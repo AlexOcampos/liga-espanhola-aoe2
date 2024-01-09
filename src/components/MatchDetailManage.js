@@ -1,10 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
-import DateTimePicker from "react-datetime-picker/dist/entry.nostyle";
 import { draftT7 } from "../utils/constants";
 import { SvgLoader, SvgProxy } from "react-svgmt";
-import Lightbox from "react-image-lightbox";
-import "react-image-lightbox/style.css";
 import _ from "lodash";
 import { useMatchContext } from "../context/match_context";
 import {
@@ -13,7 +10,11 @@ import {
   AW_BOTH_PLAYERS,
   AW_REMOVE,
 } from "../utils/constants";
-import { GameIdManagement, GameResultsManagement } from "../components";
+import {
+  GameIdManagement,
+  GameResultsManagement,
+  Lightbox,
+} from "../components";
 
 const MatchDetailManage = ({ isAdmin }) => {
   const { loading, error, match, updateMatch } = useMatchContext();
@@ -202,23 +203,7 @@ const MatchDetailManage = ({ isAdmin }) => {
           ""
         )}
         <h2>FECHA</h2>
-        <DateTimePicker
-          className="date-picker"
-          onChange={(value) => {
-            if (value) {
-              updateMatch({
-                ...match,
-                matchDate: value.toISOString(),
-              });
-            }
-          }}
-          value={
-            match.matchDate && match.matchDate.length > 0
-              ? new Date(match.matchDate)
-              : ""
-          }
-          disabled={false}
-        />
+        date picker
       </MatchDate>
       <Drafts>
         <h2>ANTES DE EMPEZAR...</h2>

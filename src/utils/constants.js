@@ -2367,3 +2367,6 @@ export const NEW_USER = "NEW_USER";
 export const REV_IN_PROGRESS = "REV_IN_PROGRESS";
 export const APPROBED = "APPROBED";
 export const REJECTED = "REJECTED";
+
+// 2024
+export const current_tournament = "8b2dc6b8-42e9-45a8-854b-9073677b45a5";

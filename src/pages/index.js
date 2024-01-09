@@ -7,8 +7,6 @@ import AdminHome from "./AdminHome";
 import AdminMatches from "./AdminMatches";
 import AdminRegistrations from "./AdminRegistrations";
 import Error from "./ErrorPage";
-import FeaturedGames from "./FeaturedGamesPage";
-import FeaturedGamesPoster from "./FeaturedGamesPagePoster";
 import Group from "./Group";
 import HallOfFamePage from "./HallOfFamePage";
 import HallOfFamePageT5 from "./HallOfFamePageT5";
@@ -26,6 +24,7 @@ import Temp5InfoPage from "./Temp5InfoPage";
 import Temp5 from "./Temp5Page";
 import Temp5PlayoffPage from "./Temp5PlayoffPage";
 import RegistersListPage from "./RegistersListPage";
+import HomePage2024 from "./HomePage2024";
 
 export {
   Home,
@@ -40,8 +39,6 @@ export {
   RegisterT5,
   Group,
   Match,
-  FeaturedGames,
-  FeaturedGamesPoster,
   AdminHome,
   AdminRegistrations,
   AdminDivisions,
@@ -56,4 +53,5 @@ export {
   BigAnnouncement,
   Profile,
   AdminGroupPlayers,
+  HomePage2024,
 };
