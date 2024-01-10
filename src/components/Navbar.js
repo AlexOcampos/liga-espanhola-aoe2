@@ -17,7 +17,6 @@ import { MdErrorOutline } from "react-icons/md";
 const Nav = () => {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
-  const [completed, setCompleted] = useState(false);
   const [error, setError] = useState();
 
   const location = useLocation();
@@ -120,7 +119,6 @@ const Nav = () => {
       if (code && code.length > 0) {
         setLoading(true);
         setError(false);
-        setCompleted(false);
 
         // Append "code" to register URL
         var new_url = new URL(login_url.toString());
@@ -140,7 +138,6 @@ const Nav = () => {
               response.data.access_token
             );
             setLoading(false);
-            setCompleted(true);
           }
         } catch (error) {
           if (error.response.status > 500) {
@@ -150,15 +147,12 @@ const Nav = () => {
           } else if (error.response.status === 409) {
             setError("");
             setLoading(false);
-            setCompleted(true);
           } else {
             setError(
               `Se ha producido un inesperado (code=UNKNOW). Por favor, inténtalo de nuevo.`
             );
-            setCompleted(true);
           }
           setLoading(false);
-          setCompleted(true);
         }
       }
     }
