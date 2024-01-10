@@ -1,4 +1,4 @@
-import React, { useContext, useReducer } from "react";
+import React, { useContext, useReducer, useCallback, useEffect } from "react";
 import axios from "axios";
 import reducer from "../reducers/nav_reducer";
 import { get_user_url } from "../utils/constants";
@@ -27,7 +27,6 @@ const NavContext = React.createContext();
 
 export const NavProvider = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
-
   const openSidebar = () => {
     console.log(`Open sidebar`);
     dispatch({ type: SIDEBAR_OPEN });
@@ -55,17 +54,8 @@ export const NavProvider = ({ children }) => {
     dispatch({ type: NOTIFICATION_CLOSE });
   };
 
-  const setAuthTokens = (access_token, refresh_token) => {
-    localStorage.setItem("access_token", access_token);
-    localStorage.setItem("refresh_token", refresh_token);
-    dispatch({
-      type: SET_AUTH_TOKENS,
-      payload: { accessToken: access_token, refreshToken: refresh_token },
-    });
-  };
-
-  const refreshUser = async () => {
-    console.log(`refreshUser :: access_token=${state.accessToken}`);
+  const refreshUser = useCallback(async () => {
+    //console.log(`refreshUser :: access_token=${state.accessToken}`);
 
     if (
       !state.accessToken &&
@@ -97,15 +87,14 @@ export const NavProvider = ({ children }) => {
       const response = await axios.get(get_user_url, config);
       const user = response.data;
 
-      console.log(
+      /* console.log(
         `refreshUser :: getUser response (${
           response.status
         }) -> ${JSON.stringify(response.data)}`
-      );
-      //console.log(user);
+      ); */
 
       localStorage.setItem("user", JSON.stringify(user));
-      console.log(`refreshUser :: user updated in localStorage`);
+      //console.log(`refreshUser :: user updated in localStorage`);
 
       dispatch({ type: REFRESH_USER, payload: user });
     } catch (error) {
@@ -118,6 +107,22 @@ export const NavProvider = ({ children }) => {
       }
       console.error(error.response.status);
     }
+  }, [state.accessToken]);
+
+  useEffect(() => {
+    const accessToken = localStorage.getItem("access_token");
+    if (accessToken) {
+      refreshUser();
+    }
+  }, [refreshUser]);
+
+  const setAuthTokens = (access_token, refresh_token) => {
+    localStorage.setItem("access_token", access_token);
+    localStorage.setItem("refresh_token", refresh_token);
+    dispatch({
+      type: SET_AUTH_TOKENS,
+      payload: { accessToken: access_token, refreshToken: refresh_token },
+    });
   };
 
   const setUser = (user) => {
@@ -143,7 +148,7 @@ export const NavProvider = ({ children }) => {
     </NavContext.Provider>
   );
 };
-// make sure use
+
 export const useNavContext = () => {
   return useContext(NavContext);
 };

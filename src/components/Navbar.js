@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { useLocation, Link } from "react-router-dom";
 import { FiMenu } from "react-icons/fi";
 import styled from "styled-components";
@@ -8,10 +9,17 @@ import {
   twitterUrl,
   login_url_discord,
   redirect_login_url,
+  login_url,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import { MdErrorOutline } from "react-icons/md";
 
 const Nav = () => {
+  const [code, setCode] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [error, setError] = useState();
+
   const location = useLocation();
   const url = links.filter((link) => link.url === location.pathname);
 
@@ -28,36 +36,31 @@ const Nav = () => {
 
   const [activePage, setActivePage] = useState(activePageUrl);
 
-  const { openSidebar, isNavbarOpen, user, refreshUser, setUser, accessToken } =
-    useNavContext();
+  const {
+    openSidebar,
+    isNavbarOpen,
+    user,
+    refreshUser,
+    setUser,
+    setAuthTokens,
+  } = useNavContext();
   const [userInfo, setUserInfo] = useState(user);
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const password = params.get("password");
-    var passwordLS = localStorage.getItem("user");
-    if (
-      (password && password === "t7") ||
-      (passwordLS && passwordLS === "t7")
-    ) {
-      console.log("Bienvenido al area de pruebas");
-    } else {
-    }
-  }, []);
+    const fetchData = async () => {
+      if (activePage === -1) {
+        await new Promise((resolve) => setTimeout(resolve, 200));
 
-  useEffect(() => {
-    if (activePage === -1) {
-      setTimeout(function () {
-        const url = links.filter((link) => link.url === location.pathname);
+        const url = links.find((link) => link.url === location.pathname);
 
-        let activePageUrl = -1;
-        if (url && url.length > 0) {
-          activePageUrl = url[0].id;
+        if (url) {
+          setActivePage(url.id);
         }
+      }
+    };
 
-        setActivePage(activePageUrl);
-      }, 200);
-    }
+    fetchData();
+
     // eslint-disable-next-line
   }, []);
 
@@ -76,11 +79,18 @@ const Nav = () => {
     }
 
     fetchData();
+    // eslint-disable-next-line
   }, []);
 
-  useEffect(async () => {
-    await refreshUser();
-  }, [accessToken]);
+  /* useEffect(() => {
+    const fetchData = async () => {
+      console.log("Navbar :: accessToken updated");
+      await refreshUser();
+      console.log("Navbar :: accessToken updated - refreshUser completed");
+    };
+
+    fetchData();
+  }, [accessToken]); */
 
   useEffect(() => {
     if (user) {
@@ -95,6 +105,66 @@ const Nav = () => {
       setUserInfo(userDetails);
     }
   }, [user]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    setCode(params.get("code"));
+    if (!params.get("code")) {
+      setError("");
+      setLoading(false);
+    }
+  }, [location.search]);
+
+  useEffect(() => {
+    async function fetchData(code) {
+      if (code && code.length > 0) {
+        setLoading(true);
+        setError(false);
+        setCompleted(false);
+
+        // Append "code" to register URL
+        var new_url = new URL(login_url.toString());
+        let params = new URLSearchParams(new_url.search);
+        params.set("code", code);
+        params.set("redirectUri", redirect_login_url);
+        new_url.search = params.toString();
+
+        // Login Player
+        try {
+          const response = await axios.get(new_url.toString());
+          //console.log(response);
+          if (response.status === 200) {
+            //console.log(response.data); // DEBUG
+            setAuthTokens(
+              response.data.access_token,
+              response.data.access_token
+            );
+            setLoading(false);
+            setCompleted(true);
+          }
+        } catch (error) {
+          if (error.response.status > 500) {
+            setError(
+              `Se ha producido un error en el login (code=${4}). Por favor, inténtalo de nuevo.`
+            );
+          } else if (error.response.status === 409) {
+            setError("");
+            setLoading(false);
+            setCompleted(true);
+          } else {
+            setError(
+              `Se ha producido un inesperado (code=UNKNOW). Por favor, inténtalo de nuevo.`
+            );
+            setCompleted(true);
+          }
+          setLoading(false);
+          setCompleted(true);
+        }
+      }
+    }
+    fetchData(code);
+    // eslint-disable-next-line
+  }, [code]);
 
   return (
     <NavBar style={{ display: `${isNavbarOpen ? "flex" : "none"}` }}>
@@ -131,7 +201,30 @@ const Nav = () => {
       </ul>
       <div className="other-options">
         <Social>
-          {!userInfo ? (
+          {/* Login loading */}
+          {loading ? (
+            <div className="container">
+              <div
+                className="loading"
+                style={{ width: "2rem", height: "2rem", margin: "0" }}
+              >
+                <div className="lds-dual-ring"></div>
+              </div>
+            </div>
+          ) : (
+            ""
+          )}
+          {/* Login error */}
+          {!userInfo && error ? (
+            <ErrorContainer>
+              <MdErrorOutline title={error} />
+            </ErrorContainer>
+          ) : (
+            ""
+          )}
+
+          {/* Login button */}
+          {!userInfo && !loading ? (
             <button
               className="log-in-btn"
               onClick={() => window.open(url_for_login_discord, "_self")}
@@ -143,6 +236,11 @@ const Nav = () => {
               Iniciar sesión
             </button>
           ) : (
+            ""
+          )}
+
+          {/* Link profile */}
+          {userInfo && !loading ? (
             <UserLogged>
               <Link to="profile">
                 <img src={userInfo.discordAvatarURL} alt={userInfo.username} />
@@ -152,6 +250,8 @@ const Nav = () => {
                 </span>
               </Link>
             </UserLogged>
+          ) : (
+            ""
           )}
           <img
             className="rrss"
@@ -323,6 +423,21 @@ const UserLogged = styled.div`
   }
   a:hover {
     color: var(--clr-black);
+  }
+`;
+
+const ErrorContainer = styled.div`
+  width: 2rem;
+  height: 2rem;
+  color: var(--clr-red);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  * {
+    width: 60%;
+    height: 60%;
   }
 `;
 
