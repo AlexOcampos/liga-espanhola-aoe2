@@ -26,13 +26,13 @@ const Temp3Page = () => {
           <button className="btn" onClick={() => goToToornament()}>
             Ver en Toornament
           </button>
-          <p>
+          {/* <p>
             ¿Quieres ver todos los gloriosos participantes de esta{" "}
             <b>Temporada 3</b> junto con su seeding, elo y demás información?
           </p>
           <Link to="/players">
             <button className="btn">Ver participantes</button>
-          </Link>
+          </Link> */}
         </article>
         <article>
           <ul>
