@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 
-const CalendarHome = ({ startDate, endDate, periods }) => {
-  const [showPeriods, setShowPeriods] = useState(false);
+const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
+  const [selectedMilestones, setSelectedMilestones] = useState([]);
+  const [selectedDate, setSelectedDate] = useState("");
+  const [showLegend, setShowLegend] = useState(true);
   const togglePeriods = () => {
-    setShowPeriods(!showPeriods);
+    setShowLegend(!showLegend);
   };
 
   const parseDate = (dateStr) => {
@@ -16,8 +18,6 @@ const CalendarHome = ({ startDate, endDate, periods }) => {
 
   const start = parseDate(startDate);
   const end = parseDate(endDate);
-  console.log(start);
-  console.log(end);
 
   const getWeeksArray = () => {
     const oneDay = 24 * 60 * 60 * 1000;
@@ -49,13 +49,53 @@ const CalendarHome = ({ startDate, endDate, periods }) => {
     return weeks;
   };
 
-  const getColorForDate = (date) => {
+  const getMilestonesForDate = (date) => {
+    if (!date) return [];
+
+    return milestones.filter((milestone) => {
+      const milestoneDate = parseDate(milestone.date);
+      return milestoneDate.toDateString() === date.toDateString();
+    });
+  };
+
+  const formatDate = (date) => {
+    const days = ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"];
+    const months = [
+      "Ene",
+      "Feb",
+      "Mar",
+      "Abr",
+      "May",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dic",
+    ];
+
+    const weekDay = days[date.getDay()];
+    const monthDay = date.getDate();
+    const month = months[date.getMonth()];
+
+    return `${weekDay} ${monthDay.toString().padStart(2, "0")}/${month}`;
+  };
+
+  const handleDayClick = (day) => {
+    const dayMilestones = getMilestonesForDate(day);
+    setSelectedDate(formatDate(day));
+    setSelectedMilestones(dayMilestones);
+  };
+
+  const getColorForDate = (date, hasMilestone) => {
     for (const period of periods) {
       const periodStart = parseDate(period.startDate);
       const periodEnd = parseDate(period.endDate);
 
       if (date >= periodStart && date <= periodEnd) {
-        return period.color || "transparent";
+        const color = period.color || "transparent";
+        return hasMilestone ? color : color + "33"; // "33" representa la transparencia del 20%
       }
     }
     return "transparent";
@@ -85,11 +125,14 @@ const CalendarHome = ({ startDate, endDate, periods }) => {
   return (
     <Wrapper>
       <Column>
-        <h3>Calendario</h3>
+        <h4>Calendario</h4>
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex} style={{ display: "flex" }}>
             {week.map((day, dayIndex) => (
-              <DayContainer key={dayIndex}>
+              <DayContainer
+                key={dayIndex}
+                onClick={() => day && handleDayClick(day)}
+              >
                 {day && day.getDate() === 1 && (
                   <MonthBar>
                     <MonthLabel>{getMonthAbbreviation(day)}</MonthLabel>
@@ -97,10 +140,18 @@ const CalendarHome = ({ startDate, endDate, periods }) => {
                 )}
                 <DayBox
                   style={{
-                    backgroundColor: day ? getColorForDate(day) : "transparent",
+                    backgroundColor: day
+                      ? getColorForDate(
+                          day,
+                          getMilestonesForDate(day).length > 0
+                        )
+                      : "transparent",
                   }}
                 >
                   {day ? day.getDate() : ""}
+                  {getMilestonesForDate(day).length > 0 && (
+                    <MilestoneIndicator />
+                  )}
                 </DayBox>
               </DayContainer>
             ))}
@@ -108,12 +159,29 @@ const CalendarHome = ({ startDate, endDate, periods }) => {
         ))}
       </Column>
       <Column>
-        <Content></Content>
+        <Content>
+          <h3>{selectedDate}</h3>
+          {selectedMilestones.length > 0 && (
+            <div style={{ marginTop: "1rem" }}>
+              <h5>Eventos</h5>
+            </div>
+          )}
+          {selectedMilestones.map((milestone, index) => (
+            <MilestoneSummary key={index}>
+              <MilestoneIndicatorSummary />
+              {milestone.name}
+            </MilestoneSummary>
+          ))}
+          <div style={{ marginTop: "1rem" }}>
+            <h5>Partidos</h5>
+            <p>No hay partidos para hoy</p>
+          </div>
+        </Content>
         <Legend>
           <div className="title" onClick={togglePeriods}>
-            Leyenda
+            <i>Leyenda</i>
           </div>
-          {showPeriods &&
+          {showLegend &&
             periods.map(
               (period, periodIndex) =>
                 period.name && (
@@ -131,28 +199,72 @@ const CalendarHome = ({ startDate, endDate, periods }) => {
   );
 };
 
-const Content = styled.div``;
+const Content = styled.div`
+  margin-left: 1rem;
+  padding: 1rem;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: start;
+  overflow: hidden;
+  margin-bottom: 2rem;
+`;
+
+const MilestoneSummary = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin: 0.5rem;
+`;
+
+const MilestoneIndicatorSummary = styled.div`
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: yellow;
+  margin-right: 0.5rem;
+`;
+
+const MilestoneIndicator = styled.div`
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: yellow;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+`;
 
 const Label = styled.div`
   padding: 0.2rem;
   border-radius: 0.75rem;
 `;
 const Legend = styled.div`
+  position: absolute;
+  bottom: 0;
+  left: 1.5rem;
+  display: flex;
+  height: 3vh;
   .title {
     cursor: pointer;
+  }
+
+  * {
+    margin-right: 0.8rem;
   }
 `;
 
 const Column = styled.div`
   width: 50%;
-  border: 1px solid white;
   display: flex;
   flex-direction: column;
   align-items: center;
   max-height: 50vh;
   overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
 
-  h3 {
+  h4 {
     width: 100%;
     display: flex;
   }
@@ -168,7 +280,7 @@ const Wrapper = styled.section`
   border: 1px solid var(--clr-grey-9);
   border-radius: 0.75rem;
   padding: 1rem;
-  margin: 2vh;
+  margin: 1vh;
 
   @media (max-width: 1270px) {
     flex-direction: column;
@@ -205,6 +317,7 @@ const DayBox = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 `;
 
 export default CalendarHome;

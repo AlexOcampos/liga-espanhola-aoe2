@@ -151,6 +151,24 @@ const HomePage2024 = () => {
               name: "Playoffs",
             },
           ]}
+          milestones={[
+            {
+              date: "23-02-2023 00:00:00",
+              name: "Fin de inscripciones",
+            },
+            {
+              date: "26-02-2023 00:00:00",
+              name: "Inicio de jornada 1",
+            },
+            {
+              date: "05-04-2023 00:00:00",
+              name: "Inicio de jornada 2",
+            },
+            {
+              date: "05-04-2023 00:00:00",
+              name: "Fin de jornada 1",
+            },
+          ]}
         />
       </Row>
     </Wrapper>
@@ -197,6 +215,7 @@ const Notifications = styled.section`
   background-color: var(--clr-primary);
   display: flex;
   justify-content: center;
+  align-items: center;
 
   a {
     margin-left: 1rem;
