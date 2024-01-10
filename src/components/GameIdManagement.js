@@ -1,17 +1,12 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { TfiCheck, TfiAlert } from "react-icons/tfi";
-import _ from "lodash";
+/* import _ from "lodash"; */
 import { useMatchContext } from "../context/match_context";
 
 const GameIdManagement = () => {
-  const {
-    match,
-    gameIds,
-    updateMatchGameIds,
-    loading,
-    error,
-  } = useMatchContext();
+  const { match, gameIds, updateMatchGameIds, loading, error } =
+    useMatchContext();
   const [games, setGames] = useState([]);
   const [errorLock, setErrorLock] = useState(false);
   var gamesTemplate_PA3 = [
@@ -76,9 +71,9 @@ const GameIdManagement = () => {
     }
 
     var index = 0;
-    for (var index = 0; index < games1.length; index++) {
-      const game1 = games1[index];
-      const game2 = games2[index];
+    for (var i = 0; index < games1.length; index++) {
+      const game1 = games1[i];
+      const game2 = games2[i];
       for (const field of fields) {
         if (!(game1[field] === game2[field])) {
           return false;

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { Hero } from "../components";
+/* import { Hero } from "../components"; */
 
 import axios from "axios";
 
@@ -35,7 +35,7 @@ const HallOfFamePage = () => {
   const tournamentGroups = groupTournamentsByYear(tournaments);
 
   return (
-    <div>
+    <Wrapper>
       <h1>Hall of Fame</h1>
       {Object.keys(tournamentGroups).map((year) => (
         <div key={year}>
@@ -47,7 +47,7 @@ const HallOfFamePage = () => {
           </ul>
         </div>
       ))}
-    </div>
+    </Wrapper>
   );
 };
 

@@ -26,24 +26,28 @@ const RegisterT6Page = () => {
   const [loading, setLoading] = useState(false);
   const [registerCompleted, setRegisterCompleted] = useState(false);
   const [error, setError] = useState();
-  const { accessToken, setAuthTokens } = useNavContext();
+  const { accessToken } = useNavContext();
 
-  useEffect(async () => {
-    try {
-      const response = await axios.get(register_url);
-      console.log(response.data.url);
-      var url = new URL(
-        "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join"
-      );
-      var search_params = url.searchParams;
-      search_params.append("redirect_uri", redirect_uri);
-      url.search = search_params.toString();
-      var new_url = url.toString();
-      setDiscordUrl(new_url);
-      console.log(new_url);
-    } catch (error) {
-      console.error(`Error getting registration URL: ${error}`);
-    }
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(register_url);
+        console.log(response.data.url);
+        var url = new URL(
+          "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join"
+        );
+        var search_params = url.searchParams;
+        search_params.append("redirect_uri", redirect_uri);
+        url.search = search_params.toString();
+        var new_url = url.toString();
+        setDiscordUrl(new_url);
+        console.log(new_url);
+      } catch (error) {
+        console.error(`Error getting registration URL: ${error}`);
+      }
+    };
+
+    fetchData();
   }, []);
 
   const registerInSeason = async (seasonId) => {

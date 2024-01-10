@@ -27,8 +27,6 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
     );
     const weeks = [];
 
-    console.log(startDayOfWeek);
-
     for (
       let date = new Date(adjustedStartDate);
       date < end;
@@ -102,7 +100,6 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
   };
 
   const weeks = getWeeksArray();
-  console.log(weeks);
 
   const getMonthAbbreviation = (date) => {
     const monthAbbreviations = [

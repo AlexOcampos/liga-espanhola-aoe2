@@ -122,9 +122,9 @@ const compareGames = (games1, games2) => {
   }
 
   var index = 0;
-  for (var index = 0; index < games1.length; index++) {
-    const game1 = games1[index];
-    const game2 = games2[index];
+  for (var i = 0; index < games1.length; index++) {
+    const game1 = games1[i];
+    const game2 = games2[i];
     for (const field of fields) {
       if (!(game1[field] === game2[field])) {
         return false;

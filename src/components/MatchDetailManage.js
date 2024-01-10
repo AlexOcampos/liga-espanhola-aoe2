@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { draftT7 } from "../utils/constants";
 import { SvgLoader, SvgProxy } from "react-svgmt";
-import _ from "lodash";
+/* import _ from "lodash"; */
 import { useMatchContext } from "../context/match_context";
 import {
   AW_PLAYER_A,
@@ -11,14 +11,14 @@ import {
   AW_REMOVE,
 } from "../utils/constants";
 import {
-  GameIdManagement,
+  /* GameIdManagement, */
   GameResultsManagement,
   Lightbox,
 } from "../components";
 
 const MatchDetailManage = ({ isAdmin }) => {
   const { loading, error, match, updateMatch } = useMatchContext();
-  const [previousMatch, setPreviousMatch] = useState(match);
+  /*   const [previousMatch, setPreviousMatch] = useState(match);*/
   const [showErrorDraftMap, setShowErrorDraftMap] = useState("");
   const [showErrorDraftCiv, setShowErrorDraftCiv] = useState("");
   const [gamesFormatSystem, setGamesFormatSystem] = useState();

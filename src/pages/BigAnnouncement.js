@@ -89,15 +89,15 @@ const BigAnnouncement = () => {
         </h2>
         <h4>Atento a nuestras redes sociales</h4>
 
-        {/* <div className="links">
+        <div className="links">
           <ButtonModern
             text="HALL OF FAME"
             link="/hall-of-fame"
             marginTop="0.8rem"
             marginBottom="0.8rem"
             fontSize="1.8em"
-          /> 
-        </div>*/}
+          />
+        </div>
 
         <div className="social">
           <img

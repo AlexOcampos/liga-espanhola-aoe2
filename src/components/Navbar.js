@@ -28,14 +28,8 @@ const Nav = () => {
 
   const [activePage, setActivePage] = useState(activePageUrl);
 
-  const {
-    openSidebar,
-    isNavbarOpen,
-    user,
-    refreshUser,
-    setUser,
-    accessToken,
-  } = useNavContext();
+  const { openSidebar, isNavbarOpen, user, refreshUser, setUser, accessToken } =
+    useNavContext();
   const [userInfo, setUserInfo] = useState(user);
 
   useEffect(() => {
@@ -53,7 +47,7 @@ const Nav = () => {
 
   useEffect(() => {
     if (activePage === -1) {
-      setTimeout(function() {
+      setTimeout(function () {
         const url = links.filter((link) => link.url === location.pathname);
 
         let activePageUrl = -1;
@@ -67,23 +61,21 @@ const Nav = () => {
     // eslint-disable-next-line
   }, []);
 
-  useEffect(async () => {
-    if (!userInfo) {
-      var userDetails = localStorage.getItem("user");
+  useEffect(() => {
+    async function fetchData() {
+      if (!userInfo) {
+        var userDetails = localStorage.getItem("user");
 
-      if (!userDetails) {
-        /* console.log(`Navbar :: Refresh user`); */
-        await refreshUser();
-        /* console.log(`Navbar :: My user - refreshed:`);
-        console.log(userDetails); */
-      } else {
-        setUser(userDetails);
-        /* console.log(`Navbar :: My user:`);
-        console.log(userDetails);
-        console.log(user); */
-        setUserInfo(JSON.parse(userDetails));
+        if (!userDetails) {
+          await refreshUser();
+        } else {
+          setUser(userDetails);
+          setUserInfo(JSON.parse(userDetails));
+        }
       }
     }
+
+    fetchData();
   }, []);
 
   useEffect(async () => {

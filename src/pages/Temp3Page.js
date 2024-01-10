@@ -1,6 +1,5 @@
 import React from "react";
 import styled from "styled-components";
-import { Link } from "react-router-dom";
 import { divisionesT3 } from "../utils/constants";
 
 const Temp3Page = () => {

@@ -33,43 +33,51 @@ const RegisterT6OkPage = () => {
     }
   }, []);
 
-  useEffect(async () => {
-    if (code.length > 0) {
-      setLoading(true);
-      setError(false);
-      // Append "code" to register URL
-      console.log(register_url);
-      var new_url = new URL(register_url.toString());
-      let params = new URLSearchParams(new_url.search);
-      params.set("code", code);
-      params.set("redirectUri", redirect_uri);
-      new_url.search = params.toString();
+  useEffect(() => {
+    const registerUser = async () => {
+      if (code.length > 0) {
+        setLoading(true);
+        setError(false);
 
-      console.log(new_url.toString());
+        // Append "code" to register URL
+        console.log(register_url);
+        var new_url = new URL(register_url.toString());
+        let params = new URLSearchParams(new_url.search);
+        params.set("code", code);
+        params.set("redirectUri", redirect_uri);
+        new_url.search = params.toString();
 
-      // Register Player
-      try {
-        const response = await axios.get(new_url.toString());
-        console.log(response);
-        if (response.status === 200) {
-          setPlayer(response.data);
-          console.log(response.data); // DEBUG
-          setAuthTokens(response.data.access_token, response.data.access_token);
+        console.log(new_url.toString());
+
+        // Register Player
+        try {
+          const response = await axios.get(new_url.toString());
+          console.log(response);
+          if (response.status === 200) {
+            setPlayer(response.data);
+            console.log(response.data); // DEBUG
+            setAuthTokens(
+              response.data.access_token,
+              response.data.access_token
+            );
+            setLoading(false);
+          }
+        } catch (error) {
+          if (error.response.status > 500) {
+            setError(`Se ha producido un error en el registro (code=${4})`);
+          } else if (error.response.status === 409) {
+            setError("");
+            setAlreadyRegistered(true);
+            setLoading(false);
+          } else {
+            setError(`Se ha producido un inesperado (code=UNKNOW)`);
+          }
           setLoading(false);
         }
-      } catch (error) {
-        if (error.response.status > 500) {
-          setError(`Se ha producido un error en el registro (code=${4})`);
-        } else if (error.response.status === 409) {
-          setError("");
-          setAlreadyRegistered(true);
-          setLoading(false);
-        } else {
-          setError(`Se ha producido un inesperado (code=UNKNOW)`);
-        }
-        setLoading(false);
       }
-    }
+    };
+
+    registerUser();
   }, [code]);
 
   const handleChange = (e) => {

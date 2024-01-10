@@ -11,7 +11,6 @@ const AdminDivisions = () => {
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(true);
   const [divisionsError, setDivisionsError] = useState(false);
-  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
 
   useEffect(() => {
@@ -30,7 +29,6 @@ const AdminDivisions = () => {
         );
         setDivisions(divs);
         setDivisionsInProgress(false);
-        setDivisionsCompleted(true);
         return true;
       } else {
         console.log(`(${response.status}) response: ${response.data}`);

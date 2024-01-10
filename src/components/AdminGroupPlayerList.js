@@ -13,7 +13,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
   const {
     regInProgress,
     regError,
-    regCompleted,
+    /* regCompleted, */
     registrations,
   } = useRegistrationsContext();
 
@@ -21,10 +21,8 @@ const AdminGroupPlayerList = ({ groupId }) => {
   const [registersInGroup, setRegistersInGroup] = useState([]);
   const [numRegistersInGroup, setNumRegistersInGroup] = useState(0);
   const [groupInProgress, setGroupInProgress] = useState(false);
-  const [groupCompleted, setGroupCompleted] = useState(false);
   const [groupError, setGroupError] = useState(false);
   const [groupName, setGroupName] = useState("");
-  const [saveChangesButton, setSaveChangesButton] = useState(false);
   const [saveBtnInProgress, setSaveBtnInProgress] = useState(false);
   const [saveBtnDone, setSaveBtnDone] = useState(false);
   const [saveBtnError, setSaveBtnError] = useState(false);
@@ -46,7 +44,6 @@ const AdminGroupPlayerList = ({ groupId }) => {
         setRegistersInGroup(players);
         setNumRegistersInGroup(players.length);
         setGroupInProgress(false);
-        setGroupCompleted(true);
         return true;
       } else {
         console.log(`(${response.status}) response: ${response.data}`);

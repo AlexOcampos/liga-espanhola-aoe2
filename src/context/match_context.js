@@ -3,7 +3,6 @@ import axios from "axios";
 import reducer from "../reducers/match_reducer";
 import { match_detail_url } from "../utils/constants";
 import {
-  UPDATE_MATCH,
   UPDATE_MATCH_GAME_IDS,
   MATCH_LOADING_IN_PROGRESS,
   MATCH_LOADING_COMPLETED,
@@ -117,34 +116,6 @@ const mergeGames = (games, template, fields) => {
   return toRet;
 };
 
-const compareGames = (games1, games2) => {
-  const fields = [
-    "gameAoe2Id",
-    "gameCivA",
-    "gameCivB",
-    "sequence",
-    "gameRec",
-    "gameWinner",
-    "map",
-  ];
-
-  if (games1.length !== games2.length) {
-    return false;
-  }
-
-  var index = 0;
-  for (var index = 0; index < games1.length; index++) {
-    const game1 = games1[index];
-    const game2 = games2[index];
-    for (const field of fields) {
-      if (!(game1[field] === game2[field])) {
-        return false;
-      }
-    }
-  }
-  return true;
-};
-
 const MatchContext = React.createContext();
 
 export const MatchProvider = ({ children }) => {
@@ -249,7 +220,7 @@ export const MatchProvider = ({ children }) => {
         if (response.status === 201) {
           console.log(`updateMatchInfo :: info actualizada`);
           console.log(response.data);
-          var infoMatch = {
+          /* var infoMatch = {
             match: { ...response.data },
             gameIds: [
               ...response.data.games.map((game) => {
@@ -259,7 +230,7 @@ export const MatchProvider = ({ children }) => {
                 };
               }),
             ],
-          };
+          }; */
           //console.log(infoMatch);
           dispatch({
             type: MATCH_UPDATING_COMPLETED,

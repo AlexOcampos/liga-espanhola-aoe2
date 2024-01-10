@@ -44,6 +44,33 @@ const Profile = () => {
   }, [user, playerId]);
 
   useEffect(() => {
+    const loadMatches = async () => {
+      const url = match_list;
+
+      try {
+        setMatchesInProgress(true);
+        setMatchesError(false);
+        const response = await axios.get(`${url}?playerId=${userInfo.userId}`);
+        if (response.status === 200) {
+          const matches_list = response.data.sort((a, b) =>
+            a.leagueDay > b.leagueDay ? 1 : -1
+          );
+          setMatches(matches_list);
+          setMatchesInProgress(false);
+          setMatchesError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setMatchesInProgress(false);
+          setMatchesError(true);
+          return false;
+        }
+      } catch (error) {
+        setMatchesInProgress(false);
+        setMatchesError(true);
+        return false;
+      }
+    };
     var clan_identifier = userInfo && userInfo.clanId ? userInfo.clanId : -1;
     const { id, name, image } = clans.filter(
       (clan) => clan.id === clan_identifier
@@ -56,34 +83,6 @@ const Profile = () => {
 
     loadMatches();
   }, [userInfo]);
-
-  const loadMatches = async () => {
-    const url = match_list;
-
-    try {
-      setMatchesInProgress(true);
-      setMatchesError(false);
-      const response = await axios.get(`${url}?playerId=${userInfo.userId}`);
-      if (response.status === 200) {
-        const matches_list = response.data.sort((a, b) =>
-          a.leagueDay > b.leagueDay ? 1 : -1
-        );
-        setMatches(matches_list);
-        setMatchesInProgress(false);
-        setMatchesError(false);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
-        setMatchesInProgress(false);
-        setMatchesError(true);
-        return false;
-      }
-    } catch (error) {
-      setMatchesInProgress(false);
-      setMatchesError(true);
-      return false;
-    }
-  };
 
   const handleUsernameChange = (event) => {
     var newUsername = event.target.value;

@@ -1,73 +1,14 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { useNavContext } from "../context/nav_context";
-import { login_url, redirect_login_url, discordUrl } from "../utils/constants";
 import { SlArrowRightCircle, SlPaypal } from "react-icons/sl";
 import { LiaDiscord } from "react-icons/lia";
 import { CalendarHome } from "../components";
 
+import React from "react";
+
+import { discordUrl } from "../utils/constants";
+
 const HomePage2024 = () => {
-  const location = useLocation();
-  const [code, setCode] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState();
-  const { accessToken, setAuthTokens } = useNavContext();
-
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setCode(params.get("code"));
-    if (!params.get("code")) {
-      setError("¿Has iniciado sesión correctamente en Discord?");
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    async function fetchData(code) {
-      if (code && code.length > 0) {
-        setLoading(true);
-        setError(false);
-
-        // Append "code" to register URL
-        console.log(login_url);
-        var new_url = new URL(login_url.toString());
-        let params = new URLSearchParams(new_url.search);
-        params.set("code", code);
-        params.set("redirectUri", redirect_login_url);
-        new_url.search = params.toString();
-
-        console.log(new_url.toString());
-
-        // Login Player
-        try {
-          const response = await axios.get(new_url.toString());
-          console.log(response);
-          if (response.status === 200) {
-            console.log(response.data); // DEBUG
-            setAuthTokens(
-              response.data.access_token,
-              response.data.access_token
-            );
-            setLoading(false);
-          }
-        } catch (error) {
-          if (error.response.status > 500) {
-            setError(`Se ha producido un error en el login (code=${4})`);
-          } else if (error.response.status === 409) {
-            setError("");
-            setLoading(false);
-          } else {
-            setError(`Se ha producido un inesperado (code=UNKNOW)`);
-          }
-          setLoading(false);
-        }
-      }
-    }
-    fetchData(code);
-  }, [code]);
-
   return (
     <Wrapper>
       <Notifications>

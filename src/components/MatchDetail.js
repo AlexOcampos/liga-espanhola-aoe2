@@ -11,7 +11,6 @@ const MatchDetail = ({ matchId }) => {
   const [divisionName, setDivisionName] = useState();
   const { fetchMatch, loading, error, match } = useMatchContext();
   let search = window.location.search;
-  let params = new URLSearchParams(search);
   const [isPlayer, setIsPlayer] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
