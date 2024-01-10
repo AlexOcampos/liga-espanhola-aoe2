@@ -75,7 +75,7 @@ const Wrapper = styled.div`
     content: "";
     position: absolute;
     inset: 2px;
-    background: var(--clr-white);
+    background: var(--clr-black);
   }
 
   a span {
