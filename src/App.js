@@ -8,7 +8,6 @@ import {
   Home,
   HallOfFamePage,
   About,
-  Players,
   Temp3,
   Temp4,
   Temp5InfoPage,
@@ -51,7 +50,6 @@ function App() {
         <Route exact path="/register-ok" element={<RegisterT6OkPage />} />
         <Route exact path="/hall-of-fame-t5" element={<HallOfFamePageT5 />} />
         <Route exact path="/temporada-3" element={<Temp3 />} />
-        <Route exact path="/players" element={<Players />} />
         <Route exact path="/temporada-4" element={<Temp4 />} />
         {/*<Route exact path="/registrations-t5-extended">
           <RegisterT5 />

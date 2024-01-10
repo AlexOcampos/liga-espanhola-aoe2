@@ -8,7 +8,6 @@ import ButtonModern from "./ButtonModern";
 import Calendar from "./Calendar";
 import CivDraft from "./CivDraft";
 import FeaturedGame from "./FeaturedGame";
-import Filters from "./Filters";
 import Flag from "./Flag";
 import Footer from "./Footer";
 import GameIdManagement from "./GameIdManagement";
@@ -50,7 +49,6 @@ export {
   CalendarHome,
   CivDraft,
   FeaturedGame,
-  Filters,
   Flag,
   Footer,
   GameIdManagement,

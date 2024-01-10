@@ -20,57 +20,49 @@ export const divisionesT3 = [
     id: 1,
     text: "1. Campeones",
     image: "campeones.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
   },
   {
     id: 2,
     text: "2. Mandobles",
     image: "mandobles.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
   },
   {
     id: 3,
     text: "3. Espadas largas",
     image: "espadas-largas.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
   },
   {
     id: 4,
     text: "4. Hombres de armas",
     image: "hombres-de-armas.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
   },
   {
     id: 5,
     text: "5. Alabarderos",
     image: "alabarderos.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
   },
   {
     id: 6,
     text: "6. Milicias",
     image: "milicias.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
   },
   {
     id: 7,
     text: "7. Piqueros",
     image: "piqueros.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
   },
   {
     id: 8,
     text: "8. Lanceros",
     image: "lanceros.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
   },
 ];
 
@@ -79,57 +71,49 @@ export const divisionesT4 = [
     id: 1,
     text: "1. Campeones",
     image: "campeones.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019563345293443072/groups/5019565746743336960/#structure",
   },
   {
     id: 2,
     text: "2. Mandobles",
     image: "mandobles.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019567664592478208/groups/5019567665330675757/#structure",
   },
   {
     id: 3,
     text: "3. Espadas largas",
     image: "espadas-largas.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019568919348551680/groups/5019568920153858093/#structure",
   },
   {
     id: 4,
     text: "4. Hombres de armas",
     image: "hombres-de-armas.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019570896182738944/groups/5021267705441075200/#structure",
   },
   {
     id: 5,
     text: "5. Alabarderos",
     image: "alabarderos.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019572142017765376/groups/5019572142823071785/#structure",
   },
   {
     id: 6,
     text: "6. Milicias",
     image: "milicias.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019573105499332608/groups/5021271138530066432/#structure",
   },
   {
     id: 7,
     text: "7. Piqueros",
     image: "piqueros.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019574310140534784/groups/5019574310979395629/#structure",
   },
   {
     id: 8,
     text: "8. Lanceros",
     image: "Lanceros.png",
-    link:
-      "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
+    link: "https://play.toornament.com/es/tournaments/5019556577757560832/stages/5019575287286939648/groups/5019575288058691625/#structure",
   },
 ];
 
@@ -2305,8 +2289,8 @@ export const players_detailed_url =
 
 export const static_server =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static";
-//export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const frontend_server = "http://localhost:3000";
+//export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 //export const backend_server = "http://127.0.0.1:5000";
 export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;

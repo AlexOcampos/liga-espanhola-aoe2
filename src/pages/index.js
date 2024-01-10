@@ -12,7 +12,6 @@ import HallOfFamePage from "./HallOfFamePage";
 import HallOfFamePageT5 from "./HallOfFamePageT5";
 import Home from "./HomePage";
 import Match from "./Match";
-import Players from "./PlayersPage";
 import Profile from "./Profile";
 import RegisterT5 from "./RegisterT5Page";
 import RegisterT6OkPage from "./RegisterT6OkPage";
@@ -31,7 +30,6 @@ export {
   HallOfFamePage,
   Error,
   About,
-  Players,
   Temp3,
   Temp4,
   Temp5,
