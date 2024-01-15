@@ -7,7 +7,12 @@ import {
   REG_RESET_FILTER,
 } from "../actions";
 
-import { current_season } from "../utils/constants";
+import {
+  current_season,
+  current_tournament,
+  NOT_REGISTERED,
+  REJECTED,
+} from "../utils/constants";
 
 const registrations_reducer = (state, action) => {
   if (action.type === REG_LOADING_IN_PROGRESS) {
@@ -32,14 +37,22 @@ const registrations_reducer = (state, action) => {
         var regExp = /^\d+$/;
         return (
           (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
-          reg.status !== "REJECTED"
+          reg.status !== REJECTED
+        );
+      }
+
+      if (action.payload.filterState === NOT_REGISTERED) {
+        return (
+          reg.tournamentHistory.filter(
+            (s) => s.tournamentId === current_tournament
+          ).length === 0
         );
       }
 
       return (
-        reg.seasonInfo.filter(
+        reg.tournamentHistory.filter(
           (s) =>
-            s.seasonId === current_season &&
+            s.tournamentId === state.current_tournament &&
             s.status === action.payload.filterState
         ).length > 0
       );

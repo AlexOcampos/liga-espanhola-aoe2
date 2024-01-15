@@ -2,128 +2,215 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { useRegistrationsContext } from "../context/registrations_context";
-import { clans, update_player_url_admin, season_id } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import {
+  clans,
+  update_player_url_admin,
+  current_tournament,
+  api_v3_update_player_admin,
+} from "../utils/constants";
 import {
   current_season,
   NEW_USER,
   REV_IN_PROGRESS,
   APPROBED,
   REJECTED,
+  BANNED,
 } from "../utils/constants";
 
+import {
+  BsFillHandThumbsUpFill,
+  BsFillHandThumbsDownFill,
+  BsBanFill,
+} from "react-icons/bs";
+import { TbZoomFilled } from "react-icons/tb";
+import { FaUserSlash, FaHourglass } from "react-icons/fa";
+
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
+const tournaments = [
+  [
+    {
+      tournamentId: "8b2dc6b8-42e9-45a8-854b-9073677b45a5",
+      image: "<string>",
+      name: "T8",
+      type: "LEA",
+      status: "private",
+      startDate: null,
+      endDate: null,
+      timeCreated: "28-12-2023 17:58:44",
+      timeUpdated: "28-12-2023 17:58:44",
+    },
+    {
+      tournamentId: "67596be1-fcc6-4531-b7f0-9383ae588957",
+      image: "<string>",
+      name: "T7",
+      type: "LEA",
+      status: "finished",
+      startDate: null,
+      endDate: null,
+      timeCreated: "31-12-2023 16:35:25",
+      timeUpdated: "31-12-2023 16:35:25",
+    },
+    {
+      tournamentId: "085989bc-80e2-43ce-9dfa-7b770bb1c9c0",
+      image: "<string>",
+      name: "T6",
+      type: "LEA",
+      status: "finished",
+      startDate: null,
+      endDate: null,
+      timeCreated: "31-12-2023 16:42:04",
+      timeUpdated: "31-12-2023 16:42:04",
+    },
+  ],
+];
 
-const RegistrationsItem = ({ registration }) => {
+function TournamentHistory({ tournamentHistory }) {
+  return (
+    <div>
+      {tournamentHistory
+        ? tournamentHistory.map((tournament) => {
+            const tournamentInfo = tournaments.find(
+              (t) => t.tournamentId === tournament.tournamentId
+            );
+
+            let backgroundColor = "gray";
+
+            switch (tournament.status) {
+              case APPROBED:
+                backgroundColor = "var(--clr-green-dark)";
+                break;
+              case REJECTED:
+                backgroundColor = "var(--clr-primary-dark-2)";
+                break;
+              case BANNED:
+                backgroundColor = "var(--clr-violet)";
+                break;
+              case REV_IN_PROGRESS:
+                backgroundColor = "var(--clr-orange-dark)";
+                break;
+              case NEW_USER:
+                backgroundColor = "var(--clr-red-light)";
+                break;
+              default:
+                break;
+            }
+            return (
+              <div
+                key={tournament.tournamentId}
+                style={{
+                  backgroundColor,
+                  borderRadius: "10px",
+                  padding: "5px",
+                  margin: "5px",
+                  display: "inline-block",
+                }}
+              >
+                {tournamentInfo ? tournamentInfo.name : "Torneo Desconocido"}
+              </div>
+            );
+          })
+        : ""}
+    </div>
+  );
+}
+
+const RegistrationsItem = ({ registration, tournamentId }) => {
   const { updateRegistration, handleChange } = useRegistrationsContext();
-  const clanId = registration.clanId ? registration.clanId : -1;
-  const clan = clans.filter((clan) => clan.id === clanId);
-  const { image: imageClan, name: nameClan } = clan[0];
-  const [image, setImage] = useState(imageClan);
-  const [name, setName] = useState(nameClan);
-  const conditions = registration.registerConditions.filter(
-    (cond) => cond.seasonId === season_id
-  );
-  const cond_50 = conditions.filter((cond) => cond.name === "cond_50games");
-  const cond50games = cond_50 && cond_50.length > 0 ? cond_50[0].value : false;
-  const cond_10lastmonth = conditions.filter(
-    (cond) => cond.name === "cond_10games_lastmonth"
-  );
-  const cond10gamesLastMonth =
-    cond_10lastmonth && cond_10lastmonth.length > 0
-      ? cond_10lastmonth[0].value
-      : false;
+  const { accessToken } = useNavContext();
 
-  const cond_3months = conditions.filter(
-    (cond) => cond.name === "cond_3months"
-  );
-  const cond3months =
-    cond_3months && cond_3months.length > 0 ? cond_3months[0].value : false;
-
-  const cond_bans = conditions.filter((cond) => cond.name === "cond_bans");
-  const condban =
-    cond_bans && cond_bans.length > 0 ? cond_bans[0].value : false;
-
-  const [showClanSelector, setShowClanSelector] = useState(false);
+  // Buttons state
   const [saveChangesButton, setSaveChangesButton] = useState(false);
   const [saveBtnInProgress, setSaveBtnInProgress] = useState(false);
   const [saveBtnDone, setSaveBtnDone] = useState(false);
   const [saveBtnError, setSaveBtnError] = useState(false);
 
-  const { accessToken } = useNavContext();
+  const [editedRegistration, setEditedRegistration] = useState({
+    ...registration,
+  });
+  const currentTournament = registration.tournamentHistory.filter(
+    (t) => t.tournamentId === tournamentId
+  )[0];
+  const [currentTournamentStatus, setCurrentTournamentStatus] = useState(
+    currentTournament ? currentTournament.status : ""
+  );
 
-  useEffect(() => {
-    if (saveBtnDone) {
-      setTimeout(function() {
-        setSaveBtnDone(false);
-        setSaveChangesButton(false);
-      }, 3000);
-    }
-  }, [saveBtnDone]);
+  const handleSaveClick = () => {
+    // Actualizar los datos en el estado o realizar una solicitud para guardarlos en el servidor.
+    // En este ejemplo, simplemente actualizamos el estado local.
+    // Aquí puedes realizar la lógica para guardar los cambios en la base de datos o donde sea necesario.
+  };
 
-  const handleRegChange = (event, registration) => {
+  const handleChangeForm = (e) => {
     setSaveChangesButton(true);
-    var new_reg = { ...registration };
-
-    for (var i = 0; i < new_reg.seasonInfo.length; i++) {
-      if (new_reg.seasonInfo[i].seasonId === current_season) {
-        new_reg.seasonInfo[i][event.target.name] = event.target.value;
-      }
-    }
-    console.log(new_reg);
-
-    handleChange(event, new_reg);
+    const { name, value } = e.target;
+    setEditedRegistration({
+      ...editedRegistration,
+      [name]: value,
+    });
   };
 
   const handleRegStatusChange = (event, registration, status) => {
-    setSaveChangesButton(true);
-    let e = { target: {} };
-    e.target.name = "status";
-    e.target.value = status;
+    // If not currentTournamentStatus, player is not register in the current tournament
+    if (currentTournamentStatus) {
+      setSaveChangesButton(true);
+      const e = { target: { name: "status", value: status } };
 
-    var new_reg = { ...registration };
+      setCurrentTournamentStatus(status);
 
-    for (var i = 0; i < new_reg.seasonInfo.length; i++) {
-      if (new_reg.seasonInfo[i].seasonId === current_season) {
-        new_reg.seasonInfo[i].status = status;
-      }
+      // ? actualizar el estado en BD?
     }
+    /* const newTournamentHistory = registration.tournamentHistory.map((item) => {
+      if (item.tournamentId === current_tournament) {
+        return { ...item, status };
+      }
+      return item;
+    });
 
-    handleChange(e, new_reg);
+    handleChange(e, {
+      ...registration,
+      tournamentHistory: newTournamentHistory,
+    }); */
   };
 
-  const selectClan = (clanId) => {
-    console.log(`clanId: ${clanId}`);
-    const clan = clans.filter((clan) => clan.id === clanId);
-    const { image: imageClan, name: nameClan } = clan[0];
-
-    setImage(imageClan);
-    setName(nameClan);
-
-    setSaveChangesButton(true);
-    updateRegistration({ ...registration, clanId: clanId });
-    setShowClanSelector(false);
-  };
-
-  const saveRegister = async (registration) => {
+  const saveRegister = async () => {
     setSaveBtnInProgress(true);
-    const url = update_player_url_admin;
+
     try {
-      console.log(`Saving....: ${registration.username}`);
-      console.log(registration);
-      var access_token = accessToken || localStorage.getItem("access_token");
+      console.log(`Saving....: ${editedRegistration.username}`);
+      console.log(editedRegistration);
+
+      var new_reg_info = { ...editedRegistration };
+
+      const tournamentIndex = new_reg_info.tournamentHistory.findIndex(
+        (tournament) => tournament.tournamentId === tournamentId
+      );
+
+      // Si se encuentra el torneo actual, actualizar el estado
+      if (tournamentIndex !== -1) {
+        new_reg_info.tournamentHistory[tournamentIndex].status =
+          currentTournamentStatus;
+      }
+
+      const access_token = accessToken || localStorage.getItem("access_token");
       if (!access_token) {
         console.error(
-          `RegistrationsContext :: fetchRegistrations -> it's necessary be loged`
+          "RegistrationsContext :: fetchRegistrations -> it's necessary to be logged in"
         );
         return false;
       }
+
       const config = {
         headers: { Authorization: `Bearer ${access_token}` },
       };
-      var data = registration;
-      const response = await axios.put(url, data, config);
-      if (response.status === 201) {
+
+      const response = await axios.put(
+        api_v3_update_player_admin(new_reg_info.playerId),
+        new_reg_info,
+        config
+      );
+
+      if (response.status === 200) {
         setSaveBtnInProgress(false);
         setSaveBtnError(false);
         setSaveBtnDone(true);
@@ -148,271 +235,88 @@ const RegistrationsItem = ({ registration }) => {
   return (
     <Wrapper>
       <div className="register">
-        {registration.timeCreated || registration.timeUpdated ? (
-          <div className="row">
-            {registration.timeCreated ? (
-              <div className="column">
-                <p>Registrado: {registration.timeCreated}</p>
-              </div>
-            ) : (
-              ""
-            )}
-            {registration.timeUpdated ? (
-              <div className="column">
-                <p>Actualizado: {registration.timeUpdated}</p>
-              </div>
-            ) : (
-              ""
-            )}
-            {registration.aoe2Country ? (
-              <div className="column">
-                <p>País: {registration.aoe2Country}</p>
-              </div>
-            ) : (
-              ""
-            )}
+        <div className="row">
+          <div className="column">
+            Registrado: {editedRegistration.timeCreated}
           </div>
-        ) : (
-          ""
-        )}
+          <div className="column">
+            Actualizado: {editedRegistration.timeUpdated}
+          </div>
+
+          <div className="column">
+            Discord: {editedRegistration.discordUsername}
+          </div>
+        </div>
+
         <div className="row">
           <div className="column-1">
-            {image ? (
+            {editedRegistration.discordAvatarURL ? (
               <img
                 className="clan-logo"
-                src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${image}`}
-                alt={name}
-                onClick={() => setShowClanSelector(true)}
-                title="Click para editar el clan"
-              />
-            ) : (
-              `clan: ${registration.clan}`
-            )}
-            {registration.discordAvatarURL ? (
-              <img
-                className="clan-logo"
-                src={registration.discordAvatarURL}
-                alt={registration.discordUsername}
-                title={registration.discordUsername}
+                src={editedRegistration.discordAvatarURL}
+                alt={editedRegistration.discordUsername}
+                title={editedRegistration.discordUsername}
               />
             ) : (
               <p>Sin avatar de discord</p>
             )}
           </div>
           <div className="column">
-            <div className="user-details">
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="username"
-                name="username"
-                value={registration.username ? registration.username : ""}
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-            <div className="user-details-row">
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
-                alt="discord"
-              />{" "}
-              <span>{registration.discordUsername}</span>
-            </div>
-            <div className="user-details-row">
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/email.png"
-                alt="email"
-              />
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="email"
-                value={registration.email ? registration.email : ""}
-                name="email"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-
-            {/* <div className="user-details-row">
-              <a
-                href={registration.twitch}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/twitch.png"
-                  alt="twitch"
-                />
-              </a>{" "}
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="twitch"
-                value={registration.twitch ? registration.twitch : ""}
-                name="twitch"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-
-            <div className="user-details-row">
-              <a
-                href={registration.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/twitter.jpg"
-                  alt="twitter"
-                />
-              </a>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="twitter"
-                value={registration.twitter ? registration.twitter : ""}
-                name="twitter"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-
-            <div className="user-details-row">
-              <a
-                href={registration.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/youtube.png"
-                  alt="youtube"
-                />
-              </a>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="youtube"
-                value={registration.youtube ? registration.youtube : ""}
-                name="youtube"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div> */}
-          </div>
-          <div className="column">
-            <div className="user-details-row">
-              <a
-                href={`https://aoe2.net/#aoe2de-profile-${registration.aoe2ProfileId}`}
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-                  alt="AoE2 Net"
-                />{" "}
-              </a>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="AoE2net"
-                value={
-                  registration.aoe2ProfileId ? registration.aoe2ProfileId : ""
-                }
-                name="aoe2ProfileId"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-            <div className="user-details-row">
-              <div>
-                <p>
-                  <u>ELO en el momento del registro</u>
-                  <br />
-                  ELO registro: {registration.eloRegistry}
-                  <br />
-                  ELO medio: {registration.eloAvg}
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="column">
-            <p className="reg-condition">
-              <input
-                type="checkbox"
-                defaultChecked={cond50games}
-                name="cond_50games"
-                onChange={(event) => handleRegChange(event, registration)}
-              />{" "}
-              ¿Ha jugado 50 games?
-            </p>
-            <p className="reg-condition">
-              <input
-                type="checkbox"
-                defaultChecked={cond10gamesLastMonth}
-                name="cond_10games_lastmonth"
-                onChange={(event) => handleRegChange(event, registration)}
-              />{" "}
-              ¿Ha jugado 10 games en el último mes?
-            </p>
-            <p className="reg-condition">
-              <input
-                type="checkbox"
-                defaultChecked={cond3months}
-                name="cond_3months"
-                onChange={(event) => handleRegChange(event, registration)}
-              />{" "}
-              ¿La cuenta tiene más de 3 meses de antigüedad?
-            </p>
-            <p className="reg-condition">
-              <input
-                type="checkbox"
-                defaultChecked={condban}
-                name="cond_bans"
-                onChange={(event) => handleRegChange(event, registration)}
-              />{" "}
-              ¿Está sancionado de otra temporada?
-            </p>
+            <input
+              className="input-text-field"
+              type="text"
+              placeholder="username"
+              name="username"
+              value={
+                editedRegistration.username ? editedRegistration.username : ""
+              }
+              onChange={handleChangeForm}
+            />
+            <input
+              className="input-text-field"
+              type="text"
+              placeholder="oldUserId"
+              name="oldUserId"
+              value={
+                editedRegistration.oldUserId ? editedRegistration.oldUserId : ""
+              }
+              onChange={handleChangeForm}
+            />
+            <input
+              className="input-text-field"
+              type="text"
+              placeholder="email"
+              name="email"
+              value={editedRegistration.email ? editedRegistration.email : ""}
+              onChange={handleChangeForm}
+            />
+            <input
+              className="input-text-field"
+              type="text"
+              placeholder="aoe2ProfileId"
+              name="aoe2ProfileId"
+              value={
+                editedRegistration.aoe2ProfileId
+                  ? editedRegistration.aoe2ProfileId
+                  : ""
+              }
+              onChange={handleChangeForm}
+            />
           </div>
         </div>
-        <div className="row">
-          <div className="column-1"></div>
-          <div className="column">
-            <div className="user-details-row-2">
-              <span>Comentarios T6: </span>
 
-              <textarea
-                className="input-text-field-large"
-                type="text"
-                placeholder="Comentarios T6"
-                value={registration.comments ? registration.comments : ""}
-                name="comments"
-                readOnly={true}
-              />
-            </div>
-            <div className="user-details-row-2">
-              <span>Comentarios: </span>
-              <textarea
-                className="input-text-field-large"
-                type="text"
-                placeholder="Comentarios"
-                value={
-                  registration.seasonInfo.filter(
-                    (s) => s.seasonId === current_season
-                  )[0].comments
-                    ? registration.seasonInfo.filter(
-                        (s) => s.seasonId === current_season
-                      )[0].comments
-                    : ""
-                }
-                name="comments"
-                onChange={(event) => handleRegChange(event, registration)}
-              />
-            </div>
-          </div>
+        <div>
+          <h4>Historial de Torneos:</h4>
+          <TournamentHistory
+            tournamentHistory={editedRegistration.tournamentHistory}
+            tournaments={tournaments}
+          />
         </div>
+
         <div className="row">
           <div className="reg-buttons">
             {saveChangesButton ? (
-              <div className="btn" onClick={() => saveRegister(registration)}>
+              <div className="btn" onClick={() => saveRegister()}>
                 {!saveBtnInProgress && !saveBtnError && !saveBtnDone
                   ? "Guardar cambios"
                   : ""}
@@ -428,102 +332,67 @@ const RegistrationsItem = ({ registration }) => {
               ""
             )}
             <span
-              className={`registry reg-pend ${
-                registration.seasonInfo.filter(
-                  (s) => s.seasonId === current_season
-                )[0].status === NEW_USER
-                  ? "selected"
-                  : ""
+              className={`registry not-reg ${
+                !currentTournamentStatus ? "selected" : ""
               }`}
+            >
+              <FaUserSlash title="No registrado esta temporada" />
+            </span>
+            <span
+              className={`registry reg-pend ${
+                currentTournamentStatus === NEW_USER ? "selected" : ""
+              } ${!currentTournamentStatus ? "disabled" : ""}`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, NEW_USER)
+                handleRegStatusChange(event, editedRegistration, NEW_USER)
               }
             >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_pending.png"
-                alt="pending"
-              />
+              <FaHourglass title="Pendiente revisar" />
             </span>
-
             <span
               className={`registry reg-prog ${
-                registration.seasonInfo.filter(
-                  (s) => s.seasonId === current_season
-                )[0].status === REV_IN_PROGRESS
-                  ? "selected"
-                  : ""
-              }`}
+                currentTournamentStatus === REV_IN_PROGRESS ? "selected" : ""
+              } ${!currentTournamentStatus ? "disabled" : ""}`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, REV_IN_PROGRESS)
+                handleRegStatusChange(
+                  event,
+                  editedRegistration,
+                  REV_IN_PROGRESS
+                )
               }
             >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
-                alt="in progress"
-              />
+              <TbZoomFilled title="Revisión en curso" />
             </span>
-
             <span
               className={`registry reg-acep ${
-                registration.seasonInfo.filter(
-                  (s) => s.seasonId === current_season
-                )[0].status === APPROBED
-                  ? "selected"
-                  : ""
-              }`}
+                currentTournamentStatus === APPROBED ? "selected" : ""
+              } ${!currentTournamentStatus ? "disabled" : ""}`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, APPROBED)
+                handleRegStatusChange(event, editedRegistration, APPROBED)
               }
             >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_approbed.png"
-                alt="approbed"
-              />
+              <BsFillHandThumbsUpFill title="Aceptado" />
             </span>
-
             <span
               className={`registry reg-reje ${
-                registration.seasonInfo.filter(
-                  (s) => s.seasonId === current_season
-                )[0].status === REJECTED
-                  ? "selected"
-                  : ""
-              }`}
+                currentTournamentStatus === REJECTED ? "selected" : ""
+              } ${!currentTournamentStatus ? "disabled" : ""}`}
               onClick={(event) =>
-                handleRegStatusChange(event, registration, REJECTED)
+                handleRegStatusChange(event, editedRegistration, REJECTED)
               }
             >
-              <img
-                className="rss-icon"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
-                alt="rejected"
-              />
+              <BsFillHandThumbsDownFill title="Rechazado" />
+            </span>
+            <span
+              className={`registry reg-bann ${
+                currentTournamentStatus === BANNED ? "selected" : ""
+              } ${!currentTournamentStatus ? "disabled" : ""}`}
+              onClick={(event) =>
+                handleRegStatusChange(event, editedRegistration, BANNED)
+              }
+            >
+              <BsBanFill title="Baneado" />
             </span>
           </div>
-        </div>
-        <div
-          className={
-            showClanSelector ? "row-clan-selector" : "hide-clan-selector"
-          }
-        >
-          {clans.map((clan) => {
-            return (
-              <div
-                className="clan-icon"
-                key={`${registration.userId}-clan-icon-${clan.id}`}
-                onClick={() => selectClan(clan.id)}
-              >
-                <img
-                  src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${clan.image}`}
-                  alt={clan.name}
-                />
-                <span>{clan.name}</span>
-              </div>
-            );
-          })}
         </div>
       </div>
     </Wrapper>
@@ -639,6 +508,14 @@ const Wrapper = styled.article`
     filter: grayscale(0%);
   }
 
+  .not-reg {
+    background-color: var(--clr-light-blue);
+    cursor: not-allowed;
+  }
+  .disabled {
+    cursor: not-allowed;
+  }
+
   .reg-pend {
     background-color: var(--clr-red-light);
   }
@@ -653,6 +530,10 @@ const Wrapper = styled.article`
 
   .reg-prog {
     background-color: var(--clr-orange-dark);
+  }
+
+  .reg-bann {
+    background-color: var(--clr-violet);
   }
 
   /* Selector clanes */

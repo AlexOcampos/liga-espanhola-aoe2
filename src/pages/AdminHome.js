@@ -51,7 +51,7 @@ const AdminHome = () => {
             <p>Que tengas un feliz día administrando la liga.</p>
           </div>
           <div className="options">
-            <p>Gestionar las inscripciones de jugadores de la T6:</p>
+            <p>Gestionar las inscripciones de jugadores de la T8:</p>
             <ButtonModern
               text="Inscripciones"
               link="/admin/registrations"

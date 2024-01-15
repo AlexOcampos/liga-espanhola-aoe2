@@ -42,6 +42,8 @@
   --clr-dark-violet: #9400d3;
   --clr-violet: #7B61FF;
   --clr-dark-blue: #00386a;
+  --clr-blue: #0044ff;
+  --clr-light-blue: #0084ff;
   --clr-copper: #D5B496;
   --clr-black: #222;
   --clr-playerA: #FF0000;
@@ -194,7 +196,7 @@ p {
 .btn {
   text-transform: uppercase;
   background: var(--clr-grey-2);
-  color: var(--clr-white);
+  color: var(--clr-black);
   padding: 0.9rem;
   display: inline-block;
   font-weight: 400;
@@ -205,20 +207,20 @@ p {
   border-color: transparent;
 }
 .btn:hover {
-  color: var(--clr-white);
+  color: var(--clr-black);
   background: var(--clr-grey-6);
 }
 
 .btn a {
   text-transform: uppercase;
-  color: var(--clr-white);
+  color: var(--clr-black);
   letter-spacing: var(--spacing);
   font-weight: 400;
   font-size: 0.875rem;
   cursor: pointer;
 }
 .btn a:hover {
-  color: var(--clr-white);
+  color: var(--clr-black);
 }
 
 .btn2 {

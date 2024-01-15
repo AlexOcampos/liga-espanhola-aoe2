@@ -2347,10 +2347,18 @@ export const MATCH_FORMAT_PA3 = "PA3";
 export const MATCH_FORMAT_BO5 = "BO5";
 
 // Player Status
+export const NOT_REGISTERED = "NOT_REGISTERED";
 export const NEW_USER = "NEW_USER";
 export const REV_IN_PROGRESS = "REV_IN_PROGRESS";
 export const APPROBED = "APPROBED";
 export const REJECTED = "REJECTED";
+export const BANNED = "BANNED";
 
-// 2024
+// 2024 =======================================================================
 export const current_tournament = "8b2dc6b8-42e9-45a8-854b-9073677b45a5";
+
+export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+export const api_v3_list_of_players_admin = () =>
+  `${backend_server_v3}/api/v1/player/`;
+export const api_v3_update_player_admin = (playerId) =>
+  `${backend_server_v3}/api/v1/player/${playerId}`;

@@ -1,21 +1,78 @@
 import React, { useState } from "react";
 import styled from "styled-components";
+import { AiTwotoneFilter } from "react-icons/ai";
 
 import {
-  current_season,
+  NOT_REGISTERED,
   NEW_USER,
   REV_IN_PROGRESS,
   APPROBED,
   REJECTED,
+  BANNED,
+  current_tournament,
 } from "../utils/constants";
 import { useRegistrationsContext } from "../context/registrations_context";
 
 import RegistrationsItem from "./RegistrationsItem";
 
+import {
+  BsFillHandThumbsUpFill,
+  BsFillHandThumbsDownFill,
+  BsBanFill,
+} from "react-icons/bs";
+import { TbZoomFilled } from "react-icons/tb";
+import { FaUserSlash, FaHourglass } from "react-icons/fa";
+
 // Other filters
 const NO_AOE2PROFILE = "NO_AOE2PROFILE";
 
-const RegistrationsList = () => {
+const RegistrationsList = (tournamentId) => {
+  // TODO: actualizar registration context con tournamentId
+
+  const filters = [
+    {
+      status: NOT_REGISTERED,
+      label: "no registrados en la temporada",
+      icon: <FaUserSlash className="rss-icon" />,
+      cssClass: "not-reg",
+    },
+    {
+      status: NEW_USER,
+      label: "Registros pendientes",
+      icon: <FaHourglass className="rss-icon" />,
+      cssClass: "reg-pend",
+    },
+    {
+      status: REV_IN_PROGRESS,
+      label: "Registros en revisión",
+      icon: <TbZoomFilled className="rss-icon" />,
+      cssClass: "reg-prog",
+    },
+    {
+      status: APPROBED,
+      label: "Registros aprobados",
+      icon: <BsFillHandThumbsUpFill className="rss-icon" />,
+      cssClass: "reg-acep",
+    },
+    {
+      status: REJECTED,
+      label: "Registros rechazados",
+      icon: <BsFillHandThumbsDownFill className="rss-icon" />,
+      cssClass: "reg-reje",
+    },
+    {
+      status: BANNED,
+      label: "Registros baneados",
+      icon: <BsBanFill className="rss-icon" />,
+      cssClass: "reg-ban",
+    },
+    {
+      status: NO_AOE2PROFILE,
+      label: "Sin perfil aoe2net",
+      cssClass: "reg-reje",
+    },
+  ];
+
   const {
     regInProgress,
     regError,
@@ -25,41 +82,8 @@ const RegistrationsList = () => {
     resetFilterRegisters,
     allRegistrations,
   } = useRegistrationsContext();
-  const [filterSelected, setFilterSelected] = useState("");
 
-  const pending_regs = allRegistrations.filter(
-    (reg) =>
-      reg.seasonInfo.filter(
-        (s) => s.seasonId === current_season && s.status === NEW_USER
-      ).length > 0
-  ).length;
-  const in_revision_regs = allRegistrations.filter(
-    (reg) =>
-      reg.seasonInfo.filter(
-        (s) => s.seasonId === current_season && s.status === REV_IN_PROGRESS
-      ).length > 0
-  ).length;
-  const accepted_regs = allRegistrations.filter(
-    (reg) =>
-      reg.seasonInfo.filter(
-        (s) => s.seasonId === current_season && s.status === APPROBED
-      ).length > 0
-  ).length;
-  const rejected_regs = allRegistrations.filter(
-    (reg) =>
-      reg.seasonInfo.filter(
-        (s) => s.seasonId === current_season && s.status === REJECTED
-      ).length > 0
-  ).length;
-  const no_aoe2net_link = allRegistrations.filter((reg) => {
-    var regExp = /^\d+$/;
-    return (
-      (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
-      reg.seasonInfo.filter(
-        (s) => s.seasonId === current_season && s.status !== REJECTED
-      ).length > 0
-    );
-  }).length;
+  const [filterSelected, setFilterSelected] = useState("");
 
   const setFilterRegisters = (status) => {
     setFilterSelected(status);
@@ -71,9 +95,37 @@ const RegistrationsList = () => {
     resetFilterRegisters();
   };
 
+  const filterRegistrationsByStatus = (status) => {
+    if (status === NOT_REGISTERED) {
+      return allRegistrations.filter(
+        (reg) =>
+          reg.tournamentHistory.filter(
+            (s) => s.tournamentId === current_tournament
+          ).length === 0
+      ).length;
+    } else if (status === NO_AOE2PROFILE) {
+      return allRegistrations.filter((reg) => {
+        var regExp = /^\d+$/;
+        return (
+          (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
+          reg.tournamentHistory.filter(
+            (s) =>
+              s.tournamentId === current_tournament && s.status !== REJECTED
+          ).length > 0
+        );
+      }).length;
+    } else {
+      return allRegistrations.filter((reg) =>
+        reg.tournamentHistory.some(
+          (s) => s.tournamentId === current_tournament && s.status === status
+        )
+      ).length;
+    }
+  };
+
   return (
     <Wrapper>
-      <Wrapper className="page section section-center">
+      <Wrapper className="page  section-center">
         <div className={`${regInProgress ? "loading" : "not-loading"}`}>
           <div className="lds-dual-ring"></div>
         </div>
@@ -81,75 +133,28 @@ const RegistrationsList = () => {
           Ha ocurrido un error cargando los inscritos
         </div>
         <div className={`register-list ${regCompleted ? "" : "not-loaded"}`}>
-          <div className="counter">
-            {registrations.length} <span>registrados</span>{" "}
+          <RegListHeader>
+            <div>
+              {registrations.length} <span>jugadores</span>{" "}
+            </div>
             <FiltersWrapper>
-              <span
-                className={`registry reg-pend ${
-                  filterSelected === NEW_USER ? "selected" : ""
-                }`}
-                onClick={(event) => setFilterRegisters(NEW_USER)}
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_pending.png"
-                  alt="pending"
-                />
-                <span>{pending_regs}</span>
-              </span>
-
-              <span
-                className={`registry reg-prog ${
-                  filterSelected === REV_IN_PROGRESS ? "selected" : ""
-                }`}
-                onClick={(event) => setFilterRegisters(REV_IN_PROGRESS)}
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_in-progress.png"
-                  alt="pending"
-                />
-                <span>{in_revision_regs}</span>
-              </span>
-
-              <span
-                className={`registry reg-acep ${
-                  filterSelected === APPROBED ? "selected" : ""
-                }`}
-                onClick={(event) => setFilterRegisters(APPROBED)}
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_approbed.png"
-                  alt="pending"
-                />
-                <span>{accepted_regs}</span>
-              </span>
-
-              <span
-                className={`registry reg-reje ${
-                  filterSelected === REJECTED ? "selected" : ""
-                }`}
-                onClick={(event) => setFilterRegisters(REJECTED)}
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/reg_rejected.png"
-                  alt="pending"
-                />
-                <span>{rejected_regs}</span>
-              </span>
-
-              <span
-                className={`registry reg-reje ${
-                  filterSelected === NO_AOE2PROFILE ? "selected" : ""
-                }`}
-                onClick={(event) => setFilterRegisters(NO_AOE2PROFILE)}
-              >
-                <span>Sin perfil aoe2net</span>
-                <span>{no_aoe2net_link}</span>
-              </span>
-
+              {filters.map((filter) => (
+                <span
+                  key={filter.status}
+                  title={filter.label}
+                  className={`registry ${
+                    filterSelected === filter.status ? "selected" : ""
+                  } ${filter.cssClass}`}
+                  onClick={() => setFilterRegisters(filter.status)}
+                >
+                  {filter.icon}
+                  <span>
+                    {filter.status === NO_AOE2PROFILE
+                      ? "Sin perfil aoe2net"
+                      : filterRegistrationsByStatus(filter.status)}
+                  </span>
+                </span>
+              ))}
               <span
                 className="registry reg-pend"
                 onClick={(event) => setResetFilterRegisters()}
@@ -157,12 +162,13 @@ const RegistrationsList = () => {
                 Borrar filtros
               </span>
             </FiltersWrapper>
-          </div>
+          </RegListHeader>
           {registrations.map((registration) => {
             return (
               <RegistrationsItem
                 registration={registration}
-                key={`registration-${registration.userId}`}
+                tournamentId={current_tournament}
+                key={`registration-${registration.playerId}`}
               />
             );
           })}
@@ -173,15 +179,6 @@ const RegistrationsList = () => {
 };
 
 const Wrapper = styled.article`
-  display: grid;
-  gap: 4rem;
-
-  .counter {
-    font-size: 4rem;
-    span {
-      font-size: 2rem;
-    }
-  }
   .small {
     font-size: 1rem !important;
   }
@@ -236,9 +233,6 @@ const FiltersWrapper = styled.div`
     cursor: pointer;
     background-color: var(--clr-black);
     font-size: 1rem;
-    .rss-icon {
-      margin: 0;
-    }
     font-size: 0.8rem !important;
     span {
       font-size: 0.8rem;
@@ -249,8 +243,17 @@ const FiltersWrapper = styled.div`
     filter: grayscale(40%);
   }
 
+  .rss-icon {
+    width: 1.5rem;
+    margin: 0;
+  }
+
   .selected {
     filter: grayscale(0%);
+  }
+
+  .not-reg {
+    background-color: var(--clr-light-blue);
   }
 
   .reg-pend {
@@ -263,6 +266,10 @@ const FiltersWrapper = styled.div`
 
   .reg-reje {
     background-color: var(--clr-primary-dark-2);
+  }
+
+  .reg-ban {
+    background-color: var(--clr-violet);
   }
 
   .reg-prog {
@@ -278,6 +285,14 @@ const FiltersWrapper = styled.div`
       margin-left: 0.3rem;
       margin-right: 0.3rem;
     }
+  }
+`;
+
+const RegListHeader = styled.div`
+  font-size: 4rem;
+  display: flex;
+  span {
+    font-size: 2rem;
   }
 `;
 

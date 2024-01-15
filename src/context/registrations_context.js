@@ -1,7 +1,12 @@
 import axios from "axios";
 import React, { useContext, useEffect, useReducer } from "react";
 import reducer from "../reducers/registrations_reducer";
-import { list_of_players_admin, season_id } from "../utils/constants";
+import {
+  list_of_players_admin,
+  season_id,
+  api_v3_list_of_players_admin,
+  current_tournament,
+} from "../utils/constants";
 import {
   REG_LOADING_IN_PROGRESS,
   REG_LOADING_ERROR,
@@ -20,6 +25,7 @@ const initialState = {
   regInProgress: false,
   regError: false,
   regCompleted: false,
+  current_tournament: current_tournament,
 };
 
 const RegistrationsContext = React.createContext();
@@ -107,7 +113,7 @@ export const RegistrationsProvider = ({ children }) => {
       toRet.registration.registerConditions = updateObjectInArray(
         toRet.registration.registerConditions,
         {
-          seasonId: season_id,
+          //seasonId: season_id,
           name: name,
           value: value,
         }
@@ -128,7 +134,8 @@ export const RegistrationsProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    fetchRegistrations(list_of_players_admin);
+    fetchRegistrations(api_v3_list_of_players_admin());
+    // eslint-disable-next-line
   }, []);
 
   return (
