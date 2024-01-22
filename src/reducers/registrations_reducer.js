@@ -28,10 +28,6 @@ const registrations_reducer = (state, action) => {
     };
   }
   if (action.type === REG_FILTER) {
-    console.log(`filterState: ${action.payload.filterState}`);
-    console.log(action.payload);
-    console.log(state.allRegistrations);
-
     const filtered_registrations = state.allRegistrations.filter((reg) => {
       if (action.payload.filterState === "NO_AOE2PROFILE") {
         var regExp = /^\d+$/;
@@ -58,8 +54,6 @@ const registrations_reducer = (state, action) => {
       );
       //return reg.status === action.payload.filterState;
     });
-    console.log("results:");
-    console.log(filtered_registrations);
     return {
       ...state,
       registrations: filtered_registrations,

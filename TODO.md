@@ -6,13 +6,14 @@
 [ ] refactor popup selectors in Match GameManagement
 [ ] refactor popup selectors in AdminMatches
 
-# Registro T7
+# T8
 
-[x] Backend registro player-season
-[x] Usuarios logueados, registrarse
-[x] Usuarios nuevos
-[x] Listado de inscritos
-[x] Admin inscripciones
-[ ] Revisar current_season
-[ ] Estado inscripción en "mi perfil"
-[ ] Registro desde "mi perfil"
+[x] Admin registrations: tras guardado botón se queda en "GUARDADOS!!!"
+[ ] Admin registrations: usar parámetro en url para gestionar distintos torneos
+[ ] Admin registrations: añadir gestión de clan
+[x] Admin registrations: añadir gestión de comentarios
+[x] Admin registrations: ver comentarios temporada anterior
+[x] Admin registrations: añadir reg conditions
+[ ] Testear registro en nueva temporada
+[ ] Provider aplicación con listado de torneos
+[ ] Caché listado de torneos

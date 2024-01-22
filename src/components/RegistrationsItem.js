@@ -10,7 +10,6 @@ import {
   api_v3_update_player_admin,
 } from "../utils/constants";
 import {
-  current_season,
   NEW_USER,
   REV_IN_PROGRESS,
   APPROBED,
@@ -28,95 +27,106 @@ import { FaUserSlash, FaHourglass } from "react-icons/fa";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 const tournaments = [
-  [
-    {
-      tournamentId: "8b2dc6b8-42e9-45a8-854b-9073677b45a5",
-      image: "<string>",
-      name: "T8",
-      type: "LEA",
-      status: "private",
-      startDate: null,
-      endDate: null,
-      timeCreated: "28-12-2023 17:58:44",
-      timeUpdated: "28-12-2023 17:58:44",
-    },
-    {
-      tournamentId: "67596be1-fcc6-4531-b7f0-9383ae588957",
-      image: "<string>",
-      name: "T7",
-      type: "LEA",
-      status: "finished",
-      startDate: null,
-      endDate: null,
-      timeCreated: "31-12-2023 16:35:25",
-      timeUpdated: "31-12-2023 16:35:25",
-    },
-    {
-      tournamentId: "085989bc-80e2-43ce-9dfa-7b770bb1c9c0",
-      image: "<string>",
-      name: "T6",
-      type: "LEA",
-      status: "finished",
-      startDate: null,
-      endDate: null,
-      timeCreated: "31-12-2023 16:42:04",
-      timeUpdated: "31-12-2023 16:42:04",
-    },
-  ],
+  {
+    tournamentId: "8b2dc6b8-42e9-45a8-854b-9073677b45a5",
+    image: "<string>",
+    name: "T8",
+    type: "LEA",
+    status: "private",
+    startDate: null,
+    endDate: null,
+    timeCreated: "28-12-2023 17:58:44",
+    timeUpdated: "28-12-2023 17:58:44",
+  },
+  {
+    tournamentId: "67596be1-fcc6-4531-b7f0-9383ae588957",
+    image: "<string>",
+    name: "T7",
+    type: "LEA",
+    status: "finished",
+    startDate: null,
+    endDate: null,
+    timeCreated: "31-12-2023 16:35:25",
+    timeUpdated: "31-12-2023 16:35:25",
+  },
+  {
+    tournamentId: "085989bc-80e2-43ce-9dfa-7b770bb1c9c0",
+    image: "<string>",
+    name: "T6",
+    type: "LEA",
+    status: "finished",
+    startDate: null,
+    endDate: null,
+    timeCreated: "31-12-2023 16:42:04",
+    timeUpdated: "31-12-2023 16:42:04",
+  },
 ];
 
 function TournamentHistory({ tournamentHistory }) {
   return (
     <div>
       {tournamentHistory
-        ? tournamentHistory.map((tournament) => {
-            const tournamentInfo = tournaments.find(
-              (t) => t.tournamentId === tournament.tournamentId
-            );
+        ? tournaments
+            .slice() // Hacer una copia del array para evitar mutaciones
+            .sort((a, b) => a.name.localeCompare(b.name)) // Ordenar por el atributo "name"
+            .map((tournament) => {
+              const tournamentInfo = tournamentHistory.find(
+                (t) => t.tournamentId === tournament.tournamentId
+              );
 
-            let backgroundColor = "gray";
+              let backgroundColor = "gray";
+              let tooltip = "No ha participado en el torneo";
 
-            switch (tournament.status) {
-              case APPROBED:
-                backgroundColor = "var(--clr-green-dark)";
-                break;
-              case REJECTED:
-                backgroundColor = "var(--clr-primary-dark-2)";
-                break;
-              case BANNED:
-                backgroundColor = "var(--clr-violet)";
-                break;
-              case REV_IN_PROGRESS:
-                backgroundColor = "var(--clr-orange-dark)";
-                break;
-              case NEW_USER:
-                backgroundColor = "var(--clr-red-light)";
-                break;
-              default:
-                break;
-            }
-            return (
-              <div
-                key={tournament.tournamentId}
-                style={{
-                  backgroundColor,
-                  borderRadius: "10px",
-                  padding: "5px",
-                  margin: "5px",
-                  display: "inline-block",
-                }}
-              >
-                {tournamentInfo ? tournamentInfo.name : "Torneo Desconocido"}
-              </div>
-            );
-          })
+              if (tournamentInfo) {
+                switch (tournamentInfo.status) {
+                  case APPROBED:
+                    backgroundColor = "var(--clr-green-dark)";
+                    tooltip = "Participó en el torneo";
+                    break;
+                  case REJECTED:
+                    backgroundColor = "var(--clr-primary-dark-2)";
+                    tooltip = `Su inscripción en el torneo fue rechazada. #${tournamentInfo.comments}#`;
+                    break;
+                  case BANNED:
+                    backgroundColor = "var(--clr-violet)";
+                    tooltip = `Fue expulsado del torneo. #${tournamentInfo.comments}#`;
+                    break;
+                  case REV_IN_PROGRESS:
+                    backgroundColor = "var(--clr-orange-dark)";
+                    tooltip = `Inscripción en revisión`;
+                    break;
+                  case NEW_USER:
+                    backgroundColor = "var(--clr-red-light)";
+                    tooltip = `Pendiente revisar inscripción`;
+                    break;
+                  default:
+                    break;
+                }
+              }
+
+              return (
+                <div
+                  key={tournament.tournamentId}
+                  style={{
+                    backgroundColor,
+                    borderRadius: "10px",
+                    padding: "5px",
+                    margin: "5px",
+                    display: "inline-block",
+                    cursor: "help",
+                  }}
+                  title={tooltip}
+                >
+                  {tournament ? tournament.name : "Torneo Desconocido"}
+                </div>
+              );
+            })
         : ""}
     </div>
   );
 }
 
 const RegistrationsItem = ({ registration, tournamentId }) => {
-  const { updateRegistration, handleChange } = useRegistrationsContext();
   const { accessToken } = useNavContext();
 
   // Buttons state
@@ -134,12 +144,40 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
   const [currentTournamentStatus, setCurrentTournamentStatus] = useState(
     currentTournament ? currentTournament.status : ""
   );
+  const [currentTournamentComments, setCurrentTournamentComments] = useState(
+    currentTournament ? currentTournament.comments : ""
+  );
 
-  const handleSaveClick = () => {
-    // Actualizar los datos en el estado o realizar una solicitud para guardarlos en el servidor.
-    // En este ejemplo, simplemente actualizamos el estado local.
-    // Aquí puedes realizar la lógica para guardar los cambios en la base de datos o donde sea necesario.
-  };
+  // Reg conditions
+  const conditions = registration.tournamentHistory.filter(
+    (cond) => cond.tournamentId === tournamentId
+  );
+  var cond_50games = false;
+  var cond_10games_lastmonth = false;
+  var cond_3months = false;
+
+  if (conditions.length > 0) {
+    conditions[0].registerConditions.forEach((cond) => {
+      if (cond.name === "cond_50games") {
+        cond_50games = cond.value;
+      }
+      if (cond.name === "cond_10games_lastmonth") {
+        cond_10games_lastmonth = cond.value;
+      }
+      if (cond.name === "cond_3months") {
+        cond_3months = cond.value;
+      }
+    });
+  }
+
+  useEffect(() => {
+    if (saveBtnDone) {
+      setTimeout(() => {
+        setSaveBtnDone(false);
+        setSaveChangesButton(false);
+      }, 3000);
+    }
+  }, [saveBtnDone]);
 
   const handleChangeForm = (e) => {
     setSaveChangesButton(true);
@@ -150,27 +188,83 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
     });
   };
 
-  const handleRegStatusChange = (event, registration, status) => {
+  const handleRegStatusChange = (status) => {
     // If not currentTournamentStatus, player is not register in the current tournament
     if (currentTournamentStatus) {
       setSaveChangesButton(true);
-      const e = { target: { name: "status", value: status } };
 
       setCurrentTournamentStatus(status);
-
-      // ? actualizar el estado en BD?
     }
-    /* const newTournamentHistory = registration.tournamentHistory.map((item) => {
+  };
+
+  const handleCommentChange = (e) => {
+    const { name, value } = e.target;
+    setSaveChangesButton(true);
+
+    setCurrentTournamentComments(value);
+  };
+
+  /* const handleRegChange = (event, registration) => {
+    setSaveChangesButton(true);
+    console.log(`name: ${event.target.name}`);
+    console.log(`value: ${event.target.value}`);
+    console.log(typeof event.target.value);
+    console.log(event.target.value === "on");
+    console.log(`registration:`);
+    console.log(registration);
+    const newTournamentHistory = registration.tournamentHistory.map((item) => {
       if (item.tournamentId === current_tournament) {
-        return { ...item, status };
+        return { ...item, [event.target.name]: event.target.value === "on" };
       }
       return item;
     });
 
-    handleChange(e, {
+    setEditedRegistration({
+      ...editedRegistration,
+      tournamentHistory: newTournamentHistory,
+    });
+    
+
+    handleChange(event, {
       ...registration,
       tournamentHistory: newTournamentHistory,
-    }); */
+    }); 
+  }; */
+
+  const handleRegChange = (event) => {
+    setSaveChangesButton(true);
+    const { name, checked } = event.target;
+    const { tournamentHistory } = editedRegistration;
+
+    // Encuentra el torneo actual dentro del historial
+    const currentTournamentIndex = tournamentHistory.findIndex(
+      (tournament) => tournament.tournamentId === tournamentId
+    );
+
+    if (currentTournamentIndex !== -1) {
+      // Copia el objeto registration para evitar mutar el estado directamente
+      const updatedRegistration = { ...editedRegistration };
+
+      // Encuentra el condición actual en el torneo actual
+      const currentConditionIndex = updatedRegistration.tournamentHistory[
+        currentTournamentIndex
+      ].registerConditions.findIndex((condition) => condition.name === name);
+
+      if (currentConditionIndex !== -1) {
+        // Actualiza el valor de la condición en el torneo actual
+        updatedRegistration.tournamentHistory[
+          currentTournamentIndex
+        ].registerConditions[currentConditionIndex].value = checked;
+
+        // Actualiza el estado con el nuevo objeto modificado
+        setEditedRegistration(updatedRegistration);
+      } else {
+        // La condición no existe, añádela al torneo actual
+        updatedRegistration.tournamentHistory[
+          currentTournamentIndex
+        ].registerConditions.push({ name, value: checked });
+      }
+    }
   };
 
   const saveRegister = async () => {
@@ -190,6 +284,8 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
       if (tournamentIndex !== -1) {
         new_reg_info.tournamentHistory[tournamentIndex].status =
           currentTournamentStatus;
+        new_reg_info.tournamentHistory[tournamentIndex].comments =
+          currentTournamentComments;
       }
 
       const access_token = accessToken || localStorage.getItem("access_token");
@@ -303,6 +399,41 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
               onChange={handleChangeForm}
             />
           </div>
+          <div className="column">
+            {currentTournamentStatus ? (
+              <div>
+                <p className="reg-condition">
+                  <input
+                    type="checkbox"
+                    defaultChecked={cond_50games}
+                    name="cond_50games"
+                    onChange={(event) => handleRegChange(event)}
+                  />{" "}
+                  ¿Ha jugado 50 games?
+                </p>
+                <p className="reg-condition">
+                  <input
+                    type="checkbox"
+                    defaultChecked={cond_10games_lastmonth}
+                    name="cond_10games_lastmonth"
+                    onChange={(event) => handleRegChange(event)}
+                  />{" "}
+                  ¿Ha jugado 10 games en el último mes?
+                </p>
+                <p className="reg-condition">
+                  <input
+                    type="checkbox"
+                    defaultChecked={cond_3months}
+                    name="cond_3months"
+                    onChange={(event) => handleRegChange(event)}
+                  />{" "}
+                  ¿La cuenta tiene más de 3 meses de antigüedad?
+                </p>
+              </div>
+            ) : (
+              ""
+            )}
+          </div>
         </div>
 
         <div>
@@ -313,6 +444,20 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
           />
         </div>
 
+        <div style={{ width: "100%" }}>
+          <h4>Estado registro:</h4>
+        </div>
+        {currentTournamentStatus ? (
+          <textarea
+            className="input-text-field-large"
+            placeholder="Comentarios"
+            name={`comments-${tournamentId}`}
+            value={currentTournamentComments ? currentTournamentComments : ""}
+            onChange={(e) => handleCommentChange(e)}
+          />
+        ) : (
+          <div>El jugador no está registrado el el torneo</div>
+        )}
         <div className="row">
           <div className="reg-buttons">
             {saveChangesButton ? (
@@ -342,9 +487,7 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
               className={`registry reg-pend ${
                 currentTournamentStatus === NEW_USER ? "selected" : ""
               } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) =>
-                handleRegStatusChange(event, editedRegistration, NEW_USER)
-              }
+              onClick={(event) => handleRegStatusChange(NEW_USER)}
             >
               <FaHourglass title="Pendiente revisar" />
             </span>
@@ -352,13 +495,7 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
               className={`registry reg-prog ${
                 currentTournamentStatus === REV_IN_PROGRESS ? "selected" : ""
               } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) =>
-                handleRegStatusChange(
-                  event,
-                  editedRegistration,
-                  REV_IN_PROGRESS
-                )
-              }
+              onClick={(event) => handleRegStatusChange(REV_IN_PROGRESS)}
             >
               <TbZoomFilled title="Revisión en curso" />
             </span>
@@ -366,9 +503,7 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
               className={`registry reg-acep ${
                 currentTournamentStatus === APPROBED ? "selected" : ""
               } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) =>
-                handleRegStatusChange(event, editedRegistration, APPROBED)
-              }
+              onClick={(event) => handleRegStatusChange(APPROBED)}
             >
               <BsFillHandThumbsUpFill title="Aceptado" />
             </span>
@@ -376,9 +511,7 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
               className={`registry reg-reje ${
                 currentTournamentStatus === REJECTED ? "selected" : ""
               } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) =>
-                handleRegStatusChange(event, editedRegistration, REJECTED)
-              }
+              onClick={(event) => handleRegStatusChange(REJECTED)}
             >
               <BsFillHandThumbsDownFill title="Rechazado" />
             </span>
@@ -386,9 +519,7 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
               className={`registry reg-bann ${
                 currentTournamentStatus === BANNED ? "selected" : ""
               } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) =>
-                handleRegStatusChange(event, editedRegistration, BANNED)
-              }
+              onClick={(event) => handleRegStatusChange(BANNED)}
             >
               <BsBanFill title="Baneado" />
             </span>
@@ -400,6 +531,9 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
 };
 
 const Wrapper = styled.article`
+  h4 {
+    margin-top: 1rem;
+  }
   .lds-dual-ring-small {
     display: inline-block;
     width: 36px;
@@ -438,7 +572,6 @@ const Wrapper = styled.article`
   }
   .input-text-field-large {
     background: transparent;
-    width: 250%;
     height: 150px;
     border: 1px solid var(--clr-grey-1);
     padding: 0.2rem;
@@ -598,6 +731,7 @@ const Wrapper = styled.article`
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 1rem;
   }
   .column-1 {
     width: 10%;
