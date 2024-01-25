@@ -42,9 +42,11 @@ const HomePage2024 = () => {
               <p>
                 Tanto para la web como para los premios, necesitamos tu apoyo.
               </p>
-              <button className="btn2">
-                <SlPaypal /> <Link to={`/donate`}>Donar</Link>
-              </button>
+              <Link to={`/donations`}>
+                <button className="btn2">
+                  <SlPaypal /> Donar
+                </button>
+              </Link>
             </Column12Mini>
             <Column12Mini style={{ borderColor: "var(--clr-violet)" }}>
               <h4>Únete a la comunidad</h4>

@@ -6,7 +6,7 @@
 [ ] refactor popup selectors in Match GameManagement
 [ ] refactor popup selectors in AdminMatches
 
-# T8
+# T8 - Registro
 
 [x] Admin registrations: tras guardado botón se queda en "GUARDADOS!!!"
 [x] Admin registrations: añadir gestión de comentarios
@@ -17,12 +17,16 @@
 [ ] Registro en nueva temporada (incluir parámetro temporada)
 [ ] Mi perfil: registro temporada
 [ ] Actualizar logo
-[ ] Provider aplicación con listado de torneos
-[ ] Caché listado de torneos
 [ ] Calendario en móvil
-[ ] Página de donaciones
+[x] Página de donaciones
 [ ] Página info Temporada 8
 [ ] Página Hall of Fame
+[ ] Mi perfil: actualizar info
+
+# T8 - Inicio liga
+
+[ ] Provider aplicación con listado de torneos
+[ ] Caché listado de torneos
 [ ] Admin divisions -> eliminar
 [ ] Admin tournament: crear grupos, generar partidos, ...
 [ ] Página división

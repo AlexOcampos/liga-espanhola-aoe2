@@ -24,6 +24,7 @@ import Temp5 from "./Temp5Page";
 import Temp5PlayoffPage from "./Temp5PlayoffPage";
 import RegistersListPage from "./RegistersListPage";
 import HomePage2024 from "./HomePage2024";
+import Donations from "./Donations";
 
 export {
   Home,
@@ -52,4 +53,5 @@ export {
   Profile,
   AdminGroupPlayers,
   HomePage2024,
+  Donations,
 };
