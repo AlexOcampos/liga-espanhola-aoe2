@@ -4,9 +4,9 @@ import { useNavContext } from "../context/nav_context";
 import { useParams } from "react-router-dom";
 import {
   clans,
-  update_player_url,
   match_list,
   current_season,
+  api_v3_user_detail_update,
 } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
@@ -47,28 +47,32 @@ const Profile = () => {
     const loadMatches = async () => {
       const url = match_list;
 
-      try {
-        setMatchesInProgress(true);
-        setMatchesError(false);
-        const response = await axios.get(`${url}?playerId=${userInfo.userId}`);
-        if (response.status === 200) {
-          const matches_list = response.data.sort((a, b) =>
-            a.leagueDay > b.leagueDay ? 1 : -1
-          );
-          setMatches(matches_list);
-          setMatchesInProgress(false);
+      if (userInfo && userInfo.oldUserId) {
+        try {
+          setMatchesInProgress(true);
           setMatchesError(false);
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
+          const response = await axios.get(
+            `${url}?playerId=${userInfo.oldUserId}`
+          );
+          if (response.status === 200) {
+            const matches_list = response.data.sort((a, b) =>
+              a.leagueDay > b.leagueDay ? 1 : -1
+            );
+            setMatches(matches_list);
+            setMatchesInProgress(false);
+            setMatchesError(false);
+            return true;
+          } else {
+            console.log(`(${response.status}) response: ${response.data}`);
+            setMatchesInProgress(false);
+            setMatchesError(true);
+            return false;
+          }
+        } catch (error) {
           setMatchesInProgress(false);
           setMatchesError(true);
           return false;
         }
-      } catch (error) {
-        setMatchesInProgress(false);
-        setMatchesError(true);
-        return false;
       }
     };
     var clan_identifier = userInfo && userInfo.clanId ? userInfo.clanId : -1;
@@ -105,7 +109,11 @@ const Profile = () => {
       headers: { Authorization: `Bearer ${access_token}` },
     };
     var data = { ...userInfo, username: username };
-    const response = await axios.put(update_player_url, data, config);
+    const response = await axios.post(
+      api_v3_user_detail_update(),
+      data,
+      config
+    );
 
     if (response.status === 201) {
       await refreshUser();
@@ -142,9 +150,13 @@ const Profile = () => {
     console.log(
       `saveClan :: Updating clan: ${JSON.stringify(
         data
-      )} -> url:${update_player_url}`
+      )} -> url:${api_v3_user_detail_update()}`
     );
-    const response = await axios.put(update_player_url, data, config);
+    const response = await axios.post(
+      api_v3_user_detail_update(),
+      data,
+      config
+    );
 
     if (response.status === 201) {
       console.log(
@@ -309,20 +321,6 @@ const Profile = () => {
         </div>
       </Column1>
       <Column2>
-        <div className={`notifications ${userInfo.status.toLowerCase()}`}>
-          {userInfo.status === "NEW_USER"
-            ? "Tu inscripción está pendiente de ser revisada. Paciencia, en breve será revisada por los Organizadores"
-            : ""}
-          {userInfo.status === "REV_IN_PROGRESS"
-            ? "Tu inscripción está siendo revisada en estos momentos por los Organizadores. Paciencia, en breve actualizaremos la decisión."
-            : ""}
-          {userInfo.status === "APPROBED"
-            ? "ENHORABUENA!! Tu inscripción ha sido aceptada. Empieza a entrenar porque la liga comienza el 18/Enero!!!!!"
-            : ""}
-          {userInfo.status === "REJECTED"
-            ? "Lo sentimos pero tu inscripción ha sido rechazada. En caso de duda, ponte en contacto con los administradores."
-            : ""}
-        </div>
         <div className="row-statistics">
           <h4>TEMPORADA {current_season}</h4>
           {matchesInProgress ? (

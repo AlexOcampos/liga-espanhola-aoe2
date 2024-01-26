@@ -30,7 +30,7 @@ const AdminHome = () => {
     );
   }
 
-  if (user.isAdmin !== 1) {
+  if (!user.isAdmin) {
     return (
       <Wrapper className="page section section-center">
         Lo siento majete pero estás intentando acceder a donde no debes.
