@@ -9,7 +9,6 @@ import {
   twitterUrl,
   login_url_discord,
   redirect_login_url,
-  login_url,
   api_v3_login_register,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";

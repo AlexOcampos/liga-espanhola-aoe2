@@ -1,7 +1,7 @@
 import React, { useContext, useReducer, useCallback, useEffect } from "react";
 import axios from "axios";
 import reducer from "../reducers/nav_reducer";
-import { get_user_url, api_v3_user_detail } from "../utils/constants";
+import { api_v3_user_detail } from "../utils/constants";
 import {
   SIDEBAR_OPEN,
   SIDEBAR_CLOSE,
