@@ -169,10 +169,22 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
               {milestone.name}
             </MilestoneSummary>
           ))}
-          <div style={{ marginTop: "1rem" }}>
-            <h5>Partidos</h5>
-            <p>No hay partidos para hoy</p>
-          </div>
+          {selectedDate ? (
+            <div style={{ marginTop: "1rem" }}>
+              <h5>Partidos</h5>
+              <p>No hay partidos para hoy</p>
+            </div>
+          ) : (
+            <div style={{ marginTop: "1rem" }}>
+              <h5>Notas</h5>
+              <p>Selecciona un día para ver los partidos y eventos.</p>
+              <p>El punto amarillo 🟡 indica que hay un evento ese día.</p>
+              <p>
+                Si el día está resaltado, quiere decir que hay eventos o
+                partidos.
+              </p>
+            </div>
+          )}
         </Content>
         <Legend>
           <div className="title" onClick={togglePeriods}>
