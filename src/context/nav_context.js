@@ -1,7 +1,7 @@
 import React, { useContext, useReducer, useCallback, useEffect } from "react";
 import axios from "axios";
 import reducer from "../reducers/nav_reducer";
-import { get_user_url } from "../utils/constants";
+import { get_user_url, api_v3_user_detail } from "../utils/constants";
 import {
   SIDEBAR_OPEN,
   SIDEBAR_CLOSE,
@@ -84,7 +84,7 @@ export const NavProvider = ({ children }) => {
     };
 
     try {
-      const response = await axios.get(get_user_url, config);
+      const response = await axios.get(api_v3_user_detail(), config);
       const user = response.data;
 
       /* console.log(

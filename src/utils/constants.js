@@ -2362,3 +2362,8 @@ export const api_v3_list_of_players_admin = () =>
   `${backend_server_v3}/api/v1/player/`;
 export const api_v3_update_player_admin = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}`;
+export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;
+export const api_v3_user_detail_update = () =>
+  `${backend_server_v3}/api/v1/users/update`;
+export const api_v3_login_register = () =>
+  `${backend_server_v3}/api/v1/auth/login`;

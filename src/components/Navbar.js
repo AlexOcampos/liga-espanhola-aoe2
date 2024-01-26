@@ -10,6 +10,7 @@ import {
   login_url_discord,
   redirect_login_url,
   login_url,
+  api_v3_login_register,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { MdErrorOutline } from "react-icons/md";
@@ -121,7 +122,7 @@ const Nav = () => {
         setError(false);
 
         // Append "code" to register URL
-        var new_url = new URL(login_url.toString());
+        var new_url = new URL(api_v3_login_register());
         let params = new URLSearchParams(new_url.search);
         params.set("code", code);
         params.set("redirectUri", redirect_login_url);
