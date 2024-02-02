@@ -6,14 +6,16 @@ import { CalendarHome } from "../components";
 
 import React from "react";
 
-import { discordUrl } from "../utils/constants";
+import { discordUrl, current_tournament } from "../utils/constants";
 
 const HomePage2024 = () => {
   return (
     <Wrapper>
       <Notifications>
         Inscripciones para la nueva temporada abiertas hasta el 1 de Marzo!
-        <Link to={`/register`}>INSCRÍBETE AQUÍ</Link>
+        <Link to={`/register/tournament/${current_tournament}`}>
+          INSCRÍBETE AQUÍ
+        </Link>
       </Notifications>
       <Row>
         <Column8>
@@ -29,10 +31,12 @@ const HomePage2024 = () => {
             <br />
             <br />
             <br />
-            <button className="btn2">
-              <SlArrowRightCircle />
-              <Link to={`/404`}>Leer más</Link>
-            </button>
+            <Link to={`/register/tournament/${current_tournament}`}>
+              <button className="btn2">
+                <SlArrowRightCircle />
+                Leer más
+              </button>
+            </Link>
           </Column12>
         </Column8>
         <Column4>

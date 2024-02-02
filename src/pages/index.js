@@ -14,8 +14,8 @@ import Home from "./HomePage";
 import Match from "./Match";
 import Profile from "./Profile";
 import RegisterT5 from "./RegisterT5Page";
-import RegisterT6OkPage from "./RegisterT6OkPage";
-import RegisterT6Page from "./RegisterT6Page";
+import RegisterTournamentPage from "./RegisterTournamentPage";
+import RegisterTournamentOkPage from "./RegisterTournamentOkPage";
 import BigAnnouncement from "./BigAnnouncement";
 import Temp3 from "./Temp3Page";
 import Temp4 from "./Temp4Page";
@@ -47,8 +47,8 @@ export {
   AdminClassification,
   Temp5PlayoffPage,
   HallOfFamePageT5,
-  RegisterT6Page,
-  RegisterT6OkPage,
+  RegisterTournamentPage,
+  RegisterTournamentOkPage,
   BigAnnouncement,
   Profile,
   AdminGroupPlayers,

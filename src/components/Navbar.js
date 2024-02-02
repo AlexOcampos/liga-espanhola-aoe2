@@ -106,13 +106,20 @@ const Nav = () => {
   }, [user]);
 
   useEffect(() => {
+    if (location.pathname.includes("/tournament/register-ok")) {
+      console.log("Ignore code in url. Registering user from the page");
+      return;
+    }
+
     const params = new URLSearchParams(location.search);
+    console.log(`Let's save the code: ${params.get("code")}`); // debug
     setCode(params.get("code"));
+
     if (!params.get("code")) {
       setError("");
       setLoading(false);
     }
-  }, [location.search]);
+  }, [location.search, location.pathname]);
 
   useEffect(() => {
     async function fetchData(code) {

@@ -2334,7 +2334,6 @@ export const twitterUrl = "https://twitter.com/Aoe2ESP";
 export const login_url_discord =
   "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
 export const redirect_login_url = `${frontend_server}`;
-export const redirect_uri = `${frontend_server}/register-ok`;
 
 export const AW_PLAYER_A = 0;
 export const AW_PLAYER_B = 1;
@@ -2356,8 +2355,11 @@ export const BANNED = "BANNED";
 
 // 2024 =======================================================================
 export const current_tournament = "8b2dc6b8-42e9-45a8-854b-9073677b45a5";
+export const register_ok_redirect_uri = () =>
+  `${frontend_server}/tournament/register-ok`;
 
-export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+//export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+export const backend_server_v3 = "http://127.0.0.1:8000";
 export const api_v3_list_of_players_admin = () =>
   `${backend_server_v3}/api/v1/player/`;
 export const api_v3_update_player_admin = (playerId) =>
@@ -2367,3 +2369,7 @@ export const api_v3_user_detail_update = () =>
   `${backend_server_v3}/api/v1/users/update`;
 export const api_v3_login_register = () =>
   `${backend_server_v3}/api/v1/auth/login`;
+export const api_v3_register = (code, redirectUri) =>
+  `${backend_server_v3}/api/v1/users/register?code=${code}&redirectUri=${redirectUri}`;
+export const api_v3_user_register_tournament = (tournamentId) =>
+  `${backend_server_v3}/api/v1/users/tournament/${tournamentId}/sign-up`;

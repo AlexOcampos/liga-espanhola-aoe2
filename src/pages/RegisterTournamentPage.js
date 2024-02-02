@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import axios from "axios";
 import { FaArrowAltCircleRight } from "react-icons/fa";
 import {
   register_url,
-  redirect_uri,
-  api_register_season,
+  register_ok_redirect_uri,
+  api_v3_user_register_tournament,
   season_id,
 } from "../utils/constants";
 import {
@@ -19,7 +20,8 @@ import { Loading } from "../components";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
-const RegisterT6Page = () => {
+const RegisterTournamentPage = () => {
+  const { tournamentId } = useParams();
   const { user } = useNavContext();
   const [step, setStep] = useState(1);
   const [discordUrl, setDiscordUrl] = useState("");
@@ -29,28 +31,19 @@ const RegisterT6Page = () => {
   const { accessToken } = useNavContext();
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(register_url);
-        console.log(response.data.url);
-        var url = new URL(
-          "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join"
-        );
-        var search_params = url.searchParams;
-        search_params.append("redirect_uri", redirect_uri);
-        url.search = search_params.toString();
-        var new_url = url.toString();
-        setDiscordUrl(new_url);
-        console.log(new_url);
-      } catch (error) {
-        console.error(`Error getting registration URL: ${error}`);
-      }
-    };
-
-    fetchData();
+    var url = new URL(
+      "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join"
+    );
+    var search_params = url.searchParams;
+    search_params.append("redirect_uri", register_ok_redirect_uri());
+    search_params.append("state", tournamentId);
+    url.search = search_params.toString();
+    var new_url = url.toString();
+    setDiscordUrl(new_url);
+    console.log(new_url);
   }, []);
 
-  const registerInSeason = async (seasonId) => {
+  const registerInTournament = async () => {
     setLoading(true);
     setError("");
     setRegisterCompleted(false);
@@ -60,18 +53,12 @@ const RegisterT6Page = () => {
         headers: { Authorization: `Bearer ${access_token}` },
       };
 
-      const player_season = {
-        seasonId: season_id,
-        player: true,
-        streamer: false,
-      };
-
-      const response = await axios.put(
-        api_register_season(seasonId),
-        player_season,
+      const response = await axios.post(
+        api_v3_user_register_tournament(tournamentId),
+        {}, // no body
         config
       );
-      if (response.status === 200) {
+      if (response.status === 202) {
         console.log("User updated");
         setError("");
         setRegisterCompleted(true);
@@ -93,7 +80,7 @@ const RegisterT6Page = () => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
             muted
             autoPlay
             preload="auto"
@@ -104,7 +91,7 @@ const RegisterT6Page = () => {
 
         <Content>
           <p>{error}</p>
-          <span className="btn" onClick={() => registerInSeason(season_id)}>
+          <span className="btn" onClick={() => registerInTournament()}>
             Registrarme como jugador
           </span>
         </Content>
@@ -123,7 +110,7 @@ const RegisterT6Page = () => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
             muted
             autoPlay
             preload="auto"
@@ -150,13 +137,14 @@ const RegisterT6Page = () => {
     return <Loading />;
   }
 
+  // If user is logged, register in tournament
   if (user) {
     return (
       <Wrapper>
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
             muted
             autoPlay
             preload="auto"
@@ -167,7 +155,7 @@ const RegisterT6Page = () => {
 
         <Content>
           <p>¿Serás tan valiente para inscribirte en la liga? No creo, ¿NO? </p>
-          <span className="btn" onClick={() => registerInSeason(season_id)}>
+          <span className="btn" onClick={() => registerInTournament()}>
             Inscríbeme!!!
           </span>
         </Content>
@@ -175,12 +163,16 @@ const RegisterT6Page = () => {
     );
   }
 
+  // If user is not logged, could be a new user or an existing one
+  // 1. Show tutorial
+  // 2. Log in / register user
+  // 3. Register in tournament
   return (
     <Wrapper>
       <div className="container">
         <video
           className="background-video"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4"
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
           muted
           autoPlay
           preload="auto"
@@ -462,4 +454,4 @@ const DiscordIcon = styled.div`
   }
 `;
 
-export default RegisterT6Page;
+export default RegisterTournamentPage;

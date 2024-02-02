@@ -21,8 +21,8 @@ import {
   AdminMatches,
   Temp5PlayoffPage,
   HallOfFamePageT5,
-  RegisterT6Page,
-  RegisterT6OkPage,
+  RegisterTournamentPage,
+  RegisterTournamentOkPage,
   BigAnnouncement,
   Profile,
   HomePage2024,
@@ -46,10 +46,14 @@ function App() {
         <Route exact path="/hall-of-fame" element={<HallOfFamePage />} />
         <Route
           exact
-          path="/register-extended-t7"
-          element={<RegisterT6Page />}
+          path="/register/tournament/:tournamentId"
+          element={<RegisterTournamentPage />}
         />
-        <Route exact path="/register-ok" element={<RegisterT6OkPage />} />
+        <Route
+          exact
+          path="/tournament/register-ok"
+          element={<RegisterTournamentOkPage />}
+        />
         <Route exact path="/hall-of-fame-t5" element={<HallOfFamePageT5 />} />
         <Route exact path="/temporada-3" element={<Temp3 />} />
         <Route exact path="/temporada-4" element={<Temp4 />} />

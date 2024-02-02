@@ -14,7 +14,10 @@
 [x] Admin registrations: añadir reg conditions
 [ ] Admin registrations: usar parámetro en url para gestionar distintos torneos
 [ ] Admin registrations: añadir gestión de clan
-[ ] Registro en nueva temporada (incluir parámetro temporada)
+[x] Registro en nueva temporada (incluir parámetro temporada) (Usuario guest)
+[x] Registro en nueva temporada (incluir parámetro temporada) (Usuario logueado)
+[ ] Tras registro. Solicitar aoe2ProfileId si no lo tiene
+[x] Mi perfil: histórico partidos por temporada 7
 [ ] Mi perfil: registro temporada
 [ ] Actualizar logo
 [ ] Calendario en móvil
@@ -22,6 +25,7 @@
 [ ] Página info Temporada 8
 [ ] Página Hall of Fame
 [ ] Mi perfil: actualizar info
+[ ] Menú que se oculta
 
 # T8 - Inicio liga
 
@@ -32,4 +36,4 @@
 [ ] Página división
 [ ] Página partido
 [ ] Mi perfil: histórico temporadas
-[ ] Mi perfil: histórico partidos por temporada
+[ ] Mi perfil: histórico partidos por temporada 8
