@@ -70,23 +70,23 @@ const HomePage2024 = () => {
       </Row>
       <Row>
         <CalendarHome
-          startDate={"29-01-2023 00:00:00"}
+          startDate={"12-02-2023 00:00:00"}
           endDate={"15-05-2023 00:00:00"}
           periods={[
             {
-              startDate: "28-01-2023 00:00:00",
-              endDate: "23-02-2023 00:00:00",
+              startDate: "12-02-2023 00:00:00",
+              endDate: "01-03-2023 00:00:00",
               color: "#818d08",
               name: "Inscripciones",
             },
             {
-              startDate: "23-02-2023 00:00:00",
-              endDate: "26-02-2023 00:00:00",
+              startDate: "02-03-2023 00:00:00",
+              endDate: "04-03-2023 00:00:00",
               color: "#414141",
               name: "",
             },
             {
-              startDate: "26-02-2023 00:00:00",
+              startDate: "05-03-2023 00:00:00",
               endDate: "15-04-2023 00:00:00",
               color: "#FF0000",
               name: "Liga regular",
@@ -100,11 +100,11 @@ const HomePage2024 = () => {
           ]}
           milestones={[
             {
-              date: "23-02-2023 00:00:00",
+              date: "01-03-2023 00:00:00",
               name: "Fin de inscripciones",
             },
             {
-              date: "26-02-2023 00:00:00",
+              date: "05-03-2023 00:00:00",
               name: "Inicio de jornada 1",
             },
             {

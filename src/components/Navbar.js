@@ -172,7 +172,7 @@ const Nav = () => {
       <div className="nav-header">
         <Link to="/">
           <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
             alt="Liga Española"
           />
         </Link>
