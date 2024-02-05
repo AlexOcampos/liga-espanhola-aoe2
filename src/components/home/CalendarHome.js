@@ -21,7 +21,10 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
 
   const getWeeksArray = () => {
     const oneDay = 24 * 60 * 60 * 1000;
-    const startDayOfWeek = start.getDay();
+    // Ajusta el día de inicio de la semana para que sea lunes en lugar de domingo
+    let startDayOfWeek = start.getDay() - 1;
+    // Si getDay() devuelve 0 (domingo), lo tratamos como el último día de la semana
+    startDayOfWeek = startDayOfWeek === -1 ? 6 : startDayOfWeek;
     const adjustedStartDate = new Date(
       start.getTime() - startDayOfWeek * oneDay
     );

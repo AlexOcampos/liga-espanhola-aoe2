@@ -2316,7 +2316,7 @@ export const eventsT8 = [
   },
   {
     eventId: 7,
-    date: "2024-04-04T00:00:00.000Z",
+    date: "2024-04-02T00:00:00.000Z",
     eventDescs: ["Fin J3", "Inicio J5, J6 y J7"],
   },
   {

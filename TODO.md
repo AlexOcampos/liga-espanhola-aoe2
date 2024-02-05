@@ -19,10 +19,10 @@
 [ ] Tras registro. Solicitar aoe2ProfileId si no lo tiene
 [x] Mi perfil: histórico partidos por temporada 7
 [ ] Mi perfil: registro temporada
-[ ] Actualizar logo
+[x] Actualizar logo
 [ ] Calendario en móvil
 [x] Página de donaciones
-[ ] Página info Temporada 8
+[x] Página info Temporada 8
 [ ] Página Hall of Fame
 [ ] Mi perfil: actualizar info
 [ ] Menú que se oculta
