@@ -36,6 +36,7 @@ import RegistrationsList from "./RegistrationsList";
 import Sidebar from "./Sidebar";
 import Lightbox from "./Lightbox";
 import CalendarHome from "./home/CalendarHome";
+import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 
 export {
   AdminGroupDragList,
@@ -73,6 +74,7 @@ export {
   NotificationHome,
   PlayoffsView,
   Player,
+  RegisterTournamentOk,
   RegistrationsItem,
   RegistrationsList,
   Sidebar,

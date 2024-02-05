@@ -13,7 +13,7 @@
 [x] Admin registrations: ver comentarios temporada anterior
 [x] Admin registrations: añadir reg conditions
 [ ] Admin registrations: usar parámetro en url para gestionar distintos torneos
-[ ] Admin registrations: añadir gestión de clan
+[x] Admin registrations: añadir gestión de clan
 [x] Registro en nueva temporada (incluir parámetro temporada) (Usuario guest)
 [x] Registro en nueva temporada (incluir parámetro temporada) (Usuario logueado)
 [ ] Tras registro. Solicitar aoe2ProfileId si no lo tiene
@@ -24,8 +24,10 @@
 [x] Página de donaciones
 [x] Página info Temporada 8
 [ ] Página Hall of Fame
-[ ] Mi perfil: actualizar info
+[x] Mi perfil: actualizar info
 [ ] Menú que se oculta
+[ ] Cargar usuarios T7
+[ ] Actualizar favicon
 
 # T8 - Inicio liga
 

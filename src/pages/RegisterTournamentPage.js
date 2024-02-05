@@ -16,7 +16,7 @@ import {
 } from "../utils/texts";
 import { useNavContext } from "../context/nav_context";
 import { Link } from "react-router-dom";
-import { Loading } from "../components";
+import { Loading, RegisterTournamentOk } from "../components";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
@@ -105,32 +105,7 @@ const RegisterTournamentPage = () => {
       user.seasonInfo.filter((s) => s.seasonId === season_id).length > 0) ||
       registerCompleted)
   ) {
-    return (
-      <Wrapper>
-        <div className="container">
-          <video
-            className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
-            muted
-            autoPlay
-            preload="auto"
-            loop
-            type="video/mp4"
-          ></video>
-        </div>
-
-        <Content>
-          <div className="info">
-            <h2>Estás inscrito!! {register_ok_title}</h2>
-            <p>{register_ok_description_part_01}</p>
-            <p>{register_ok_description_part_02}</p>
-            <Link to={"/"}>
-              <button className="btn space-around">Volver a la Home</button>
-            </Link>
-          </div>
-        </Content>
-      </Wrapper>
-    );
+    return <RegisterTournamentOk />;
   }
 
   if (loading) {

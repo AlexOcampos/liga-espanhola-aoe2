@@ -71,7 +71,7 @@ const HomePage2024 = () => {
       <Row>
         <CalendarHome
           startDate={"12-02-2024 00:00:00"}
-          endDate={"15-05-2024 00:00:00"}
+          endDate={"09-05-2024 00:00:00"}
           periods={[
             {
               startDate: "12-02-2024 00:00:00",
