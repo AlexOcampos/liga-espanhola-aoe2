@@ -25,7 +25,8 @@
 [x] Página info Temporada 8
 [ ] Página Hall of Fame
 [x] Mi perfil: actualizar info
-[ ] Menú que se oculta
+[ ] Listado de inscritos
+[x] Menú que se oculta
 [ ] Cargar usuarios T7
 [ ] Actualizar favicon
 

@@ -9,7 +9,7 @@ const ErrorPage = () => {
 
   useEffect(() => {
     closeNotification();
-    closeNavbar();
+    //closeNavbar();
     // eslint-disable-next-line
   }, []);
 
