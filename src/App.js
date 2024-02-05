@@ -4,29 +4,30 @@ import "./App.css";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Navbar, Sidebar } from "./components";
 import {
-  Error,
-  Home,
-  HallOfFamePage,
   About,
+  AdminDivisions,
+  AdminGroupPlayers,
+  AdminHome,
+  AdminMatches,
+  AdminRegistrations,
+  BigAnnouncement,
+  Donations,
+  Error,
+  Group,
+  HallOfFamePage,
+  HallOfFamePageT5,
+  HomePage2024,
+  Home,
+  Match,
+  Profile,
+  RegisterTournamentOkPage,
+  RegisterTournamentPage,
+  RegistersListPage,
   Temp3,
   Temp4,
   Temp5InfoPage,
-  RegistersListPage,
-  Match,
-  Group,
-  AdminHome,
-  AdminDivisions,
-  AdminRegistrations,
-  AdminGroupPlayers,
-  AdminMatches,
   Temp5PlayoffPage,
-  HallOfFamePageT5,
-  RegisterTournamentPage,
-  RegisterTournamentOkPage,
-  BigAnnouncement,
-  Profile,
-  HomePage2024,
-  Donations,
+  TournamentInfo,
 } from "./pages/index";
 
 function App() {
@@ -53,6 +54,11 @@ function App() {
           exact
           path="/tournament/register-ok"
           element={<RegisterTournamentOkPage />}
+        />
+        <Route
+          exact
+          path="/tournament/:tournamentId"
+          element={<TournamentInfo />}
         />
         <Route exact path="/hall-of-fame-t5" element={<HallOfFamePageT5 />} />
         <Route exact path="/temporada-3" element={<Temp3 />} />

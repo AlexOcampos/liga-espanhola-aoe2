@@ -31,7 +31,7 @@ const HomePage2024 = () => {
             <br />
             <br />
             <br />
-            <Link to={`/register/tournament/${current_tournament}`}>
+            <Link to={`/tournament/${current_tournament}`}>
               <button className="btn2">
                 <SlArrowRightCircle />
                 Leer más

@@ -2283,6 +2283,64 @@ export const eventsT7 = [
   },
 ];
 
+export const eventsT8 = [
+  {
+    eventId: 1,
+    date: "2024-02-12T00:00:00.000Z",
+    eventDescs: ["Apertura inscripciones"],
+  },
+  {
+    eventId: 2,
+    date: "2024-03-01T00:00:00.000Z",
+    eventDescs: ["Cierre inscripciones"],
+  },
+  {
+    eventId: 3,
+    date: "2024-03-05T00:00:00.000Z",
+    eventDescs: ["Inicio J1"],
+  },
+  {
+    eventId: 4,
+    date: "2024-03-12T00:00:00.000Z",
+    eventDescs: ["Inicio J2"],
+  },
+  {
+    eventId: 5,
+    date: "2024-03-19T00:00:00.000Z",
+    eventDescs: ["Fin J1", "Inicio J3"],
+  },
+  {
+    eventId: 6,
+    date: "2024-03-26T00:00:00.000Z",
+    eventDescs: ["Fin J2", "Inicio J4"],
+  },
+  {
+    eventId: 7,
+    date: "2024-04-04T00:00:00.000Z",
+    eventDescs: ["Fin J3", "Inicio J5, J6 y J7"],
+  },
+  {
+    eventId: 8,
+    date: "2024-04-09T00:00:00.000Z",
+    eventDescs: ["Fin J4"],
+  },
+  {
+    eventId: 10,
+    date: "2024-04-16T00:00:00.000Z",
+    eventDescs: ["-"],
+  },
+  {
+    eventId: 11,
+    date: "2024-04-23T00:00:00.000Z",
+    eventDescs: ["Fin J5, J6 y J7", "Arranque playoffs"],
+  },
+  {
+    eventId: 12,
+    date: "2024-05-07T00:00:00.000Z",
+    eventDescs: ["Fin playoffs"],
+  },
+];
+
 //export const players_detailed_url = "http://127.0.0.1:5000/players-detailed";
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";

@@ -1,6 +1,7 @@
 import { Parallax, ParallaxLayer } from "@react-spring/parallax";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { TfiAngleDown } from "react-icons/tfi";
 import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
@@ -13,7 +14,7 @@ import {
 import { useNavContext } from "../context/nav_context";
 import {
   current_season,
-  eventsT7,
+  eventsT8,
   list_of_divisions_url,
   login_url,
   redirect_login_url,
@@ -22,7 +23,9 @@ import {
   match_list,
 } from "../utils/constants";
 
-const HomePage = () => {
+const TournamentInfo = () => {
+  const { tournamentId } = useParams();
+
   const location = useLocation();
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
@@ -40,10 +43,10 @@ const HomePage = () => {
   const [matchesCompleted, setMatchesCompleted] = useState(false);
   const [matches, setMatches] = useState([]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     loadDivisions();
     loadMatches();
-  }, []);
+  }, []); */
 
   const loadDivisions = async () => {
     const url = list_of_divisions_url;
@@ -114,59 +117,6 @@ const HomePage = () => {
     }
   };
 
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setCode(params.get("code"));
-    if (!params.get("code")) {
-      setError("¿Has iniciado sesión correctamente en Discord?");
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    async function fetchData(code) {
-      if (code && code.length > 0) {
-        setLoading(true);
-        setError(false);
-
-        // Append "code" to register URL
-        console.log(login_url);
-        var new_url = new URL(login_url.toString());
-        let params = new URLSearchParams(new_url.search);
-        params.set("code", code);
-        params.set("redirectUri", redirect_login_url);
-        new_url.search = params.toString();
-
-        console.log(new_url.toString());
-
-        // Login Player
-        try {
-          const response = await axios.get(new_url.toString());
-          console.log(response);
-          if (response.status === 200) {
-            console.log(response.data); // DEBUG
-            setAuthTokens(
-              response.data.access_token,
-              response.data.access_token
-            );
-            setLoading(false);
-          }
-        } catch (error) {
-          if (error.response.status > 500) {
-            setError(`Se ha producido un error en el login (code=${4})`);
-          } else if (error.response.status === 409) {
-            setError("");
-            setLoading(false);
-          } else {
-            setError(`Se ha producido un inesperado (code=UNKNOW)`);
-          }
-          setLoading(false);
-        }
-      }
-    }
-    fetchData(code);
-  }, [code]);
-
   return (
     <Wrapper>
       <Parallax pages={6.2} style={{ top: "10vh", left: "0", height: "90vh" }}>
@@ -174,7 +124,7 @@ const HomePage = () => {
           <div className="container">
             <video
               className="background-video"
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v3.mp4"
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
               muted
               autoPlay
               preload="auto"
@@ -186,7 +136,7 @@ const HomePage = () => {
         <ParallaxLayer offset={0} speed={2.5}>
           <div className="container">
             <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
               alt="logo liga española AoE2"
               style={{
                 marginTop: "10vh",
@@ -202,8 +152,8 @@ const HomePage = () => {
           </div>
         </ParallaxLayer>
         <ParallaxLayer offset={0} speed={3}>
-          <div className="container-notification fade-in-opacity">
-            <NotificationHome texts={["La liga termina el 18/Julio!"]} />
+          <div className="container-notification">
+            {/* <NotificationHome texts={["La liga termina el 18/Julio!"]} /> */}
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -216,20 +166,20 @@ const HomePage = () => {
             flexDirection: "column",
           }}
         >
-          {/* <h1 className="special-title shake">Hemos vuelto!!!!</h1>
+          <h1 className="special-title shake">Hemos vuelto!!!!</h1>
           <h3>
-            La T7 viene cargada de novedades así que no te lo pienses más y....
+            La T8 viene cargada de novedades así que no te lo pienses más y....
           </h3>
           <div className="links">
             <ButtonModern
               text="APÚNTATE!"
-              link="/register"
+              link={`/register/tournament/${tournamentId}`}
               marginTop="0.8rem"
               marginBottom="0.8rem"
               fontSize="1.8em"
             />
-          </div> */}
-          <h3>Próximos partidos</h3>
+          </div>
+          {/* <h3>Próximos partidos</h3>
           <MatchCalendar>
             {matchesInProgress ? (
               <div className="loading">
@@ -278,7 +228,7 @@ const HomePage = () => {
               ""
             )}
 
-            {/* <p>En breve publicaremos toda la info.</p> */}
+            
             {divisionsCompleted
               ? divisions.map((division) => {
                   return (
@@ -303,7 +253,7 @@ const HomePage = () => {
                   );
                 })
               : ""}
-          </DivisionList>
+          </DivisionList> */}
           <div className="registers">
             <Link to={`/registers/${current_season}`}>Ver inscritos</Link>
           </div>
@@ -334,7 +284,7 @@ const HomePage = () => {
             Microsoft suele hacer mantenimientos los miércoles, por lo que esta
             temporada el <b>inicio y fin de las jornadas será los Martes</b>.
           </p>
-          <Calendar events={eventsT7} filterEvents={false} />
+          <Calendar events={eventsT8} filterEvents={false} />
           <p style={{ color: "var(--clr-black)" }}>
             Tendréis 2 semanas para jugar cada jornada. <br />
             Esta temporada, como novedad,{" "}
@@ -359,62 +309,62 @@ const HomePage = () => {
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Winged.png"
                 alt="LEA_Arabia"
               />
-              <div>Arabia KotD5</div>
+              <div>Winged</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Koala.png"
-                alt="LEA_Koala"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="06/Feb"
               />
-              <div>Koala</div>
+              <div>06/Feb</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Nomada.png"
-                alt="LEA_Nomada"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="10/Feb"
               />
-              <div>Nómada</div>
+              <div>10/Feb</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Northern_Islands.png"
-                alt="LEA_Northern_islands"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="18/Feb"
               />
-              <div>Northern Islands</div>
+              <div>18/Feb</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Arena.png"
-                alt="LEA_Arena"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="21/Feb"
               />
-              <div>Arena</div>
+              <div>21/Feb</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Shoals.png"
-                alt="LEA_Shoals"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="22/Feb"
               />
-              <div>Shoals</div>
+              <div>22/Feb</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Sunburn.png"
-                alt="LEA_Sunburn"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
+                alt="24/Feb"
               />
-              <div>Sunburn</div>
+              <div>24/Feb</div>
             </Map>
           </Maps>
           <p>
-            Suscríbete al mod{" "}
+            {/* Suscríbete al mod{" "}
             <a
               href="https://www.ageofempires.com/mods/details/167475/"
               target="_blank"
@@ -423,21 +373,23 @@ const HomePage = () => {
             >
               LEA LigaEspanolaT7
             </a>{" "}
-            para tenerlos en el juego.{" "}
+            para tenerlos en el juego.{" "} */}
+            Publicaremos un mod con todos los mapas, una vez que sean todos
+            anunciados.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
           </p>
           <Drafts>
             <h2>Drafts de mapas y civis</h2>
             <div className="links-drafts">
-              <button className="btn">
+              {/* <button className="btn">
                 <a href={draftT7.draft_PA3.mapLink}>Draft de mapas PA3</a>
-              </button>
+              </button> */}
               <button className="btn">
                 <a href={draftT7.draft_PA3.civLink}>Draft de civis PA3</a>
               </button>
-              <button className="btn">
+              {/* <button className="btn">
                 <a href={draftT7.draft_BO5.mapLink}>Draft de mapas BO5</a>
-              </button>
+              </button> */}
               <button className="btn">
                 <a href={draftT7.draft_BO5.civLink}>Draft de civis BO5</a>
               </button>
@@ -539,15 +491,15 @@ const HomePage = () => {
               jugadores lo paséis bien.
             </p>
             <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
-            <p>
+            {/* <p>
               <a
                 href="https://docs.google.com/document/d/14ztVrO-8fSY5Mfn_tHre5ueHB7WSZBIq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <button className="btn">Handbook T7</button>
+                <button className="btn">Handbook T8</button>
               </a>
-            </p>
+            </p> */}
           </div>
         </ParallaxLayer>
         <ParallaxLayer
@@ -563,7 +515,7 @@ const HomePage = () => {
           }}
         >
           <h1 className="dark-special-title">Premios</h1>
-          <Prizes>
+          {/* <Prizes>
             <div className="column-1">
               <p>
                 Como sabéis, la intención es que la Comunidad siga creciendo y
@@ -612,7 +564,8 @@ const HomePage = () => {
                 className="img-more"
               />
             </div>
-          </Prizes>
+          </Prizes> */}
+          <Prizes>Pendientes de anunciar.</Prizes>
         </ParallaxLayer>
       </Parallax>
     </Wrapper>
@@ -620,6 +573,7 @@ const HomePage = () => {
 };
 
 const Prizes = styled.div`
+  color: var(--clr-black);
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -834,4 +788,4 @@ const MatchCalendar = styled.div`
   }
 `;
 
-export default HomePage;
+export default TournamentInfo;
