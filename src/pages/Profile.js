@@ -3,10 +3,10 @@ import styled from "styled-components";
 import { useNavContext } from "../context/nav_context";
 import { useParams } from "react-router-dom";
 import {
-  clans,
   match_list,
   current_season,
   api_v3_user_detail_update,
+  api_v3_list_of_clans,
 } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
@@ -15,6 +15,10 @@ import { MatchSummary, Flag } from "../components";
 const Profile = () => {
   const { user, accessToken, refreshUser } = useNavContext();
   const [userInfo, setUserInfo] = useState(user);
+  const [clans, setClans] = useState([]);
+  const [clansInProgress, setClansInProgress] = useState(false);
+  const [clansError, setClansError] = useState(false);
+
   const [clanImage, setClanImage] = useState("");
   const [clanId, setClanId] = useState(-1);
   const [clanName, setClanName] = useState("");
@@ -42,51 +46,93 @@ const Profile = () => {
       setUserInfo(userDetails);
     }
   }, [user, playerId]);
+  const loadMatches = async () => {
+    const url = match_list;
 
-  useEffect(() => {
-    const loadMatches = async () => {
-      const url = match_list;
-
-      if (userInfo && userInfo.oldUserId) {
-        try {
-          setMatchesInProgress(true);
-          setMatchesError(false);
-          const response = await axios.get(
-            `${url}?playerId=${userInfo.oldUserId}`
+    if (userInfo && userInfo.oldUserId) {
+      try {
+        setMatchesInProgress(true);
+        setMatchesError(false);
+        const response = await axios.get(
+          `${url}?playerId=${userInfo.oldUserId}`
+        );
+        if (response.status === 200) {
+          const matches_list = response.data.sort((a, b) =>
+            a.leagueDay > b.leagueDay ? 1 : -1
           );
-          if (response.status === 200) {
-            const matches_list = response.data.sort((a, b) =>
-              a.leagueDay > b.leagueDay ? 1 : -1
-            );
-            setMatches(matches_list);
-            setMatchesInProgress(false);
-            setMatchesError(false);
-            return true;
-          } else {
-            console.log(`(${response.status}) response: ${response.data}`);
-            setMatchesInProgress(false);
-            setMatchesError(true);
-            return false;
-          }
-        } catch (error) {
+          setMatches(matches_list);
+          setMatchesInProgress(false);
+          setMatchesError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
           setMatchesInProgress(false);
           setMatchesError(true);
           return false;
         }
+      } catch (error) {
+        setMatchesInProgress(false);
+        setMatchesError(true);
+        return false;
       }
-    };
-    var clan_identifier = userInfo && userInfo.clanId ? userInfo.clanId : -1;
-    const { id, name, image } = clans.filter(
-      (clan) => clan.id === clan_identifier
-    )[0];
-    setClanImage(image);
-    setClanName(name);
-    setClanId(id);
-    setSelectedClanId(id);
+    }
+  };
+
+  const loadClans = async () => {
+    if (userInfo) {
+      try {
+        setClansInProgress(true);
+        setClansError(false);
+        const response = await axios.get(api_v3_list_of_clans());
+        if (response.status === 200) {
+          const clans_list = response.data.sort((a, b) =>
+            a.name > b.name ? 1 : -1
+          );
+          setClans(clans_list);
+          setClansInProgress(false);
+          setClansError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setClansInProgress(false);
+          setClansError(true);
+          return false;
+        }
+      } catch (error) {
+        setClansInProgress(false);
+        setClansError(true);
+        return false;
+      }
+    }
+  };
+
+  useEffect(() => {
     setUsername(userInfo && userInfo.username ? userInfo.username : "");
 
     loadMatches();
+    loadClans();
   }, [userInfo]);
+
+  useEffect(() => {
+    if (clans && clans.length > 0) {
+      var clan_identifier = userInfo && userInfo.clanId ? userInfo.clanId : -1;
+      var clan_filtered = clans.filter(
+        (clan) => clan.clanId === clan_identifier
+      );
+      console.log(`1clan_filtered: ${JSON.stringify(clan_filtered)}`);
+      if (!clan_filtered || clan_filtered.length === 0) {
+        clan_filtered = clans.filter((clan) => clan.name === "<No tengo clan>");
+      }
+      console.log(`2clan_filtered: ${JSON.stringify(clan_filtered)}`);
+
+      const { clanId, name, image } = clan_filtered[0];
+      setClanImage(image);
+      setClanName(name);
+      setClanId(clanId);
+      setSelectedClanId(clanId);
+      setUsername(userInfo && userInfo.username ? userInfo.username : "");
+    }
+  }, [userInfo, clans]);
 
   const handleUsernameChange = (event) => {
     var newUsername = event.target.value;
@@ -126,16 +172,16 @@ const Profile = () => {
     console.log(
       `saveClan :: close clan selector. Selected clanId: ${selectedClanId}`
     ); // DEBUG
-    const { id, name, image } = clans.filter(
-      (clan) => clan.id === selectedClanId
+    const { clanId, name, image } = clans.filter(
+      (clan) => clan.clanId === selectedClanId
     )[0];
 
     console.log(
-      `saveClan :: Selected clan: id=${id} | name=${name} | image=${image}`
+      `saveClan :: Selected clan: id=${clanId} | name=${name} | image=${image}`
     ); // DEBUG
     setClanImage(image);
     setClanName(name);
-    setClanId(id);
+    setClanId(clanId);
 
     var access_token = accessToken || localStorage.getItem("access_token");
     if (!access_token) {
@@ -177,6 +223,32 @@ const Profile = () => {
   };
 
   if (showClanSelector) {
+    if (clansInProgress) {
+      return (
+        <Wrapper>
+          <ClanSelector>
+            <div className="loading">
+              <div className="lds-dual-ring"></div>
+            </div>
+          </ClanSelector>
+        </Wrapper>
+      );
+    }
+
+    if (clansError) {
+      return (
+        <Wrapper>
+          <ClanSelector>
+            <h2>Error al cargar los clanes</h2>
+            <p>
+              Por favor, intenta más tarde o contacta con nosotros para
+              solucionarlo.
+            </p>
+          </ClanSelector>
+        </Wrapper>
+      );
+    }
+
     return (
       <Wrapper>
         <ClanSelector>
@@ -186,15 +258,12 @@ const Profile = () => {
               return (
                 <div
                   className={`clan-icon ${
-                    clan.id === selectedClanId ? "clan-selected" : ""
+                    clan.clanId === selectedClanId ? "clan-selected" : ""
                   }`}
-                  key={`clan-icon-${clan.id}-${clanId}`}
-                  onClick={() => setSelectedClanId(clan.id)}
+                  key={`clan-icon-${clan.clanId}-${clanId}`}
+                  onClick={() => setSelectedClanId(clan.clanId)}
                 >
-                  <img
-                    src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${clan.image}`}
-                    alt={clan.name}
-                  />
+                  <img src={clan.image} alt={clan.name} />
                   <span>{clan.name}</span>
                 </div>
               );
@@ -299,10 +368,7 @@ const Profile = () => {
             </a>
           </div>
           <div className="info-user-field">
-            <img
-              src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/clans/${clanImage}`}
-              alt={clanName}
-            />
+            <img src={clanImage} alt={clanName} />
             <span>{clanName}</span>
           </div>
         </div>

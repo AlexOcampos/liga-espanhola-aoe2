@@ -4,7 +4,6 @@ import axios from "axios";
 import { useRegistrationsContext } from "../context/registrations_context";
 import { useNavContext } from "../context/nav_context";
 import {
-  clans,
   update_player_url_admin,
   current_tournament,
   api_v3_update_player_admin,
@@ -126,7 +125,13 @@ function TournamentHistory({ tournamentHistory }) {
   );
 }
 
-const RegistrationsItem = ({ registration, tournamentId }) => {
+const RegistrationsItem = ({
+  registration,
+  tournamentId,
+  clans,
+  clansInProgress,
+  clansError,
+}) => {
   const { accessToken } = useNavContext();
 
   // Buttons state
@@ -134,6 +139,11 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
   const [saveBtnInProgress, setSaveBtnInProgress] = useState(false);
   const [saveBtnDone, setSaveBtnDone] = useState(false);
   const [saveBtnError, setSaveBtnError] = useState(false);
+
+  const [clanId, setClanId] = useState(-1);
+  const [clanName, setClanName] = useState("");
+  const [clanImage, setClanImage] = useState("");
+  const [showClanSelector, setShowClanSelector] = useState(false);
 
   const [editedRegistration, setEditedRegistration] = useState({
     ...registration,
@@ -274,7 +284,7 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
       console.log(`Saving....: ${editedRegistration.username}`);
       console.log(editedRegistration);
 
-      var new_reg_info = { ...editedRegistration };
+      var new_reg_info = { ...editedRegistration, clanId: clanId };
 
       const tournamentIndex = new_reg_info.tournamentHistory.findIndex(
         (tournament) => tournament.tournamentId === tournamentId
@@ -328,6 +338,55 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
     }
   };
 
+  const selectClan = (clan_id) => {
+    if (!clansError && !clansInProgress && clans) {
+      const clan = clans.find((clan) => clan.clanId === clan_id);
+      if (clan) {
+        setClanId(clan.clanId);
+        setClanName(clan.name);
+        setClanImage(clan.image);
+      } else {
+        const clanNull = clans.find((clan) => clan.name === "<No tengo clan>");
+        if (clanNull) {
+          setClanId(clanNull.clanId);
+          setClanName(clanNull.name);
+          setClanImage(clanNull.image);
+        } else {
+          setClanId(-1);
+          setClanName("<No tengo clan>");
+          setClanImage("");
+        }
+      }
+    }
+
+    setShowClanSelector(false);
+    setSaveChangesButton(true);
+  };
+
+  useEffect(() => {
+    if (!clansError && !clansInProgress && clans) {
+      const clan = clans.find(
+        (clan) => clan.clanId === editedRegistration.clanId
+      );
+      if (clan) {
+        setClanId(clan.clanId);
+        setClanName(clan.name);
+        setClanImage(clan.image);
+      } else {
+        const clanNull = clans.find((clan) => clan.name === "<No tengo clan>");
+        if (clanNull) {
+          setClanId(clanNull.clanId);
+          setClanName(clanNull.name);
+          setClanImage(clanNull.image);
+        } else {
+          setClanId(-1);
+          setClanName("<No tengo clan>");
+          setClanImage("");
+        }
+      }
+    }
+  }, []);
+
   return (
     <Wrapper>
       <div className="register">
@@ -358,50 +417,114 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
             )}
           </div>
           <div className="column">
-            <input
-              className="input-text-field"
-              type="text"
-              placeholder="username"
-              name="username"
-              value={
-                editedRegistration.username ? editedRegistration.username : ""
-              }
-              onChange={handleChangeForm}
-            />
-            <input
-              className="input-text-field"
-              type="text"
-              placeholder="oldUserId"
-              name="oldUserId"
-              value={
-                editedRegistration.oldUserId ? editedRegistration.oldUserId : ""
-              }
-              onChange={handleChangeForm}
-            />
-            <input
-              className="input-text-field"
-              type="text"
-              placeholder="email"
-              name="email"
-              value={editedRegistration.email ? editedRegistration.email : ""}
-              onChange={handleChangeForm}
-            />
-            <input
-              className="input-text-field"
-              type="text"
-              placeholder="aoe2ProfileId"
-              name="aoe2ProfileId"
-              value={
-                editedRegistration.aoe2ProfileId
-                  ? editedRegistration.aoe2ProfileId
-                  : ""
-              }
-              onChange={handleChangeForm}
-            />
+            <div className="row-input">
+              <span>Username:</span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="username"
+                name="username"
+                value={
+                  editedRegistration.username ? editedRegistration.username : ""
+                }
+                onChange={handleChangeForm}
+              />
+            </div>
+            <div className="row-input">
+              <span>oldUserId:</span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="oldUserId"
+                name="oldUserId"
+                value={
+                  editedRegistration.oldUserId
+                    ? editedRegistration.oldUserId
+                    : ""
+                }
+                onChange={handleChangeForm}
+              />
+            </div>
+            <div className="row-input">
+              <span>Email:</span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="email"
+                name="email"
+                value={editedRegistration.email ? editedRegistration.email : ""}
+                onChange={handleChangeForm}
+              />
+            </div>
+            <div className="row-input">
+              <span>aoe2ProfileId:</span>
+              <input
+                className="input-text-field"
+                type="text"
+                placeholder="aoe2ProfileId"
+                name="aoe2ProfileId"
+                value={
+                  editedRegistration.aoe2ProfileId
+                    ? editedRegistration.aoe2ProfileId
+                    : ""
+                }
+                onChange={handleChangeForm}
+              />
+            </div>
+            <div className="row-input" style={{ marginTop: "1rem" }}>
+              <a
+                href={`https://aoe2.net/#aoe2de-profile-${editedRegistration.aoe2ProfileId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
+                  alt="AoE2 Net"
+                  title="AoE2 Net"
+                />{" "}
+              </a>
+              <a
+                href={`https://smurf.new-chapter.eu/check_player?player_id=${editedRegistration.aoe2ProfileId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/smurf.svg"
+                  alt="Smurf database"
+                  title="Smurf database"
+                />{" "}
+              </a>
+              <a
+                href={`https://www.aoe2insights.com/user/${editedRegistration.aoe2ProfileId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2insights.webp"
+                  alt="AoE2 Insights"
+                  title="AoE2 Insights"
+                />{" "}
+              </a>
+              <a
+                href={`https://aoe2.gg/profile/${editedRegistration.aoe2ProfileId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="rss-icon"
+                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2_gg.svg"
+                  alt="AoE2.gg"
+                  title="AoE2.gg"
+                />{" "}
+              </a>
+            </div>
           </div>
           <div className="column">
             {currentTournamentStatus ? (
-              <div>
+              <div className="reg-conditions">
                 <p className="reg-condition">
                   <input
                     type="checkbox"
@@ -429,6 +552,21 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
                   />{" "}
                   ¿La cuenta tiene más de 3 meses de antigüedad?
                 </p>
+              </div>
+            ) : (
+              ""
+            )}
+          </div>
+          <div className="column last-column">
+            {clanImage ? (
+              <div className="clan-icon">
+                <img
+                  src={clanImage}
+                  alt={clanName}
+                  title={clanName}
+                  onClick={() => setShowClanSelector(true)}
+                />
+                <span>{clanName}</span>
               </div>
             ) : (
               ""
@@ -524,6 +662,24 @@ const RegistrationsItem = ({ registration, tournamentId }) => {
               <BsBanFill title="Baneado" />
             </span>
           </div>
+        </div>
+        <div
+          className={
+            showClanSelector ? "row-clan-selector" : "hide-clan-selector"
+          }
+        >
+          {clans.map((clan) => {
+            return (
+              <div
+                className="clan-icon"
+                key={`${registration.userId}-clan-icon-${clan.clanId}`}
+                onClick={() => selectClan(clan.clanId)}
+              >
+                <img src={clan.image} alt={clan.name} />
+                <span>{clan.name}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </Wrapper>
@@ -675,6 +831,7 @@ const Wrapper = styled.article`
   }
 
   .row-clan-selector {
+    margin-top: 2rem;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -694,6 +851,10 @@ const Wrapper = styled.article`
       margin: 0.5rem;
       height: 3rem;
       font-size: small;
+      align-items: center;
+      /* align-content: center; */
+      justify-content: center;
+      display: flex;
     }
     img {
       max-width: 5.5rem;
@@ -746,12 +907,32 @@ const Wrapper = styled.article`
     margin: 0;
   }
 
+  .reg-conditions {
+    margin-left: 3rem;
+    margin-top: 2rem;
+  }
+
   .reg-elo {
     margin-top: 1rem;
   }
 
   a:hover {
     color: var(--clr-primary);
+  }
+
+  .last-column {
+    display: flex;
+    justify-content: end;
+  }
+
+  .row-input {
+    display: flex;
+    align-items: end;
+
+    span {
+      margin-right: 1rem;
+      min-width: 6rem;
+    }
   }
 
   @media (max-width: 992px) {
@@ -782,6 +963,10 @@ const Wrapper = styled.article`
     }
     .column {
       width: 100%;
+    }
+    .last-column {
+      margin-top: 2rem;
+      justify-content: start;
     }
 
     .input-text-field-large {

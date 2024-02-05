@@ -2431,3 +2431,4 @@ export const api_v3_register = (code, redirectUri) =>
   `${backend_server_v3}/api/v1/users/register?code=${code}&redirectUri=${redirectUri}`;
 export const api_v3_user_register_tournament = (tournamentId) =>
   `${backend_server_v3}/api/v1/users/tournament/${tournamentId}/sign-up`;
+export const api_v3_list_of_clans = () => `${backend_server_v3}/api/v1/clans/`;

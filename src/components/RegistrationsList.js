@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
-import { AiTwotoneFilter } from "react-icons/ai";
+import axios from "axios";
 
 import {
   NOT_REGISTERED,
@@ -10,6 +10,7 @@ import {
   REJECTED,
   BANNED,
   current_tournament,
+  api_v3_list_of_clans,
 } from "../utils/constants";
 import { useRegistrationsContext } from "../context/registrations_context";
 
@@ -28,6 +29,40 @@ const NO_AOE2PROFILE = "NO_AOE2PROFILE";
 
 const RegistrationsList = (tournamentId) => {
   // TODO: actualizar registration context con tournamentId
+
+  const [clans, setClans] = useState([]);
+  const [clansInProgress, setClansInProgress] = useState(false);
+  const [clansError, setClansError] = useState(false);
+
+  const loadClans = async () => {
+    try {
+      setClansInProgress(true);
+      setClansError(false);
+      const response = await axios.get(api_v3_list_of_clans());
+      if (response.status === 200) {
+        const clans_list = response.data.sort((a, b) =>
+          a.name > b.name ? 1 : -1
+        );
+        setClans(clans_list);
+        setClansInProgress(false);
+        setClansError(false);
+        return true;
+      } else {
+        console.log(`(${response.status}) response: ${response.data}`);
+        setClansInProgress(false);
+        setClansError(true);
+        return false;
+      }
+    } catch (error) {
+      setClansInProgress(false);
+      setClansError(true);
+      return false;
+    }
+  };
+
+  useEffect(() => {
+    loadClans();
+  }, []);
 
   const filters = [
     {
@@ -169,6 +204,9 @@ const RegistrationsList = (tournamentId) => {
                 registration={registration}
                 tournamentId={current_tournament}
                 key={`registration-${registration.playerId}`}
+                clans={clans}
+                clansInProgress={clansInProgress}
+                clansError={clansError}
               />
             );
           })}
