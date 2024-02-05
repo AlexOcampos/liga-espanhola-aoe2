@@ -174,6 +174,7 @@ const RowVertical = styled.section`
   flex-direction: column;
   @media (max-width: 1000px) {
     flex-direction: row;
+    flex-wrap: wrap;
   }
 `;
 
@@ -271,6 +272,10 @@ const Column4 = styled.div`
 
 const Wrapper = styled.main`
   margin: 2rem;
+
+  @media (max-width: 1000px) {
+    margin: 0rem;
+  }
 `;
 
 export default HomePage2024;

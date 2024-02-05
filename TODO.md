@@ -20,7 +20,7 @@
 [x] Mi perfil: histórico partidos por temporada 7
 [ ] Mi perfil: registro temporada
 [x] Actualizar logo
-[ ] Calendario en móvil
+[x] Calendario en móvil
 [x] Página de donaciones
 [x] Página info Temporada 8
 [ ] Página Hall of Fame

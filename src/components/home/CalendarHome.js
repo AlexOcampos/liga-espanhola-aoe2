@@ -245,6 +245,13 @@ const MilestoneIndicator = styled.div`
   position: absolute;
   top: 20px;
   right: 20px;
+
+  @media (max-width: 1000px) {
+    width: 7px;
+    height: 7px;
+    top: 6px;
+    right: 6px;
+  }
 `;
 
 const Label = styled.div`
@@ -307,7 +314,7 @@ const DayContainer = styled.div`
 
 const MonthBar = styled.div`
   position: absolute;
-  left: -2px; // Ajusta según sea necesario
+  left: 0px;
   width: 15px;
   height: 30px;
   display: flex;
@@ -317,12 +324,13 @@ const MonthBar = styled.div`
 
 const MonthLabel = styled.span`
   transform: rotate(-90deg);
-  color: var(--clr-white); // o el color que prefieras
+  color: var(--clr-white);
+  font-size: 10px;
 `;
 
 const DayBox = styled.div`
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   border-radius: 5px;
   margin: 1rem;
   padding: 1.5rem;
@@ -330,6 +338,11 @@ const DayBox = styled.div`
   align-items: center;
   justify-content: center;
   cursor: pointer;
+
+  @media (max-width: 1000px) {
+    margin: 0.2rem;
+    padding: 0.5rem;
+  }
 `;
 
 export default CalendarHome;
