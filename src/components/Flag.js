@@ -45,7 +45,7 @@ const Flag = ({
         ></div>
         <img
           className="lea-logo"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
           alt="Liga Española"
         />
         {playerClan && playerClan.length > 1 ? (
@@ -177,7 +177,7 @@ const Wrapper = styled.section`
   .lea-logo {
     position: absolute;
     width: 60px;
-    top: -20px;
+    top: -6px;
     z-index: 20;
   }
 
