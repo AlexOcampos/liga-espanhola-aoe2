@@ -24,6 +24,7 @@
   --clr-grey-9: #414141;
   --clr-grey-10: #404040;
   --test: #1d2b3a;
+  --black-transparency: #0000008f;
 
   --clr-grey-yellow: #4a4438;
 
@@ -449,4 +450,19 @@ h2.dark-special-title {
   font-size: 16px;
 }
 
+
+.input-text-field-small {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  background: transparent;
+  height: 2rem;
+  width: 30%;
+  border: 0;
+  border-bottom: 1px solid var(--clr-grey-1);
+  outline: 0;
+  color: var(--clr-grey-1);
+  text-align: left;
+  transition: border-color 0.2s;
+  font-size: 16px;
+}
 

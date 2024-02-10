@@ -13,7 +13,7 @@ import {
   register_ok_description_part_02,
 } from "../utils/texts";
 import { useLocation, Link } from "react-router-dom";
-import { Loading } from "../components";
+import { Loading, RegisterTournamentOk } from "../components";
 
 import { useNavContext } from "../context/nav_context";
 
@@ -133,14 +133,7 @@ const RegisterTournamentOkPage = () => {
         )}
 
         {!loading && !error ? (
-          <div className="info">
-            <h2>{register_ok_title}</h2>
-            <p>{register_ok_description_part_01}</p>
-            <p>{register_ok_description_part_02}</p>
-            <Link to={"/"}>
-              <button className="btn space-around">Volver a la Home</button>
-            </Link>
-          </div>
+          <RegisterTournamentOk tournamentId={tournamentId} />
         ) : (
           ""
         )}

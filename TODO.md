@@ -16,7 +16,7 @@
 [x] Admin registrations: añadir gestión de clan
 [x] Registro en nueva temporada (incluir parámetro temporada) (Usuario guest)
 [x] Registro en nueva temporada (incluir parámetro temporada) (Usuario logueado)
-[ ] Tras registro. Solicitar aoe2ProfileId si no lo tiene
+[x] Tras registro. Solicitar aoe2ProfileId si no lo tiene
 [x] Mi perfil: histórico partidos por temporada 7
 [ ] Mi perfil: registro temporada
 [x] Actualizar logo
@@ -28,7 +28,7 @@
 [ ] Listado de inscritos
 [x] Menú que se oculta
 [ ] Cargar usuarios T7
-[ ] Actualizar favicon
+[x] Actualizar favicon
 
 # T8 - Inicio liga
 
@@ -40,3 +40,7 @@
 [ ] Página partido
 [ ] Mi perfil: histórico temporadas
 [ ] Mi perfil: histórico partidos por temporada 8
+
+# Otras mejoras
+
+[ ] Pedir info comunidad autónoma

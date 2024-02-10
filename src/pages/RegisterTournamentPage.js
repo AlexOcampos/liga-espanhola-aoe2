@@ -90,10 +90,12 @@ const RegisterTournamentPage = () => {
         </div>
 
         <Content>
-          <p>{error}</p>
-          <span className="btn" onClick={() => registerInTournament()}>
-            Registrarme como jugador
-          </span>
+          <div className="info">
+            <p>{error}</p>
+            <span className="btn" onClick={() => registerInTournament()}>
+              Registrarme como jugador
+            </span>
+          </div>
         </Content>
       </Wrapper>
     );
@@ -105,11 +107,31 @@ const RegisterTournamentPage = () => {
       user.seasonInfo.filter((s) => s.seasonId === season_id).length > 0) ||
       registerCompleted)
   ) {
-    return <RegisterTournamentOk />;
+    return <RegisterTournamentOk tournamentId={tournamentId} />;
   }
 
   if (loading) {
-    return <Loading />;
+    return (
+      <Wrapper>
+        <div className="container">
+          <video
+            className="background-video"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            muted
+            autoPlay
+            preload="auto"
+            loop
+            type="video/mp4"
+          ></video>
+        </div>
+
+        <Content>
+          <div className="info">
+            <Loading />
+          </div>
+        </Content>
+      </Wrapper>
+    );
   }
 
   // If user is logged, register in tournament
@@ -129,10 +151,14 @@ const RegisterTournamentPage = () => {
         </div>
 
         <Content>
-          <p>¿Serás tan valiente para inscribirte en la liga? No creo, ¿NO? </p>
-          <span className="btn" onClick={() => registerInTournament()}>
-            Inscríbeme!!!
-          </span>
+          <div className="info">
+            <p>
+              ¿Serás tan valiente para inscribirte en la liga? No creo, ¿NO?{" "}
+            </p>
+            <span className="btn" onClick={() => registerInTournament()}>
+              Inscríbeme!!!
+            </span>
+          </div>
         </Content>
       </Wrapper>
     );
@@ -335,6 +361,8 @@ const Content = styled.div`
   .info {
     margin-left: 2rem;
     margin-right: 2rem;
+    background-color: var(--black-transparency);
+    padding: 2rem;
   }
 
   a:hover {
