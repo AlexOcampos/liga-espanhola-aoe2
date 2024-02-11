@@ -317,10 +317,10 @@ const TournamentInfo = () => {
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="06/Feb"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_migration.png"
+                alt="Migración"
               />
-              <div>06/Feb</div>
+              <div>Migración</div>
             </Map>
             <Map>
               <img
