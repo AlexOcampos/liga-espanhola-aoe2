@@ -99,6 +99,9 @@ const RegisterTournamentOkPage = () => {
     registerUser();
   }, [code]);
 
+  if (!loading && !error) {
+    return <RegisterTournamentOk tournamentId={tournamentId} />;
+  }
   return (
     <Wrapper>
       <div className="container">
@@ -128,12 +131,6 @@ const RegisterTournamentOkPage = () => {
               </i>
             </p>
           </div>
-        ) : (
-          ""
-        )}
-
-        {!loading && !error ? (
-          <RegisterTournamentOk tournamentId={tournamentId} />
         ) : (
           ""
         )}

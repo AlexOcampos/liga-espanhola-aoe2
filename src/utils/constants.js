@@ -2345,10 +2345,6 @@ export const eventsT8 = [
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
 
-export const static_server =
-  "https://alexocampos.github.io/liga-espanhola-aoe2-static";
-//export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 //export const backend_server = "http://127.0.0.1:5000";
 export const backend_server = "https://liga-espanola-aoe2.herokuapp.com";
 export const registrations_url = `${backend_server}/registrations`;
@@ -2389,10 +2385,6 @@ export const api_list_of_players = (seasonId) =>
 export const discordUrl = "https://discord.gg/9pyN3xWTFz";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
 
-export const login_url_discord =
-  "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
-export const redirect_login_url = `${frontend_server}`;
-
 export const AW_PLAYER_A = 0;
 export const AW_PLAYER_B = 1;
 export const AW_BOTH_PLAYERS = 2;
@@ -2412,7 +2404,16 @@ export const REJECTED = "REJECTED";
 export const BANNED = "BANNED";
 
 // 2024 =======================================================================
+export const static_server =
+  "https://alexocampos.github.io/liga-espanhola-aoe2-static";
+//export const frontend_server = "http://localhost:3000";
+export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const login_url_discord =
+  "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
+export const redirect_login_url = `${frontend_server}`;
+
 export const current_tournament = "d896f010-9f12-412d-8c52-6caea6cb81fe";
+
 export const register_ok_redirect_uri = () =>
   `${frontend_server}/tournament/register-ok`;
 
