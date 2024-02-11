@@ -28,6 +28,7 @@ import {
   Temp5InfoPage,
   Temp5PlayoffPage,
   TournamentInfo,
+  T7DivisionListPage,
 } from "./pages/index";
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
       {/* <Notification /> */}
       <Routes>
         <Route exact path="/" element={<HomePage2024 />} />
+        <Route exact path="/season7" element={<T7DivisionListPage />} />
         <Route exact path="/old-home" element={<Home />} />
         <Route path="/announcement" element={<BigAnnouncement />} />
         <Route exact path="/profile" element={<Profile />} />

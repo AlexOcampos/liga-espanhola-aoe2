@@ -2412,12 +2412,12 @@ export const REJECTED = "REJECTED";
 export const BANNED = "BANNED";
 
 // 2024 =======================================================================
-export const current_tournament = "8b2dc6b8-42e9-45a8-854b-9073677b45a5";
+export const current_tournament = "d896f010-9f12-412d-8c52-6caea6cb81fe";
 export const register_ok_redirect_uri = () =>
   `${frontend_server}/tournament/register-ok`;
 
-//export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-export const backend_server_v3 = "http://127.0.0.1:8000";
+export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+//export const backend_server_v3 = "http://127.0.0.1:8000";
 export const api_v3_list_of_players_admin = () =>
   `${backend_server_v3}/api/v1/player/`;
 export const api_v3_update_player_admin = (playerId) =>
@@ -2432,3 +2432,5 @@ export const api_v3_register = (code, redirectUri) =>
 export const api_v3_user_register_tournament = (tournamentId) =>
   `${backend_server_v3}/api/v1/users/tournament/${tournamentId}/sign-up`;
 export const api_v3_list_of_clans = () => `${backend_server_v3}/api/v1/clans/`;
+export const api_v3_list_of_tournaments = () =>
+  `${backend_server_v3}/api/v1/tournament/`;

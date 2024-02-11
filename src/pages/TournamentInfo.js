@@ -254,9 +254,9 @@ const TournamentInfo = () => {
                 })
               : ""}
           </DivisionList> */}
-          <div className="registers">
+          {/* <div className="registers">
             <Link to={`/registers/${current_season}`}>Ver inscritos</Link>
-          </div>
+          </div> */}
           <MoreNews>
             <div className="bounce">
               <TfiAngleDown size={42} />

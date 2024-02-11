@@ -27,6 +27,8 @@ import Temp5InfoPage from "./Temp5InfoPage";
 import Temp5PlayoffPage from "./Temp5PlayoffPage";
 import TournamentInfo from "./TournamentInfo";
 
+import T7DivisionListPage from "./T7DivisionListPage";
+
 export {
   About,
   AdminClassification,
@@ -56,4 +58,5 @@ export {
   Temp5InfoPage,
   Temp5PlayoffPage,
   TournamentInfo,
+  T7DivisionListPage,
 };
