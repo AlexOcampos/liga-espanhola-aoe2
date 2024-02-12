@@ -29,6 +29,7 @@
 [x] Actualizar favicon
 [ ] Admin registrations: usar parámetro en url para gestionar distintos torneos
 [ ] Cargar usuarios T7
+[ ] Registro: Seleccionar clan
 
 # T8 - Inicio liga
 

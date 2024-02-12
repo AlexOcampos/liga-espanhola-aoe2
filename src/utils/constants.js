@@ -2428,6 +2428,11 @@ export const api_v3_list_of_players_by_tournamentId = (tournamentId) =>
   `${backend_server_v3}/api/v1/tournament/${tournamentId}/players`;
 export const api_v3_update_player_admin = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}`;
+export const api_v3_update_player_tournament_status_admin = (
+  playerId,
+  tournamentId
+) =>
+  `${backend_server_v3}/api/v1/player/${playerId}/tournament/${tournamentId}/status`;
 export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;
 export const api_v3_user_detail_update = () =>
   `${backend_server_v3}/api/v1/users/update`;

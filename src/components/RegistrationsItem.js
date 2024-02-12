@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
-import { useRegistrationsContext } from "../context/registrations_context";
 import { useNavContext } from "../context/nav_context";
 import {
-  update_player_url_admin,
-  current_tournament,
   api_v3_update_player_admin,
+  api_v3_update_player_tournament_status_admin,
 } from "../utils/constants";
 import {
   PENDING,
@@ -306,6 +304,9 @@ const RegistrationsItem = ({
       const tournamentIndex = new_reg_info.tournamentHistory.findIndex(
         (tournament) => tournament.tournamentId === tournamentId
       );
+      const tournamentInfo = new_reg_info.tournamentHistory[tournamentIndex];
+      tournamentInfo.status = currentTournamentStatus;
+      tournamentInfo.comments = currentTournamentComments;
 
       // Si se encuentra el torneo actual, actualizar el estado
       if (tournamentIndex !== -1) {
@@ -327,13 +328,24 @@ const RegistrationsItem = ({
         headers: { Authorization: `Bearer ${access_token}` },
       };
 
+      // Update player data
       const response = await axios.put(
         api_v3_update_player_admin(new_reg_info.playerId),
         new_reg_info,
         config
       );
 
-      if (response.status === 200) {
+      // Update player-tournament status
+      const response2 = await axios.put(
+        api_v3_update_player_tournament_status_admin(
+          new_reg_info.playerId,
+          tournamentId
+        ),
+        tournamentInfo,
+        config
+      );
+
+      if (response.status === 200 && response2.status === 200) {
         setSaveBtnInProgress(false);
         setSaveBtnError(false);
         setSaveBtnDone(true);
@@ -344,6 +356,9 @@ const RegistrationsItem = ({
         setSaveBtnError(true);
         console.log(
           `(${response.status}) response: ${JSON.stringify(response.data)}`
+        );
+        console.log(
+          `(${response2.status}) response: ${JSON.stringify(response2.data)}`
         );
         return false;
       }
