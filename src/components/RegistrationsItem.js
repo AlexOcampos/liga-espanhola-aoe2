@@ -9,7 +9,7 @@ import {
   api_v3_update_player_admin,
 } from "../utils/constants";
 import {
-  NEW_USER,
+  PENDING,
   REV_IN_PROGRESS,
   APPROBED,
   REJECTED,
@@ -27,37 +27,52 @@ import { FaUserSlash, FaHourglass } from "react-icons/fa";
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 const tournaments = [
   {
-    tournamentId: "8b2dc6b8-42e9-45a8-854b-9073677b45a5",
-    image: "<string>",
-    name: "T8",
+    tournamentId: "d896f010-9f12-412d-8c52-6caea6cb81fe",
+    image: "",
+    name: "Temporada 8",
+    link: null,
     type: "LEA",
-    status: "private",
-    startDate: null,
-    endDate: null,
-    timeCreated: "28-12-2023 17:58:44",
-    timeUpdated: "28-12-2023 17:58:44",
+    status: "registers",
+    startDate: "2024-03-05T00:00:00Z",
+    endDate: "2024-05-07T00:00:00Z",
+    timeCreated: "2024-02-11T15:44:35Z",
+    timeUpdated: "2024-02-11T15:44:35Z",
   },
   {
-    tournamentId: "67596be1-fcc6-4531-b7f0-9383ae588957",
-    image: "<string>",
-    name: "T7",
+    tournamentId: "2bb01780-2a6f-47d5-80ab-ceafb72b3744",
+    image: "",
+    name: "Temporada 7",
+    link: "/season7",
     type: "LEA",
     status: "finished",
-    startDate: null,
-    endDate: null,
-    timeCreated: "31-12-2023 16:35:25",
-    timeUpdated: "31-12-2023 16:35:25",
+    startDate: "2023-05-30T00:00:00Z",
+    endDate: "2023-08-01T00:00:00Z",
+    timeCreated: "2024-02-11T15:45:19Z",
+    timeUpdated: "2024-02-11T15:45:19Z",
   },
   {
-    tournamentId: "085989bc-80e2-43ce-9dfa-7b770bb1c9c0",
-    image: "<string>",
-    name: "T6",
+    tournamentId: "81bb4008-9774-4a4b-8579-c7d8f237c16d",
+    image: "",
+    name: "Temporada 6",
+    link: null,
     type: "LEA",
     status: "finished",
-    startDate: null,
-    endDate: null,
-    timeCreated: "31-12-2023 16:42:04",
-    timeUpdated: "31-12-2023 16:42:04",
+    startDate: "2023-01-18T00:00:00Z",
+    endDate: "2023-03-22T00:00:00Z",
+    timeCreated: "2024-02-11T15:46:02Z",
+    timeUpdated: "2024-02-11T15:46:02Z",
+  },
+  {
+    tournamentId: "e1ade38c-eb6b-4742-96cc-362f5b484699",
+    image: "",
+    name: "Temporada 5",
+    link: null,
+    type: "LEA",
+    status: "finished",
+    startDate: "2022-08-31T00:00:00Z",
+    endDate: "2022-11-05T00:00:00Z",
+    timeCreated: "2024-02-11T15:48:01Z",
+    timeUpdated: "2024-02-11T15:48:01Z",
   },
 ];
 
@@ -94,7 +109,7 @@ function TournamentHistory({ tournamentHistory }) {
                     backgroundColor = "var(--clr-orange-dark)";
                     tooltip = `Inscripción en revisión`;
                     break;
-                  case NEW_USER:
+                  case PENDING:
                     backgroundColor = "var(--clr-red-light)";
                     tooltip = `Pendiente revisar inscripción`;
                     break;
@@ -116,7 +131,9 @@ function TournamentHistory({ tournamentHistory }) {
                   }}
                   title={tooltip}
                 >
-                  {tournament ? tournament.name : "Torneo Desconocido"}
+                  {tournament
+                    ? tournament.name.replace("Temporada", "T")
+                    : "Torneo Desconocido"}
                 </div>
               );
             })
@@ -623,9 +640,9 @@ const RegistrationsItem = ({
             </span>
             <span
               className={`registry reg-pend ${
-                currentTournamentStatus === NEW_USER ? "selected" : ""
+                currentTournamentStatus === PENDING ? "selected" : ""
               } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) => handleRegStatusChange(NEW_USER)}
+              onClick={(event) => handleRegStatusChange(PENDING)}
             >
               <FaHourglass title="Pendiente revisar" />
             </span>

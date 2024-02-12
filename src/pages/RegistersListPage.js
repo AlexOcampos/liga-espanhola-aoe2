@@ -6,7 +6,7 @@ import {
   clans,
   current_season,
   api_list_of_players,
-  NEW_USER,
+  PENDING,
   REV_IN_PROGRESS,
   APPROBED,
   REJECTED,
@@ -129,7 +129,7 @@ const RegistersListPage = () => {
                       <p>
                         {registration.seasonInfo.filter(
                           (s) => s.seasonId === current_season
-                        )[0].status === NEW_USER ? (
+                        )[0].status === PENDING ? (
                           <span className="registry reg-pend">Pendiente</span>
                         ) : (
                           ""

@@ -4,7 +4,7 @@ import axios from "axios";
 
 import {
   NOT_REGISTERED,
-  NEW_USER,
+  PENDING,
   REV_IN_PROGRESS,
   APPROBED,
   REJECTED,
@@ -72,7 +72,7 @@ const RegistrationsList = (tournamentId) => {
       cssClass: "not-reg",
     },
     {
-      status: NEW_USER,
+      status: PENDING,
       label: "Registros pendientes",
       icon: <FaHourglass className="rss-icon" />,
       cssClass: "reg-pend",

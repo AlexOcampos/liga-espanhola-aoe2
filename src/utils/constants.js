@@ -2398,6 +2398,7 @@ export const MATCH_FORMAT_BO5 = "BO5";
 // Player Status
 export const NOT_REGISTERED = "NOT_REGISTERED";
 export const NEW_USER = "NEW_USER";
+export const PENDING = "PENDING";
 export const REV_IN_PROGRESS = "REV_IN_PROGRESS";
 export const APPROBED = "APPROBED";
 export const REJECTED = "REJECTED";
