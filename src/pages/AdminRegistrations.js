@@ -6,6 +6,7 @@ import { useParams } from "react-router-dom";
 
 const AdminRegistrations = () => {
   const { tournamentId } = useParams();
+
   return (
     <RegistrationsProvider>
       <RegistrationsList tournamentId={tournamentId} />

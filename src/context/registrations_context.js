@@ -14,6 +14,7 @@ import {
   REG_UPDATED,
   REG_FILTER,
   REG_RESET_FILTER,
+  REG_UPDATE_TOURNAMENT,
 } from "../actions";
 import { useNavContext } from "../context/nav_context";
 
@@ -25,7 +26,7 @@ const initialState = {
   regInProgress: false,
   regError: false,
   regCompleted: false,
-  current_tournament: current_tournament,
+  current_tournament: "",
 };
 
 const RegistrationsContext = React.createContext();
@@ -49,36 +50,45 @@ export const RegistrationsProvider = ({ children }) => {
   };
 
   const fetchRegistrations = async (url) => {
-    dispatch({ type: REG_LOADING_IN_PROGRESS });
-    console.log(
-      `RegistrationsContext :: fetchRegistrations (access_token: ${accessToken})`
-    );
-
-    var access_token = accessToken || localStorage.getItem("access_token");
-    if (!access_token) {
-      console.error(
-        `RegistrationsContext :: fetchRegistrations -> it's necessary be loged`
-      );
-      dispatch({ type: REG_LOADING_ERROR });
-    } else {
+    if (state.current_tournament) {
+      dispatch({ type: REG_LOADING_IN_PROGRESS });
       console.log(
-        `RegistrationsContext :: fetchRegistrations access_token=${access_token}`
+        `RegistrationsContext :: fetchRegistrations (access_token: ${accessToken})`
       );
-      try {
-        const config = {
-          headers: { Authorization: `Bearer ${access_token}` },
-        };
-        const response = await axios.get(url, config);
-        const registrations = response.data;
 
-        dispatch({
-          type: REG_LOADING_COMPLETED,
-          payload: registrations,
-        });
-      } catch (error) {
+      var access_token = accessToken || localStorage.getItem("access_token");
+      if (!access_token) {
+        console.error(
+          `RegistrationsContext :: fetchRegistrations -> it's necessary be loged`
+        );
         dispatch({ type: REG_LOADING_ERROR });
+      } else {
+        console.log(
+          `RegistrationsContext :: fetchRegistrations access_token=${access_token}`
+        );
+        try {
+          const config = {
+            headers: { Authorization: `Bearer ${access_token}` },
+          };
+          const response = await axios.get(url, config);
+          const registrations = response.data;
+
+          dispatch({
+            type: REG_LOADING_COMPLETED,
+            payload: registrations,
+          });
+        } catch (error) {
+          dispatch({ type: REG_LOADING_ERROR });
+        }
       }
     }
+  };
+
+  const updateCurrentTournament = async (tournamentId) => {
+    dispatch({
+      type: REG_UPDATE_TOURNAMENT,
+      payload: tournamentId,
+    });
   };
 
   const filterRegisters = (filterState) => {
@@ -134,14 +144,26 @@ export const RegistrationsProvider = ({ children }) => {
   };
 
   useEffect(() => {
+    console.log(
+      `RegistrationsContext :: useEffect -> updating registrations (first time)`
+    );
     fetchRegistrations(api_v3_list_of_players_admin());
     // eslint-disable-next-line
   }, []);
+
+  useEffect(() => {
+    console.log(
+      `RegistrationsContext :: useEffect -> updating registrations (current_tournament updated)`
+    );
+    fetchRegistrations(api_v3_list_of_players_admin());
+    // eslint-disable-next-line
+  }, [state.current_tournament]);
 
   return (
     <RegistrationsContext.Provider
       value={{
         ...state,
+        updateCurrentTournament,
         updateRegistration,
         handleChange,
         filterRegisters,

@@ -32,11 +32,11 @@ const RegistersListPage = () => {
         const { data: playersData } = await axios.get(
           api_v3_list_of_players_by_tournamentId(tournamentId)
         );
-        console.log(playersData);
+
         const player_list = playersData.filter((player) =>
           [PENDING, REV_IN_PROGRESS, APPROBED].includes(player.status)
         );
-        console.log(player_list);
+
         const playerIds = player_list
           .map((player) => player.playerId)
           .join(",");

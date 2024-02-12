@@ -84,7 +84,7 @@ function App() {
         <Route exact path="/admin" element={<AdminHome />} />
         <Route
           exact
-          path="/admin/registrations"
+          path="/admin/registrations/:tournamentId"
           element={<AdminRegistrations />}
         />
         <Route exact path="/admin/divisions" element={<AdminDivisions />} />

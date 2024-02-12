@@ -27,7 +27,7 @@
 [x] Listado de inscritos
 [x] Menú que se oculta
 [x] Actualizar favicon
-[ ] Admin registrations: usar parámetro en url para gestionar distintos torneos
+[x] Admin registrations: usar parámetro en url para gestionar distintos torneos
 [ ] Cargar usuarios T7
 [ ] Registro: Seleccionar clan
 
@@ -45,3 +45,4 @@
 # Otras mejoras
 
 [ ] Pedir info comunidad autónoma
+[ ] Admin Home: mostrar listado te tournaments para poder administrarlos

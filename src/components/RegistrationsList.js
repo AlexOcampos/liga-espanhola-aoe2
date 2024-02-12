@@ -9,7 +9,6 @@ import {
   APPROBED,
   REJECTED,
   BANNED,
-  current_tournament,
   api_v3_list_of_clans,
 } from "../utils/constants";
 import { useRegistrationsContext } from "../context/registrations_context";
@@ -27,9 +26,7 @@ import { FaUserSlash, FaHourglass } from "react-icons/fa";
 // Other filters
 const NO_AOE2PROFILE = "NO_AOE2PROFILE";
 
-const RegistrationsList = (tournamentId) => {
-  // TODO: actualizar registration context con tournamentId
-
+const RegistrationsList = ({ tournamentId }) => {
   const [clans, setClans] = useState([]);
   const [clansInProgress, setClansInProgress] = useState(false);
   const [clansError, setClansError] = useState(false);
@@ -116,9 +113,22 @@ const RegistrationsList = (tournamentId) => {
     filterRegisters,
     resetFilterRegisters,
     allRegistrations,
+    updateCurrentTournament,
+    current_tournament,
   } = useRegistrationsContext();
 
-  const [filterSelected, setFilterSelected] = useState("");
+  useEffect(() => {
+    if (tournamentId !== current_tournament) {
+      updateCurrentTournament(tournamentId);
+    }
+  }, [tournamentId, current_tournament, updateCurrentTournament]);
+
+  const [filterSelected, setFilterSelected] = useState(PENDING);
+
+  /* useEffect(() => {
+    setFilterSelected(filterSelected);
+    filterRegisters(filterSelected);
+  }, []); */
 
   const setFilterRegisters = (status) => {
     setFilterSelected(status);
@@ -134,9 +144,8 @@ const RegistrationsList = (tournamentId) => {
     if (status === NOT_REGISTERED) {
       return allRegistrations.filter(
         (reg) =>
-          reg.tournamentHistory.filter(
-            (s) => s.tournamentId === current_tournament
-          ).length === 0
+          reg.tournamentHistory.filter((s) => s.tournamentId === tournamentId)
+            .length === 0
       ).length;
     } else if (status === NO_AOE2PROFILE) {
       return allRegistrations.filter((reg) => {
@@ -144,15 +153,14 @@ const RegistrationsList = (tournamentId) => {
         return (
           (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
           reg.tournamentHistory.filter(
-            (s) =>
-              s.tournamentId === current_tournament && s.status !== REJECTED
+            (s) => s.tournamentId === tournamentId && s.status !== REJECTED
           ).length > 0
         );
       }).length;
     } else {
       return allRegistrations.filter((reg) =>
         reg.tournamentHistory.some(
-          (s) => s.tournamentId === current_tournament && s.status === status
+          (s) => s.tournamentId === tournamentId && s.status === status
         )
       ).length;
     }
@@ -202,7 +210,7 @@ const RegistrationsList = (tournamentId) => {
             return (
               <RegistrationsItem
                 registration={registration}
-                tournamentId={current_tournament}
+                tournamentId={tournamentId}
                 key={`registration-${registration.playerId}`}
                 clans={clans}
                 clansInProgress={clansInProgress}

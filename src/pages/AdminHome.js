@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { ButtonModern } from "../components";
 import { useNavContext } from "../context/nav_context";
+import { current_tournament } from "../utils/constants";
 
 const AdminHome = () => {
   const { user } = useNavContext();
@@ -54,7 +55,7 @@ const AdminHome = () => {
             <p>Gestionar las inscripciones de jugadores de la T8:</p>
             <ButtonModern
               text="Inscripciones"
-              link="/admin/registrations"
+              link={`/admin/registrations/${current_tournament}`}
               marginTop="0.5rem"
               marginBottom="0.5rem"
               fontSize="1.2em"

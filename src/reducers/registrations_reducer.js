@@ -5,20 +5,45 @@ import {
   REG_UPDATED,
   REG_FILTER,
   REG_RESET_FILTER,
+  REG_UPDATE_TOURNAMENT,
 } from "../actions";
 
 import {
-  current_season,
   current_tournament,
   NOT_REGISTERED,
   REJECTED,
+  PENDING,
 } from "../utils/constants";
 
 const registrations_reducer = (state, action) => {
+  if (action.type === REG_UPDATE_TOURNAMENT) {
+    return { ...state, current_tournament: action.payload };
+  }
+
   if (action.type === REG_LOADING_IN_PROGRESS) {
     return { ...state, regInProgress: true };
   }
   if (action.type === REG_LOADING_COMPLETED) {
+    // By default on page loading filter players by PENDING status
+    if (state.registrations.length === 0 && current_tournament) {
+      const regs = action.payload.filter(
+        (reg) =>
+          reg.tournamentHistory.filter(
+            (s) =>
+              s.tournamentId === state.current_tournament &&
+              s.status === PENDING
+          ).length > 0
+      );
+
+      return {
+        ...state,
+        regInProgress: false,
+        regCompleted: true,
+        registrations: regs,
+        allRegistrations: action.payload,
+      };
+    }
+
     return {
       ...state,
       regInProgress: false,
@@ -38,20 +63,28 @@ const registrations_reducer = (state, action) => {
       }
 
       if (action.payload.filterState === NOT_REGISTERED) {
-        return (
-          reg.tournamentHistory.filter(
-            (s) => s.tournamentId === current_tournament
-          ).length === 0
-        );
+        if (current_tournament)
+          return (
+            reg.tournamentHistory.filter(
+              (s) => s.tournamentId === current_tournament
+            ).length === 0
+          );
+        else {
+          return false;
+        }
       }
 
-      return (
-        reg.tournamentHistory.filter(
-          (s) =>
-            s.tournamentId === state.current_tournament &&
-            s.status === action.payload.filterState
-        ).length > 0
-      );
+      if (current_tournament) {
+        return (
+          reg.tournamentHistory.filter(
+            (s) =>
+              s.tournamentId === state.current_tournament &&
+              s.status === action.payload.filterState
+          ).length > 0
+        );
+      } else {
+        return false;
+      }
       //return reg.status === action.payload.filterState;
     });
     return {
