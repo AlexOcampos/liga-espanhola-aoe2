@@ -34,8 +34,6 @@
 
 # T8 - Inicio liga
 
-[ ] Provider aplicación con listado de torneos
-[ ] Caché listado de torneos
 [ ] Admin divisions -> eliminar
 [ ] Admin tournament: crear grupos, generar partidos, ...
 [ ] Página división
@@ -45,5 +43,7 @@
 
 # Otras mejoras
 
+[ ] Provider aplicación con listado de torneos
+[ ] Caché listado de torneos
+[ ] Admin Home: mostrar listado de tournaments para poder administrarlos
 [ ] Pedir info comunidad autónoma
-[ ] Admin Home: mostrar listado te tournaments para poder administrarlos

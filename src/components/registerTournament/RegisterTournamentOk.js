@@ -78,11 +78,10 @@ const RegisterTournamentOk = ({ tournamentId }) => {
       }
       console.log(`2clan_filtered: ${JSON.stringify(clan_filtered)}`);
 
-      const { clanId, name, image } = clan_filtered[0];
-      setClanImage(image);
-      setClanName(name);
-      setClanId(clanId);
-      setSelectedClanId(clanId);
+      setClanImage(clan_filtered[0].image);
+      setClanName(clan_filtered[0].name);
+      setClanId(clan_filtered[0].clanId);
+      setSelectedClanId(clan_filtered[0].clanId);
     }
   }, [userInfo, clans]);
 
@@ -90,16 +89,16 @@ const RegisterTournamentOk = ({ tournamentId }) => {
     console.log(
       `saveClan :: close clan selector. Selected clanId: ${selectedClanId}`
     ); // DEBUG
-    const { clanId, name, image } = clans.filter(
+    const clan_filtered = clans.filter(
       (clan) => clan.clanId === selectedClanId
     )[0];
 
     console.log(
-      `saveClan :: Selected clan: id=${clanId} | name=${name} | image=${image}`
+      `saveClan :: Selected clan: id=${clan_filtered.clanId} | name=${clan_filtered.name} | image=${clan_filtered.image}`
     ); // DEBUG
-    setClanImage(image);
-    setClanName(name);
-    setClanId(clanId);
+    setClanImage(clan_filtered.image);
+    setClanName(clan_filtered.name);
+    setClanId(clan_filtered.clanId);
 
     var access_token = accessToken || localStorage.getItem("access_token");
     if (!access_token) {
@@ -128,6 +127,8 @@ const RegisterTournamentOk = ({ tournamentId }) => {
           response.data
         )}`
       );
+
+      setUserInfo({ ...userInfo, clanId: selectedClanId });
       await refreshUser();
     } else {
       console.log(
@@ -149,7 +150,11 @@ const RegisterTournamentOk = ({ tournamentId }) => {
     const config = {
       headers: { Authorization: `Bearer ${access_token}` },
     };
-    var data = { ...userInfo, aoe2ProfileId: aoe2ProfileId };
+    var data = {
+      ...userInfo,
+      aoe2ProfileId: aoe2ProfileId,
+      clanId: clanId,
+    };
     const response = await axios.post(
       api_v3_user_detail_update(),
       data,
@@ -158,7 +163,11 @@ const RegisterTournamentOk = ({ tournamentId }) => {
 
     if (response.status === 200) {
       await refreshUser();
-      setUserInfo({ ...userInfo, aoe2ProfileId: aoe2ProfileId });
+      setUserInfo({
+        ...userInfo,
+        aoe2ProfileId: aoe2ProfileId,
+        clanId: clanId,
+      });
       setDataComplete(true);
     }
   };
@@ -277,7 +286,13 @@ const RegisterTournamentOk = ({ tournamentId }) => {
               placeholder="AoE2 ProfileId"
               value={aoe2ProfileId || ""}
               name="aoe2 ProfileId"
-              onChange={(event) => setAoe2ProfileId(event.target.value)}
+              onChange={(event) => {
+                const value = event.target.value;
+                // La expresión regular /^$|^\d+$/ permite una cadena vacía o una cadena numérica
+                if (/^$|^\d+$/.test(value)) {
+                  setAoe2ProfileId(value);
+                }
+              }}
             />
             <p className="more-help">
               ¿No sabes como hacerlo? Es muy sencillo. Ve a{" "}
