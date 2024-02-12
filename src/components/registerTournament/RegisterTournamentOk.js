@@ -103,8 +103,8 @@ const RegisterTournamentOk = ({ tournamentId }) => {
             <input
               className="input-text-field-small"
               type="text"
-              placeholder="0"
-              value={aoe2ProfileId}
+              placeholder="AoE2 ProfileId"
+              value={aoe2ProfileId || ""}
               name="aoe2 ProfileId"
               onChange={(event) => setAoe2ProfileId(event.target.value)}
             />
@@ -121,9 +121,16 @@ const RegisterTournamentOk = ({ tournamentId }) => {
               como esto: https://www.aoe2insights.com/user/
               <span style={{ color: "var(--clr-yellow-dark)" }}>6956546</span>/)
             </p>
-            <button className="btn space-around" onClick={() => saveUserData()}>
-              Guardar cambios
-            </button>
+            {aoe2ProfileId ? (
+              <button
+                className="btn space-around"
+                onClick={() => saveUserData()}
+              >
+                Guardar cambios
+              </button>
+            ) : (
+              ""
+            )}
           </div>
         </Content>
       </Wrapper>

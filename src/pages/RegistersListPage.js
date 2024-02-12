@@ -4,12 +4,9 @@ import styled from "styled-components";
 import { useParams } from "react-router-dom";
 import {
   clans,
-  current_season,
-  api_list_of_players,
   PENDING,
   REV_IN_PROGRESS,
   APPROBED,
-  REJECTED,
   api_v3_list_of_players_by_playerIds,
   api_v3_list_of_players_by_tournamentId,
 } from "../utils/constants";
