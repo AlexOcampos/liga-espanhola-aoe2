@@ -12,7 +12,6 @@
 [x] Admin registrations: añadir gestión de comentarios
 [x] Admin registrations: ver comentarios temporada anterior
 [x] Admin registrations: añadir reg conditions
-[ ] Admin registrations: usar parámetro en url para gestionar distintos torneos
 [x] Admin registrations: añadir gestión de clan
 [x] Registro en nueva temporada (incluir parámetro temporada) (Usuario guest)
 [x] Registro en nueva temporada (incluir parámetro temporada) (Usuario logueado)
@@ -23,12 +22,13 @@
 [x] Calendario en móvil
 [x] Página de donaciones
 [x] Página info Temporada 8
-[ ] Página Hall of Fame
+[x] Página Hall of Fame
 [x] Mi perfil: actualizar info
-[ ] Listado de inscritos
+[x] Listado de inscritos
 [x] Menú que se oculta
-[ ] Cargar usuarios T7
 [x] Actualizar favicon
+[ ] Admin registrations: usar parámetro en url para gestionar distintos torneos
+[ ] Cargar usuarios T7
 
 # T8 - Inicio liga
 

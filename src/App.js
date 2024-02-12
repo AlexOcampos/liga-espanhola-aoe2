@@ -74,7 +74,7 @@ function App() {
         <Route exact path="/info-temporada-5" element={<Temp5InfoPage />} />
         <Route
           exact
-          path="/registers/:seasonId"
+          path="/registers/:tournamentId"
           element={<RegistersListPage />}
         />
         <Route exact path="/playoffs-t5" element={<Temp5PlayoffPage />} />

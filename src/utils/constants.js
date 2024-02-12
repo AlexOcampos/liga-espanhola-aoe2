@@ -2421,7 +2421,11 @@ export const register_ok_redirect_uri = () =>
 export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
 //export const backend_server_v3 = "http://127.0.0.1:8000";
 export const api_v3_list_of_players_admin = () =>
-  `${backend_server_v3}/api/v1/player/`;
+  `${backend_server_v3}/api/v1/player/admin`;
+export const api_v3_list_of_players_by_playerIds = (playerIds) =>
+  `${backend_server_v3}/api/v1/player/?playerIds=${playerIds}`;
+export const api_v3_list_of_players_by_tournamentId = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}/players`;
 export const api_v3_update_player_admin = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}`;
 export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;

@@ -13,12 +13,9 @@ import {
 } from "../components";
 import { useNavContext } from "../context/nav_context";
 import {
-  current_season,
+  current_tournament,
   eventsT8,
   list_of_divisions_url,
-  login_url,
-  redirect_login_url,
-  season_id,
   draftT7,
   match_list,
 } from "../utils/constants";
@@ -254,9 +251,9 @@ const TournamentInfo = () => {
                 })
               : ""}
           </DivisionList> */}
-          {/* <div className="registers">
-            <Link to={`/registers/${current_season}`}>Ver inscritos</Link>
-          </div> */}
+          <div className="registers">
+            <Link to={`/registers/${current_tournament}`}>Ver inscritos</Link>
+          </div>
           <MoreNews>
             <div className="bounce">
               <TfiAngleDown size={42} />

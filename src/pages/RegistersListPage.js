@@ -10,10 +10,12 @@ import {
   REV_IN_PROGRESS,
   APPROBED,
   REJECTED,
+  api_v3_list_of_players_by_playerIds,
+  api_v3_list_of_players_by_tournamentId,
 } from "../utils/constants";
 
 const RegistersListPage = () => {
-  const { seasonId } = useParams();
+  const { tournamentId } = useParams();
 
   const [regInProgress, setRegInProgress] = useState(true);
   const [regError, setRegError] = useState(false);
@@ -21,52 +23,56 @@ const RegistersListPage = () => {
   const [registrations, setRegistrations] = useState([]);
   const [registrationsNum, setRegistrationsNum] = useState(0);
   const [registrationsAcceptedNum, setRegistrationsAcceptedNum] = useState(0);
-  const [currentSeasonId, setCurrentSeasonId] = useState(seasonId);
 
   useEffect(() => {
-    loadRegisters();
-    setCurrentSeasonId(seasonId);
-  }, []);
-
-  const loadRegisters = async () => {
-    setRegInProgress(true);
-    const url = api_list_of_players(currentSeasonId);
-
-    try {
+    const fetchPlayers = async () => {
       setRegInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        const regs = response.data.players
-          .filter((reg) => reg.status !== REJECTED)
-          .sort((a, b) =>
-            a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
-          );
-        setRegistrations(regs);
-        setRegistrationsNum(regs.length);
+      try {
+        // get players
+        const { data: playersData } = await axios.get(
+          api_v3_list_of_players_by_tournamentId(tournamentId)
+        );
+        console.log(playersData);
+        const player_list = playersData.filter((player) =>
+          [PENDING, REV_IN_PROGRESS, APPROBED].includes(player.status)
+        );
+        console.log(player_list);
+        const playerIds = player_list
+          .map((player) => player.playerId)
+          .join(",");
+
+        // get players detail
+        const { data: playersDetails } = await axios.get(
+          api_v3_list_of_players_by_playerIds(playerIds)
+        );
+
+        setRegistrations(playersDetails);
+        setRegistrationsNum(playersDetails.length);
         setRegistrationsAcceptedNum(
-          regs.filter((reg) => reg.status !== APPROBED).length
+          playersDetails.filter(
+            (player) =>
+              player.tournamentHistory.find(
+                (th) => th.tournamentId === tournamentId
+              ).status !== APPROBED
+          ).length
         );
         setRegInProgress(false);
         setRegCompleted(true);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
+      } catch (error) {
+        console.error("Error fetching players:", error);
         setRegInProgress(false);
         setRegError(true);
-        return false;
       }
-    } catch (error) {
-      setRegInProgress(false);
-      setRegError(true);
-      return false;
-    }
-  };
+    };
+
+    fetchPlayers();
+  }, []);
 
   return (
     <main>
       <Wrapper className="page section section-center">
         <article>
-          <h1>¿Preparados para la T{current_season}?</h1>
+          <h1>¿Preparados para combatir?</h1>
         </article>
 
         <article>
@@ -105,7 +111,7 @@ const RegistersListPage = () => {
                 return (
                   <div
                     className={`row`}
-                    key={`registration-${registration.userId}`}
+                    key={`registration-${registration.playerId}`}
                   >
                     <div className="row-content">
                       <p>
@@ -127,23 +133,23 @@ const RegistersListPage = () => {
                         </a>
                       </p>
                       <p>
-                        {registration.seasonInfo.filter(
-                          (s) => s.seasonId === current_season
-                        )[0].status === PENDING ? (
+                        {registration.tournamentHistory.find(
+                          (th) => th.tournamentId === tournamentId
+                        ).status === PENDING ? (
                           <span className="registry reg-pend">Pendiente</span>
                         ) : (
                           ""
                         )}
-                        {registration.seasonInfo.filter(
-                          (s) => s.seasonId === current_season
-                        )[0].status === REV_IN_PROGRESS ? (
+                        {registration.tournamentHistory.find(
+                          (th) => th.tournamentId === tournamentId
+                        ).status === REV_IN_PROGRESS ? (
                           <span className="registry reg-prog">En revisión</span>
                         ) : (
                           ""
                         )}
-                        {registration.seasonInfo.filter(
-                          (s) => s.seasonId === current_season
-                        )[0].status === APPROBED ? (
+                        {registration.tournamentHistory.find(
+                          (th) => th.tournamentId === tournamentId
+                        ).status === APPROBED ? (
                           <span className="registry reg-acep">Aceptado</span>
                         ) : (
                           ""
