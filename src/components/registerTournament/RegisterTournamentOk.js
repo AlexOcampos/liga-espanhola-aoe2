@@ -8,13 +8,55 @@ import {
   register_ok_description_part_01,
   register_ok_description_part_02,
 } from "../../utils/texts";
-import { api_v3_user_detail_update } from "../../utils/constants";
+import {
+  api_v3_user_detail_update,
+  api_v3_list_of_clans,
+} from "../../utils/constants";
 
 const RegisterTournamentOk = ({ tournamentId }) => {
   const { user, accessToken, refreshUser } = useNavContext();
   const [userInfo, setUserInfo] = useState(user);
   const [aoe2ProfileId, setAoe2ProfileId] = useState();
   const [dataComplete, setDataComplete] = useState(false);
+
+  // Clan selection
+  const [clans, setClans] = useState([]);
+  const [clansInProgress, setClansInProgress] = useState(false);
+  const [clansError, setClansError] = useState(false);
+  const [showClanSelector, setShowClanSelector] = useState(false);
+  const [selectedClanId, setSelectedClanId] = useState(-1);
+  const [clanImage, setClanImage] = useState("");
+  const [clanId, setClanId] = useState(-1);
+  const [clanName, setClanName] = useState("");
+
+  useEffect(() => {
+    const loadClans = async () => {
+      try {
+        setClansInProgress(true);
+        setClansError(false);
+        const response = await axios.get(api_v3_list_of_clans());
+        if (response.status === 200) {
+          const clans_list = response.data.sort((a, b) =>
+            a.name > b.name ? 1 : -1
+          );
+          setClans(clans_list);
+          setClansInProgress(false);
+          setClansError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setClansInProgress(false);
+          setClansError(true);
+          return false;
+        }
+      } catch (error) {
+        setClansInProgress(false);
+        setClansError(true);
+        return false;
+      }
+    };
+    loadClans();
+  }, []);
 
   useEffect(() => {
     if (userInfo) {
@@ -23,6 +65,80 @@ const RegisterTournamentOk = ({ tournamentId }) => {
       }
     }
   }, [userInfo]);
+
+  useEffect(() => {
+    if (clans && clans.length > 0) {
+      var clan_identifier = userInfo && userInfo.clanId ? userInfo.clanId : -1;
+      var clan_filtered = clans.filter(
+        (clan) => clan.clanId === clan_identifier
+      );
+      console.log(`1clan_filtered: ${JSON.stringify(clan_filtered)}`);
+      if (!clan_filtered || clan_filtered.length === 0) {
+        clan_filtered = clans.filter((clan) => clan.name === "<No tengo clan>");
+      }
+      console.log(`2clan_filtered: ${JSON.stringify(clan_filtered)}`);
+
+      const { clanId, name, image } = clan_filtered[0];
+      setClanImage(image);
+      setClanName(name);
+      setClanId(clanId);
+      setSelectedClanId(clanId);
+    }
+  }, [userInfo, clans]);
+
+  const saveClan = async () => {
+    console.log(
+      `saveClan :: close clan selector. Selected clanId: ${selectedClanId}`
+    ); // DEBUG
+    const { clanId, name, image } = clans.filter(
+      (clan) => clan.clanId === selectedClanId
+    )[0];
+
+    console.log(
+      `saveClan :: Selected clan: id=${clanId} | name=${name} | image=${image}`
+    ); // DEBUG
+    setClanImage(image);
+    setClanName(name);
+    setClanId(clanId);
+
+    var access_token = accessToken || localStorage.getItem("access_token");
+    if (!access_token) {
+      console.error(`saveClan :: saveUsername -> it's necessary be loged`);
+      return false;
+    }
+    const config = {
+      headers: { Authorization: `Bearer ${access_token}` },
+    };
+    var data = { ...userInfo, clanId: selectedClanId };
+
+    console.log(
+      `saveClan :: Updating clan: ${JSON.stringify(
+        data
+      )} -> url:${api_v3_user_detail_update()}`
+    );
+    const response = await axios.post(
+      api_v3_user_detail_update(),
+      data,
+      config
+    );
+
+    if (response.status === 201) {
+      console.log(
+        `saveClan :: Call to PUT /user return 201 status: ${JSON.stringify(
+          response.data
+        )}`
+      );
+      await refreshUser();
+    } else {
+      console.log(
+        `saveClan :: Call to PUT /user return wrong status: ${
+          response.status
+        } -> ${JSON.stringify(response.data)}`
+      );
+    }
+
+    setShowClanSelector(false);
+  };
 
   const saveUserData = async () => {
     var access_token = accessToken || localStorage.getItem("access_token");
@@ -46,6 +162,61 @@ const RegisterTournamentOk = ({ tournamentId }) => {
       setDataComplete(true);
     }
   };
+
+  if (showClanSelector) {
+    if (clansInProgress) {
+      return (
+        <Wrapper>
+          <ClanSelector>
+            <div className="loading">
+              <div className="lds-dual-ring"></div>
+            </div>
+          </ClanSelector>
+        </Wrapper>
+      );
+    }
+
+    if (clansError) {
+      return (
+        <Wrapper>
+          <ClanSelector>
+            <h2>Error al cargar los clanes</h2>
+            <p>
+              Por favor, intenta más tarde o contacta con nosotros para
+              solucionarlo.
+            </p>
+          </ClanSelector>
+        </Wrapper>
+      );
+    }
+
+    return (
+      <Wrapper>
+        <ClanSelector>
+          <h2>Selecciona un clan</h2>
+          <div className="row-clan-selector">
+            {clans.map((clan) => {
+              return (
+                <div
+                  className={`clan-icon ${
+                    clan.clanId === selectedClanId ? "clan-selected" : ""
+                  }`}
+                  key={`clan-icon-${clan.clanId}-${clanId}`}
+                  onClick={() => setSelectedClanId(clan.clanId)}
+                >
+                  <img src={clan.image} alt={clan.name} />
+                  <span>{clan.name}</span>
+                </div>
+              );
+            })}
+          </div>
+          <button className="btn" onClick={saveClan}>
+            Guardar cambios
+          </button>
+        </ClanSelector>
+      </Wrapper>
+    );
+  }
 
   if (!userInfo) {
     return (
@@ -121,6 +292,16 @@ const RegisterTournamentOk = ({ tournamentId }) => {
               como esto: https://www.aoe2insights.com/user/
               <span style={{ color: "var(--clr-yellow-dark)" }}>6956546</span>/)
             </p>
+            <h4>Otros datos opcionales</h4>
+            <div className="row-edition-option">
+              <div
+                className="info-user-field"
+                onClick={() => setShowClanSelector(true)}
+              >
+                <img src={clanImage} alt={clanName} />
+                <span>{clanName}</span>
+              </div>
+            </div>
             {aoe2ProfileId ? (
               <button
                 className="btn space-around"
@@ -166,6 +347,9 @@ const RegisterTournamentOk = ({ tournamentId }) => {
 };
 
 const Wrapper = styled.section`
+  h4 {
+    margin-top: 3rem;
+  }
   .container {
     width: 100%;
     height: 88vh;
@@ -182,6 +366,25 @@ const Wrapper = styled.section`
     object-fit: cover;
     z-index: -10;
     position: absolute;
+  }
+
+  .info-user-field {
+    cursor: pointer;
+    width: 12rem;
+    display: flex;
+    align-items: center;
+    margin: 1rem;
+    img {
+      width: 6rem;
+    }
+    a,
+    span {
+      margin-left: 0.3rem;
+      font-size: 1rem;
+    }
+  }
+  .info-user-field:hover {
+    filter: blur(1px);
   }
 `;
 
@@ -270,6 +473,49 @@ const Content = styled.div`
       right: 1rem;
       width: 100%;
     }
+  }
+`;
+
+const ClanSelector = styled.div`
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .row-clan-selector {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .clan-icon {
+    cursor: pointer;
+    width: 6rem;
+    padding: 0.2rem;
+    margin: 0.2rem;
+    border: 1px solid #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    span {
+      margin: 0.5rem;
+      height: 3rem;
+      font-size: small;
+    }
+    img {
+      max-width: 5.5rem;
+      max-height: 5.5rem;
+    }
+  }
+  .clan-icon:hover {
+    background-color: var(--clr-primary-dark-1);
+  }
+  .clan-selected {
+    background-color: var(--clr-primary-light-4);
   }
 `;
 

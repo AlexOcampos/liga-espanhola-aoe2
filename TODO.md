@@ -30,7 +30,7 @@
 [x] Admin registrations: usar parámetro en url para gestionar distintos torneos
 [ ] Cargar usuarios T7
 [x] Registro: exigir aoe2ProfileId
-[ ] Registro: Seleccionar clan
+[x] Registro: Seleccionar clan
 
 # T8 - Inicio liga
 
