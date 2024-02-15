@@ -299,7 +299,7 @@ const Wrapper = styled.section`
   border: 1px solid var(--clr-grey-9);
   border-radius: 0.75rem;
   padding: 1rem;
-  margin: 1vh;
+  //margin: 1vh;
 
   @media (max-width: 1270px) {
     flex-direction: column;

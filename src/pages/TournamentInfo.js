@@ -512,7 +512,7 @@ const TournamentInfo = () => {
           }}
         >
           <h1 className="dark-special-title">Premios</h1>
-          {/* <Prizes>
+          <Prizes>
             <div className="column-1">
               <p>
                 Como sabéis, la intención es que la Comunidad siga creciendo y
@@ -529,14 +529,10 @@ const TournamentInfo = () => {
                   <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
                 </li>
                 <li>
-                  <b>Campeones</b>: Recibirá premio económico el campeón y un
-                  cepillo eléctrico cortesía de{" "}
-                  <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
+                  <b>Campeones</b>: Recibirá premio económico el campeón.
                 </li>
                 <li>
-                  <b>Mandobles</b>: Recibirá premio económico el campeón y un
-                  cepillo eléctrico cortesía de{" "}
-                  <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
+                  <b>Mandobles</b>: Recibirá premio económico el campeón.
                 </li>
               </ul>
               <p>
@@ -549,10 +545,6 @@ const TournamentInfo = () => {
                 muchas sorpresas este año. Estamos seguros que de su mano los
                 campeones de cada división darán un salto de calidad.
               </p>
-              <p>
-                Además recibirán también un cepillo eléctrio cortesía de{" "}
-                <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
-              </p>
             </div>
             <div className="column-2">
               <img
@@ -561,8 +553,7 @@ const TournamentInfo = () => {
                 className="img-more"
               />
             </div>
-          </Prizes> */}
-          <Prizes>Pendientes de anunciar.</Prizes>
+          </Prizes>
         </ParallaxLayer>
       </Parallax>
     </Wrapper>

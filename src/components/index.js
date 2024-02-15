@@ -36,6 +36,7 @@ import RegistrationsList from "./RegistrationsList";
 import Sidebar from "./Sidebar";
 import Lightbox from "./Lightbox";
 import CalendarHome from "./home/CalendarHome";
+import DivisionsList from "./home/DivisionsList";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 
 export {
@@ -49,6 +50,7 @@ export {
   Calendar,
   CalendarHome,
   CivDraft,
+  DivisionsList,
   FeaturedGame,
   Flag,
   Footer,

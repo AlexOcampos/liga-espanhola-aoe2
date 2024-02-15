@@ -2445,3 +2445,5 @@ export const api_v3_user_register_tournament = (tournamentId) =>
 export const api_v3_list_of_clans = () => `${backend_server_v3}/api/v1/clans/`;
 export const api_v3_list_of_tournaments = () =>
   `${backend_server_v3}/api/v1/tournament/`;
+export const api_v3_get_tournament_by_id = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}`;
