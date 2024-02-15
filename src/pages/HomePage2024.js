@@ -12,11 +12,8 @@ import {
   current_tournament,
   api_v3_get_tournament_by_id,
 } from "../utils/constants";
-import { useNavContext } from "../context/nav_context";
 
 const HomePage2024 = () => {
-  const { accessToken, setAuthTokens } = useNavContext();
-
   const [divisionsInProgress, setDivisionsInProgress] = useState(true);
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
@@ -31,7 +28,7 @@ const HomePage2024 = () => {
         const response = await axios.get(url);
         if (response.status === 200) {
           const divs = response.data.divisions.sort((a, b) =>
-            a.sequence > b.sequence ? -1 : 1
+            a.sequence > b.sequence ? 1 : -1
           );
           setDivisions(divs);
           setDivisionsInProgress(false);
