@@ -10,6 +10,7 @@ import {
   login_url_discord,
   redirect_login_url,
   api_v3_login_register,
+  api_v3_register,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { MdErrorOutline } from "react-icons/md";
@@ -128,15 +129,18 @@ const Nav = () => {
         setError(false);
 
         // Append "code" to register URL
-        var new_url = new URL(api_v3_login_register());
+        /* var new_url = new URL(api_v3_login_register());
         let params = new URLSearchParams(new_url.search);
         params.set("code", code);
         params.set("redirectUri", redirect_login_url);
         new_url.search = params.toString();
+        var url_login = new_url.toString(); */
+        var url_login = api_v3_register(code, redirect_login_url);
 
         // Login Player
         try {
-          const response = await axios.get(new_url.toString());
+          // const response = await axios.get(url_login);
+          const response = await axios.post(url_login);
           //console.log(response);
           if (response.status === 200) {
             //console.log(response.data); // DEBUG
