@@ -19,7 +19,7 @@ const HomePage2024 = () => {
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     const loadDivisions = async () => {
       const url = api_v3_get_tournament_by_id(current_tournament);
 
@@ -49,7 +49,7 @@ const HomePage2024 = () => {
     };
 
     loadDivisions();
-  }, []);
+  }, []); */
 
   return (
     <Wrapper>
@@ -110,7 +110,7 @@ const HomePage2024 = () => {
           </RowVertical>
         </Column2Right>
       </Row>
-      <Row>
+      {/* <Row>
         <Column12>
           <Label>Temporada 8</Label>
           <h4>Divisiones</h4>
@@ -121,45 +121,8 @@ const HomePage2024 = () => {
           ) : (
             ""
           )}
-
-          {/* <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/paladines.png"
-              alt="Paladines"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/campeones.png"
-              alt="Campeones"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/mandobles.png"
-              alt="Mandobles"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/espadas-largas.png"
-              alt="Espadas Largas"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/hombres-de-armas.png"
-              alt="Hombre de Armas"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png"
-              alt="Alabarderos"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/milicias.png"
-              alt="Milicias"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/piqueros.png"
-              alt="Piqueros"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/lanceros.png"
-              alt="Lanceros"
-            /> */}
         </Column12>
-      </Row>
+      </Row> */}
       <Row>
         <CalendarHome
           startDate={"12-02-2024 00:00:00"}

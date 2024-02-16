@@ -11,6 +11,7 @@ import {
   AdminMatches,
   AdminRegistrations,
   BigAnnouncement,
+  DivisionPage,
   Donations,
   Error,
   Group,
@@ -79,6 +80,10 @@ function App() {
         />
         <Route exact path="/playoffs-t5" element={<Temp5PlayoffPage />} />
         <Route path="/season/:seasonId/group/:groupId" element={<Group />} />
+        <Route
+          path="/division/:divisionId/group/:groupId"
+          element={<DivisionPage />}
+        />
         <Route exact path="/match/:matchId" element={<Match />} />
         {/* ========================== ADMIN PAGES ========================== */}
         <Route exact path="/admin" element={<AdminHome />} />
