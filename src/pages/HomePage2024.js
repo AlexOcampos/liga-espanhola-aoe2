@@ -311,7 +311,7 @@ const Column1Mini = styled.div`
 `;
 
 const Column8Left = styled.div`
-  width: 60vw;
+  width: 61vw;
   margin-right: 1vw;
   margin-left: 0;
   @media (max-width: 1000px) {
@@ -321,8 +321,8 @@ const Column8Left = styled.div`
 `;
 
 const Column2Right = styled.div`
-  width: 30vw;
-  margin-left: 1vw;
+  width: 31vw;
+  margin-left: 0vw;
   margin-right: 0;
   @media (max-width: 1000px) {
     padding: 0.4rem;

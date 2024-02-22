@@ -2,12 +2,13 @@ import React from "react";
 import styled from "styled-components";
 import { GroupRow } from "../components";
 
-const ListView = ({ group }) => {
-  if (!group) {
+const ListView = ({ classification }) => {
+  console.log(classification);
+  if (!classification) {
     return <div>Ha ocurrido un error cargando la clasificación</div>;
   }
 
-  const lastPosition = group.players.length;
+  const lastPosition = classification.players.length;
 
   return (
     <Wrapper>
@@ -40,7 +41,7 @@ const ListView = ({ group }) => {
         <div className="x3 matches-history">Partidas</div>
       </div>
       <hr />
-      {group.players.map((player) => {
+      {classification.players.map((player) => {
         //console.log("Player:");
         //console.log(player);
         return (

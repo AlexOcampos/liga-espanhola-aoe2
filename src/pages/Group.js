@@ -8,7 +8,7 @@ import {
 } from "../utils/constants";
 import styled from "styled-components";
 import { season_id } from "../utils/constants";
-import { ListView, PlayoffsView } from "../components";
+import { ListViewOld, PlayoffsView } from "../components";
 import { Link } from "react-router-dom";
 
 // URL: /season/:seasonId/group/:groupId
@@ -204,7 +204,7 @@ const Group = () => {
           </div>
         </GroupInfo>
 
-        {isRegularLeague ? <ListView group={groupInfo} /> : ""}
+        {isRegularLeague ? <ListViewOld group={groupInfo} /> : ""}
         {!isRegularLeague ? <PlayoffsView playoffs={playoffsInfo} /> : ""}
       </article>
 

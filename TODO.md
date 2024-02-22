@@ -34,12 +34,17 @@
 
 # T8 - Inicio liga
 
-[ ] Admin divisions -> eliminar
+[ ] Admin groups -> gestionar jugadores por grupo
 [ ] Admin tournament: crear grupos, generar partidos, ...
-[ ] Página división
+[ ] Página división-grupo (mostrar clasificación)
 [ ] Página partido
 [ ] Mi perfil: histórico temporadas
 [ ] Mi perfil: histórico partidos por temporada 8
+
+# T8 - Playoffs
+
+[ ] (back) Generar automáticamente playoff
+[ ] Página playoff (¿modelo link pages para mostrar enlaces relacionados?)
 
 # Otras mejoras
 
@@ -47,3 +52,8 @@
 [ ] Caché listado de torneos
 [ ] Admin Home: mostrar listado de tournaments para poder administrarlos
 [ ] Pedir info comunidad autónoma
+[ ] Añadir lista de streamers
+[ ] Mi perfil: links redes sociales. Rol streamer
+[ ] Admin: curr. elo, max elo, avg., games last 30 days, account age, nº games
+[ ] Contenido liga desde back (tipo aoe2.gg)
+[ ] Admin tournament: creación/edición divisiones

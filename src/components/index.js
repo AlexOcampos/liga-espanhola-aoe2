@@ -13,9 +13,11 @@ import Footer from "./Footer";
 import GameIdManagement from "./GameIdManagement";
 import GameResultsManagement from "./GameResultsManagement";
 import GroupRow from "./GroupRow";
+import GroupRowOld from "./GroupRowOld";
 import Hero from "./Hero";
 import InputFieldText from "./InputFieldText";
 import ListView from "./ListView";
+import ListViewOld from "./ListViewOld";
 import Loading from "./Loading";
 import MapDraft from "./MapDraft";
 import MatchAdmin from "./MatchAdmin";
@@ -57,10 +59,12 @@ export {
   GameIdManagement,
   GameResultsManagement,
   GroupRow,
+  GroupRowOld,
   Hero,
   InputFieldText,
   Lightbox,
   ListView,
+  ListViewOld,
   Loading,
   MapDraft,
   MatchAdmin,

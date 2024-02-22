@@ -1,142 +1,99 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
-import {
-  group_detail_url,
-  list_of_divisions_url,
-  group_playoffs_url,
-} from "../utils/constants";
 import styled from "styled-components";
-import { season_id } from "../utils/constants";
+import {
+  api_v3_get_division_by_id,
+  api_v3_get_classification,
+} from "../utils/constants";
 import { ListView, PlayoffsView } from "../components";
 import { Link } from "react-router-dom";
 
-// URL: /division/:divisionId
+// URL: /division/:divisionId/group/:groupId
 const DivisionPage = () => {
-  const { seasonId, groupId } = useParams();
+  const { divisionId, groupId } = useParams();
+  const [isRegularLeague, setIsRegularLeague] = useState(true);
 
-  const [groupIdentifier, setGroupIdentifier] = useState(groupId);
-  const [groupInProgress, setGroupInProgress] = useState(false);
-  const [groupCompleted, setGroupCompleted] = useState(false);
-  const [groupError, setGroupError] = useState(false);
-  const [groupInfo, setGroupInfo] = useState();
-
-  const [isRegularLeague, setIsRegularLeague] = useState(false);
-
-  const [divisionsInProgress, setDivisionsInProgress] = useState(false);
-  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
+  const [divisionsInProgress, setDivisionsInProgress] = useState(true);
   const [divisionsError, setDivisionsError] = useState(false);
-  const [divisionsInfo, setDivisionsInfo] = useState();
+  const [division, setDivision] = useState([]);
+  const [groupInfo, setGroupInfo] = useState([]);
+  const [tournamentId, setTournamentId] = useState();
 
-  const [playoffsInProgress, setPlayoffsInProgress] = useState(false);
-  const [playoffsCompleted, setPlayoffsCompleted] = useState(false);
-  const [playoffsError, setPlayoffsError] = useState(false);
-  const [playoffsInfo, setPlayoffsInfo] = useState();
+  const [classificationInProgress, setClassificationInProgress] =
+    useState(false);
+  const [classificationError, setClassificationError] = useState(false);
+  const [classification, setClassification] = useState();
 
-  const season =
-    parseInt(seasonId) !== season_id ? "La temporada no existe" : "";
+  useEffect(() => {
+    const loadDivisionDetails = async (divisionId, groupId) => {
+      const url = api_v3_get_division_by_id(divisionId, groupId);
 
-  const loadDivisionDetails = async () => {
-    setDivisionsInProgress(true);
-    const url = `${list_of_divisions_url}`;
-
-    try {
-      setDivisionsInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        var division = response.data.filter((div) =>
-          div.groups.some((group) => group.groupId === groupIdentifier)
-        );
-
-        setDivisionsInfo(division[0]);
-
-        setDivisionsInProgress(false);
-        setDivisionsCompleted(true);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
+      try {
+        setDivisionsInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const divInfo = response.data;
+          setTournamentId(divInfo.tournamentId);
+          setDivision(divInfo);
+          setDivisionsInProgress(false);
+          setDivisionsError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setDivisionsInProgress(false);
+          setDivisionsError(true);
+          return false;
+        }
+      } catch (error) {
         setDivisionsInProgress(false);
         setDivisionsError(true);
         return false;
       }
-    } catch (error) {
-      setDivisionsInProgress(false);
-      setDivisionsError(true);
-      return false;
-    }
-  };
+    };
 
-  const loadGroupDetails = async () => {
-    setGroupInProgress(true);
-    const url = `${group_detail_url.replace(":groupId", groupIdentifier)}`;
+    const loadClassification = async (groupId) => {
+      const url = api_v3_get_classification(divisionId, groupId);
 
-    try {
-      setGroupInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        setGroupInfo(response.data);
+      try {
+        setClassificationInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const classification = response.data;
 
-        setGroupInProgress(false);
-        setGroupCompleted(true);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
-        setGroupInProgress(false);
-        setGroupError(true);
+          setClassification(classification);
+          setClassificationInProgress(false);
+          setClassificationError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setClassificationInProgress(false);
+          setClassificationError(true);
+          return false;
+        }
+      } catch (error) {
+        setClassificationInProgress(false);
+        setClassificationError(true);
         return false;
       }
-    } catch (error) {
-      setGroupInProgress(false);
-      setGroupError(true);
-      return false;
+    };
+
+    if (divisionId && groupId) {
+      loadDivisionDetails(divisionId);
+      loadClassification(divisionId, groupId);
     }
-  };
-
-  const loadPlayoffMatches = async () => {
-    setPlayoffsInProgress(true);
-    const url = `${group_playoffs_url.replace(":groupId", groupIdentifier)}`;
-
-    try {
-      setPlayoffsInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        setPlayoffsInfo(response.data);
-
-        setPlayoffsInProgress(false);
-        setPlayoffsCompleted(true);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
-        setPlayoffsInProgress(false);
-        setPlayoffsError(true);
-        return false;
-      }
-    } catch (error) {
-      setPlayoffsInProgress(false);
-      setPlayoffsError(true);
-      return false;
-    }
-  };
+  }, [divisionId, groupId]);
 
   useEffect(() => {
-    if (!season) {
-      loadGroupDetails();
-      loadDivisionDetails();
-      loadPlayoffMatches();
+    if (division && division.groups && groupId && divisionId) {
+      const group = division.groups.find((group) => group.groupId === groupId);
+      if (group) {
+        setGroupInfo(group);
+      }
     }
-  }, [groupIdentifier]);
+  }, [division, groupId, divisionId]);
 
-  if (
-    groupInProgress ||
-    groupError ||
-    !groupCompleted ||
-    divisionsInProgress ||
-    divisionsError ||
-    !divisionsCompleted ||
-    playoffsInProgress ||
-    playoffsError ||
-    !playoffsCompleted
-  ) {
+  if (classificationInProgress || divisionsInProgress) {
     return (
       <Wrapper>
         <div className="loading">
@@ -146,11 +103,13 @@ const DivisionPage = () => {
     );
   }
 
-  if (season || groupError || !groupInfo) {
+  if (classificationError || divisionsError) {
     return (
       <main>
         <Wrapper className="page section section-center">
-          <div className="error">La temporada o el grupo no existen.</div>
+          <div className="error">
+            Error cargando los datos de la clasificación.
+          </div>
         </Wrapper>
       </main>
     );
@@ -160,26 +119,26 @@ const DivisionPage = () => {
     <Wrapper>
       <article>
         <p className="breadcrumb">
-          <span>Temporada {seasonId}</span>
+          {/* TODO: cargar nombre torneo */}
+          <span>Temporada 8</span>
           <span className="separator">&gt;</span>
-          <span>{divisionsInfo.name}</span>
+          <span>{division.name}</span>
           <span className="separator">&gt;</span>
           <span>{groupInfo.name}</span>
         </p>
         <GroupInfo>
           <div className="groups-list">
             {isRegularLeague
-              ? divisionsInfo.groups.map((group) => {
+              ? division.groups.map((group) => {
                   return (
                     <div
                       key={group.groupId}
                       className={`group-sel ${
-                        group.groupId === groupIdentifier ? "selected" : ""
+                        group.groupId === groupId ? "selected" : ""
                       }`}
                     >
                       <Link
-                        to={`/season/${season_id}/group/${group.groupId}`}
-                        onClick={() => setGroupIdentifier(group.groupId)}
+                        to={`/division/${division.divisionId}/group/${group.groupId}`}
                       >
                         {group.name}
                       </Link>
@@ -204,8 +163,11 @@ const DivisionPage = () => {
           </div>
         </GroupInfo>
 
-        {isRegularLeague ? <ListView group={groupInfo} /> : ""}
-        {!isRegularLeague ? <PlayoffsView playoffs={playoffsInfo} /> : ""}
+        {isRegularLeague ? <ListView classification={classification} /> : ""}
+        {!isRegularLeague ? "Aún no hay playoffs definidos" : ""}
+
+        {/* {isRegularLeague ? {<ListView group={groupInfo} />}  : ""} */}
+        {/* !isRegularLeague ? <PlayoffsView playoffs={playoffsInfo} /> : "" */}
       </article>
 
       <img
