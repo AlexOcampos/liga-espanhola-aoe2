@@ -2420,6 +2420,8 @@ export const register_ok_redirect_uri = () =>
 
 export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
 //export const backend_server_v3 = "http://127.0.0.1:8000";
+
+// Players APIs
 export const api_v3_list_of_players_admin = () =>
   `${backend_server_v3}/api/v1/player/admin`;
 export const api_v3_list_of_players_by_playerIds = (playerIds) =>
@@ -2433,6 +2435,8 @@ export const api_v3_update_player_tournament_status_admin = (
   tournamentId
 ) =>
   `${backend_server_v3}/api/v1/player/${playerId}/tournament/${tournamentId}/status`;
+
+// User APIs
 export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;
 export const api_v3_user_detail_update = () =>
   `${backend_server_v3}/api/v1/users/update`;
@@ -2442,8 +2446,20 @@ export const api_v3_register = (code, redirectUri) =>
   `${backend_server_v3}/api/v1/users/register?code=${code}&redirectUri=${redirectUri}`;
 export const api_v3_user_register_tournament = (tournamentId) =>
   `${backend_server_v3}/api/v1/users/tournament/${tournamentId}/sign-up`;
+
+// Clan APIs
 export const api_v3_list_of_clans = () => `${backend_server_v3}/api/v1/clans/`;
+
+// Tournament APIs
 export const api_v3_list_of_tournaments = () =>
   `${backend_server_v3}/api/v1/tournament/`;
 export const api_v3_get_tournament_by_id = (tournamentId) =>
   `${backend_server_v3}/api/v1/tournament/${tournamentId}`;
+
+// Division APIs
+export const api_v3_get_division_by_id = (divisionId) =>
+  `${backend_server_v3}/api/v1/divisions/${divisionId}`;
+export const api_v3_get_classification = (divisionId, groupId) =>
+  `${backend_server_v3}/api/v1/divisions/${divisionId}/group/${groupId}/classification`;
+export const api_v3_update_players_to_group = (divisionId, groupId) =>
+  `${backend_server_v3}/api/v1/divisions/${divisionId}/group/${groupId}/players`;

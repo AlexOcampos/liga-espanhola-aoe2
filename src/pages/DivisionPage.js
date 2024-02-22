@@ -52,7 +52,7 @@ const DivisionPage = () => {
       }
     };
 
-    const loadClassification = async (groupId) => {
+    const loadClassification = async (divisionId, groupId) => {
       const url = api_v3_get_classification(divisionId, groupId);
 
       try {
@@ -79,7 +79,7 @@ const DivisionPage = () => {
     };
 
     if (divisionId && groupId) {
-      loadDivisionDetails(divisionId);
+      loadDivisionDetails(divisionId, groupId);
       loadClassification(divisionId, groupId);
     }
   }, [divisionId, groupId]);

@@ -5,10 +5,18 @@ import { AdminGroupPlayerList } from "../components";
 import { useParams } from "react-router-dom";
 
 const AdminGroupPlayers = () => {
+  const { tournamentId } = useParams();
+  const { divisionId } = useParams();
   const { groupId } = useParams();
   return (
     <RegistrationsProvider>
-      <AdminGroupPlayerList groupId={groupId} />
+      <AdminGroupPlayerList
+        context={{
+          tournamentId: tournamentId,
+          groupId: groupId,
+          divisionId: divisionId,
+        }}
+      />
     </RegistrationsProvider>
   );
 };

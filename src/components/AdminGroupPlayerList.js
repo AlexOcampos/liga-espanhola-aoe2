@@ -3,23 +3,31 @@ import styled from "styled-components";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { TfiClose, TfiPlus, TfiAngleLeft } from "react-icons/tfi";
-import { group_detail_url, set_players_in_group_url } from "../utils/constants";
-import { useRegistrationsContext } from "../context/registrations_context";
+import {
+  api_v3_get_classification,
+  api_v3_get_tournament_by_id,
+  api_v3_update_players_to_group,
+} from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import { useRegistrationsContext } from "../context/registrations_context";
 
-const AdminGroupPlayerList = ({ groupId }) => {
-  const { accessToken } = useNavContext();
-  const groupIdentifier = groupId.groupId;
+const AdminGroupPlayerList = ({ context }) => {
   const {
     regInProgress,
     regError,
-    /* regCompleted, */
-    registrations,
+    allRegistrations,
+    updateCurrentTournament,
+    current_tournament,
   } = useRegistrationsContext();
+
+  const { tournamentId, divisionId, groupId } = context;
+  const { accessToken } = useNavContext();
+  const groupIdentifier = groupId.groupId;
 
   const [registersNotInGroup, setRegistersNotInGroup] = useState([]);
   const [registersInGroup, setRegistersInGroup] = useState([]);
   const [numRegistersInGroup, setNumRegistersInGroup] = useState(0);
+
   const [groupInProgress, setGroupInProgress] = useState(false);
   const [groupError, setGroupError] = useState(false);
   const [groupName, setGroupName] = useState("");
@@ -27,68 +35,138 @@ const AdminGroupPlayerList = ({ groupId }) => {
   const [saveBtnDone, setSaveBtnDone] = useState(false);
   const [saveBtnError, setSaveBtnError] = useState(false);
 
-  const loadGroupDetails = async () => {
-    setGroupInProgress(true);
-    const url = `${group_detail_url.replace(":groupId", groupId)}`;
+  const [divisionsInProgress, setDivisionsInProgress] = useState(false);
+  const [divisionsError, setDivisionsError] = useState(false);
+  const [divisions, setDivisions] = useState([]);
 
-    try {
+  useEffect(() => {
+    if (tournamentId !== current_tournament) {
+      updateCurrentTournament(tournamentId);
+    }
+  }, [tournamentId, current_tournament, updateCurrentTournament]);
+
+  useEffect(() => {
+    const loadDivisions = async (tournamentId) => {
+      const url = api_v3_get_tournament_by_id(tournamentId);
+
+      try {
+        setDivisionsInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const divs = response.data.divisions.sort((a, b) =>
+            a.sequence > b.sequence ? 1 : -1
+          );
+          setDivisions(divs);
+
+          const division = divs.find(
+            (division) => division.divisionId === divisionId
+          );
+          const group = division?.groups.find(
+            (group) => group.groupId === groupId
+          );
+
+          const gName = group ? group.name : "";
+          setGroupName(`${division.name} - ${gName}`);
+
+          setDivisionsInProgress(false);
+          setDivisionsError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setDivisionsInProgress(false);
+          setDivisionsError(true);
+          return false;
+        }
+      } catch (error) {
+        setDivisionsInProgress(false);
+        setDivisionsError(true);
+        return false;
+      }
+    };
+    const loadGroupDetails = async (tournamentId, divisionId, groupId) => {
       setGroupInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        const players = response.data.players.sort((a, b) =>
-          a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
-        );
+      const url = api_v3_get_classification(divisionId, groupId);
 
-        const gName = response.data.name;
-        setGroupName(gName);
-        setRegistersInGroup(players);
-        setNumRegistersInGroup(players.length);
-        setGroupInProgress(false);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
+      try {
+        setGroupInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const players = response.data.players.sort((a, b) =>
+            a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
+          );
+
+          setRegistersInGroup(players);
+          setNumRegistersInGroup(players.length);
+          setGroupInProgress(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setGroupInProgress(false);
+          setGroupError(true);
+          return false;
+        }
+      } catch (error) {
         setGroupInProgress(false);
         setGroupError(true);
         return false;
       }
-    } catch (error) {
-      setGroupInProgress(false);
-      setGroupError(true);
-      return false;
-    }
-  };
+    };
 
-  useEffect(() => {
-    loadGroupDetails(groupIdentifier);
+    loadDivisions(tournamentId);
+    loadGroupDetails(tournamentId, divisionId, groupId);
     // eslint-disable-next-line
   }, [groupIdentifier]);
 
   useEffect(() => {
-    var filteredRegs = [];
-    for (var reg of registrations) {
-      var exists = false;
+    if (allRegistrations.length > 0 && registersInGroup.length > 0) {
+      const filteredApprobedRegsInTournament = allRegistrations.filter(
+        (player) =>
+          player.tournamentHistory.some(
+            (tournament) =>
+              tournament.tournamentId === tournamentId &&
+              tournament.status === "APPROBED"
+          )
+      );
 
-      for (var r of registersInGroup) {
-        const rightId = reg.userId ? reg.userId : r.playerId;
-        const leftId = r.userId ? r.userId : r.playerId;
-        if (rightId === leftId) {
-          exists = true;
-          break;
+      var filteredRegs = [];
+      for (var reg of filteredApprobedRegsInTournament) {
+        var exists = false;
+
+        for (var r of registersInGroup) {
+          const rightId = reg.playerId ? reg.playerId : r.playerId;
+          const leftId = r.playerId ? r.playerId : r.playerId;
+          if (rightId === leftId) {
+            exists = true;
+            break;
+          }
+        }
+        if (!exists) {
+          filteredRegs.push(reg);
         }
       }
-      if (!exists) {
-        filteredRegs.push(reg);
-      }
-    }
 
-    setRegistersNotInGroup(
-      filteredRegs
-        .filter((reg) => reg.status === "APPROBED")
-        .sort((a, b) =>
+      setRegistersNotInGroup(
+        filteredRegs.sort((a, b) =>
           a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
         )
-    );
-  }, [registrations]);
+      );
+    } else if (allRegistrations.length > 0) {
+      const filteredApprobedRegsInTournament = allRegistrations.filter(
+        (player) =>
+          player.tournamentHistory.some(
+            (tournament) =>
+              tournament.tournamentId === tournamentId &&
+              tournament.status === "APPROBED"
+          )
+      );
+      setRegistersNotInGroup(filteredApprobedRegsInTournament);
+    }
+  }, [allRegistrations, registersInGroup, tournamentId]);
+
+  useEffect(() => {
+    console.log("modificado registersNotInGroup");
+    console.log(registersNotInGroup);
+  }, [registersNotInGroup]);
 
   const addPlayerInGroup = (player) => {
     var temp = registersInGroup;
@@ -101,7 +179,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
     );
 
     var regsNotInGroup = registersNotInGroup.filter(
-      (p) => p.userId !== player.userId
+      (p) => p.playerId !== player.playerId
     );
     setRegistersNotInGroup(regsNotInGroup);
   };
@@ -117,8 +195,8 @@ const AdminGroupPlayerList = ({ groupId }) => {
 
     var regsInGroup = registersInGroup.filter(
       (p) =>
-        (p.userId ? p.userId : p.playerId) !==
-        (player.userId ? player.userId : player.playerId)
+        (p.playerId ? p.playerId : p.playerId) !==
+        (player.playerId ? player.playerId : player.playerId)
     );
     setRegistersInGroup(regsInGroup);
     setNumRegistersInGroup(regsInGroup.length);
@@ -126,7 +204,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
 
   const saveGroup = async () => {
     setSaveBtnInProgress(true);
-    const url = set_players_in_group_url.replace(":groupId", groupId);
+    const url = api_v3_update_players_to_group(divisionId, groupId);
     try {
       console.log(`Saving....`);
       var access_token = accessToken || localStorage.getItem("access_token");
@@ -140,14 +218,14 @@ const AdminGroupPlayerList = ({ groupId }) => {
         headers: { Authorization: `Bearer ${access_token}` },
       };
       var listOfPlayers = registersInGroup.map((reg) =>
-        reg.userId ? reg.userId : reg.playerId
+        reg.playerId ? reg.playerId : reg.playerId
       );
 
-      var data = { players: listOfPlayers };
+      var data = listOfPlayers;
       console.log("data:");
       console.log(data);
       const response = await axios.put(url, data, config);
-      if (response.status === 201) {
+      if (response.status === 200) {
         setSaveBtnInProgress(false);
         setSaveBtnError(false);
         setSaveBtnDone(true);
@@ -169,7 +247,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
     }
   };
 
-  if (regInProgress || groupInProgress) {
+  if (regInProgress || groupInProgress || divisionsInProgress) {
     return (
       <Wrapper>
         <div className="loading">
@@ -179,7 +257,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
     );
   }
 
-  if (regError || groupError) {
+  if (regError || groupError || divisionsError) {
     return (
       <Wrapper>
         <div className="error">
@@ -195,11 +273,13 @@ const AdminGroupPlayerList = ({ groupId }) => {
         <h2>Admin divisions</h2>
         <div className="underline"></div>
         <div className="header-options">
-          <Link to="/admin/divisions" className="btn">
+          <Link to={`/admin/tournament/${tournamentId}`} className="btn">
             <TfiAngleLeft />
             Volver
           </Link>
-          <span>Grupo: {groupName}</span>
+          <span>
+            <b>División - grupo:</b> {groupName}
+          </span>
         </div>
       </div>
       <div className="content">
@@ -232,7 +312,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
               return (
                 <Player
                   key={`player-${
-                    player.userId ? player.userId : player.playerId
+                    player.playerId ? player.playerId : player.playerId
                   }`}
                 >
                   <TfiClose onClick={() => removePlayerFromGroup(player)} />
@@ -253,7 +333,7 @@ const AdminGroupPlayerList = ({ groupId }) => {
               return (
                 <Player
                   key={`player-${
-                    player.userId ? player.userId : player.playerId
+                    player.playerId ? player.playerId : player.playerId
                   }`}
                 >
                   <TfiPlus onClick={() => addPlayerInGroup(player)} />

@@ -1,47 +1,54 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
-import { list_of_divisions_url } from "../utils/constants";
+import {
+  list_of_divisions_url,
+  api_v3_get_tournament_by_id,
+} from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 
 const AdminDivisions = () => {
+  const { tournamentId } = useParams();
   const { user } = useNavContext();
 
-  const [divisionsInProgress, setDivisionsInProgress] = useState(true);
+  const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisions, setDivisions] = useState([]);
 
   useEffect(() => {
-    loadDivisions();
-  }, []);
+    const loadDivisions = async () => {
+      const url = api_v3_get_tournament_by_id(tournamentId);
 
-  const loadDivisions = async () => {
-    const url = list_of_divisions_url;
-
-    try {
-      setDivisionsInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        const divs = response.data.sort((a, b) =>
-          a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
-        );
-        setDivisions(divs);
-        setDivisionsInProgress(false);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
+      try {
+        setDivisionsInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          console.log(response.data);
+          const divs = response.data.divisions.sort((a, b) =>
+            a.sequence > b.sequence ? 1 : -1
+          );
+          console.log(divs);
+          setDivisions(divs);
+          setDivisionsInProgress(false);
+          setDivisionsError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setDivisionsInProgress(false);
+          setDivisionsError(true);
+          return false;
+        }
+      } catch (error) {
         setDivisionsInProgress(false);
         setDivisionsError(true);
         return false;
       }
-    } catch (error) {
-      setDivisionsInProgress(false);
-      setDivisionsError(true);
-      return false;
-    }
-  };
+    };
+    loadDivisions();
+  }, []);
 
   if (!user) {
     console.log(user);
@@ -52,7 +59,7 @@ const AdminDivisions = () => {
     );
   }
 
-  if (user.isAdmin !== 1) {
+  if (!user.isAdmin) {
     return (
       <Wrapper className="page section section-center">
         Lo siento majete pero estás intentando acceder a donde no debes.
@@ -105,7 +112,9 @@ const AdminDivisions = () => {
                   {division.groups.map((group) => {
                     return (
                       <span key={`${division.divisionId}-${group.groupId}`}>
-                        <Link to={`/admin/group/${group.groupId}`}>
+                        <Link
+                          to={`/admin/tournament/${tournamentId}/division/${division.divisionId}/group/${group.groupId}`}
+                        >
                           {group.name}
                         </Link>
                       </span>

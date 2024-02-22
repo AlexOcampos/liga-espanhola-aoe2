@@ -34,9 +34,10 @@
 
 # T8 - Inicio liga
 
-[ ] Admin groups -> gestionar jugadores por grupo
+[x] Admin groups -> gestionar jugadores por grupo
 [ ] Admin tournament: crear grupos, generar partidos, ...
-[ ] Página división-grupo (mostrar clasificación)
+[x] Página división-grupo (mostrar clasificación)
+[ ] Página división-grupo (mostrar histórico partidos)
 [ ] Página partido
 [ ] Mi perfil: histórico temporadas
 [ ] Mi perfil: histórico partidos por temporada 8
@@ -57,3 +58,4 @@
 [ ] Admin: curr. elo, max elo, avg., games last 30 days, account age, nº games
 [ ] Contenido liga desde back (tipo aoe2.gg)
 [ ] Admin tournament: creación/edición divisiones
+[ ] Admin groups -> gestionar jugadores por grupo (mostrar solo jugadores sin grupo; ahora se muestra todos)

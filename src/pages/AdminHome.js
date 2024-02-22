@@ -64,7 +64,7 @@ const AdminHome = () => {
             <p>Editar configuración de divisiones (players por grupo):</p>
             <ButtonModern
               text="Divisiones"
-              link="/admin/divisions"
+              link={`/admin/tournament/${current_tournament}`}
               marginTop="0.5rem"
               marginBottom="0.5rem"
               fontSize="1.2em"
