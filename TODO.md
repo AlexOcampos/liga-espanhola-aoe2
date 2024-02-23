@@ -35,11 +35,12 @@
 # T8 - Inicio liga
 
 [x] Admin groups -> gestionar jugadores por grupo
-[ ] Admin tournament: crear grupos, generar partidos, ...
 [x] Página división-grupo (mostrar clasificación)
-[ ] Página división-grupo (mostrar histórico partidos)
+[x] Admin tournament: generar partidos, ...
+[x] Página división-grupo (mostrar histórico partidos) -> revisar iconos si funcionan bien
 [ ] Página partido
-[ ] Mi perfil: histórico temporadas
+[x] Admin tournament: publish_matches_by_league_day
+[ ] Revisar clasificación se actualiza bien al terminar partidos
 [ ] Mi perfil: histórico partidos por temporada 8
 
 # T8 - Playoffs
@@ -49,6 +50,8 @@
 
 # Otras mejoras
 
+[ ] Mi perfil: histórico temporadas
+[ ] Admin tournament: front -> crear grupos, generar partidos, publish_matches_by_league_day...
 [ ] Provider aplicación con listado de torneos
 [ ] Caché listado de torneos
 [ ] Admin Home: mostrar listado de tournaments para poder administrarlos
@@ -56,6 +59,6 @@
 [ ] Añadir lista de streamers
 [ ] Mi perfil: links redes sociales. Rol streamer
 [ ] Admin: curr. elo, max elo, avg., games last 30 days, account age, nº games
-[ ] Contenido liga desde back (tipo aoe2.gg)
+[ ] Contenido liga (info) desde back (tipo aoe2.gg)
 [ ] Admin tournament: creación/edición divisiones
 [ ] Admin groups -> gestionar jugadores por grupo (mostrar solo jugadores sin grupo; ahora se muestra todos)

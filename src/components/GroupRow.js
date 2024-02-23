@@ -51,7 +51,10 @@ const GroupRow = (player) => {
                   var match_result = "hidden";
                   var match_result_summary = "?";
 
-                  if (match.status === "NOT_STARTED") {
+                  if (
+                    match.status === "NOT_STARTED" ||
+                    match.status === "PENDING_DATE"
+                  ) {
                     match_result = "not-played";
                   }
 

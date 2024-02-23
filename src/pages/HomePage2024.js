@@ -110,7 +110,7 @@ const HomePage2024 = () => {
           </RowVertical>
         </Column2Right>
       </Row>
-      <Row>
+      {/* <Row>
         <Column12>
           <Label>Temporada 8</Label>
           <h4>Divisiones</h4>
@@ -122,7 +122,7 @@ const HomePage2024 = () => {
             ""
           )}
         </Column12>
-      </Row>
+      </Row> */}
       <Row>
         <CalendarHome
           startDate={"12-02-2024 00:00:00"}

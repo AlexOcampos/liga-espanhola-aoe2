@@ -16,7 +16,7 @@ import {
   current_tournament,
   eventsT8,
   list_of_divisions_url,
-  draftT7,
+  draftT8,
   match_list,
 } from "../utils/constants";
 
@@ -330,65 +330,64 @@ const TournamentInfo = () => {
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="18/Feb"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Arena.png"
+                alt="Arena"
               />
-              <div>18/Feb</div>
+              <div>Arena</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="21/Feb"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Hippopotamus.png"
+                alt="Hippopotamus"
               />
-              <div>21/Feb</div>
+              <div>Hippopotamus</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="22/Feb"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Carlo-Africano.png"
+                alt="Carlo Africano"
               />
-              <div>22/Feb</div>
+              <div>"Carlo Africano"</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_secret.png"
-                alt="24/Feb"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
+                alt="Arabia"
               />
-              <div>24/Feb</div>
+              <div>Arabia</div>
             </Map>
           </Maps>
           <p>
-            {/* Suscríbete al mod{" "}
+            Suscríbete al mod{" "}
             <a
-              href="https://www.ageofempires.com/mods/details/167475/"
+              href="https://www.ageofempires.com/mods/details/212701"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "var(--clr-yellow-dark)" }}
             >
-              LEA LigaEspanolaT7
+              LEA-LigaEspanolaT8
             </a>{" "}
-            para tenerlos en el juego.{" "} */}
-            Publicaremos un mod con todos los mapas, una vez que sean todos
-            anunciados.{" "}
+            para tenerlos en el juego. Publicaremos un mod con todos los mapas,
+            una vez que sean todos anunciados.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
           </p>
           <Drafts>
             <h2>Drafts de mapas y civis</h2>
             <div className="links-drafts">
-              {/* <button className="btn">
-                <a href={draftT7.draft_PA3.mapLink}>Draft de mapas PA3</a>
-              </button> */}
               <button className="btn">
-                <a href={draftT7.draft_PA3.civLink}>Draft de civis PA3</a>
+                <a href={draftT8.draft_PA3.mapLink}>Draft de mapas PA3</a>
               </button>
-              {/* <button className="btn">
-                <a href={draftT7.draft_BO5.mapLink}>Draft de mapas BO5</a>
-              </button> */}
               <button className="btn">
-                <a href={draftT7.draft_BO5.civLink}>Draft de civis BO5</a>
+                <a href={draftT8.draft_PA3.civLink}>Draft de civis PA3</a>
+              </button>
+              <button className="btn">
+                <a href={draftT8.draft_BO5.mapLink}>Draft de mapas BO5</a>
+              </button>
+              <button className="btn">
+                <a href={draftT8.draft_BO5.civLink}>Draft de civis BO5</a>
               </button>
             </div>
           </Drafts>
@@ -524,9 +523,7 @@ const TournamentInfo = () => {
               <ul>
                 <li>
                   <b>Paladines</b>: Recibirán premio económico los 3 primeros
-                  clasificados. El primero recibirá también un cepillo eléctrico
-                  cortesía de{" "}
-                  <a href="https://www.twitch.tv/drfergav">DrFergav</a>.
+                  clasificados.
                 </li>
                 <li>
                   <b>Campeones</b>: Recibirá premio económico el campeón.
