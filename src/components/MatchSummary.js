@@ -49,7 +49,7 @@ const MatchSummary = ({
   }
   return (
     <Wrapper>
-      <Link to={`/match/${matchId}`}>
+      <Link to={`/match/${matchId}/detail`}>
         <div
           className={`match-row  ${
             status === "NOT_STARTED" ? "date-game" : "no-date"

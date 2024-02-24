@@ -2677,8 +2677,8 @@ export const current_tournament = "d896f010-9f12-412d-8c52-6caea6cb81fe";
 export const register_ok_redirect_uri = () =>
   `${frontend_server}/tournament/register-ok`;
 
-//export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-export const backend_server_v3 = "http://127.0.0.1:8000";
+export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+//export const backend_server_v3 = "http://127.0.0.1:8000";
 
 // Players APIs
 export const api_v3_list_of_players_admin = () =>

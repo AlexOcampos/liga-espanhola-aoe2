@@ -4,7 +4,7 @@ import { MatchProvider } from "../context/match_context";
 
 import { MatchDetail } from "../components";
 
-const MatchPage = () => {
+const MatchOldPage = () => {
   const { matchId } = useParams();
 
   return (
@@ -14,4 +14,4 @@ const MatchPage = () => {
   );
 };
 
-export default MatchPage;
+export default MatchOldPage;

@@ -15,7 +15,8 @@ import HallOfFamePage from "./HallOfFamePage";
 import HallOfFamePageT5 from "./HallOfFamePageT5";
 import HomePage2024 from "./HomePage2024";
 import Home from "./TournamentInfo";
-import Match from "./Match";
+import MatchPage from "./MatchPage";
+import MatchOldPage from "./MatchOldPage";
 import Profile from "./Profile";
 import RegisterT5 from "./RegisterT5Page";
 import RegisterTournamentPage from "./RegisterTournamentPage";
@@ -48,7 +49,8 @@ export {
   HallOfFamePageT5,
   HomePage2024,
   Home,
-  Match,
+  MatchPage,
+  MatchOldPage,
   Profile,
   RegisterT5,
   RegisterTournamentPage,

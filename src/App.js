@@ -19,7 +19,8 @@ import {
   HallOfFamePageT5,
   HomePage2024,
   Home,
-  Match,
+  MatchPage,
+  MatchOldPage,
   Profile,
   RegisterTournamentOkPage,
   RegisterTournamentPage,
@@ -84,7 +85,8 @@ function App() {
           path="/division/:divisionId/group/:groupId"
           element={<DivisionPage />}
         />
-        <Route exact path="/match/:matchId" element={<Match />} />
+        <Route exact path="/match/:matchId/detail" element={<MatchPage />} />
+        <Route exact path="/match/:matchId" element={<MatchOldPage />} />
         {/* ========================== ADMIN PAGES ========================== */}
         <Route exact path="/admin" element={<AdminHome />} />
         <Route

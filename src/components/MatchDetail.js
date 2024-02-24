@@ -12,7 +12,7 @@ const MatchDetail = ({ matchId }) => {
   const { fetchMatch, loading, error, match } = useMatchContext();
   let search = window.location.search;
   const [isPlayer, setIsPlayer] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(true);
 
   useEffect(() => {
     fetchMatch(matchId);
