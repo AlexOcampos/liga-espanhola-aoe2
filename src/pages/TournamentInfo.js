@@ -487,15 +487,15 @@ const TournamentInfo = () => {
               jugadores lo paséis bien.
             </p>
             <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
-            {/* <p>
+            <p>
               <a
-                href="https://docs.google.com/document/d/14ztVrO-8fSY5Mfn_tHre5ueHB7WSZBIq/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                href="https://docs.google.com/document/d/1YJtHYRZgqtd6lzFlziqa-qva-81KldZz/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <button className="btn">Handbook T8</button>
               </a>
-            </p> */}
+            </p>
           </div>
         </ParallaxLayer>
         <ParallaxLayer
