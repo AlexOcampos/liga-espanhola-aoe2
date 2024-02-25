@@ -38,10 +38,11 @@
 [x] Página división-grupo (mostrar clasificación)
 [x] Admin tournament: generar partidos, ...
 [x] Página división-grupo (mostrar histórico partidos) -> revisar iconos si funcionan bien
-[ ] Página partido
 [x] Admin tournament: publish_matches_by_league_day
+[ ] Página partido
 [ ] Revisar clasificación se actualiza bien al terminar partidos
 [ ] Mi perfil: histórico partidos por temporada 8
+[ ] Backend server como variable de entorno
 
 # T8 - Playoffs
 
