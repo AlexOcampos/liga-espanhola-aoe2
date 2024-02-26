@@ -425,6 +425,7 @@ const UserLogged = styled.div`
 
   :hover {
     background-color: var(--clr-discord-hover-light);
+    border-radius: 1rem;
   }
   a:hover {
     color: var(--clr-black);
