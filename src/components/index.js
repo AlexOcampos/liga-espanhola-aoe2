@@ -40,6 +40,7 @@ import Lightbox from "./Lightbox";
 import CalendarHome from "./home/CalendarHome";
 import DivisionsList from "./home/DivisionsList";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
+import PlayerProfileCard from "./match/PlayerProfileCard";
 
 export {
   AdminGroupDragList,
@@ -80,6 +81,7 @@ export {
   NotificationHome,
   PlayoffsView,
   Player,
+  PlayerProfileCard,
   RegisterTournamentOk,
   RegistrationsItem,
   RegistrationsList,

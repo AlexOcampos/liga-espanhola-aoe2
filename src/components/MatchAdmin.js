@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { ButtonModern } from ".";
-import ToggleButton from "react-toggle-button";
+//import ToggleButton from "react-toggle-button";
 
 const MatchAdmin = ({ match, setMatch, saveMatch }) => {
   const [matchInfo, setMatchInfo] = useState(match);
@@ -41,7 +41,7 @@ Ganador: xxxxx`;
       <div className="column">
         <h2>Estado</h2>
         <div className="status-fields">
-          <ToggleButton
+          {/* <ToggleButton
             inactiveLabel={"❌"}
             activeLabel={"✔️"}
             value={matchInfo.status === "FINISHED"}
@@ -51,7 +51,7 @@ Ganador: xxxxx`;
                 status: !value ? "FINISHED" : "NOT_STARTED",
               });
             }}
-          />
+          /> */}
           <span>{matchInfo.status}</span>
         </div>
 

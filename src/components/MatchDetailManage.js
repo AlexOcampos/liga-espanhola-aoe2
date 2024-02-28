@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { draftT7 } from "../utils/constants";
-import { SvgLoader, SvgProxy } from "react-svgmt";
+//import { SvgLoader, SvgProxy } from "react-svgmt";
 /* import _ from "lodash"; */
 import { useMatchContext } from "../context/match_context";
 import {
@@ -255,7 +255,7 @@ const MatchDetailManage = ({ isAdmin }) => {
           rel="noopener noreferrer"
           className="draft"
         >
-          {gamesFormatSystem
+          {/* {gamesFormatSystem
             ? gamesFormatSystem.mapTurns.map((turn) => {
                 const color =
                   turn.player === "playerA"
@@ -282,7 +282,7 @@ const MatchDetailManage = ({ isAdmin }) => {
                   </div>
                 );
               })
-            : ""}
+            : ""} */}
         </a>
         (<b>Anfitrión:</b> {match.playerAusername}; <b>Invitado:</b>{" "}
         {match.playerBusername})
@@ -303,7 +303,7 @@ const MatchDetailManage = ({ isAdmin }) => {
           rel="noopener noreferrer"
           className="draft"
         >
-          {gamesFormatSystem
+          {/* {gamesFormatSystem
             ? gamesFormatSystem.civTurns.map((turn) => {
                 const color =
                   turn.player === "playerA"
@@ -336,7 +336,7 @@ const MatchDetailManage = ({ isAdmin }) => {
                   </div>
                 );
               })
-            : ""}
+            : ""} */}
         </a>
         (<b>Anfitrión:</b> {match.playerAusername}; <b>Invitado:</b>{" "}
         {match.playerBusername})

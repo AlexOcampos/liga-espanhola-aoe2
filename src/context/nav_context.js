@@ -98,14 +98,25 @@ export const NavProvider = ({ children }) => {
 
       dispatch({ type: REFRESH_USER, payload: user });
     } catch (error) {
-      console.error(`Error getting user detail ${error}`);
-      if (error.response.status) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("refresh_token");
-        localStorage.removeItem("user");
-        dispatch({ type: REFRESH_USER, payload: null });
+      console.error(`Error getting user detail: ${error}`);
+      if (axios.isAxiosError(error)) {
+        if (!error.response) {
+          console.log(
+            "Network Error: No se pudo establecer una conexión con el servidor."
+          );
+        } else {
+          console.log(
+            `Error HTTP: ${error.response.status} - ${error.response.statusText}`
+          );
+          if (error.response & error.response.status) {
+            localStorage.removeItem("access_token");
+            localStorage.removeItem("refresh_token");
+            localStorage.removeItem("user");
+            dispatch({ type: REFRESH_USER, payload: null });
+          }
+          console.error(error.response.status);
+        }
       }
-      console.error(error.response.status);
     }
   }, [state.accessToken]);
 

@@ -2217,6 +2217,84 @@ export const draftT8 = {
   },
 };
 
+export const gamesTemplate_PA3 = [
+  {
+    sequence: 1,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "",
+    gameCivB: "",
+    map: "",
+    gameRec: "",
+  },
+  {
+    sequence: 2,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "",
+    gameCivB: "",
+    map: "",
+    gameRec: "",
+  },
+  {
+    sequence: 3,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "",
+    gameCivB: "",
+    map: "",
+    gameRec: "",
+  },
+];
+
+export const gamesTemplate_BO5 = [
+  {
+    sequence: 1,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 2,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 3,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 4,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+  {
+    sequence: 5,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "generic_civ",
+    gameCivB: "generic_civ",
+    map: "cm_generic",
+    gameRec: "",
+  },
+];
+
 export const civs = [
   {
     id: 15,
@@ -2600,6 +2678,60 @@ export const eventsT8 = [
   },
 ];
 
+export const mapsT8 = [
+  {
+    id: 1,
+    name: "Arabia",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png",
+  },
+  {
+    id: 2,
+    name: "Migración",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_migration.png",
+  },
+  {
+    id: 3,
+    name: "Winged",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Winged.png",
+  },
+  {
+    id: 4,
+    name: "Canberra",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Canberra.png",
+  },
+  {
+    id: 5,
+    name: "Arena",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Arena.png",
+  },
+  {
+    id: 6,
+    name: "Hippopotamus",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Hippopotamus.png",
+  },
+  {
+    id: 7,
+    name: "Carlo Africano",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Carlo-Africano.png",
+  },
+];
+
+export const getMapImage = (mapName, maps) => {
+  const map = maps.find((map) => map.name === mapName);
+  return map ? map.image : null;
+};
+
+export const generic_map =
+  "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png";
+export const generic_civ =
+  "https://alexocampos.github.io/liga-espanhola-aoe2-static/civs/generic_civ.png";
 //export const players_detailed_url = "http://127.0.0.1:5000/players-detailed";
 export const players_detailed_url =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/api/season/3/players/players-detailed.json";
@@ -2722,3 +2854,17 @@ export const api_v3_get_classification = (divisionId, groupId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}/group/${groupId}/classification`;
 export const api_v3_update_players_to_group = (divisionId, groupId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}/group/${groupId}/players`;
+
+// Matches APIs
+export const api_v3_get_match_by_id = (matchId) =>
+  `${backend_server_v3}/api/v1/matches/${matchId}`;
+export const api_v3_get_matches_by_player_and_tournament = (
+  playerId,
+  tournamentId,
+  excludePlayoffs
+) =>
+  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&playerId=${playerId}${
+    excludePlayoffs ? "&excludedLeagueDays=0" : ""
+  }`;
+export const api_v3_update_match_by_players = (matchId) =>
+  `${backend_server_v3}/api/v1/matches/${matchId}`;

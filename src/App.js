@@ -32,80 +32,100 @@ import {
   TournamentInfo,
   T7DivisionListPage,
 } from "./pages/index";
+import { StyledEngineProvider } from "@mui/material/styles";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
 
 function App() {
+  const darkTheme = createTheme({
+    palette: {
+      mode: "dark",
+    },
+  });
   return (
-    <Router>
-      <Navbar />
-      <Sidebar />
-      {/* <Notification /> */}
-      <Routes>
-        <Route exact path="/" element={<HomePage2024 />} />
-        <Route exact path="/season7" element={<T7DivisionListPage />} />
-        <Route exact path="/old-home" element={<Home />} />
-        <Route path="/announcement" element={<BigAnnouncement />} />
-        <Route exact path="/profile" element={<Profile />} />
-        <Route exact path="/player/:playerId" element={<Profile />} />
-        <Route exact path="/about" element={<About />} />
-        <Route exact path="/donations" element={<Donations />} />
-        <Route exact path="/hall-of-fame" element={<HallOfFamePage />} />
-        <Route
-          exact
-          path="/register/tournament/:tournamentId"
-          element={<RegisterTournamentPage />}
-        />
-        <Route
-          exact
-          path="/tournament/register-ok"
-          element={<RegisterTournamentOkPage />}
-        />
-        <Route
-          exact
-          path="/tournament/:tournamentId"
-          element={<TournamentInfo />}
-        />
-        <Route exact path="/hall-of-fame-t5" element={<HallOfFamePageT5 />} />
-        <Route exact path="/temporada-3" element={<Temp3 />} />
-        <Route exact path="/temporada-4" element={<Temp4 />} />
-        {/*<Route exact path="/registrations-t5-extended">
+    <ThemeProvider theme={darkTheme}>
+      <StyledEngineProvider injectFirst>
+        <Router>
+          <Navbar />
+          <Sidebar />
+          {/* <Notification /> */}
+          <Routes>
+            <Route exact path="/" element={<HomePage2024 />} />
+            <Route exact path="/season7" element={<T7DivisionListPage />} />
+            <Route exact path="/old-home" element={<Home />} />
+            <Route path="/announcement" element={<BigAnnouncement />} />
+            <Route exact path="/profile" element={<Profile />} />
+            <Route exact path="/player/:playerId" element={<Profile />} />
+            <Route exact path="/about" element={<About />} />
+            <Route exact path="/donations" element={<Donations />} />
+            <Route exact path="/hall-of-fame" element={<HallOfFamePage />} />
+            <Route
+              exact
+              path="/register/tournament/:tournamentId"
+              element={<RegisterTournamentPage />}
+            />
+            <Route
+              exact
+              path="/tournament/register-ok"
+              element={<RegisterTournamentOkPage />}
+            />
+            <Route
+              exact
+              path="/tournament/:tournamentId"
+              element={<TournamentInfo />}
+            />
+            <Route
+              exact
+              path="/hall-of-fame-t5"
+              element={<HallOfFamePageT5 />}
+            />
+            <Route exact path="/temporada-3" element={<Temp3 />} />
+            <Route exact path="/temporada-4" element={<Temp4 />} />
+            {/*<Route exact path="/registrations-t5-extended">
           <RegisterT5 />
         </Route>
          <Route exact path="/temporada-5">
           <Temp5 />
         </Route> */}
-        <Route exact path="/info-temporada-5" element={<Temp5InfoPage />} />
-        <Route
-          exact
-          path="/registers/:tournamentId"
-          element={<RegistersListPage />}
-        />
-        <Route exact path="/playoffs-t5" element={<Temp5PlayoffPage />} />
-        <Route path="/season/:seasonId/group/:groupId" element={<Group />} />
-        <Route
-          path="/division/:divisionId/group/:groupId"
-          element={<DivisionPage />}
-        />
-        <Route exact path="/match/:matchId/detail" element={<MatchPage />} />
-        <Route exact path="/match/:matchId" element={<MatchOldPage />} />
-        {/* ========================== ADMIN PAGES ========================== */}
-        <Route exact path="/admin" element={<AdminHome />} />
-        <Route
-          exact
-          path="/admin/registrations/:tournamentId"
-          element={<AdminRegistrations />}
-        />
-        <Route
-          exact
-          path="/admin/tournament/:tournamentId"
-          element={<AdminDivisions />}
-        />
-        <Route exact path="/admin/matches" element={<AdminMatches />} />
-        <Route
-          exact
-          path="/admin/tournament/:tournamentId/division/:divisionId/group/:groupId"
-          element={<AdminGroupPlayers />}
-        />
-        {/*< Route exact path="/admin/groups">
+            <Route exact path="/info-temporada-5" element={<Temp5InfoPage />} />
+            <Route
+              exact
+              path="/registers/:tournamentId"
+              element={<RegistersListPage />}
+            />
+            <Route exact path="/playoffs-t5" element={<Temp5PlayoffPage />} />
+            <Route
+              path="/season/:seasonId/group/:groupId"
+              element={<Group />}
+            />
+            <Route
+              path="/division/:divisionId/group/:groupId"
+              element={<DivisionPage />}
+            />
+            <Route
+              exact
+              path="/match/:matchId/detail"
+              element={<MatchPage />}
+            />
+            <Route exact path="/match/:matchId" element={<MatchOldPage />} />
+            {/* ========================== ADMIN PAGES ========================== */}
+            <Route exact path="/admin" element={<AdminHome />} />
+            <Route
+              exact
+              path="/admin/registrations/:tournamentId"
+              element={<AdminRegistrations />}
+            />
+            <Route
+              exact
+              path="/admin/tournament/:tournamentId"
+              element={<AdminDivisions />}
+            />
+            <Route exact path="/admin/matches" element={<AdminMatches />} />
+            <Route
+              exact
+              path="/admin/tournament/:tournamentId/division/:divisionId/group/:groupId"
+              element={<AdminGroupPlayers />}
+            />
+            {/*< Route exact path="/admin/groups">
           <AdminGroups />
         </Route>
         <Route
@@ -114,10 +134,12 @@ function App() {
         >
           <AdminClassification />
         </Route> */}
-        <Route exact path="*" element={<Error />} />
-      </Routes>
-      {/* <Footer /> */}
-    </Router>
+            <Route exact path="*" element={<Error />} />
+          </Routes>
+          {/* <Footer /> */}
+        </Router>
+      </StyledEngineProvider>
+    </ThemeProvider>
   );
 }
 
