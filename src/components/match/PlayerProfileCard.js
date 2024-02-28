@@ -105,13 +105,21 @@ const PlayerProfileCard = ({
           <div className="match-history">
             {matches.map((match, index) => {
               const win =
-                match.playerAresult > match.playerBresult ||
-                match.playerAaw === "AW"
+                (match.playerAid === playerId &&
+                  (match.playerAresult > match.playerBresult ||
+                    match.playerAaw === "AW")) ||
+                (match.playerBid === playerId &&
+                  (match.playerBresult > match.playerAresult ||
+                    match.playerBaw === "AW"))
                   ? "win"
                   : "";
               const defeat =
-                match.playerAresult < match.playerBresult ||
-                match.playerBaw === "AW"
+                (match.playerAid === playerId &&
+                  (match.playerAresult < match.playerBresult ||
+                    match.playerBaw === "AW")) ||
+                (match.playerBid === playerId &&
+                  (match.playerBresult < match.playerAresult ||
+                    match.playerAaw === "AW"))
                   ? "defeat"
                   : "";
               const result =

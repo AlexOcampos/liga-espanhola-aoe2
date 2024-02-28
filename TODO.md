@@ -40,7 +40,8 @@
 [x] Página división-grupo (mostrar histórico partidos) -> revisar iconos si funcionan bien
 [x] Admin tournament: publish_matches_by_league_day
 [x] Página partido
-[ ] Mejoras pag partido: link grupo, gestión AW, estado FINISHED
+[x] Mejoras pag partido: link grupo, estado FINISHED
+[ ] Mejoras pag partido (admin): gestión AW
 [ ] Revisar clasificación se actualiza bien al terminar partidos
 [ ] Mi perfil: histórico partidos por temporada 8
 [ ] Backend server como variable de entorno

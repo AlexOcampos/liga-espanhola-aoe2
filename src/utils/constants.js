@@ -2786,6 +2786,26 @@ export const MATCH_PHASE_TYPE_PLAYOFF = "PLAYOFF";
 export const MATCH_FORMAT_PA3 = "PA3";
 export const MATCH_FORMAT_BO5 = "BO5";
 
+export const MATCH_STATUS_HIDDEN = "HIDDEN";
+export const MATCH_STATUS_PENDING_DATE = "PENDING_DATE";
+export const MATCH_STATUS_FINISHED = "FINISHED";
+export const MATCH_STATUS_REVIEWED = "REVIEWED";
+
+export const getMatchStatusName = (status) => {
+  if (status === MATCH_STATUS_FINISHED) {
+    return "Finalizado";
+  }
+  if (status === MATCH_STATUS_PENDING_DATE) {
+    return "Pendiente fecha";
+  }
+  if (status === MATCH_STATUS_HIDDEN) {
+    return "No publicado";
+  }
+  if (status === MATCH_STATUS_REVIEWED) {
+    return "Revisada admin";
+  }
+};
+
 // Player Status
 export const NOT_REGISTERED = "NOT_REGISTERED";
 export const NEW_USER = "NEW_USER";

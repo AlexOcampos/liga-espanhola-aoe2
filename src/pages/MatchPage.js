@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import { TfiClose } from "react-icons/tfi";
 import { static_server, civs, mapsT8 } from "../utils/constants";
@@ -22,6 +23,8 @@ import {
   gamesTemplate_BO5,
   getMapImage,
   api_v3_update_match_by_players,
+  MATCH_STATUS_FINISHED,
+  getMatchStatusName,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 
@@ -55,6 +58,7 @@ const MatchPage = () => {
 
   const [matchResultA, setMatchResultA] = useState(0);
   const [matchResultB, setMatchResultB] = useState(0);
+  const [matchStatus, setMatchStatus] = useState();
 
   const [loadingPlayer, setLoadingPlayer] = useState(true);
   const [errorPlayer, setErrorPlayer] = useState(true);
@@ -100,6 +104,7 @@ const MatchPage = () => {
           setMatch({ ...response.data, games: [...temp] });
           setMatchResultA(response.data.playerAresult);
           setMatchResultB(response.data.playerBresult);
+          setMatchStatus(response.data.status);
           setPlayerAid(response.data.playerAid);
           setPlayerBid(response.data.playerBid);
           setTournamentId(response.data.tournamentId);
@@ -125,6 +130,22 @@ const MatchPage = () => {
 
     loadMatch();
   }, [matchId]);
+
+  useEffect(() => {
+    if (!match) {
+      return;
+    }
+
+    if (match.gamesFormat === "PA3" && matchResultA + matchResultB === 3) {
+      setMatchStatus(MATCH_STATUS_FINISHED);
+    }
+    if (
+      match.gamesFormat === "BO5" &&
+      (matchResultA === 3 || matchResultB === 3)
+    ) {
+      setMatchStatus(MATCH_STATUS_FINISHED);
+    }
+  }, [match, matchResultA, matchResultB]);
 
   useEffect(() => {
     const loadPlayer = async (
@@ -317,6 +338,9 @@ const MatchPage = () => {
       ...match,
       mapDraft: mapDraft,
       civDraft: civDraft,
+      status: matchStatus,
+      playerAresult: matchResultA,
+      playerBresult: matchResultB,
       matchDate: preparedMatchDate,
       games: gamesTemp,
     };
@@ -528,14 +552,14 @@ const MatchPage = () => {
       <ColumnLeft>
         <WidgetHeader>
           <Row>
-            <div className={`status ${match.status.toLowerCase()}`}>
-              {match.status}
+            <div className={`status ${matchStatus.toLowerCase()}`}>
+              {getMatchStatusName(matchStatus)}
             </div>
           </Row>
           <Row>
             <div className="info-match">
               <div className="summary-column-left">
-                <h2>Jornada 1</h2>
+                <h2>Jornada {match.leagueDay}</h2>
                 <span>
                   <b>{playerA.username}</b> vs <b>{playerB.username}</b>
                 </span>
@@ -545,7 +569,11 @@ const MatchPage = () => {
                   src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png"
                   alt="albarderos"
                 />
-                <span>{match.groupName}</span>
+                <Link
+                  to={`/division/${match.divisionId}/group/${match.groupId}`}
+                >
+                  <span>{match.groupName}</span>
+                </Link>
               </div>
             </div>
           </Row>
