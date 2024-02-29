@@ -41,11 +41,12 @@
 [x] Admin tournament: publish_matches_by_league_day
 [x] Página partido
 [x] Mejoras pag partido: link grupo, estado FINISHED
+[x] Revisar clasificación se actualiza bien al terminar partidos
+[ ] Admin players grupo
+[ ] Calendario de partidos Home
 [ ] Mejoras pag partido (admin): gestión AW
-[ ] Revisar clasificación se actualiza bien al terminar partidos
 [ ] Mi perfil: histórico partidos por temporada 8
 [ ] Backend server como variable de entorno
-[ ] Admin players grupo
 
 # T8 - Playoffs
 

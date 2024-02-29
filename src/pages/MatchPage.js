@@ -13,7 +13,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 import { TfiCalendar, TfiInfoAlt } from "react-icons/tfi";
-import { Loading, PlayerProfileCard } from "../components";
+import { Loading, PlayerProfileCard, ImageWithFallback } from "../components";
 import {
   api_v3_get_match_by_id,
   generic_map,
@@ -25,6 +25,8 @@ import {
   api_v3_update_match_by_players,
   MATCH_STATUS_FINISHED,
   getMatchStatusName,
+  randomAvatar,
+  api_v3_get_division_by_id,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 
@@ -37,6 +39,10 @@ const MatchPage = () => {
   const [playerAid, setPlayerAid] = useState("");
   const [playerBid, setPlayerBid] = useState("");
   const [tournamentId, setTournamentId] = useState("");
+  const [divisionId, setDivisionId] = useState("");
+  const [division, setDivision] = useState();
+  const [divisionLoading, setDivisionLoading] = useState(true);
+  const [divisionError, setDivisionError] = useState(false);
   const [playerA, setPlayerA] = useState("");
   const [playerB, setPlayerB] = useState("");
 
@@ -54,7 +60,6 @@ const MatchPage = () => {
   const [civB, setCivB] = useState("");
   const [map, setMap] = useState();
   const [winner, setWinner] = useState("");
-  // TODO: match result
 
   const [matchResultA, setMatchResultA] = useState(0);
   const [matchResultB, setMatchResultB] = useState(0);
@@ -108,6 +113,7 @@ const MatchPage = () => {
           setPlayerAid(response.data.playerAid);
           setPlayerBid(response.data.playerBid);
           setTournamentId(response.data.tournamentId);
+          setDivisionId(response.data.divisionId);
           setMatchDate(response.data.matchDate);
           setShowDateTimePicker(!response.data.matchDate ? true : false);
           setMapDraft(response.data.mapDraft || "");
@@ -130,6 +136,36 @@ const MatchPage = () => {
 
     loadMatch();
   }, [matchId]);
+
+  useEffect(() => {
+    const loadDivision = async () => {
+      if (divisionId) {
+        const url = api_v3_get_division_by_id(divisionId);
+        try {
+          setDivisionLoading(true);
+          const response = await axios.get(url);
+          if (response.status === 200) {
+            console.log(response.data);
+            setDivision(response.data);
+            setDivisionLoading(false);
+            setDivisionError(false);
+            return true;
+          } else {
+            console.log(`(${response.status}) response: ${response.data}`);
+            setDivisionLoading(false);
+            setDivisionError(true);
+            return false;
+          }
+        } catch (error) {
+          setDivisionLoading(false);
+          setDivisionError(true);
+          return false;
+        }
+      }
+    };
+
+    loadDivision();
+  }, [divisionId]);
 
   useEffect(() => {
     if (!match) {
@@ -250,7 +286,6 @@ const MatchPage = () => {
 
   const publishMatch = async () => {
     let updatedMatch = updateMatchState();
-    // TODO: publish match
     console.log("publishMatch");
     console.log(updatedMatch);
 
@@ -289,9 +324,6 @@ const MatchPage = () => {
   };
 
   const initializeGames = (games, template) => {
-    console.log("initializeGames");
-    console.log(games);
-    console.log(template);
     var toRet = [...template];
 
     if (!games) {
@@ -315,9 +347,6 @@ const MatchPage = () => {
   };
 
   const updateMatchState = () => {
-    console.log("updateMatchState");
-    console.log(matchDate);
-
     var preparedMatchDate = "";
 
     if (matchDate) {
@@ -394,10 +423,8 @@ const MatchPage = () => {
 
   const formatDate = (dateString) => {
     if (dateString) {
-      // Intenta convertir la cadena de texto a un objeto Date
       const dateObj = new Date(dateString);
       if (!isNaN(dateObj)) {
-        // Comprueba si dateObj es una fecha válida
         return `${dateObj.toLocaleDateString("es", {
           weekday: "short",
           day: "numeric",
@@ -413,7 +440,6 @@ const MatchPage = () => {
   };
 
   const handlePublishUpdate = () => {
-    console.log("oculto");
     setChangesPending2Publish(false);
     publishMatch();
   };
@@ -565,10 +591,12 @@ const MatchPage = () => {
                 </span>
               </div>
               <div className="summary-column-right">
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png"
-                  alt="albarderos"
-                />
+                {divisionLoading ? <Loading /> : ""}
+                {!divisionLoading && !divisionError && division ? (
+                  <img src={division.image} alt={division.name} />
+                ) : (
+                  ""
+                )}
                 <Link
                   to={`/division/${match.divisionId}/group/${match.groupId}`}
                 >
@@ -580,13 +608,21 @@ const MatchPage = () => {
           <Row>
             <div className="result-info">
               <PlayerIcon>
-                <img src={playerA.discordAvatarURL} alt={playerA.username} />
+                <ImageWithFallback
+                  src={playerA.discordAvatarURL || randomAvatar()}
+                  alt={playerA.username}
+                  fallbackSrc={randomAvatar()}
+                />
               </PlayerIcon>
               <div className="result">
                 {matchResultA} : {matchResultB}
               </div>
               <PlayerIcon>
-                <img src={playerB.discordAvatarURL} alt={playerB.username} />
+                <ImageWithFallback
+                  src={playerB.discordAvatarURL || randomAvatar()}
+                  alt={playerB.username}
+                  fallbackSrc={randomAvatar()}
+                />
               </PlayerIcon>
             </div>
           </Row>
@@ -876,6 +912,8 @@ const Wrapper = styled.div`
   .summary-column-right {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
 
     img {
       width: 3rem;
@@ -933,6 +971,7 @@ const PlayerIcon = styled.div`
   img {
     border-radius: 50%;
     width: 6rem;
+    height: 6rem;
   }
 `;
 

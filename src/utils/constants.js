@@ -2806,6 +2806,12 @@ export const getMatchStatusName = (status) => {
   }
 };
 
+export const randomAvatar = () => {
+  return `https://alexocampos.github.io/liga-espanhola-aoe2-static/avatars/avatar_${
+    Math.floor(Math.random() * 9) + 1
+  }.webp`;
+};
+
 // Player Status
 export const NOT_REGISTERED = "NOT_REGISTERED";
 export const NEW_USER = "NEW_USER";

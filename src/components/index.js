@@ -15,6 +15,7 @@ import GameResultsManagement from "./GameResultsManagement";
 import GroupRow from "./GroupRow";
 import GroupRowOld from "./GroupRowOld";
 import Hero from "./Hero";
+import ImageWithFallback from "./match/ImageWithFallback";
 import InputFieldText from "./InputFieldText";
 import ListView from "./ListView";
 import ListViewOld from "./ListViewOld";
@@ -62,6 +63,7 @@ export {
   GroupRow,
   GroupRowOld,
   Hero,
+  ImageWithFallback,
   InputFieldText,
   Lightbox,
   ListView,

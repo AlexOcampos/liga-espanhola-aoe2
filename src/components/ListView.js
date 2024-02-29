@@ -3,7 +3,6 @@ import styled from "styled-components";
 import { GroupRow } from "../components";
 
 const ListView = ({ classification }) => {
-  console.log(classification);
   if (!classification) {
     return <div>Ha ocurrido un error cargando la clasificación</div>;
   }
@@ -41,17 +40,21 @@ const ListView = ({ classification }) => {
         <div className="x3 matches-history">Partidas</div>
       </div>
       <hr />
-      {classification.players.map((player) => {
-        //console.log("Player:");
-        //console.log(player);
-        return (
-          <GroupRow
-            key={`GroupRow-${player.playerId}-${player.position}`}
-            {...player}
-            lastPosition={lastPosition}
-          />
-        );
-      })}
+      {classification.players
+        .sort((a, b) => {
+          if (a.position === null) return 1;
+          if (b.position === null) return -1;
+          return a.position - b.position;
+        })
+        .map((player) => {
+          return (
+            <GroupRow
+              key={`GroupRow-${player.playerId}-${player.position}`}
+              {...player}
+              lastPosition={lastPosition}
+            />
+          );
+        })}
     </Wrapper>
   );
 };

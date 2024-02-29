@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import axios from "axios";
-import { api_v3_get_matches_by_player_and_tournament } from "../../utils/constants";
-import { Loading } from "../../components";
+import {
+  api_v3_get_matches_by_player_and_tournament,
+  randomAvatar,
+} from "../../utils/constants";
+import { Loading, ImageWithFallback } from "../../components";
 
 const PlayerProfileCard = ({
   playerId,
@@ -16,28 +19,6 @@ const PlayerProfileCard = ({
   const [errorMatches, setErrorMatches] = useState(false);
 
   useEffect(() => {
-    /* const loadPlayer = async () => {
-      const url = api_v3_list_of_players_by_playerIds(playerId);
-      try {
-        setLoadingPlayer(true);
-        const response = await axios.get(url);
-        if (response.status === 200) {
-          setPlayer(response.data[0]);
-          setLoadingPlayer(false);
-          setErrorPlayer(false);
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          setLoadingPlayer(false);
-          setErrorPlayer(true);
-          return false;
-        }
-      } catch (error) {
-        setLoadingPlayer(false);
-        setErrorPlayer(true);
-        return false;
-      }
-    }; */
     const loadMatches = async () => {
       const url = api_v3_get_matches_by_player_and_tournament(
         playerId,
@@ -93,7 +74,11 @@ const PlayerProfileCard = ({
           }}
         >
           <PlayerIcon>
-            <img src={player.discordAvatarURL} alt="rudyairlines" />
+            <ImageWithFallback
+              src={player.discordAvatarURL || randomAvatar()}
+              alt={player.username}
+              fallbackSrc={randomAvatar()}
+            />
           </PlayerIcon>
           <span style={{ marginLeft: "1rem" }}>{player.username}</span>
         </div>
@@ -260,6 +245,7 @@ const PlayerIcon = styled.div`
   img {
     border-radius: 50%;
     width: 6rem;
+    height: 6rem;
   }
 `;
 
