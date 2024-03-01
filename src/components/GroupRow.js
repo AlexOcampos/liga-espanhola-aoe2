@@ -2,6 +2,13 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import MatchSummary from "./MatchSummary";
+import {
+  MATCH_STATUS_NOT_STARTED,
+  MATCH_STATUS_PENDING_DATE,
+  MATCH_STATUS_FINISHED,
+  MATCH_STATUS_REVIEWED,
+  MATCH_PHASE_TYPE_REGULAR_LEAGUE,
+} from "../utils/constants";
 
 const getPositionCSSClass = (position, lastPosition) => {
   var playerPosition = "";
@@ -45,22 +52,22 @@ const GroupRow = (player) => {
           <div className="x3 matches-history">
             {player.history
               ? player.history.map((match, index) => {
-                  if (match.phase !== "REGULAR_LEAGUE") {
+                  if (match.phase !== MATCH_PHASE_TYPE_REGULAR_LEAGUE) {
                     return "";
                   }
                   var match_result = "hidden";
                   var match_result_summary = "?";
 
                   if (
-                    match.status === "NOT_STARTED" ||
-                    match.status === "PENDING_DATE"
+                    match.status === MATCH_STATUS_NOT_STARTED ||
+                    match.status === MATCH_STATUS_PENDING_DATE
                   ) {
                     match_result = "not-played";
                   }
 
                   if (
-                    match.status === "FINISHED" ||
-                    match.status === "REVIEWED"
+                    match.status === MATCH_STATUS_FINISHED ||
+                    match.status === MATCH_STATUS_REVIEWED
                   ) {
                     if (
                       player.playerId === match.playerAid &&

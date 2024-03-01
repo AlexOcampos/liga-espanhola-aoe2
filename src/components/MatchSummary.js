@@ -1,6 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import {
+  MATCH_STATUS_HIDDEN,
+  MATCH_STATUS_PENDING_DATE,
+  MATCH_STATUS_NOT_STARTED,
+} from "../utils/constants";
 
 const MatchSummary = ({
   matchId,
@@ -23,9 +28,14 @@ const MatchSummary = ({
     showSpoiler &&
     (playerBresult > playerAresult || (playerBaw && playerBaw === "AW"));
 
-  const notPlayed = status === "NOT_STARTED";
+  const notPlayed =
+    status === MATCH_STATUS_NOT_STARTED || status === MATCH_STATUS_PENDING_DATE;
+
   const match_date =
-    matchDate && matchDate != null ? (
+    matchDate &&
+    matchDate.length > 0 &&
+    matchDate != null &&
+    status === MATCH_STATUS_NOT_STARTED ? (
       new Date(matchDate).toLocaleString("es-ES", {
         timeZone: "Europe/Madrid",
       })
@@ -33,7 +43,11 @@ const MatchSummary = ({
       <i>Pendiente fecha</i>
     );
 
-  if (status === "HIDDEN") {
+  console.log(
+    `matchDate: ${matchDate} | status: ${status} | match_date: ${match_date}`
+  );
+  console.log(match_date);
+  if (status === MATCH_STATUS_HIDDEN) {
     return (
       <WrapperPending className={`matchId-${matchId}`}>
         Partida no publicada todavía.
@@ -52,10 +66,18 @@ const MatchSummary = ({
       <Link to={`/match/${matchId}/detail`}>
         <div
           className={`match-row  ${
-            status === "NOT_STARTED" ? "date-game" : "no-date"
+            status === MATCH_STATUS_NOT_STARTED ||
+            status === MATCH_STATUS_PENDING_DATE
+              ? "date-game"
+              : "no-date"
           }`}
         >
-          {status === "NOT_STARTED" ? <b>{match_date}</b> : ""}
+          {status === MATCH_STATUS_NOT_STARTED ||
+          status === MATCH_STATUS_PENDING_DATE ? (
+            <b>{match_date}</b>
+          ) : (
+            ""
+          )}
         </div>
         <div className="match-row">
           <span className={winnerA ? "winner-player" : ""}>
