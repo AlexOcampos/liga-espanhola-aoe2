@@ -4,6 +4,11 @@ import axios from "axios";
 import {
   api_v3_get_matches_by_player_and_tournament,
   randomAvatar,
+  MATCH_STATUS_HIDDEN,
+  MATCH_STATUS_NOT_STARTED,
+  MATCH_STATUS_PENDING_DATE,
+  MATCH_STATUS_FINISHED,
+  MATCH_STATUS_REVIEWED,
 } from "../../utils/constants";
 import { Loading, ImageWithFallback } from "../../components";
 
@@ -107,6 +112,8 @@ const PlayerProfileCard = ({
                     match.playerAaw === "AW"))
                   ? "defeat"
                   : "";
+              const hidden =
+                match.status === MATCH_STATUS_HIDDEN ? "hidden" : "";
               const result =
                 playerId === match.playerAid
                   ? match.playerAresult
@@ -117,11 +124,17 @@ const PlayerProfileCard = ({
               return (
                 <div
                   key={`match-history-${match.matchId}`}
-                  className={`match-history-item ${win} ${defeat}`}
+                  className={`match-history-item ${win} ${defeat} ${hidden}`}
                 >
-                  {!bye && match.status === "HIDDEN" ? "?" : ""}
-                  {!bye && match.status === "PENDING_DATE" ? "?" : ""}
-                  {!bye && ["FINISHED", "REVIEWED"].includes(match.status)
+                  {!bye && match.status === MATCH_STATUS_HIDDEN ? "?" : ""}
+                  {!bye && match.status === MATCH_STATUS_PENDING_DATE
+                    ? "?"
+                    : ""}
+                  {!bye && match.status === MATCH_STATUS_NOT_STARTED ? "?" : ""}
+                  {!bye &&
+                  [MATCH_STATUS_FINISHED, MATCH_STATUS_REVIEWED].includes(
+                    match.status
+                  )
                     ? result
                     : ""}
                   {bye ? "-" : ""}
@@ -205,7 +218,7 @@ const Wrapper = styled.section`
     margin: 1rem;
 
     .match-history-item {
-      background-color: var(--clr-grey-8);
+      background-color: var(--clr-grey-5);
       width: 2rem;
       height: 2rem;
       display: flex;
@@ -213,6 +226,10 @@ const Wrapper = styled.section`
       align-items: center;
       border-radius: 8px;
       margin: 0.2rem;
+    }
+    .hidden {
+      background-color: var(--clr-black);
+      border: 1px solid var(--clr-grey-a);
     }
     .win {
       background-color: var(--clr-green-dark);

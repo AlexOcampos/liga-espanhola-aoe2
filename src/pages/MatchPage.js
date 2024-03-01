@@ -23,7 +23,10 @@ import {
   gamesTemplate_BO5,
   getMapImage,
   api_v3_update_match_by_players,
+  MATCH_STATUS_NOT_STARTED,
+  MATCH_STATUS_PENDING_DATE,
   MATCH_STATUS_FINISHED,
+  MATCH_STATUS_REVIEWED,
   getMatchStatusName,
   randomAvatar,
   api_v3_get_division_by_id,
@@ -172,16 +175,27 @@ const MatchPage = () => {
       return;
     }
 
-    if (match.gamesFormat === "PA3" && matchResultA + matchResultB === 3) {
+    if (
+      match.gamesFormat === "PA3" &&
+      matchResultA + matchResultB === 3 &&
+      matchStatus !== MATCH_STATUS_REVIEWED
+    ) {
       setMatchStatus(MATCH_STATUS_FINISHED);
+      return;
     }
     if (
       match.gamesFormat === "BO5" &&
-      (matchResultA === 3 || matchResultB === 3)
+      (matchResultA === 3 || matchResultB === 3) &&
+      matchStatus !== MATCH_STATUS_REVIEWED
     ) {
       setMatchStatus(MATCH_STATUS_FINISHED);
+      return;
     }
-  }, [match, matchResultA, matchResultB]);
+
+    if (matchDate && matchStatus === MATCH_STATUS_PENDING_DATE) {
+      setMatchStatus(MATCH_STATUS_NOT_STARTED);
+    }
+  }, [match, matchResultA, matchResultB, matchDate, matchStatus]);
 
   useEffect(() => {
     const loadPlayer = async (
@@ -478,7 +492,7 @@ const MatchPage = () => {
       ) : (
         ""
       )}
-      {changesPending2Publish ? (
+      {changesPending2Publish && !updatingMatch ? (
         <Snackbar onClick={() => handlePublishUpdate()}>
           ¿Has subido todos los cambios? Haz click aquí para publicar los
           resultados
@@ -864,16 +878,21 @@ const Wrapper = styled.div`
 
   .status {
     color: var(--clr-black);
-    width: 8rem;
+    width: 10rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     border-radius: 10px;
   }
 
   .pending_date {
     background-color: var(--clr-red);
     color: var(--clr-white);
+  }
+  .not_started {
+    background-color: var(--clr-primary-light-2);
+    color: var(--clr-black);
   }
   .not-started {
     background-color: var(--clr-orange-dark);
