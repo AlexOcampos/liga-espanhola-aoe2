@@ -11,6 +11,7 @@ import {
 import {
   api_v3_user_detail_update,
   api_v3_list_of_clans,
+  discordUrl,
 } from "../../utils/constants";
 
 const RegisterTournamentOk = ({ tournamentId }) => {
@@ -307,6 +308,19 @@ const RegisterTournamentOk = ({ tournamentId }) => {
               como esto: https://www.aoe2insights.com/user/
               <span style={{ color: "var(--clr-yellow-dark)" }}>6956546</span>/)
             </p>
+            <p className="more-help">
+              Es <u>muy importante</u> que te unas también al{" "}
+              <a href={discordUrl} target="_blank" rel="noreferrer">
+                canal de discord de la Comunidad Española
+              </a>
+              . Haz click en el icono para unirte:
+            </p>
+            <img
+              className="rrss"
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
+              alt="discord"
+              onClick={() => window.open(discordUrl, "_blank")}
+            />
             <h4>Otros datos opcionales</h4>
             <div className="row-edition-option">
               <div
@@ -362,6 +376,12 @@ const RegisterTournamentOk = ({ tournamentId }) => {
 };
 
 const Wrapper = styled.section`
+  .rrss {
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    margin: 0.5rem;
+  }
   h4 {
     margin-top: 3rem;
   }
@@ -457,6 +477,12 @@ const Content = styled.div`
   .more-help {
     font-size: 1rem;
     margin-top: 1.5rem;
+    a {
+      color: var(--clr-primary-light-2);
+    }
+    a:hover {
+      color: var(--clr-primary-light-4);
+    }
   }
 
   @media (max-width: 992px) {
