@@ -140,7 +140,7 @@ const PlayerProfileCard = ({
             alt=""
           />
           <a
-            href={`https://www.aoe2insights.com/user/${player.aoe2ProfileId}`}
+            href={`https://aoe2.net/#aoe2de-profile-${player.aoe2ProfileId}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -166,7 +166,7 @@ const PlayerProfileCard = ({
             alt=""
           />
           <a
-            href={`https://www.aoe2insights.com/user/${player.aoe2ProfileId}`}
+            href={`https://aoe2.gg/profile/${player.aoe2ProfileId}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -179,7 +179,7 @@ const PlayerProfileCard = ({
             alt=""
           />
           <a
-            href={`https://www.aoe2insights.com/user/${player.aoe2ProfileId}`}
+            href={`https://smurf.new-chapter.eu/check_player?player_id=${player.aoe2ProfileId}`}
             target="_blank"
             rel="noopener noreferrer"
           >
