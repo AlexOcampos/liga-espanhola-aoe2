@@ -42,11 +42,15 @@
 [x] Página partido
 [x] Mejoras pag partido: link grupo, estado FINISHED
 [x] Revisar clasificación se actualiza bien al terminar partidos
-[ ] Admin players grupo
+[x] Admin players grupo
 [ ] Calendario de partidos Home
 [ ] Mejoras pag partido (admin): gestión AW
 [ ] Mi perfil: histórico partidos por temporada 8
-[ ] Backend server como variable de entorno
+
+# T8 - Otros
+
+[ ] Quiniela
+[ ] Admin: Publicar jornada
 
 # T8 - Playoffs
 
@@ -55,7 +59,10 @@
 
 # Otras mejoras
 
+[ ] Securizar endpoints admin
+[ ] Backend server como variable de entorno
 [ ] Refactor página partido
+[ ] Recargar elo de todos los jugadores
 [ ] Mi perfil: histórico temporadas
 [ ] Admin tournament: front -> crear grupos, generar partidos, publish_matches_by_league_day...
 [ ] Provider aplicación con listado de torneos
@@ -68,4 +75,5 @@
 [ ] Contenido liga (info) desde back (tipo aoe2.gg)
 [ ] Admin tournament: creación/edición divisiones
 [ ] Admin groups -> gestionar jugadores por grupo (mostrar solo jugadores sin grupo; ahora se muestra todos)
+[ ] Migración generación de grupos y divisiones de forma automática
 [ ] Migrar front a MUI X

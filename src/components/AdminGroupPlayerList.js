@@ -106,9 +106,16 @@ const AdminGroupPlayerList = ({ context }) => {
           return false;
         }
       } catch (error) {
-        setGroupInProgress(false);
-        setGroupError(true);
-        return false;
+        if (error.response && error.response.status === 404) {
+          setGroupError(false);
+          setRegistersInGroup([]);
+          setGroupInProgress(false);
+          return true;
+        } else {
+          setGroupInProgress(false);
+          setGroupError(true);
+          return false;
+        }
       }
     };
 
@@ -118,7 +125,11 @@ const AdminGroupPlayerList = ({ context }) => {
   }, [groupIdentifier]);
 
   useEffect(() => {
-    if (allRegistrations.length > 0 && registersInGroup.length > 0) {
+    if (
+      allRegistrations.length > 0 &&
+      registersInGroup &&
+      registersInGroup.length > 0
+    ) {
       const filteredApprobedRegsInTournament = allRegistrations.filter(
         (player) =>
           player.tournamentHistory.some(
@@ -308,20 +319,21 @@ const AdminGroupPlayerList = ({ context }) => {
             ) : (
               ""
             )}
-            {registersInGroup.map((player) => {
-              return (
-                <Player
-                  key={`player-${
-                    player.playerId ? player.playerId : player.playerId
-                  }`}
-                >
-                  <TfiClose onClick={() => removePlayerFromGroup(player)} />
-                  <span onClick={() => removePlayerFromGroup(player)}>
-                    {player.username}
-                  </span>
-                </Player>
-              );
-            })}
+            {registersInGroup &&
+              registersInGroup.map((player) => {
+                return (
+                  <Player
+                    key={`player-${
+                      player.playerId ? player.playerId : player.playerId
+                    }`}
+                  >
+                    <TfiClose onClick={() => removePlayerFromGroup(player)} />
+                    <span onClick={() => removePlayerFromGroup(player)}>
+                      {player.username}
+                    </span>
+                  </Player>
+                );
+              })}
           </div>
         </Column>
         <Column>

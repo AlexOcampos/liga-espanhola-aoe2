@@ -4,10 +4,7 @@ import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
-import {
-  list_of_divisions_url,
-  api_v3_get_tournament_by_id,
-} from "../utils/constants";
+import { api_v3_get_tournament_by_id } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 
 const AdminDivisions = () => {

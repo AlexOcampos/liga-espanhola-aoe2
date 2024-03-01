@@ -80,8 +80,7 @@ const RegistersListPage = () => {
           <h4>Ya somos {registrationsNum} inscritos!!</h4>
           <p>
             (este número puede variar ya que aún quedan{" "}
-            {registrationsAcceptedNum} inscripciones por revisar por parte de la
-            organización).
+            {registrationsAcceptedNum} inscripciones en proceso de revisión).
           </p>
         </article>
         <article>
