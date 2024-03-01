@@ -1,10 +1,76 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
+import axios from "axios";
 
-const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
+import { api_v3_get_matches_by_tournament_with_date } from "../../utils/constants";
+
+import { MatchSummary, Loading } from "../../components";
+
+const CalendarHome = ({
+  startDate,
+  endDate,
+  periods,
+  milestones,
+  tournamentId,
+  divisions,
+}) => {
   const [selectedMilestones, setSelectedMilestones] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
+  const [rawSelectedDay, setRawSelectedDay] = useState();
   const [showLegend, setShowLegend] = useState(true);
+
+  const [loadingMatches, setLoadingMatches] = useState(true);
+  const [errorMatches, setErrorMatches] = useState(false);
+  const [matches, setMatches] = useState([]);
+  const [filteredMatches, setFilteredMatches] = useState([]);
+
+  useEffect(() => {
+    const loadMatches = async () => {
+      setLoadingMatches(true);
+      setErrorMatches(false);
+      try {
+        setLoadingMatches(true);
+        const response = await axios.get(
+          api_v3_get_matches_by_tournament_with_date(tournamentId)
+        );
+        if (response.status === 200) {
+          setMatches(response.data);
+          setLoadingMatches(false);
+          setErrorMatches(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setLoadingMatches(false);
+          setErrorMatches(true);
+          return false;
+        }
+      } catch (error) {
+        setLoadingMatches(false);
+        setErrorMatches(true);
+        return false;
+      }
+    };
+
+    if (tournamentId) {
+      loadMatches();
+    }
+  }, [tournamentId]);
+
+  useEffect(() => {
+    if (rawSelectedDay) {
+      var filterMatches = matches.filter((match) => {
+        const matchDate = new Date(match.matchDate);
+
+        return (
+          rawSelectedDay &&
+          formatDateForComparison(matchDate) ===
+            formatDateForComparison(rawSelectedDay)
+        );
+      });
+      setFilteredMatches(filterMatches);
+    }
+  }, [rawSelectedDay, matches]);
+
   const togglePeriods = () => {
     setShowLegend(!showLegend);
   };
@@ -84,9 +150,22 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
   };
 
   const handleDayClick = (day) => {
+    console.log(`handleDayClick: ${day}`);
+    console.log(day);
+    setRawSelectedDay(day);
     const dayMilestones = getMilestonesForDate(day);
     setSelectedDate(formatDate(day));
     setSelectedMilestones(dayMilestones);
+  };
+
+  const formatDateForComparison = (date) => {
+    const d = new Date(date);
+    const toRet = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
+      2,
+      "0"
+    )}-${String(d.getDate()).padStart(2, "0")}`;
+    //console.log(toRet);
+    return toRet;
   };
 
   const getColorForDate = (date, hasMilestone) => {
@@ -122,10 +201,24 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
     return monthAbbreviations[date.getMonth()];
   };
 
+  if (loadingMatches) {
+    return <Loading />;
+  }
+
   return (
     <Wrapper>
       <Column>
         <h4>Calendario</h4>
+        {errorMatches ? (
+          <p>
+            <i>
+              Ha ocurrido un error cargando la información de partidos. Se
+              cargarán solo los eventos.
+            </i>
+          </p>
+        ) : (
+          ""
+        )}
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex} style={{ display: "flex" }}>
             {week.map((day, dayIndex) => (
@@ -160,7 +253,8 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
       </Column>
       <Column>
         <Content>
-          <h3>{selectedDate}</h3>
+          <h3>{selectedDate}</h3>{" "}
+          {/* Asegúrate de formatear selectedDate para mostrarlo */}
           {selectedMilestones.length > 0 && (
             <div style={{ marginTop: "1rem" }}>
               <h5>Eventos</h5>
@@ -172,12 +266,32 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
               {milestone.name}
             </MilestoneSummary>
           ))}
-          {selectedDate ? (
-            <div style={{ marginTop: "1rem" }}>
+          {selectedDate && (
+            <>
               <h5>Partidos</h5>
-              <p>No hay partidos para hoy</p>
-            </div>
-          ) : (
+              <div className="matches-list">
+                {filteredMatches.length > 0 ? (
+                  filteredMatches.map((match) => (
+                    <MatchSummary
+                      key={match.matchId}
+                      matchId={match.matchId}
+                      status={match.status}
+                      matchDate={match.matchDate}
+                      playerAusername={match.playerAusername}
+                      playerAresult={match.playerAresult}
+                      playerAaw={match.playerAaw}
+                      playerBusername={match.playerBusername}
+                      playerBresult={match.playerBresult}
+                      playerBaw={match.playerBaw}
+                    />
+                  ))
+                ) : (
+                  <p>No hay partidos para este día.</p>
+                )}
+              </div>
+            </>
+          )}
+          {!selectedDate && (
             <div style={{ marginTop: "1rem" }}>
               <h5>Notas</h5>
               <p>Selecciona un día para ver los partidos y eventos.</p>
@@ -188,24 +302,24 @@ const CalendarHome = ({ startDate, endDate, periods, milestones }) => {
               </p>
             </div>
           )}
+          <Legend>
+            <div className="title" onClick={togglePeriods}>
+              <i>Leyenda</i>
+            </div>
+            {showLegend &&
+              periods.map(
+                (period, periodIndex) =>
+                  period.name && (
+                    <Label
+                      key={periodIndex}
+                      style={{ backgroundColor: period.color }}
+                    >
+                      {period.name}
+                    </Label>
+                  )
+              )}
+          </Legend>
         </Content>
-        <Legend>
-          <div className="title" onClick={togglePeriods}>
-            <i>Leyenda</i>
-          </div>
-          {showLegend &&
-            periods.map(
-              (period, periodIndex) =>
-                period.name && (
-                  <Label
-                    key={periodIndex}
-                    style={{ backgroundColor: period.color }}
-                  >
-                    {period.name}
-                  </Label>
-                )
-            )}
-        </Legend>
       </Column>
     </Wrapper>
   );
@@ -220,6 +334,14 @@ const Content = styled.div`
   justify-content: start;
   overflow: hidden;
   margin-bottom: 2rem;
+
+  .matches-list {
+    margin-top: "1rem";
+    max-height: 50vh;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: auto;
+  }
 `;
 
 const MilestoneSummary = styled.div`

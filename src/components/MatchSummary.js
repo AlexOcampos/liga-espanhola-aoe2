@@ -43,10 +43,6 @@ const MatchSummary = ({
       <i>Pendiente fecha</i>
     );
 
-  console.log(
-    `matchDate: ${matchDate} | status: ${status} | match_date: ${match_date}`
-  );
-  console.log(match_date);
   if (status === MATCH_STATUS_HIDDEN) {
     return (
       <WrapperPending className={`matchId-${matchId}`}>

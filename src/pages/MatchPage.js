@@ -439,15 +439,17 @@ const MatchPage = () => {
     if (dateString) {
       const dateObj = new Date(dateString);
       if (!isNaN(dateObj)) {
-        return `${dateObj.toLocaleDateString("es", {
+        // Convertir la fecha/hora a la zona horaria de España
+        const options = {
           weekday: "short",
           day: "numeric",
           month: "short",
           year: "numeric",
-        })}, ${dateObj.getHours()}:${dateObj
-          .getMinutes()
-          .toString()
-          .padStart(2, "0")}`;
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: "Europe/Madrid",
+        };
+        return dateObj.toLocaleDateString("es-ES", options);
       }
     }
     return "Pendiente de fecha";

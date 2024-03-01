@@ -2787,8 +2787,8 @@ export const MATCH_FORMAT_PA3 = "PA3";
 export const MATCH_FORMAT_BO5 = "BO5";
 
 export const MATCH_STATUS_HIDDEN = "HIDDEN";
-export const MATCH_STATUS_NOT_STARTED = "NOT_STARTED";
 export const MATCH_STATUS_PENDING_DATE = "PENDING_DATE";
+export const MATCH_STATUS_NOT_STARTED = "NOT_STARTED";
 export const MATCH_STATUS_FINISHED = "FINISHED";
 export const MATCH_STATUS_REVIEWED = "REVIEWED";
 
@@ -2898,3 +2898,5 @@ export const api_v3_get_matches_by_player_and_tournament = (
   }`;
 export const api_v3_update_match_by_players = (matchId) =>
   `${backend_server_v3}/api/v1/matches/${matchId}`;
+export const api_v3_get_matches_by_tournament_with_date = (tournamentId) =>
+  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&statuses=${MATCH_STATUS_NOT_STARTED},${MATCH_STATUS_FINISHED},${MATCH_STATUS_REVIEWED}`;
