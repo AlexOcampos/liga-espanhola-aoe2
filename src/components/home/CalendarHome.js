@@ -19,7 +19,7 @@ const CalendarHome = ({
   const [rawSelectedDay, setRawSelectedDay] = useState();
   const [showLegend, setShowLegend] = useState(true);
 
-  const [loadingMatches, setLoadingMatches] = useState(true);
+  const [loadingMatches, setLoadingMatches] = useState(false);
   const [errorMatches, setErrorMatches] = useState(false);
   const [matches, setMatches] = useState([]);
   const [filteredMatches, setFilteredMatches] = useState([]);
@@ -52,7 +52,7 @@ const CalendarHome = ({
     };
 
     if (tournamentId) {
-      loadMatches();
+      //loadMatches();
     }
   }, [tournamentId]);
 
@@ -150,8 +150,6 @@ const CalendarHome = ({
   };
 
   const handleDayClick = (day) => {
-    console.log(`handleDayClick: ${day}`);
-    console.log(day);
     setRawSelectedDay(day);
     const dayMilestones = getMilestonesForDate(day);
     setSelectedDate(formatDate(day));
