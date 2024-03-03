@@ -147,7 +147,7 @@ export const RegistrationsProvider = ({ children }) => {
     console.log(
       `RegistrationsContext :: useEffect -> updating registrations (first time)`
     );
-    fetchRegistrations(api_v3_list_of_players_admin());
+    fetchRegistrations(api_v3_list_of_players_admin(state.current_tournament));
     // eslint-disable-next-line
   }, []);
 
@@ -155,7 +155,7 @@ export const RegistrationsProvider = ({ children }) => {
     console.log(
       `RegistrationsContext :: useEffect -> updating registrations (current_tournament updated)`
     );
-    fetchRegistrations(api_v3_list_of_players_admin());
+    fetchRegistrations(api_v3_list_of_players_admin(state.current_tournament));
     // eslint-disable-next-line
   }, [state.current_tournament]);
 
