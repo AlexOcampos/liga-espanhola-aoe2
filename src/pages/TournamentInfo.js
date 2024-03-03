@@ -40,6 +40,8 @@ const TournamentInfo = () => {
   const [matchesCompleted, setMatchesCompleted] = useState(false);
   const [matches, setMatches] = useState([]);
 
+  const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
+
   /* useEffect(() => {
     loadDivisions();
     loadMatches();
@@ -164,18 +166,27 @@ const TournamentInfo = () => {
           }}
         >
           <h1 className="special-title shake">Hemos vuelto!!!!</h1>
-          <h3>
-            La T8 viene cargada de novedades así que no te lo pienses más y....
-          </h3>
-          <div className="links">
-            <ButtonModern
-              text="APÚNTATE!"
-              link={`/register/tournament/${tournamentId}`}
-              marginTop="0.8rem"
-              marginBottom="0.8rem"
-              fontSize="1.8em"
-            />
-          </div>
+          {registersClosed ? (
+            ""
+          ) : (
+            <h3>
+              La T8 viene cargada de novedades así que no te lo pienses más
+              y....
+            </h3>
+          )}
+          {registersClosed ? (
+            ""
+          ) : (
+            <div className="links">
+              <ButtonModern
+                text="APÚNTATE!"
+                link={`/register/tournament/${tournamentId}`}
+                marginTop="0.8rem"
+                marginBottom="0.8rem"
+                fontSize="1.8em"
+              />
+            </div>
+          )}
           {/* <h3>Próximos partidos</h3>
           <MatchCalendar>
             {matchesInProgress ? (

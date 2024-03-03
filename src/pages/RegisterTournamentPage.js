@@ -29,6 +29,7 @@ const RegisterTournamentPage = () => {
   const [registerCompleted, setRegisterCompleted] = useState(false);
   const [error, setError] = useState();
   const { accessToken } = useNavContext();
+  const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
 
   useEffect(() => {
     var url = new URL(
@@ -72,7 +73,24 @@ const RegisterTournamentPage = () => {
     setLoading(false);
   };
 
-  console.log(user);
+  if (registersClosed) {
+    return (
+      <Wrapper>
+        <div className="container">
+          <video
+            className="background-video"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            muted
+            autoPlay
+            preload="auto"
+            loop
+            type="video/mp4"
+          ></video>
+        </div>
+        <Content>Las inscripciones a este torneo están cerradas.</Content>
+      </Wrapper>
+    );
+  }
 
   if (error) {
     return (

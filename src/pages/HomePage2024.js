@@ -53,11 +53,16 @@ const HomePage2024 = () => {
 
   return (
     <Wrapper>
-      <Notifications>
+      {/* <Notifications>
         Inscripciones para la nueva temporada abiertas hasta el 1 de Marzo!
         <Link to={`/register/tournament/${current_tournament}`}>
           INSCRÍBETE AQUÍ
         </Link>
+      </Notifications> */}
+
+      <Notifications>
+        Estamos haciendo los grupos. El Lunes a última hora como muy tarde los
+        publicaremos.
       </Notifications>
       <Row>
         <Column8Left>
@@ -261,7 +266,9 @@ const Notifications = styled.section`
   display: flex;
   padding: 1rem;
   flex-wrap: wrap;
-  background-color: var(--clr-primary);
+  //background-color: var(--clr-primary);
+  background-color: var(--clr-dark-violet);
+
   display: flex;
   justify-content: center;
   align-items: center;

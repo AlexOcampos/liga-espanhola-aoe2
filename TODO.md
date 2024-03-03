@@ -79,3 +79,4 @@
 [ ] Admin groups -> gestionar jugadores por grupo (mostrar solo jugadores sin grupo; ahora se muestra todos)
 [ ] Migración generación de grupos y divisiones de forma automática
 [ ] Migrar front a MUI X
+[ ] Actualizar estado de la temporada y cerrar inscripciones automáticamente
