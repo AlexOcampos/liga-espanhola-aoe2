@@ -43,9 +43,11 @@
 [x] Mejoras pag partido: link grupo, estado FINISHED
 [x] Revisar clasificación se actualiza bien al terminar partidos
 [x] Admin players grupo
-[ ] Calendario de partidos Home
+[x] Calendario de partidos Home
 [ ] Mejoras pag partido (admin): gestión AW
 [ ] Mi perfil: histórico partidos por temporada 8
+[ ] Cargar partidos en Calendario Home (configuración)
+[ ] Admin: Crear grupos de cada división con un click
 
 # T8 - Otros
 

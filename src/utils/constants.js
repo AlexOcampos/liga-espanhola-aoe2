@@ -2880,6 +2880,8 @@ export const api_v3_get_tournament_by_id = (tournamentId) =>
 // Division APIs
 export const api_v3_get_division_by_id = (divisionId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}`;
+export const api_v3_update_division_by_id = (divisionId) =>
+  `${backend_server_v3}/api/v1/divisions/${divisionId}`;
 export const api_v3_get_classification = (divisionId, groupId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}/group/${groupId}/classification`;
 export const api_v3_update_players_to_group = (divisionId, groupId) =>
