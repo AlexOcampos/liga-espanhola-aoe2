@@ -61,7 +61,7 @@ const HomePage2024 = () => {
       </Notifications> */}
 
       <Notifications>
-        Grupos publicados! Esta noche publicaremos la primera jornada.
+        Arranca la Jornada 1. Tenéis hasta el 19/Mar a las 23:59 para jugarla.
       </Notifications>
       <Row>
         <Column8Left>
@@ -265,8 +265,8 @@ const Notifications = styled.section`
   display: flex;
   padding: 1rem;
   flex-wrap: wrap;
-  //background-color: var(--clr-primary);
-  background-color: var(--clr-dark-violet);
+  background-color: var(--clr-primary);
+  //background-color: var(--clr-dark-violet);
 
   display: flex;
   justify-content: center;
