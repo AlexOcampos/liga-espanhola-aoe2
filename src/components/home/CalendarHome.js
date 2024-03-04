@@ -125,6 +125,39 @@ const CalendarHome = ({
     });
   };
 
+  const getMatchesForDate = (date) => {
+    if (!date) return [];
+    if (!matches) return [];
+
+    return matches.filter((match) => {
+      if (!match.matchDate) {
+        return false;
+      }
+
+      const matchDate = new Date(match.matchDate);
+      const selectedDate = new Date(date.toISOString());
+
+      // Extraer el año, mes y día de cada fecha
+      const matchDateYMD =
+        matchDate.getFullYear() +
+        "-" +
+        (matchDate.getMonth() + 1).toString().padStart(2, "0") +
+        "-" +
+        matchDate.getDate().toString().padStart(2, "0");
+      const selectedDateYMD =
+        selectedDate.getFullYear() +
+        "-" +
+        (selectedDate.getMonth() + 1).toString().padStart(2, "0") +
+        "-" +
+        selectedDate.getDate().toString().padStart(2, "0");
+
+      // Comparar las fechas ignorando la hora
+      const areDatesEqual = matchDateYMD === selectedDateYMD;
+
+      return areDatesEqual;
+    });
+  };
+
   const formatDate = (date) => {
     const days = ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"];
     const months = [
@@ -166,14 +199,14 @@ const CalendarHome = ({
     return toRet;
   };
 
-  const getColorForDate = (date, hasMilestone) => {
+  const getColorForDate = (date, hasMilestone, hasMatches) => {
     for (const period of periods) {
       const periodStart = parseDate(period.startDate);
       const periodEnd = parseDate(period.endDate);
 
       if (date >= periodStart && date <= periodEnd) {
         const color = period.color || "transparent";
-        return hasMilestone ? color : color + "33"; // "33" representa la transparencia del 20%
+        return hasMatches ? color : color + "33"; // "33" representa la transparencia del 20%
       }
     }
     return "transparent";
@@ -234,7 +267,8 @@ const CalendarHome = ({
                     backgroundColor: day
                       ? getColorForDate(
                           day,
-                          getMilestonesForDate(day).length > 0
+                          getMilestonesForDate(day).length > 0,
+                          getMatchesForDate(day).length > 0
                         )
                       : "transparent",
                   }}
