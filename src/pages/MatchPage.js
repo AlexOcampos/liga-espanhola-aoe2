@@ -35,7 +35,8 @@ import { useNavContext } from "../context/nav_context";
 
 const MatchPage = () => {
   const { matchId } = useParams();
-  const { accessToken } = useNavContext();
+
+  const { user, accessToken } = useNavContext();
   const [match, setMatch] = useState();
   const [loadingMatch, setLoadingMatch] = useState(true);
   const [errorMatch, setErrorMatch] = useState(false);
@@ -75,6 +76,20 @@ const MatchPage = () => {
   const [updatingMatch, setUpdatingMatch] = useState(false);
   const [errorUpdatingMatch, setErrorUpdatingMatch] = useState(false);
   const [updatedMatchOk, setUpdatedMatchOk] = useState(false);
+
+  const [isPublic, setIsPublic] = useState(true);
+
+  useEffect(() => {
+    if (playerAid && playerBid && user) {
+      if (
+        playerAid === user.playerId ||
+        playerBid === user.playerId ||
+        user.isAdmin
+      ) {
+        setIsPublic(false);
+      }
+    }
+  }, [playerAid, playerBid]);
 
   useEffect(() => {
     const loadMatch = async () => {
@@ -494,7 +509,7 @@ const MatchPage = () => {
       ) : (
         ""
       )}
-      {changesPending2Publish && !updatingMatch ? (
+      {!isPublic && changesPending2Publish && !updatingMatch ? (
         <Snackbar onClick={() => handlePublishUpdate()}>
           ¿Has subido todos los cambios? Haz click aquí para publicar los
           resultados
@@ -503,7 +518,7 @@ const MatchPage = () => {
         ""
       )}
 
-      {showMapSelector ? (
+      {!isPublic && showMapSelector ? (
         <MapSelector>
           <div className="selector-container">
             <div
@@ -530,7 +545,7 @@ const MatchPage = () => {
       ) : (
         ""
       )}
-      {showCivASelector ? (
+      {!isPublic && showCivASelector ? (
         <CivSelector>
           <div className="selector-container">
             <div
@@ -560,7 +575,7 @@ const MatchPage = () => {
       ) : (
         ""
       )}
-      {showCivBSelector ? (
+      {!isPublic && showCivBSelector ? (
         <CivSelector>
           <div className="selector-container">
             <div
@@ -670,9 +685,12 @@ const MatchPage = () => {
                 </span>
               </div>
             ) : (
-              ""
+              <div className="date-selector">
+                <TfiCalendar />
+                <span>Pendiente fecha</span>
+              </div>
             )}
-            {showDateTimePicker ? (
+            {!isPublic && showDateTimePicker ? (
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <StaticDateTimePicker
                   ampm={false}
@@ -684,67 +702,106 @@ const MatchPage = () => {
             ) : (
               ""
             )}
-            <div className="date-info">
-              <TfiInfoAlt />
-              <span>
-                Desde que se anuncie la partida tenéis que poneros de acuerdo
-                cuando jugar y publicar la fecha aquí. Si hay cualquier
-                problema, por favor contacta con el admin de tu división.
-              </span>
-            </div>
-          </Column>
-        </Row>
-        <Row>
-          <Column>
-            <h2>Antes de empezar</h2>
-            <div className="draft-form">
-              <img
-                src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                alt="draft icon"
-                className="draft-icon"
-              />
-              <span>Draft mapas:</span>
-              <input
-                type="text"
-                className="input-medium"
-                placeholder="link draft mapas"
-                value={mapDraft}
-                onChange={(event) => setMapDraft(event.target.value)}
-              />
-            </div>
-            <div className="draft-form">
-              <img
-                src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                alt="draft icon"
-                className="draft-icon"
-              />
-              <span>Draft civis:</span>
-              <input
-                type="text"
-                className="input-medium"
-                placeholder="link draft civis"
-                value={civDraft}
-                onChange={(event) => setCivDraft(event.target.value)}
-              />
-            </div>
-            <div className="draft-info">
-              <TfiInfoAlt />
-              <div>
-                <p>Antes de comenzar a jugar debéis:</p>
-                <p>
-                  {" "}
-                  - 1º draft de mapas (Anfitrión: @rudyairlines | Invitado:
-                  @ErKamayuk)
-                </p>
-                <p>
-                  {" "}
-                  - 2º draft de civis (Anfitrión: @rudyairlines | Invitado:
-                  @ErKamayuk)
-                </p>
+            {!isPublic ? (
+              <div className="date-info">
+                <TfiInfoAlt />
+                <span>
+                  Desde que se anuncie la partida tenéis que poneros de acuerdo
+                  cuando jugar y publicar la fecha aquí. Si hay cualquier
+                  problema, por favor contacta con el admin de tu división.
+                </span>
               </div>
-            </div>
+            ) : (
+              ""
+            )}
           </Column>
         </Row>
+        {!isPublic ? (
+          <Row>
+            <Column>
+              <h2>Antes de empezar</h2>
+              <div className="draft-form">
+                <img
+                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                  alt="draft icon"
+                  className="draft-icon"
+                />
+                <span>Draft mapas:</span>
+                <input
+                  type="text"
+                  className="input-medium"
+                  placeholder="link draft mapas"
+                  value={mapDraft}
+                  onChange={(event) => setMapDraft(event.target.value)}
+                />
+              </div>
+              <div className="draft-form">
+                <img
+                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                  alt="draft icon"
+                  className="draft-icon"
+                />
+                <span>Draft civis:</span>
+                <input
+                  type="text"
+                  className="input-medium"
+                  placeholder="link draft civis"
+                  value={civDraft}
+                  onChange={(event) => setCivDraft(event.target.value)}
+                />
+              </div>
+              <div className="draft-info">
+                <TfiInfoAlt />
+                <div>
+                  <p>Antes de comenzar a jugar debéis:</p>
+                  <p>
+                    {" "}
+                    - 1º draft de mapas (Anfitrión: @rudyairlines | Invitado:
+                    @ErKamayuk)
+                  </p>
+                  <p>
+                    {" "}
+                    - 2º draft de civis (Anfitrión: @rudyairlines | Invitado:
+                    @ErKamayuk)
+                  </p>
+                </div>
+              </div>
+            </Column>
+          </Row>
+        ) : (
+          <Row>
+            <Column>
+              <div className="draft-form">
+                <img
+                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                  alt="draft icon"
+                  className="draft-icon"
+                />
+                {mapDraft ? (
+                  <a target="_black" href={mapDraft}>
+                    Draft mapas
+                  </a>
+                ) : (
+                  <span>Draft de mapas pendiente</span>
+                )}
+              </div>
+              <div className="draft-form">
+                <img
+                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                  alt="draft icon"
+                  className="draft-icon"
+                />
+                {civDraft ? (
+                  <a target="_black" href={civDraft}>
+                    Draft civis
+                  </a>
+                ) : (
+                  <span>Draft de civis pendiente</span>
+                )}
+              </div>
+            </Column>
+          </Row>
+        )}
         <Row>
           <Column>
             <h2>A jugar!</h2>
@@ -766,19 +823,25 @@ const MatchPage = () => {
                     <div className="game-no">3</div> Mapa neutral
                   </div>
                 </div>
-                <div className="faq">F.A.Q.</div>
+                {/* <div className="faq">F.A.Q.</div> */}
               </div>
-              <div className="play-column-right">
-                <p>Temas a tener en cuenta:</p>
-                <p>{"> "}Poned la partida PÚBLICA</p>
-                <p>{"> "}Uníos a un canal de voz de la liga. Es OBLIGATORIO.</p>
-              </div>
+              {!isPublic ? (
+                <div className="play-column-right">
+                  <p>Temas a tener en cuenta:</p>
+                  <p>{"> "}Poned la partida PÚBLICA</p>
+                  <p>
+                    {"> "}Uníos a un canal de voz de la liga. Es OBLIGATORIO.
+                  </p>
+                </div>
+              ) : (
+                ""
+              )}
             </Row>
           </Column>
         </Row>
         <Row>
           <ResultsForm>
-            <h2>Publicar Resultados</h2>
+            <h2>{!isPublic ? "Publicar Resultados" : "Resultados"}</h2>
             <div className="games-form">
               <div className="result-games">
                 <div className="game-selector">
@@ -845,24 +908,45 @@ const MatchPage = () => {
               </div>
               <div className="winner-selector-form">
                 <p>¿Quién ha ganado?</p>
-                <div className="winner-selector">
-                  <div
-                    className={`winner-item ${
-                      winner === playerAid ? "winner-item-selected" : ""
-                    }`}
-                    onClick={() => setWinner(playerAid)}
-                  >
-                    {playerA.username}
+                {!isPublic ? (
+                  <div className="winner-selector">
+                    <div
+                      className={`winner-item ${
+                        winner === playerAid ? "winner-item-selected" : ""
+                      }`}
+                      onClick={() => setWinner(playerAid)}
+                    >
+                      {playerA.username}
+                    </div>
+                    <div
+                      className={`winner-item ${
+                        winner === playerBid ? "winner-item-selected" : ""
+                      }`}
+                      onClick={() => setWinner(playerBid)}
+                    >
+                      {playerB.username}
+                    </div>
                   </div>
-                  <div
-                    className={`winner-item ${
-                      winner === playerBid ? "winner-item-selected" : ""
-                    }`}
-                    onClick={() => setWinner(playerBid)}
-                  >
-                    {playerB.username}
+                ) : (
+                  <div className="winner-selector">
+                    <div
+                      className={`winner-item ${
+                        winner === playerAid ? "winner-item-selected" : ""
+                      }`}
+                      style={{ cursor: "auto" }}
+                    >
+                      {playerA.username}
+                    </div>
+                    <div
+                      className={`winner-item ${
+                        winner === playerBid ? "winner-item-selected" : ""
+                      }`}
+                      style={{ cursor: "auto" }}
+                    >
+                      {playerB.username}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </ResultsForm>
@@ -1043,7 +1127,7 @@ const ColumnRight = styled.div`
     }
     span {
       margin-right: 0.5rem;
-      width: 7rem;
+      width: 14rem;
     }
   }
 
