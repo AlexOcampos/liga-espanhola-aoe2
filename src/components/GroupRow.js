@@ -8,6 +8,7 @@ import {
   MATCH_STATUS_FINISHED,
   MATCH_STATUS_REVIEWED,
   MATCH_PHASE_TYPE_REGULAR_LEAGUE,
+  MATCH_STATUS_HIDDEN,
 } from "../utils/constants";
 
 const getPositionCSSClass = (position, lastPosition) => {
@@ -91,8 +92,9 @@ const GroupRow = (player) => {
                   }
 
                   if (
-                    match.playerAusername === "DESCANSA" ||
-                    match.playerBusername === "DESCANSA"
+                    (match.playerAusername === "DESCANSA" ||
+                      match.playerBusername === "DESCANSA") &&
+                    match.status !== MATCH_STATUS_HIDDEN
                   ) {
                     match_result = "rest-game";
                     match_result_summary = "-";
