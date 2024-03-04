@@ -85,7 +85,30 @@ const PlayerProfileCard = ({
               fallbackSrc={randomAvatar()}
             />
           </PlayerIcon>
-          <span style={{ marginLeft: "1rem" }}>{player.username}</span>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ marginLeft: "1rem" }}>{player.username}</span>
+            <span
+              style={{
+                marginLeft: "1rem",
+                fontStyle: "italic",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                fontSize: "0.8rem",
+              }}
+            >
+              <img
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png"
+                alt="discord"
+                style={{
+                  width: "1.2rem",
+                  marginLeft: "1rem",
+                  marginRight: "0.5rem",
+                }}
+              />
+              {player.discordUsername}
+            </span>
+          </div>
         </div>
       </Row>
       <Row>
