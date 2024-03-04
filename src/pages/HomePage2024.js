@@ -61,8 +61,7 @@ const HomePage2024 = () => {
       </Notifications> */}
 
       <Notifications>
-        Estamos haciendo los grupos. El Lunes a última hora como muy tarde los
-        publicaremos.
+        Grupos publicados! Esta noche publicaremos la primera jornada.
       </Notifications>
       <Row>
         <Column8Left>
