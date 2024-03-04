@@ -52,7 +52,7 @@ const CalendarHome = ({
     };
 
     if (tournamentId) {
-      //loadMatches();
+      loadMatches();
     }
   }, [tournamentId]);
 

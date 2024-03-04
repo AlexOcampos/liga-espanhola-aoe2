@@ -53,6 +53,7 @@
 
 # T8 - Otros
 
+[ ] Buscador de players
 [ ] Quiniela
 [ ] Admin: Publicar jornada
 
