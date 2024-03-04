@@ -47,7 +47,9 @@
 [ ] Mejoras pag partido (admin): gestión AW
 [ ] Mi perfil: histórico partidos por temporada 8
 [ ] Cargar partidos en Calendario Home (configuración)
-[ ] Admin: Crear grupos de cada división con un click
+[x] Admin: Crear grupos de cada división con un click
+[x] Admin: Publicar partidos por jornada
+[ ] Link tutorial de mapas
 
 # T8 - Otros
 

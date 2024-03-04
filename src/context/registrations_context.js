@@ -15,6 +15,7 @@ import {
   REG_FILTER,
   REG_RESET_FILTER,
   REG_UPDATE_TOURNAMENT,
+  REG_UPDATE_TOURNAMENT_NOGROUP,
 } from "../actions";
 import { useNavContext } from "../context/nav_context";
 
@@ -27,6 +28,7 @@ const initialState = {
   regError: false,
   regCompleted: false,
   current_tournament: "",
+  filter_nogroup: false,
 };
 
 const RegistrationsContext = React.createContext();
@@ -91,6 +93,13 @@ export const RegistrationsProvider = ({ children }) => {
     });
   };
 
+  const updateCurrentTournamentNoGroupFilter = async (tournamentId) => {
+    dispatch({
+      type: REG_UPDATE_TOURNAMENT_NOGROUP,
+      payload: tournamentId,
+    });
+  };
+
   const filterRegisters = (filterState) => {
     dispatch({ type: REG_FILTER, payload: { filterState: filterState } });
   };
@@ -147,7 +156,12 @@ export const RegistrationsProvider = ({ children }) => {
     console.log(
       `RegistrationsContext :: useEffect -> updating registrations (first time)`
     );
-    fetchRegistrations(api_v3_list_of_players_admin(state.current_tournament));
+    fetchRegistrations(
+      api_v3_list_of_players_admin(
+        state.current_tournament,
+        state.filter_nogroup
+      )
+    );
     // eslint-disable-next-line
   }, []);
 
@@ -155,7 +169,12 @@ export const RegistrationsProvider = ({ children }) => {
     console.log(
       `RegistrationsContext :: useEffect -> updating registrations (current_tournament updated)`
     );
-    fetchRegistrations(api_v3_list_of_players_admin(state.current_tournament));
+    fetchRegistrations(
+      api_v3_list_of_players_admin(
+        state.current_tournament,
+        state.filter_nogroup
+      )
+    );
     // eslint-disable-next-line
   }, [state.current_tournament]);
 
@@ -164,6 +183,7 @@ export const RegistrationsProvider = ({ children }) => {
       value={{
         ...state,
         updateCurrentTournament,
+        updateCurrentTournamentNoGroupFilter,
         updateRegistration,
         handleChange,
         filterRegisters,

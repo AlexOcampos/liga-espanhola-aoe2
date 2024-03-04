@@ -2839,12 +2839,42 @@ export const current_tournament = "d896f010-9f12-412d-8c52-6caea6cb81fe";
 export const register_ok_redirect_uri = () =>
   `${frontend_server}/tournament/register-ok`;
 
+export const PLAYERDESCANSA = {
+  playerId: "0de21350-c4db-48fc-91b6-6e880057aef7",
+  username: "DESCANSA",
+  oldUserId: "",
+  email: "DESCANSA@descansa.com",
+  clanId: null,
+  aoe2Country: "ES",
+  aoe2Name: "DESCANSA",
+  aoe2ProfileId: "",
+  steamId: "",
+  discordAvatarURL: "",
+  discordUsername: "DESCANSA",
+  discordId: "DESCANSA",
+  isAdmin: false,
+  tournamentHistory: [
+    {
+      tournamentId: "d896f010-9f12-412d-8c52-6caea6cb81fe",
+      status: "APPROBED",
+      comments: "",
+      eloAvg: 0.0,
+      eloRegistry: 0.0,
+      registerConditions: [],
+    },
+  ],
+  timeCreated: "04-03-2024 08:08:27",
+  timeUpdated: "04-03-2024 08:08:27",
+};
+
 export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
 //export const backend_server_v3 = "http://127.0.0.1:8000";
 
 // Players APIs
-export const api_v3_list_of_players_admin = (tournamentId) =>
-  `${backend_server_v3}/api/v1/player/admin?tournamentId=${tournamentId}`;
+export const api_v3_list_of_players_admin = (tournamentId, filterNoGroup) =>
+  `${backend_server_v3}/api/v1/player/admin?tournamentId=${tournamentId}${
+    filterNoGroup ? "&noGroup=True" : ""
+  }`;
 export const api_v3_list_of_players_by_playerIds = (playerIds) =>
   `${backend_server_v3}/api/v1/player/?playerIds=${playerIds}`;
 export const api_v3_list_of_players_by_tournamentId = (tournamentId) =>
@@ -2898,7 +2928,32 @@ export const api_v3_get_matches_by_player_and_tournament = (
   `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&playerId=${playerId}${
     excludePlayoffs ? "&excludedLeagueDays=0" : ""
   }`;
+export const api_v3_get_matches_by_tournament_division_group = (
+  tournamentId,
+  divisionId,
+  groupId,
+  excludePlayoffs
+) =>
+  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&divisionId=${divisionId}&groupId=${groupId}${
+    excludePlayoffs ? "&excludedLeagueDays=0" : ""
+  }`;
 export const api_v3_update_match_by_players = (matchId) =>
   `${backend_server_v3}/api/v1/matches/${matchId}`;
 export const api_v3_get_matches_by_tournament_with_date = (tournamentId) =>
   `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&statuses=${MATCH_STATUS_NOT_STARTED},${MATCH_STATUS_FINISHED},${MATCH_STATUS_REVIEWED}`;
+export const api_v3_delete_matches_by_group = (groupId) =>
+  `${backend_server_v3}/api/v1/matches/by_group/${groupId}`;
+export const api_v3_generate_matches_round_robin = (
+  tournamentId,
+  divisionId,
+  groupId
+) =>
+  `${backend_server_v3}/api/v1/matches/tournament/${tournamentId}/division/${divisionId}/group/${groupId}/round-robin`;
+
+export const api_v3_publish_matches_by_league_day = (
+  tournamentId,
+  divisionId,
+  groupId,
+  leagueDay
+) =>
+  `${backend_server_v3}/api/v1/matches/tournament/${tournamentId}/division/${divisionId}/group/${groupId}/leagueDay/${leagueDay}/publish`;

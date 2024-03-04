@@ -6,6 +6,7 @@ import {
   REG_FILTER,
   REG_RESET_FILTER,
   REG_UPDATE_TOURNAMENT,
+  REG_UPDATE_TOURNAMENT_NOGROUP,
 } from "../actions";
 
 import {
@@ -18,6 +19,14 @@ import {
 const registrations_reducer = (state, action) => {
   if (action.type === REG_UPDATE_TOURNAMENT) {
     return { ...state, current_tournament: action.payload };
+  }
+
+  if (action.type === REG_UPDATE_TOURNAMENT_NOGROUP) {
+    return {
+      ...state,
+      current_tournament: action.payload,
+      filter_nogroup: true,
+    };
   }
 
   if (action.type === REG_LOADING_IN_PROGRESS) {

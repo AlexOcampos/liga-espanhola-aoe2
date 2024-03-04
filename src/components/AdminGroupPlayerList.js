@@ -7,16 +7,22 @@ import {
   api_v3_get_classification,
   api_v3_get_tournament_by_id,
   api_v3_update_players_to_group,
+  api_v3_get_matches_by_tournament_division_group,
+  api_v3_delete_matches_by_group,
+  api_v3_generate_matches_round_robin,
+  api_v3_publish_matches_by_league_day,
+  PLAYERDESCANSA,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { useRegistrationsContext } from "../context/registrations_context";
+import { Loading } from "../components";
 
 const AdminGroupPlayerList = ({ context }) => {
   const {
     regInProgress,
     regError,
     allRegistrations,
-    updateCurrentTournament,
+    updateCurrentTournamentNoGroupFilter,
     current_tournament,
   } = useRegistrationsContext();
 
@@ -39,11 +45,28 @@ const AdminGroupPlayerList = ({ context }) => {
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisions, setDivisions] = useState([]);
 
+  const [matchesInProgress, setMatchesInProgress] = useState(true);
+  const [matchesError, setMatchesError] = useState(false);
+  const [matches, setMatches] = useState([]);
+  const [deleteInProgress, setDeleteInProgress] = useState(false);
+  const [deleteError, setDeleteError] = useState(false);
+  const [generateMatchesInProgress, setGenerateMatchesInProgress] =
+    useState(false);
+  const [generateMatchesError, setGenerateMatchesError] = useState(false);
+
+  const [publishLeagueDayBtnInProgress, setPublishLeagueDayBtnInProgress] =
+    useState(false);
+  const [publishLeagueDayBtnError, setPublishLeagueDayBtnError] =
+    useState(false);
+  const [publishLeagueDayBtnDone, setPublishLeagueDayBtnDone] = useState(false);
+  const [descansaInGroup, setDescansaInGroup] = useState(false);
+
+  // USE EFFECTS ---------
   useEffect(() => {
     if (tournamentId !== current_tournament) {
-      updateCurrentTournament(tournamentId);
+      updateCurrentTournamentNoGroupFilter(tournamentId);
     }
-  }, [tournamentId, current_tournament, updateCurrentTournament]);
+  }, [tournamentId, current_tournament, updateCurrentTournamentNoGroupFilter]);
 
   useEffect(() => {
     const loadDivisions = async (tournamentId) => {
@@ -118,9 +141,46 @@ const AdminGroupPlayerList = ({ context }) => {
         }
       }
     };
+    const loadMatches = async (tournamentId, divisionId, groupId) => {
+      setMatchesInProgress(true);
+      const url = api_v3_get_matches_by_tournament_division_group(
+        tournamentId,
+        divisionId,
+        groupId
+      );
+
+      try {
+        setMatchesInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const matches = response.data;
+
+          setMatches(matches);
+          setMatchesInProgress(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setMatchesInProgress(false);
+          setMatchesError(true);
+          return false;
+        }
+      } catch (error) {
+        if (error.response && error.response.status === 404) {
+          setMatchesError(false);
+          setMatches([]);
+          setMatchesInProgress(false);
+          return true;
+        } else {
+          setMatchesInProgress(false);
+          setMatchesError(true);
+          return false;
+        }
+      }
+    };
 
     loadDivisions(tournamentId);
     loadGroupDetails(tournamentId, divisionId, groupId);
+    loadMatches(tournamentId, divisionId, groupId);
     // eslint-disable-next-line
   }, [groupIdentifier]);
 
@@ -155,7 +215,6 @@ const AdminGroupPlayerList = ({ context }) => {
           filteredRegs.push(reg);
         }
       }
-
       setRegistersNotInGroup(
         filteredRegs.sort((a, b) =>
           a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
@@ -172,13 +231,28 @@ const AdminGroupPlayerList = ({ context }) => {
       );
       setRegistersNotInGroup(filteredApprobedRegsInTournament);
     }
-  }, [allRegistrations, registersInGroup, tournamentId]);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allRegistrations, tournamentId]);
+
+  useEffect(() => {}, [publishLeagueDayBtnDone]);
+  useEffect(() => {
+    if (publishLeagueDayBtnDone) {
+      setTimeout(function () {
+        setPublishLeagueDayBtnDone(false);
+      }, 3000);
+    }
+  }, [publishLeagueDayBtnDone]);
 
   useEffect(() => {
-    console.log("modificado registersNotInGroup");
-    console.log(registersNotInGroup);
-  }, [registersNotInGroup]);
+    const isDescansaInGroup = registersInGroup.filter(
+      (reg) => reg.username === "DESCANSA"
+    );
 
+    setDescansaInGroup(isDescansaInGroup.length > 0);
+  }, [registersInGroup]);
+
+  // FUNCTIONS -----------
   const addPlayerInGroup = (player) => {
     var temp = registersInGroup;
     temp.push(player);
@@ -196,13 +270,14 @@ const AdminGroupPlayerList = ({ context }) => {
   };
 
   const removePlayerFromGroup = (player) => {
-    var temp = registersNotInGroup;
-    temp.push(player);
-    setRegistersNotInGroup(
+    if (player.username !== "DESCANSA") {
+      var temp = registersNotInGroup;
+      temp.push(player);
       temp.sort((a, b) =>
         a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
-      )
-    );
+      );
+      setRegistersNotInGroup(temp);
+    }
 
     var regsInGroup = registersInGroup.filter(
       (p) =>
@@ -258,6 +333,133 @@ const AdminGroupPlayerList = ({ context }) => {
     }
   };
 
+  const deleteMatches = async () => {
+    setDeleteInProgress(true);
+    const url = api_v3_delete_matches_by_group(groupId);
+    try {
+      console.log(`Saving....`);
+      var access_token = accessToken || localStorage.getItem("access_token");
+      if (!access_token) {
+        console.error(
+          `AdminGroupPlayerList :: deleteMatches -> it's necessary be logged`
+        );
+        return false;
+      }
+      const config = {
+        headers: { Authorization: `Bearer ${access_token}` },
+      };
+      const response = await axios.delete(url, config);
+      if (response.status === 200) {
+        setDeleteInProgress(false);
+        setDeleteError(false);
+        return true;
+      } else {
+        setDeleteInProgress(false);
+        setDeleteError(true);
+        console.log(
+          `(${response.status}) response: ${JSON.stringify(response.data)}`
+        );
+        return false;
+      }
+    } catch (error) {
+      setDeleteInProgress(false);
+      setDeleteError(true);
+      return false;
+    }
+  };
+
+  const generateMatchesRoundRobin = async () => {
+    setGenerateMatchesInProgress(true);
+    const url = api_v3_generate_matches_round_robin(
+      tournamentId,
+      divisionId,
+      groupId
+    );
+    try {
+      console.log(`Saving....`);
+      var access_token = accessToken || localStorage.getItem("access_token");
+      if (!access_token) {
+        console.error(
+          `AdminGroupPlayerList :: generateMatchesRoundRobin -> it's necessary be logged`
+        );
+        return false;
+      }
+      const config = {
+        headers: { Authorization: `Bearer ${access_token}` },
+      };
+      const response = await axios.put(url, config);
+      if (response.status === 200) {
+        setGenerateMatchesInProgress(false);
+        setGenerateMatchesError(false);
+        return true;
+      } else {
+        setGenerateMatchesInProgress(false);
+        setGenerateMatchesError(true);
+        console.log(
+          `(${response.status}) response: ${JSON.stringify(response.data)}`
+        );
+        return false;
+      }
+    } catch (error) {
+      setGenerateMatchesInProgress(false);
+      setGenerateMatchesError(true);
+      return false;
+    }
+  };
+
+  const publishLeagueDay = async (leagueDay) => {
+    setPublishLeagueDayBtnInProgress(true);
+    setPublishLeagueDayBtnDone(false);
+    const url = api_v3_publish_matches_by_league_day(
+      tournamentId,
+      divisionId,
+      groupId,
+      leagueDay
+    );
+    try {
+      var access_token = accessToken || localStorage.getItem("access_token");
+      if (!access_token) {
+        console.error(
+          `AdminGroupPlayerList :: publishLeagueDay -> it's necessary be logged`
+        );
+        return false;
+      }
+      const config = {
+        headers: { Authorization: `Bearer ${access_token}` },
+      };
+      const response = await axios.put(url, config);
+      if (response.status === 200) {
+        setPublishLeagueDayBtnInProgress(false);
+        setPublishLeagueDayBtnError(false);
+        setPublishLeagueDayBtnDone(true);
+        return true;
+      } else {
+        setPublishLeagueDayBtnInProgress(false);
+        setPublishLeagueDayBtnError(true);
+        console.log(
+          `(${response.status}) response: ${JSON.stringify(response.data)}`
+        );
+        return false;
+      }
+    } catch (error) {
+      setPublishLeagueDayBtnInProgress(false);
+      setPublishLeagueDayBtnError(true);
+      return false;
+    }
+  };
+
+  const addPlayerInGroupDESCANSA = () => {
+    var temp = registersInGroup;
+    temp.push(PLAYERDESCANSA);
+    setNumRegistersInGroup(temp.length);
+    setRegistersInGroup(
+      temp.sort((a, b) =>
+        a.username.toLowerCase() > b.username.toLowerCase() ? 1 : -1
+      )
+    );
+    setDescansaInGroup(true);
+  };
+
   if (regInProgress || groupInProgress || divisionsInProgress) {
     return (
       <Wrapper>
@@ -293,6 +495,66 @@ const AdminGroupPlayerList = ({ context }) => {
           </span>
         </div>
       </div>
+      {matchesInProgress ? <Loading /> : ""}
+      {matchesError ? "Error cargando info de partidos de este grupo" : ""}
+      {!matchesInProgress && !matchesError ? (
+        <div className="matches">
+          <h4>Gestión del grupo</h4>
+          <div className="content-matches">
+            <p>Partidos: {matches.length}</p>
+            <div className="btn" onClick={() => generateMatchesRoundRobin()}>
+              {generateMatchesInProgress ? <Loading /> : ""}
+              {generateMatchesError
+                ? "Error generando partidos. Reintentar"
+                : ""}
+              {!generateMatchesInProgress && !generateMatchesError
+                ? "Generar partidos (round robin)"
+                : ""}
+            </div>
+            <div className="btn" onClick={() => deleteMatches()}>
+              {deleteInProgress ? <Loading /> : ""}
+              {deleteError ? "Error borrando partidos. Reintentar" : ""}
+              {!deleteInProgress && !deleteError ? "Borrar partidos" : ""}
+            </div>
+          </div>
+          {publishLeagueDayBtnDone ? (
+            <div
+              style={{
+                backgroundColor: "var(--clr-green-dark)",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              Jornada publicada correctamente
+            </div>
+          ) : (
+            ""
+          )}
+          <div className="content-matches">
+            {publishLeagueDayBtnInProgress ? <Loading /> : ""}
+            {publishLeagueDayBtnError ? (
+              <p>Ha ocurrido un error publicando la jornada. Reintentar</p>
+            ) : (
+              ""
+            )}
+
+            {!publishLeagueDayBtnError && !publishLeagueDayBtnInProgress
+              ? [1, 2, 3, 4, 5, 6, 7].map((value) => (
+                  <div
+                    key={`publish-${value}`}
+                    className="btn"
+                    onClick={() => publishLeagueDay(value)}
+                  >
+                    Publicar jornada {value}
+                  </div>
+                ))
+              : ""}
+          </div>
+        </div>
+      ) : (
+        ""
+      )}
       <div className="content">
         <Column>
           <div className="column-header">
@@ -309,6 +571,17 @@ const AdminGroupPlayerList = ({ context }) => {
                 ""
               )}
             </div>
+            {!descansaInGroup ? (
+              <div
+                className="btn"
+                onClick={() => addPlayerInGroupDESCANSA()}
+                style={{ marginLeft: "1rem" }}
+              >
+                + DESCANSA
+              </div>
+            ) : (
+              ""
+            )}
           </div>
           <div className="column-content">
             {numRegistersInGroup === 0 ? (
@@ -326,6 +599,9 @@ const AdminGroupPlayerList = ({ context }) => {
                     key={`player-${
                       player.playerId ? player.playerId : player.playerId
                     }`}
+                    className={`${
+                      player.username === "DESCANSA" ? "descansa-player" : ""
+                    }`}
                   >
                     <TfiClose onClick={() => removePlayerFromGroup(player)} />
                     <span onClick={() => removePlayerFromGroup(player)}>
@@ -338,7 +614,7 @@ const AdminGroupPlayerList = ({ context }) => {
         </Column>
         <Column>
           <div className="column-header">
-            <h3>Jugadores inscritos</h3>
+            <h3>Jugadores pendientes ({registersNotInGroup.length})</h3>
           </div>
           <div className="column-content">
             {registersNotInGroup.map((player) => {
@@ -380,6 +656,21 @@ const Wrapper = styled.div`
   .header-options > * {
     margin-left: 2rem;
     margin-right: 2rem;
+  }
+  .matches {
+    background-color: var(--clr-dark-violet);
+  }
+  .content-matches {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+  }
+  .content-matches > * {
+    margin: 1rem;
+  }
+  .descansa-player {
+    color: var(--clr-playerB);
   }
 `;
 const Column = styled.div`
