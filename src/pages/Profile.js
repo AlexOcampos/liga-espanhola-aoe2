@@ -10,7 +10,7 @@ import {
 } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
-import { MatchSummary, Flag } from "../components";
+import { MatchSummary, PlayerProfileCard } from "../components";
 
 const Profile = () => {
   const { user, accessToken, refreshUser } = useNavContext();
@@ -47,13 +47,12 @@ const Profile = () => {
     }
   }, [user, playerId]);
   const loadMatches = async () => {
-    const url = api_v3_get_matches_by_player_and_tournament(
-      userInfo.playerId,
-      current_tournament,
-      false
-    );
-
-    if (userInfo && userInfo.oldUserId) {
+    if (userInfo) {
+      const url = api_v3_get_matches_by_player_and_tournament(
+        userInfo.playerId,
+        current_tournament,
+        false
+      );
       try {
         setMatchesInProgress(true);
         setMatchesError(false);
@@ -376,16 +375,18 @@ const Profile = () => {
         </div>
 
         <div className="flag">
-          <h4>Estandarte</h4>
-          <Flag
-            playerName={userInfo.username}
-            playerImg={userInfo.discordAvatarURL}
-            playerClan=""
-            haloColor="#6bb621"
-            flagColor="#e4ec8b"
-            playerDiscord={userInfo.discordUsername}
-            playerAoe2netPrincipal={userInfo.aoe2ProfileId}
-          />
+          <h4>Perfil público</h4>
+          {userInfo ? (
+            <PlayerProfileCard
+              playerId={userInfo.playerId}
+              tournamentId={current_tournament}
+              player={userInfo}
+              loadingPlayer={false}
+              errorPlayer={false}
+            />
+          ) : (
+            ""
+          )}
         </div>
       </Column1>
       <Column2>
@@ -490,7 +491,8 @@ const Column1 = styled.div`
   flex-direction: column;
 
   .flag {
-    width: 25vw;
+    //width: 25vw;
+    margin: 2rem;
   }
 
   .row {

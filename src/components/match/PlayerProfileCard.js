@@ -106,7 +106,7 @@ const PlayerProfileCard = ({
                   marginRight: "0.5rem",
                 }}
               />
-              {player.discordUsername}
+              {player.discordUsername.replace("#0", "")}
             </span>
           </div>
         </div>
@@ -271,6 +271,20 @@ const Row = styled.div`
   flex-direction: row;
   justify-content: center;
   align-items: center;
+
+  .info-user {
+    display: flex;
+    align-items: center;
+    margin: 1rem;
+    font-size: 10px;
+
+    img {
+      width: 1.2rem;
+    }
+    a {
+      margin-left: 0.3rem;
+    }
+  }
 `;
 
 const PlayerIcon = styled.div`
