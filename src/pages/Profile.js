@@ -3,10 +3,10 @@ import styled from "styled-components";
 import { useNavContext } from "../context/nav_context";
 import { useParams } from "react-router-dom";
 import {
-  match_list,
-  current_season,
   api_v3_user_detail_update,
   api_v3_list_of_clans,
+  api_v3_get_matches_by_player_and_tournament,
+  current_tournament,
 } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
@@ -47,15 +47,17 @@ const Profile = () => {
     }
   }, [user, playerId]);
   const loadMatches = async () => {
-    const url = match_list;
+    const url = api_v3_get_matches_by_player_and_tournament(
+      userInfo.playerId,
+      current_tournament,
+      false
+    );
 
     if (userInfo && userInfo.oldUserId) {
       try {
         setMatchesInProgress(true);
         setMatchesError(false);
-        const response = await axios.get(
-          `${url}?playerId=${userInfo.oldUserId}`
-        );
+        const response = await axios.get(url);
         if (response.status === 200) {
           const matches_list = response.data.sort((a, b) =>
             a.leagueDay > b.leagueDay ? 1 : -1
@@ -388,7 +390,7 @@ const Profile = () => {
       </Column1>
       <Column2>
         <div className="row-statistics">
-          <h4>TEMPORADA {current_season}</h4>
+          <h4>TEMPORADA 8</h4>
           {matchesInProgress ? (
             <div className="loading">
               <div className="lds-dual-ring"></div>
