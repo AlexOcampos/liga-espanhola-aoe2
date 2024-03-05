@@ -259,33 +259,6 @@ const CalendarHome = ({
     return false;
   };
 
-  const isSelectedDate = (date) => {
-    if (date) {
-      const currentDate = new Date(selectedDate);
-      const theDate = new Date(date.toISOString());
-
-      // Extraer el año, mes y día de cada fecha
-      const currentDay =
-        currentDate.getFullYear() +
-        "-" +
-        (currentDate.getMonth() + 1).toString().padStart(2, "0") +
-        "-" +
-        currentDate.getDate().toString().padStart(2, "0");
-      const theDateYMD =
-        theDate.getFullYear() +
-        "-" +
-        (theDate.getMonth() + 1).toString().padStart(2, "0") +
-        "-" +
-        theDate.getDate().toString().padStart(2, "0");
-
-      // Comparar las fechas ignorando la hora
-      const areDatesEqual = currentDay === theDateYMD;
-
-      return areDatesEqual;
-    }
-    return false;
-  };
-
   if (loadingMatches) {
     return <Loading />;
   }
@@ -311,20 +284,6 @@ const CalendarHome = ({
                 day &&
                 formatDateForComparison(day) ===
                   formatDateForComparison(rawSelectedDay);
-
-              if (day && isSelected) {
-                console.log("day");
-                console.log(day);
-                console.log(formatDateForComparison(day));
-                console.log("rawSelectedDay");
-                console.log(rawSelectedDay);
-                console.log(formatDateForComparison(rawSelectedDay));
-                console.log("result");
-                console.log(
-                  formatDateForComparison(day) ===
-                    formatDateForComparison(rawSelectedDay)
-                );
-              }
               return (
                 <DayContainer
                   key={dayIndex}
