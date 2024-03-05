@@ -235,7 +235,6 @@ const AdminGroupPlayerList = ({ context }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allRegistrations, tournamentId]);
 
-  useEffect(() => {}, [publishLeagueDayBtnDone]);
   useEffect(() => {
     if (publishLeagueDayBtnDone) {
       setTimeout(function () {

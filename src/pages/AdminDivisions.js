@@ -7,16 +7,24 @@ import { useNavContext } from "../context/nav_context";
 import {
   api_v3_get_tournament_by_id,
   api_v3_update_division_by_id,
+  api_v3_publish_matches_by_league_day,
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
+import { Loading } from "../components";
 
 const AdminDivisions = () => {
   const { tournamentId } = useParams();
-  const { user } = useNavContext();
+  const { user, accessToken } = useNavContext();
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisions, setDivisions] = useState([]);
+
+  const [publishLeagueDayBtnInProgress, setPublishLeagueDayBtnInProgress] =
+    useState(false);
+  const [publishLeagueDayBtnError, setPublishLeagueDayBtnError] =
+    useState(false);
+  const [publishLeagueDayBtnDone, setPublishLeagueDayBtnDone] = useState(false);
 
   useEffect(() => {
     const loadDivisions = async () => {
@@ -48,6 +56,14 @@ const AdminDivisions = () => {
     };
     if (tournamentId) loadDivisions();
   }, [tournamentId]);
+
+  useEffect(() => {
+    if (publishLeagueDayBtnDone) {
+      setTimeout(function () {
+        setPublishLeagueDayBtnDone(false);
+      }, 3000);
+    }
+  }, [publishLeagueDayBtnDone]);
 
   if (!user) {
     console.log(user);
@@ -181,6 +197,57 @@ const AdminDivisions = () => {
     }
   };
 
+  const publishLeagueDay = async (leagueDay) => {
+    try {
+      setPublishLeagueDayBtnInProgress(true);
+      setPublishLeagueDayBtnDone(false);
+      var access_token = accessToken || localStorage.getItem("access_token");
+      if (!access_token) {
+        console.error(
+          `AdminGroupPlayerList :: publishLeagueDay -> it's necessary be logged`
+        );
+        return false;
+      }
+      const config = {
+        headers: { Authorization: `Bearer ${access_token}` },
+      };
+
+      console.log(`leagueDay: ${leagueDay}`);
+      for (var i = 0; i < divisions.length; i++) {
+        console.log(`division: ${divisions[i].name}`);
+        for (var j = 0; j < divisions[j].groups.length; j++) {
+          console.log(
+            `publish -> /tournament/${divisions[i].tournamentId}/division/${divisions[i].divisionId}/group/${divisions[j].groups[j].groupId}/leagueDay/${leagueDay}`
+          );
+          const url = api_v3_publish_matches_by_league_day(
+            divisions[i].tournamentId,
+            divisions[i].divisionId,
+            divisions[j].groups[j].groupId,
+            leagueDay
+          );
+          const response = await axios.put(url, config);
+          if (response.status === 200) {
+            continue;
+          } else {
+            setPublishLeagueDayBtnInProgress(false);
+            setPublishLeagueDayBtnError(true);
+            console.log(
+              `(${response.status}) response: ${JSON.stringify(response.data)}`
+            );
+            return false;
+          }
+        }
+      }
+      setPublishLeagueDayBtnDone(true);
+      setPublishLeagueDayBtnInProgress(false);
+      setPublishLeagueDayBtnError(false);
+    } catch (error) {
+      setPublishLeagueDayBtnInProgress(false);
+      setPublishLeagueDayBtnError(true);
+      return false;
+    }
+  };
+
   return (
     <Wrapper>
       <article>
@@ -194,6 +261,51 @@ const AdminDivisions = () => {
             Admin Home
           </Link>
         </div>
+        <AdminActions>
+          <h4>Publicar jornada</h4>
+          {publishLeagueDayBtnInProgress ? <Loading /> : ""}
+          {publishLeagueDayBtnError ? (
+            <div style={{ backgroundColor: "var(--clr-red)" }}>
+              Ha ocurrido un error publicando la jornada
+            </div>
+          ) : (
+            ""
+          )}
+          {publishLeagueDayBtnDone ? (
+            <div style={{ backgroundColor: "var(--clr-green-dark)" }}>
+              Se ha publicado la jornada correctamente
+            </div>
+          ) : (
+            ""
+          )}
+          <div style={{ margin: 0 }}>
+            {!publishLeagueDayBtnInProgress ? (
+              <p>
+                Publica una jornada en todas las divisiones y grupos. CUIDADO!
+                no tiene marcha atrás.
+              </p>
+            ) : (
+              ""
+            )}
+            {!publishLeagueDayBtnInProgress ? (
+              <div className="buttonsPublishLeagueDay">
+                {[1, 2, 3, 4, 5, 6, 7].map((key) => {
+                  return (
+                    <div
+                      className="btn"
+                      key={`publishLeagueDay-${key}`}
+                      onClick={() => publishLeagueDay(key)}
+                    >
+                      Publicar jornada {key}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              ""
+            )}
+          </div>
+        </AdminActions>
         <div>
           {divisions.map((division) => {
             return (
@@ -288,6 +400,18 @@ const Division = styled.div`
       margin-top: 0.3rem;
       margin-bottom: 0.3rem;
     }
+  }
+`;
+const AdminActions = styled.div`
+  background-color: var(--clr-dark-violet);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+
+  div {
+    margin: 1rem;
+    text-align: center;
   }
 `;
 export default AdminDivisions;

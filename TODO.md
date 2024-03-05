@@ -44,19 +44,18 @@
 [x] Revisar clasificación se actualiza bien al terminar partidos
 [x] Admin players grupo
 [x] Calendario de partidos Home
-[ ] Mejoras pag partido (admin): gestión AW
+[x] Mejoras pag partido (admin): gestión AW
 [x] Mi perfil: histórico partidos por temporada 8
 [x] Cargar partidos en Calendario Home (configuración)
 [x] Admin: Crear grupos de cada división con un click
 [x] Admin: Publicar partidos por jornada
-[ ] Link tutorial de mapas
-[ ] Aviso subir recs al canal de discord
+[x] Aviso subir recs al canal de discord
 
 # T8 - Otros
 
+[x] Admin: Publicar jornada general tournament
 [ ] Buscador de players
 [ ] Quiniela
-[ ] Admin: Publicar jornada general tournament
 
 # T8 - Playoffs
 
@@ -84,3 +83,4 @@
 [ ] Migración generación de grupos y divisiones de forma automática
 [ ] Migrar front a MUI X
 [ ] Actualizar estado de la temporada y cerrar inscripciones automáticamente
+[ ] Link tutorial de mapas
