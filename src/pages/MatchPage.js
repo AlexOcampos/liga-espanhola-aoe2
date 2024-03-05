@@ -89,7 +89,7 @@ const MatchPage = () => {
         setIsPublic(false);
       }
     }
-  }, [playerAid, playerBid]);
+  }, [playerAid, playerBid, user]);
 
   useEffect(() => {
     const loadMatch = async () => {
@@ -951,6 +951,26 @@ const MatchPage = () => {
             </div>
           </ResultsForm>
         </Row>
+        {!isPublic ? (
+          <Row>
+            <Info>
+              <h3>Publicar las recs</h3>
+              <p>
+                Recuerda que hay que publicar las recs de las partidas en el
+                canal de discord{" "}
+                {division ? (
+                  <span style={{ color: "var(--clr-light-blue)" }}>
+                    #{division.name.replace(" ", "-").toLowerCase()}-recs
+                  </span>
+                ) : (
+                  ""
+                )}
+              </p>
+            </Info>
+          </Row>
+        ) : (
+          ""
+        )}
       </ColumnRight>
     </Wrapper>
   );
@@ -1307,6 +1327,8 @@ const ResultsForm = styled.div`
     border: 1px solid var(--clr-grey-e);
   }
 `;
+
+const Info = styled.div``;
 
 const MapSelector = styled.div`
   position: fixed; /* Sit on top of the page content */

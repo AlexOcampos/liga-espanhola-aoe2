@@ -50,12 +50,13 @@
 [x] Admin: Crear grupos de cada división con un click
 [x] Admin: Publicar partidos por jornada
 [ ] Link tutorial de mapas
+[ ] Aviso subir recs al canal de discord
 
 # T8 - Otros
 
 [ ] Buscador de players
 [ ] Quiniela
-[ ] Admin: Publicar jornada
+[ ] Admin: Publicar jornada general tournament
 
 # T8 - Playoffs
 
