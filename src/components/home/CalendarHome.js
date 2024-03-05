@@ -232,6 +232,60 @@ const CalendarHome = ({
     return monthAbbreviations[date.getMonth()];
   };
 
+  const isCurrentDate = (date) => {
+    if (date) {
+      const currentDate = new Date();
+      const selectedDate = new Date(date.toISOString());
+
+      // Extraer el año, mes y día de cada fecha
+      const currentDay =
+        currentDate.getFullYear() +
+        "-" +
+        (currentDate.getMonth() + 1).toString().padStart(2, "0") +
+        "-" +
+        currentDate.getDate().toString().padStart(2, "0");
+      const selectedDateYMD =
+        selectedDate.getFullYear() +
+        "-" +
+        (selectedDate.getMonth() + 1).toString().padStart(2, "0") +
+        "-" +
+        selectedDate.getDate().toString().padStart(2, "0");
+
+      // Comparar las fechas ignorando la hora
+      const areDatesEqual = currentDay === selectedDateYMD;
+
+      return areDatesEqual;
+    }
+    return false;
+  };
+
+  const isSelectedDate = (date) => {
+    if (date) {
+      const currentDate = new Date(selectedDate);
+      const theDate = new Date(date.toISOString());
+
+      // Extraer el año, mes y día de cada fecha
+      const currentDay =
+        currentDate.getFullYear() +
+        "-" +
+        (currentDate.getMonth() + 1).toString().padStart(2, "0") +
+        "-" +
+        currentDate.getDate().toString().padStart(2, "0");
+      const theDateYMD =
+        theDate.getFullYear() +
+        "-" +
+        (theDate.getMonth() + 1).toString().padStart(2, "0") +
+        "-" +
+        theDate.getDate().toString().padStart(2, "0");
+
+      // Comparar las fechas ignorando la hora
+      const areDatesEqual = currentDay === theDateYMD;
+
+      return areDatesEqual;
+    }
+    return false;
+  };
+
   if (loadingMatches) {
     return <Loading />;
   }
@@ -252,34 +306,57 @@ const CalendarHome = ({
         )}
         {weeks.map((week, weekIndex) => (
           <div key={weekIndex} style={{ display: "flex" }}>
-            {week.map((day, dayIndex) => (
-              <DayContainer
-                key={dayIndex}
-                onClick={() => day && handleDayClick(day)}
-              >
-                {day && day.getDate() === 1 && (
-                  <MonthBar>
-                    <MonthLabel>{getMonthAbbreviation(day)}</MonthLabel>
-                  </MonthBar>
-                )}
-                <DayBox
-                  style={{
-                    backgroundColor: day
-                      ? getColorForDate(
-                          day,
-                          getMilestonesForDate(day).length > 0,
-                          getMatchesForDate(day).length > 0
-                        )
-                      : "transparent",
-                  }}
+            {week.map((day, dayIndex) => {
+              const isSelected =
+                day &&
+                formatDateForComparison(day) ===
+                  formatDateForComparison(rawSelectedDay);
+
+              if (day && isSelected) {
+                console.log("day");
+                console.log(day);
+                console.log(formatDateForComparison(day));
+                console.log("rawSelectedDay");
+                console.log(rawSelectedDay);
+                console.log(formatDateForComparison(rawSelectedDay));
+                console.log("result");
+                console.log(
+                  formatDateForComparison(day) ===
+                    formatDateForComparison(rawSelectedDay)
+                );
+              }
+              return (
+                <DayContainer
+                  key={dayIndex}
+                  onClick={() => day && handleDayClick(day)}
                 >
-                  {day ? day.getDate() : ""}
-                  {getMilestonesForDate(day).length > 0 && (
-                    <MilestoneIndicator />
+                  {day && day.getDate() === 1 && (
+                    <MonthBar>
+                      <MonthLabel>{getMonthAbbreviation(day)}</MonthLabel>
+                    </MonthBar>
                   )}
-                </DayBox>
-              </DayContainer>
-            ))}
+                  <DayBox
+                    style={{
+                      backgroundColor: day
+                        ? getColorForDate(
+                            day,
+                            getMilestonesForDate(day).length > 0,
+                            getMatchesForDate(day).length > 0
+                          )
+                        : "transparent",
+                    }}
+                    className={`${isCurrentDate(day) ? "current-day" : ""} ${
+                      isSelected ? "selected-day" : ""
+                    }`}
+                  >
+                    {day ? day.getDate() : ""}
+                    {getMilestonesForDate(day).length > 0 && (
+                      <MilestoneIndicator />
+                    )}
+                  </DayBox>
+                </DayContainer>
+              );
+            })}
           </div>
         ))}
       </Column>
@@ -412,6 +489,7 @@ const Label = styled.div`
   padding: 0.2rem;
   border-radius: 0.75rem;
 `;
+
 const Legend = styled.div`
   position: absolute;
   bottom: 0;
@@ -464,6 +542,13 @@ const DayContainer = styled.div`
   display: flex;
   align-items: center;
   position: relative;
+
+  .current-day {
+    border: 2px solid var(--clr-green-dark);
+  }
+  .selected-day {
+    background-color: var(--clr-dark-violet-2) !important;
+  }
 `;
 
 const MonthBar = styled.div`
