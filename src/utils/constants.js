@@ -2560,6 +2560,14 @@ export const civs = [
     uniqueUnits: ["Grand Trunk Road", "Shatagni"],
     uniqueTechs: ["Ghulam", "Imperial Camel Rider"],
   },
+  {
+    id: 100,
+    name: "Georgians",
+  },
+  {
+    id: 101,
+    name: "Armenians",
+  },
 ];
 
 export const eventsT7 = [
