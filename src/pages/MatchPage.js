@@ -4,7 +4,15 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { TfiClose } from "react-icons/tfi";
-import { static_server, civs, mapsT8 } from "../utils/constants";
+import {
+  static_server,
+  civs,
+  mapsT8,
+  AW_PLAYER_A,
+  AW_PLAYER_B,
+  AW_BOTH_PLAYERS,
+  AW_REMOVE,
+} from "../utils/constants";
 
 // DateTimePicker
 import dayjs from "dayjs";
@@ -68,6 +76,8 @@ const MatchPage = () => {
   const [matchResultA, setMatchResultA] = useState(0);
   const [matchResultB, setMatchResultB] = useState(0);
   const [matchStatus, setMatchStatus] = useState();
+  const [matchResultAWA, setMatchResultAWA] = useState("");
+  const [matchResultAWB, setMatchResultAWB] = useState("");
 
   const [loadingPlayer, setLoadingPlayer] = useState(true);
   const [errorPlayer, setErrorPlayer] = useState(true);
@@ -78,6 +88,7 @@ const MatchPage = () => {
   const [updatedMatchOk, setUpdatedMatchOk] = useState(false);
 
   const [isPublic, setIsPublic] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     if (playerAid && playerBid && user) {
@@ -87,6 +98,10 @@ const MatchPage = () => {
         user.isAdmin
       ) {
         setIsPublic(false);
+      }
+
+      if (user.isAdmin) {
+        setIsAdmin(true);
       }
     }
   }, [playerAid, playerBid, user]);
@@ -127,6 +142,8 @@ const MatchPage = () => {
           setMatch({ ...response.data, games: [...temp] });
           setMatchResultA(response.data.playerAresult);
           setMatchResultB(response.data.playerBresult);
+          setMatchResultAWA(response.data.playerAaw);
+          setMatchResultAWB(response.data.playerBaw);
           setMatchStatus(response.data.status);
           setPlayerAid(response.data.playerAid);
           setPlayerBid(response.data.playerBid);
@@ -313,11 +330,7 @@ const MatchPage = () => {
     return () => clearTimeout(timer);
   }, [updatedMatchOk]);
 
-  const publishMatch = async () => {
-    let updatedMatch = updateMatchState();
-    console.log("publishMatch");
-    console.log(updatedMatch);
-
+  const updateMatch = async (matchDetail) => {
     const url = api_v3_update_match_by_players(matchId);
     try {
       setUpdatingMatch(true);
@@ -332,7 +345,7 @@ const MatchPage = () => {
       const config = {
         headers: { Authorization: `Bearer ${access_token}` },
       };
-      const response = await axios.put(url, updatedMatch, config);
+      const response = await axios.put(url, matchDetail, config);
       if (response.status === 200) {
         setUpdatedMatchOk(true);
         setUpdatingMatch(false);
@@ -350,6 +363,13 @@ const MatchPage = () => {
       setErrorUpdatingMatch(true);
       return false;
     }
+  };
+
+  const publishMatch = async () => {
+    let updatedMatch = updateMatchState();
+    console.log("publishMatch");
+    console.log(updatedMatch);
+    await updateMatch(updatedMatch);
   };
 
   const initializeGames = (games, template) => {
@@ -473,6 +493,85 @@ const MatchPage = () => {
   const handlePublishUpdate = () => {
     setChangesPending2Publish(false);
     publishMatch();
+  };
+
+  const awOptionSelected = (option) => {
+    if (option === AW_PLAYER_A) {
+      setMatchResultAWA("AW");
+      setMatchResultAWB("");
+      setMatchResultA(3);
+      setMatchResultB(0);
+      setMatchStatus(MATCH_STATUS_REVIEWED);
+      updateMatch({
+        ...match,
+        playerAaw: "AW",
+        playerBaw: "",
+        playerAresult: 3,
+        playerBresult: 0,
+        status: MATCH_STATUS_REVIEWED,
+      });
+    }
+    if (option === AW_PLAYER_B) {
+      setMatchResultAWA("");
+      setMatchResultAWB("AW");
+      setMatchResultA(0);
+      setMatchResultB(3);
+      setMatchStatus(MATCH_STATUS_REVIEWED);
+      updateMatch({
+        ...match,
+        playerAaw: "",
+        playerBaw: "AW",
+        playerAresult: 0,
+        playerBresult: 3,
+        status: MATCH_STATUS_REVIEWED,
+      });
+    }
+    if (option === AW_BOTH_PLAYERS) {
+      setMatchResultAWA("AL");
+      setMatchResultAWB("AL");
+      setMatchResultA(0);
+      setMatchResultB(0);
+      setMatchStatus(MATCH_STATUS_REVIEWED);
+      updateMatch({
+        ...match,
+        playerAaw: "AL",
+        playerBaw: "AL",
+        playerAresult: 0,
+        playerBresult: 0,
+        status: MATCH_STATUS_REVIEWED,
+      });
+    }
+    if (option === AW_REMOVE) {
+      setMatchResultA(0);
+      setMatchResultB(0);
+      setMatchResultAWA("");
+      setMatchResultAWB("");
+      setMatchStatus(MATCH_STATUS_NOT_STARTED);
+
+      updateMatch({
+        ...match,
+        playerAaw: "",
+        playerBaw: "",
+        playerAresult: 0,
+        playerBresult: 0,
+        status: MATCH_STATUS_NOT_STARTED,
+      });
+    }
+  };
+
+  const deleteResults = () => {
+    var tempGames = [...match.games];
+
+    for (const temp of tempGames) {
+      temp.gameWinner = null;
+    }
+
+    updateMatch({
+      ...match,
+      playerAresult: 0,
+      playerBresult: 0,
+      games: tempGames,
+    });
   };
 
   if (loadingMatch || loadingPlayer) {
@@ -646,7 +745,9 @@ const MatchPage = () => {
                 />
               </PlayerIcon>
               <div className="result">
-                {matchResultA} : {matchResultB}
+                <span style={{ fontSize: "0.8rem" }}>{matchResultAWA}</span>{" "}
+                {matchResultA} : {matchResultB}{" "}
+                <span style={{ fontSize: "0.8rem" }}>{matchResultAWB}</span>
               </div>
               <PlayerIcon>
                 <ImageWithFallback
@@ -674,6 +775,79 @@ const MatchPage = () => {
         />
       </ColumnLeft>
       <ColumnRight>
+        {isAdmin ? (
+          <AdminOptions>
+            <h4>Opciones de Admin</h4>
+            <div className="match-status">
+              <h5>Estado de la partida</h5>
+              <p>Actual: {matchStatus}</p>
+              <button
+                className="btn"
+                onClick={() =>
+                  updateMatch({
+                    ...match,
+                    status: MATCH_STATUS_REVIEWED,
+                  })
+                }
+              >
+                Marcar como REVISADO
+              </button>
+              <i>
+                El estado REVISADO supone que el admin ha realizado una revisión
+                y está toda la información de la partida bien cubierta. Desde
+                ese momento la partida ya no podrá ser editada por los jugadores
+                y en caso de error solo un admin podrá modificarla.
+              </i>
+            </div>
+
+            <div className="aw-options">
+              <h5>Admin Wins</h5>
+              <div
+                className={`aw-selector ${
+                  match.playerAaw === "AW" ? "aw-selected" : ""
+                }`}
+                onClick={() => awOptionSelected(AW_PLAYER_A)}
+              >
+                AW para {playerA.username}
+              </div>
+              <div
+                className={`aw-selector ${
+                  match.playerBaw === "AW" ? "aw-selected" : ""
+                }`}
+                onClick={() => awOptionSelected(AW_PLAYER_B)}
+              >
+                AW para {playerB.username}
+              </div>
+              <div
+                className={`aw-selector ${
+                  match.playerAaw === "AL" && match.playerBaw === "AL"
+                    ? "aw-selected"
+                    : ""
+                }`}
+                onClick={() => awOptionSelected(AW_BOTH_PLAYERS)}
+              >
+                AL ambos jugadores
+              </div>
+              <div
+                className={`aw-selector`}
+                onClick={() => awOptionSelected(AW_REMOVE)}
+              >
+                <span role="img" aria-label="tache">
+                  ❌
+                </span>{" "}
+                Borrar AWs y dejar pendiente
+              </div>
+              <div className={`aw-selector`} onClick={() => deleteResults()}>
+                <span role="img" aria-label="tache">
+                  ❌
+                </span>{" "}
+                Borrar resultado y dejar pendiente
+              </div>
+            </div>
+          </AdminOptions>
+        ) : (
+          ""
+        )}
         <Row>
           <Column>
             <h2>Fecha</h2>
@@ -959,7 +1133,7 @@ const MatchPage = () => {
                 Recuerda que hay que publicar las recs de las partidas en el
                 canal de discord{" "}
                 {division ? (
-                  <span style={{ color: "var(--clr-light-blue)" }}>
+                  <span style={{ color: "var(--clr-yellow-dark)" }}>
                     #{division.name.replace(" ", "-").toLowerCase()}-recs
                   </span>
                 ) : (
@@ -1328,7 +1502,10 @@ const ResultsForm = styled.div`
   }
 `;
 
-const Info = styled.div``;
+const Info = styled.div`
+  background-color: var(--clr-primary);
+  padding: 1rem;
+`;
 
 const MapSelector = styled.div`
   position: fixed; /* Sit on top of the page content */
@@ -1515,6 +1692,50 @@ const Snackbar = styled.div`
   &:hover {
     background-color: var(--clr-dark-violet-2);
     box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+  }
+`;
+
+const AdminOptions = styled.div`
+  background-color: var(--clr-dark-violet);
+  padding: 1rem;
+  margin-bottom: 2rem;
+
+  .aw-options {
+    border: 1px solid var(--clr-grey-1);
+    border-style: dashed solid;
+    padding: 0.7rem;
+  }
+
+  .aw-selector {
+    margin: 1.4rem;
+    border: solid 1px var(--clr-grey-1);
+    padding: 0.6rem;
+    color: var(--clr-grey-1);
+    cursor: pointer;
+  }
+
+  .aw-selector:hover {
+    background-color: var(--clr-grey-1);
+    color: var(--clr-black);
+  }
+
+  .aw-selected {
+    background-color: var(--clr-grey-1);
+    color: var(--clr-black);
+  }
+  .match-status {
+    border: 1px solid var(--clr-grey-1);
+    border-style: dashed solid;
+    padding: 0.7rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    .btn {
+      margin: 0.4rem;
+    }
   }
 `;
 
