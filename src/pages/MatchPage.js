@@ -930,13 +930,13 @@ const MatchPage = () => {
                   <p>Antes de comenzar a jugar debéis:</p>
                   <p>
                     {" "}
-                    - 1º draft de mapas (Anfitrión: @rudyairlines | Invitado:
-                    @ErKamayuk)
+                    - 1º draft de mapas (Anfitrión: {playerA.username} |
+                    Invitado: {playerB.username})
                   </p>
                   <p>
                     {" "}
-                    - 2º draft de civis (Anfitrión: @rudyairlines | Invitado:
-                    @ErKamayuk)
+                    - 2º draft de civis (Anfitrión: {playerA.username} |
+                    Invitado: {playerB.username})
                   </p>
                 </div>
               </div>
