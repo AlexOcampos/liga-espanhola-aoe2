@@ -980,36 +980,39 @@ const MatchPage = () => {
           <Column>
             <h2>A jugar!</h2>
             <Row>
-              <div className="play-column-left">
-                <p>
-                  Sistema de competición: <b>PA3</b> (se juegan las 3 partidas)
-                </p>
-                <p>{"  "}</p>
-                <p>Orden de juego de las partidas:</p>
-                <div style={{ marginBottom: "1rem" }}>
-                  <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                    <div className="game-no">1</div> HM de {playerA.username}
-                  </div>
-                  <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                    <div className="game-no">2</div> HM de {playerB.username}
-                  </div>
-                  <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                    <div className="game-no">3</div> Mapa neutral
-                  </div>
-                </div>
-                {/* <div className="faq">F.A.Q.</div> */}
-              </div>
-              {!isPublic ? (
-                <div className="play-column-right">
-                  <p>Temas a tener en cuenta:</p>
-                  <p>{"> "}Poned la partida PÚBLICA</p>
+              <PlayInfo>
+                <div className="play-column-left">
                   <p>
-                    {"> "}Uníos a un canal de voz de la liga. Es OBLIGATORIO.
+                    Sistema de competición: <b>PA3</b> (se juegan las 3
+                    partidas)
                   </p>
+                  <p>{"  "}</p>
+                  <p>Orden de juego de las partidas:</p>
+                  <div style={{ marginBottom: "1rem" }}>
+                    <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                      <div className="game-no">1</div> HM de {playerA.username}
+                    </div>
+                    <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                      <div className="game-no">2</div> HM de {playerB.username}
+                    </div>
+                    <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                      <div className="game-no">3</div> Mapa neutral
+                    </div>
+                  </div>
+                  {/* <div className="faq">F.A.Q.</div> */}
                 </div>
-              ) : (
-                ""
-              )}
+                {!isPublic ? (
+                  <div className="play-column-right">
+                    <p>Temas a tener en cuenta:</p>
+                    <p>{"> "}Poned la partida PÚBLICA</p>
+                    <p>
+                      {"> "}Uníos a un canal de voz de la liga. Es OBLIGATORIO.
+                    </p>
+                  </div>
+                ) : (
+                  ""
+                )}
+              </PlayInfo>
             </Row>
           </Column>
         </Row>
@@ -1244,36 +1247,18 @@ const Wrapper = styled.div`
       margin-left: 0.3rem;
     }
   }
+
+  @media (max-width: 1100px) {
+    flex-wrap: wrap;
+  }
 `;
 
 const ColumnLeft = styled.div`
   width: 32vw;
-`;
-
-const WidgetHeader = styled.div`
-  border: 1px solid var(--clr-violet);
-  border-radius: 20px;
-  padding: 1rem;
-  margin-bottom: 2rem;
-  background-color: var(--clr-violet);
-`;
-
-const PlayerIcon = styled.div`
-  border-radius: 50%;
-  border: 1px solid var(--clr-violet);
-  padding: 0.6rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--clr-black);
-
-  img {
-    border-radius: 50%;
-    width: 6rem;
-    height: 6rem;
+  @media (max-width: 1100px) {
+    width: 80%;
   }
 `;
-
 const ColumnRight = styled.div`
   border: 1px solid var(--clr-violet);
   width: 60vw;
@@ -1360,6 +1345,40 @@ const ColumnRight = styled.div`
     color: var(--clr-grey-1);
     background-color: var(--clr-violet);
   }
+
+  @media (max-width: 1100px) {
+    width: 80%;
+  }
+`;
+const WidgetHeader = styled.div`
+  border: 1px solid var(--clr-violet);
+  border-radius: 20px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  background-color: var(--clr-violet);
+`;
+
+const PlayerIcon = styled.div`
+  border-radius: 50%;
+  border: 1px solid var(--clr-violet);
+  padding: 0.6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--clr-black);
+
+  img {
+    border-radius: 50%;
+    width: 6rem;
+    height: 6rem;
+  }
+
+  @media (max-width: 400px) {
+    img {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
 `;
 
 const Row = styled.div`
@@ -1376,6 +1395,21 @@ const Column = styled.div`
   flex-direction: column;
   width: 100%;
   margin-bottom: 4rem;
+`;
+
+const PlayInfo = styled.div`
+  display: flex;
+
+  @media (max-width: 400px) {
+    flex-direction: column;
+    flex-wrap: wrap;
+    .play-column-left {
+      width: 100%;
+    }
+    .play-column-right {
+      width: 100%;
+    }
+  }
 `;
 
 const ResultsForm = styled.div`
@@ -1499,6 +1533,28 @@ const ResultsForm = styled.div`
     background-color: var(--clr-black);
     border-radius: 20px;
     border: 1px solid var(--clr-grey-e);
+  }
+  @media (max-width: 550px) {
+    .game-selector {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .map-and-civs {
+      flex-direction: column;
+      > * {
+        margin-top: 0.2rem;
+        margin-bottom: 0.2rem;
+      }
+    }
+    .winner-selector {
+      flex-direction: column;
+      padding-left: 0;
+      padding-right: 0;
+      width: 100%;
+    }
+    .winner-item {
+      width: 100%;
+    }
   }
 `;
 

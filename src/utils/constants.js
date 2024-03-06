@@ -2568,6 +2568,7 @@ export const civs = [
     id: 101,
     name: "Armenians",
   },
+  { id: 12, name: "Romans" },
 ];
 
 export const eventsT7 = [

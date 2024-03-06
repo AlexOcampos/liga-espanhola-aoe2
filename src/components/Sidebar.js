@@ -32,7 +32,7 @@ const Sidebar = () => {
       >
         <div className="sidebar-header">
           <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t7.png"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
             alt="Liga Española"
           />
           <button className="close-btn" type="button" onClick={closeSidebar}>
@@ -115,7 +115,7 @@ const SidebarContainer = styled.div`
     font-size: 1rem;
     text-transform: capitalize;
     padding: 1rem 1.5rem;
-    color: var(--clr-grey-3);
+    color: var(--clr-black);
     transition: var(--transition);
     letter-spacing: var(--spacing);
   }
