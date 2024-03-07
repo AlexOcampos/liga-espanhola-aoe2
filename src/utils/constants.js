@@ -2966,3 +2966,9 @@ export const api_v3_publish_matches_by_league_day = (
   leagueDay
 ) =>
   `${backend_server_v3}/api/v1/matches/tournament/${tournamentId}/division/${divisionId}/group/${groupId}/leagueDay/${leagueDay}/publish`;
+
+export const api_v3_get_matches_by_tournament_by_states = (
+  tournamentId,
+  statuses
+) =>
+  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&statuses=${statuses}&excludedLeagueDays=0`;

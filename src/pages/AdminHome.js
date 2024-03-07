@@ -3,7 +3,11 @@ import styled from "styled-components";
 import { ButtonModern } from "../components";
 import { useNavContext } from "../context/nav_context";
 import { current_tournament } from "../utils/constants";
-import { TfiUser, TfiViewListAlt } from "react-icons/tfi";
+import {
+  TfiUser,
+  TfiViewListAlt,
+  TfiLayoutListThumbAlt,
+} from "react-icons/tfi";
 import { Loading, ImageWithFallback } from "../components";
 import { randomAvatar } from "../utils/constants";
 
@@ -88,6 +92,21 @@ const AdminHome = () => {
             fontSize="1.2em"
           />
           <p>Gestionar divisiones y grupos</p>
+        </div>
+
+        <div className="options">
+          <div className="icon">
+            <TfiLayoutListThumbAlt />
+          </div>
+
+          <ButtonModern
+            text="Partidos T8"
+            link={`/admin/tournament/${current_tournament}/matches`}
+            marginTop="0.5rem"
+            marginBottom="0.5rem"
+            fontSize="1.2em"
+          />
+          <p>Revisar partidos</p>
         </div>
 
         {/* <p>Crear partidos manualmente:</p>

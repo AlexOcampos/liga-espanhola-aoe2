@@ -31,6 +31,7 @@ import {
   Temp5PlayoffPage,
   TournamentInfo,
   T7DivisionListPage,
+  AdminTournamentMatches,
 } from "./pages/index";
 import { StyledEngineProvider } from "@mui/material/styles";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
@@ -118,6 +119,11 @@ function App() {
               exact
               path="/admin/tournament/:tournamentId"
               element={<AdminDivisions />}
+            />
+            <Route
+              exact
+              path="/admin/tournament/:tournamentId/matches"
+              element={<AdminTournamentMatches />}
             />
             <Route exact path="/admin/matches" element={<AdminMatches />} />
             <Route

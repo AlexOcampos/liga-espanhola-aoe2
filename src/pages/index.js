@@ -6,6 +6,7 @@ import AdminGroups from "./AdminGroups";
 import AdminHome from "./AdminHome";
 import AdminMatches from "./AdminMatches";
 import AdminRegistrations from "./AdminRegistrations";
+import AdminTournamentMatches from "./AdminTournamentMatches";
 import BigAnnouncement from "./BigAnnouncement";
 import DivisionPage from "./DivisionPage";
 import Donations from "./Donations";
@@ -40,6 +41,7 @@ export {
   AdminHome,
   AdminMatches,
   AdminRegistrations,
+  AdminTournamentMatches,
   BigAnnouncement,
   DivisionPage,
   Donations,
