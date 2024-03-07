@@ -499,7 +499,7 @@ const LeagueDays = styled.div`
   .league-day-item-selected {
     background-color: var(--clr-black);
     border-radius: 20px;
-    border: 1px solid var(--clr-grey-e);
+    border: 1px solid var(--clr-violet);
   }
 `;
 const Stats = styled.div`
@@ -521,10 +521,15 @@ const Stats = styled.div`
     border: 2px solid var(--clr-grey-d);
     border-radius: 10px;
     padding: 1rem;
+    cursor: pointer;
 
     span {
       font-size: 16px;
     }
+  }
+
+  .stats-item:hover {
+    border: 2px solid var(--clr-violet);
   }
 
   .stats-item-selected {
