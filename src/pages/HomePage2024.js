@@ -61,7 +61,8 @@ const HomePage2024 = () => {
       </Notifications> */}
 
       <Notifications>
-        Arranca la Jornada 1. Tenéis hasta el 19/Mar a las 23:59 para jugarla.
+        Arranca la Jornada 2. Tenéis hasta el 26/Mar a las 23:59 para jugarla.
+        La Jornada 1 en curso acaba el 19 a las 23:59.
       </Notifications>
       <Row>
         <Column8Left>
