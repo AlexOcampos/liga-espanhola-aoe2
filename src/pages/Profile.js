@@ -7,12 +7,14 @@ import {
   api_v3_list_of_clans,
   api_v3_get_matches_by_player_and_tournament,
   current_tournament,
+  api_v3_list_of_players_by_playerIds,
 } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
-import { MatchSummary, PlayerProfileCard } from "../components";
+import { Loading, MatchSummary, PlayerProfileCard } from "../components";
 
 const Profile = () => {
+  const { playerId } = useParams();
   const { user, accessToken, refreshUser } = useNavContext();
   const [userInfo, setUserInfo] = useState(user);
   const [clans, setClans] = useState([]);
@@ -22,7 +24,6 @@ const Profile = () => {
   const [clanImage, setClanImage] = useState("");
   const [clanId, setClanId] = useState(-1);
   const [clanName, setClanName] = useState("");
-  const { playerId } = useParams();
   const [editUsername, setEditUsername] = useState(false);
   const [username, setUsername] = useState("");
   const [showSaveUsername, setShowSaveUsername] = useState(false);
@@ -32,11 +33,40 @@ const Profile = () => {
   const [matchesError, setMatchesError] = useState(false);
   const [matches, setMatches] = useState([]);
 
+  const [loadPlayerInProgress, setLoadPlayerInProgress] = useState(false);
+  const [loadPlayerError, setLoadPlayerError] = useState(false);
+  const [isPublicProfile, setIsPublicProfile] = useState(false);
+
   useEffect(() => {
+    const fetchPlayer = async (playerId) => {
+      setLoadPlayerInProgress(true);
+      try {
+        const response = await axios.get(
+          api_v3_list_of_players_by_playerIds(playerId)
+        );
+        if (response.status === 200 && response.data.length > 0) {
+          setUserInfo(response.data[0]);
+          setLoadPlayerInProgress(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setLoadPlayerInProgress(false);
+          setLoadPlayerError(true);
+          return false;
+        }
+      } catch (error) {
+        console.error("Error fetching player:", error);
+        setLoadPlayerInProgress(false);
+        setLoadPlayerError(true);
+      }
+    };
+
+    // Load players
+
     if (playerId) {
       console.log(`Getting player details for ${playerId}`);
-      // TODO: get player details
-      // TODO: control user only can modify his own data
+      fetchPlayer(playerId);
+      setIsPublicProfile(true);
     } else if (user) {
       let userDetails = user;
 
@@ -46,6 +76,7 @@ const Profile = () => {
       setUserInfo(userDetails);
     }
   }, [user, playerId]);
+
   const loadMatches = async () => {
     if (userInfo) {
       const url = api_v3_get_matches_by_player_and_tournament(
@@ -112,6 +143,8 @@ const Profile = () => {
 
     loadMatches();
     loadClans();
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userInfo]);
 
   useEffect(() => {
@@ -278,10 +311,22 @@ const Profile = () => {
     );
   }
 
-  if (!userInfo) {
+  if (loadPlayerInProgress) {
+    return <Loading />;
+  }
+
+  if (!userInfo && !isPublicProfile) {
     return (
       <Wrapper className="page section section-center">
         Debes iniciar sesión para acceder a este perfil.
+      </Wrapper>
+    );
+  }
+
+  if (!userInfo || loadPlayerError) {
+    return (
+      <Wrapper className="page section section-center">
+        Ha ocurrido un error cargando los datos del usuario.
       </Wrapper>
     );
   }
@@ -313,26 +358,28 @@ const Profile = () => {
             )}
           </div>
         </div>
-        <div className="row-edition">
-          <div
-            className="row-edition-option"
-            onClick={() => setEditUsername(true)}
-          >
-            <div className="edit-icon">
-              <FaPen />
+        {!isPublicProfile && (
+          <div className="row-edition">
+            <div
+              className="row-edition-option"
+              onClick={() => setEditUsername(true)}
+            >
+              <div className="edit-icon">
+                <FaPen />
+              </div>
+              Editar nombre de usuario
             </div>
-            Editar nombre de usuario
-          </div>
-          <div
-            className="row-edition-option"
-            onClick={() => setShowClanSelector(true)}
-          >
-            <div className="edit-icon">
-              <FaPen />
+            <div
+              className="row-edition-option"
+              onClick={() => setShowClanSelector(true)}
+            >
+              <div className="edit-icon">
+                <FaPen />
+              </div>
+              Editar clan
             </div>
-            Editar clan
           </div>
-        </div>
+        )}
         <div className="row">
           <div className="info-user-field">
             <img

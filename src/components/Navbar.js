@@ -308,34 +308,39 @@ const Nav = () => {
                 <ul className="results-list">
                   {filteredPlayers.map((player) => (
                     <ItemSearch key={`players-${player.playerId}`}>
-                      <PlayerIcon>
-                        <ImageWithFallback
-                          src={player.discordAvatarURL || randomAvatar()}
-                          alt={player.username}
-                          fallbackSrc={randomAvatar()}
-                        />
-                      </PlayerIcon>
-                      <span>{player.username}</span>
-                      <span
-                        style={{
-                          fontStyle: "italic",
-                          display: "flex",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          fontSize: "0.8rem",
-                        }}
+                      <Link
+                        to={`/player/${player.playerId}`}
+                        onClick={() => setIsSearchFocused(false)}
                       >
-                        <img
-                          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png"
-                          alt="discord"
+                        <PlayerIcon>
+                          <ImageWithFallback
+                            src={player.discordAvatarURL || randomAvatar()}
+                            alt={player.username}
+                            fallbackSrc={randomAvatar()}
+                          />
+                        </PlayerIcon>
+                        <span>{player.username}</span>
+                        <span
                           style={{
-                            width: "1.2rem",
-                            marginLeft: "1rem",
-                            marginRight: "0.5rem",
+                            fontStyle: "italic",
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            fontSize: "0.8rem",
                           }}
-                        />
-                        {player.discordUsername.replace("#0", "")}
-                      </span>
+                        >
+                          <img
+                            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png"
+                            alt="discord"
+                            style={{
+                              width: "1.2rem",
+                              marginLeft: "1rem",
+                              marginRight: "0.5rem",
+                            }}
+                          />
+                          {player.discordUsername.replace("#0", "")}
+                        </span>
+                      </Link>
                     </ItemSearch>
                   ))}
                 </ul>
@@ -619,6 +624,14 @@ const ItemSearch = styled.div`
   justify-content: center;
   align-items: center;
   margin-bottom: 2rem;
+
+  > * {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 `;
 
 const PlayerIcon = styled.div`
