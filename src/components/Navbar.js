@@ -399,7 +399,8 @@ const Nav = () => {
             <UserLogged>
               <Link to="profile">
                 <img src={userInfo.discordAvatarURL} alt={userInfo.username} />
-                <span>
+
+                <span className="usernameHeader">
                   {userInfo.username}
                   {userInfo.isAdmin ? " (admin)" : ""}
                 </span>
@@ -632,6 +633,18 @@ const ItemSearch = styled.div`
     justify-content: center;
     align-items: center;
   }
+
+  @media (max-width: 800px) {
+    width: 30%;
+  }
+
+  @media (max-width: 630px) {
+    width: 50%;
+  }
+
+  @media (max-width: 380px) {
+    width: 100%;
+  }
 `;
 
 const PlayerIcon = styled.div`
@@ -655,6 +668,15 @@ const PlayerIcon = styled.div`
     img {
       width: 4rem;
       height: 4rem;
+    }
+  }
+
+  @media (max-width: 800px) {
+    width: 4rem;
+    height: 4rem;
+    img {
+      width: 3rem;
+      height: 3rem;
     }
   }
 `;
@@ -747,6 +769,12 @@ const UserLogged = styled.div`
   }
   a:hover {
     color: var(--clr-black);
+  }
+
+  @media (max-width: 800px) {
+    .usernameHeader {
+      display: none !important;
+    }
   }
 `;
 
