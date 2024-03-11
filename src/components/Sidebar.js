@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
-import { FaTimes } from "react-icons/fa";
+
+import { TfiClose } from "react-icons/tfi";
+
 import { links } from "../utils/constants";
 import styled from "styled-components";
 
@@ -35,9 +37,9 @@ const Sidebar = () => {
             src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
             alt="Liga Española"
           />
-          <button className="close-btn" type="button" onClick={closeSidebar}>
-            <FaTimes />
-          </button>
+          <div className="close-icon" onClick={closeSidebar}>
+            <TfiClose />
+          </div>
         </div>
         <ul className="links">
           {links.map(({ id, text, url }) => {
@@ -72,12 +74,33 @@ const Sidebar = () => {
           />
         </div>
       </aside>
+      <div
+        className={`${
+          isSidebarOpen ? "background" : "background hide-background"
+        }`}
+        onClick={closeSidebar}
+      ></div>
     </SidebarContainer>
   );
 };
 
 const SidebarContainer = styled.div`
   text-align: center;
+  width: 100%;
+  height: 100%;
+
+  .background {
+    background-color: var(--black-transparency);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hide-background {
+    display: none;
+  }
 
   .sidebar-header {
     display: flex;
@@ -89,19 +112,36 @@ const SidebarContainer = styled.div`
       margin-left: -15px;
     }
   }
-  .close-btn {
-    font-size: 2rem;
-    background: transparent;
-    border-color: transparent;
-    color: var(--clr-primary-5);
-    transition: var(--transition);
+  .close-icon {
+    width: 100%;
+    z-index: 10;
+    color: var(--clr-black);
+    display: flex;
+    justify-content: flex-end;
     cursor: pointer;
-    color: var(--clr-red-dark);
-    margin-top: 0.2rem;
+
+    *:hover {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+      }
+    }
   }
-  .close-btn:hover {
-    color: var(--clr-red-light);
-  }
+
   .logo {
     justify-self: center;
     height: 45px;
@@ -112,12 +152,12 @@ const SidebarContainer = styled.div`
   .links a {
     display: block;
     text-align: left;
-    font-size: 1rem;
+    font-size: 2rem;
     text-transform: capitalize;
-    padding: 1rem 1.5rem;
+    padding: 1.5rem 1.5rem;
     color: var(--clr-black);
     transition: var(--transition);
-    letter-spacing: var(--spacing);
+    letter-spacing: 0.2rem;
   }
 
   .links a:hover {
@@ -131,13 +171,19 @@ const SidebarContainer = styled.div`
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
+    width: 50%;
     height: 100%;
     background: var(--clr-white);
     transition: var(--transition);
     transform: translate(-100%);
     z-index: -1;
   }
+  @media (max-width: 992px) {
+    .sidebar {
+      width: 100%;
+    }
+  }
+
   .show-sidebar {
     transform: translate(0);
     z-index: 999;
@@ -145,11 +191,11 @@ const SidebarContainer = styled.div`
   .cart-btn-wrapper {
     margin: 2rem auto;
   }
-  @media screen and (min-width: 992px) {
+  /* @media screen and (min-width: 992px) {
     .sidebar {
       display: none;
     }
-  }
+  } */
 
   .social img {
     width: 2rem;

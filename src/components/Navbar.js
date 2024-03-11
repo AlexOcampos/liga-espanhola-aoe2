@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { useLocation, Link } from "react-router-dom";
 import { FiMenu } from "react-icons/fi";
@@ -9,16 +9,29 @@ import {
   twitterUrl,
   login_url_discord,
   redirect_login_url,
-  api_v3_login_register,
+  api_v3_list_of_players,
   api_v3_register,
+  randomAvatar,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { MdErrorOutline } from "react-icons/md";
+import { TfiSearch, TfiClose } from "react-icons/tfi";
+import { Loading, ImageWithFallback } from "../components";
 
 const Nav = () => {
+  const inputRef = useRef(null);
+
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
+
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+
+  const [loadPlayersInProgress, setLoadPlayersInProgress] = useState(false);
+  const [loadPlayersError, setLoadPlayersError] = useState(false);
+  const [players, setPlayers] = useState();
+  const [filteredPlayers, setFilteredPlayers] = useState([]);
 
   const location = useLocation();
   const url = links.filter((link) => link.url === location.pathname);
@@ -171,39 +184,171 @@ const Nav = () => {
     // eslint-disable-next-line
   }, [code]);
 
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      // Comprueba si la tecla presionada es ESC
+      if (event.keyCode === 27) {
+        setIsSearchFocused(false);
+        if (inputRef.current) inputRef.current.blur();
+      }
+    };
+
+    // Añade el eventListener al montar
+    document.addEventListener("keydown", handleKeyDown);
+
+    // Limpieza: quita el eventListener al desmontar
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    const fetchPlayers = async () => {
+      setLoadPlayersInProgress(true);
+      try {
+        const response = await axios.get(api_v3_list_of_players());
+        if (response.status === 200) {
+          setPlayers(response.data);
+          setLoadPlayersInProgress(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setLoadPlayersInProgress(false);
+          setLoadPlayersError(true);
+          return false;
+        }
+      } catch (error) {
+        console.error("Error fetching players:", error);
+        setLoadPlayersInProgress(false);
+        setLoadPlayersError(true);
+      }
+    };
+
+    // Load players
+    if (isSearchFocused && !players) {
+      fetchPlayers();
+    }
+
+    // Clean input
+    setSearchValue("");
+    setFilteredPlayers([]);
+
+    // Deactivate general overflow when SearchBox is open
+    if (isSearchFocused) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    // Opcionalmente, puedes limpiar el efecto al desmontar el componente o cuando el componente se vuelva a renderizar con diferentes valores
+    return () => {
+      document.body.style.overflow = "";
+    };
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSearchFocused]);
+
+  useEffect(() => {
+    if (players && searchValue) {
+      const filtered = players.filter((player) => {
+        return (
+          player.playerId.includes(searchValue) ||
+          player.username.toLowerCase().includes(searchValue.toLowerCase()) ||
+          player.discordUsername
+            .toLowerCase()
+            .includes(searchValue.toLowerCase())
+        );
+      });
+      setFilteredPlayers(filtered);
+    }
+  }, [searchValue, players]);
+
+  const handleSearchClick = () => {
+    setIsSearchFocused(true);
+  };
+
   return (
     <NavBar style={{ display: `${isNavbarOpen ? "flex" : "none"}` }}>
       <div className="nav-header">
-        <Link to="/">
-          <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
-            alt="Liga Española"
-          />
-        </Link>
+        <img
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
+          alt="Liga Española"
+          onClick={openSidebar}
+        />
       </div>
-      <ul className="nav-links">
-        {links.map((link) => {
-          const { id, text, url } = link;
-          return (
-            <li key={id}>
-              <Link
-                to={url}
-                className={`${activePage === id ? "active" : null}`}
-                onClick={() => setActivePage(id)}
-              >
-                {text}
-              </Link>
-            </li>
-          );
-        })}
-        {userInfo && userInfo.isAdmin ? (
-          <li>
-            <Link to="/admin">Admin</Link>
-          </li>
-        ) : (
-          ""
-        )}
-      </ul>
+      <Search>
+        <TfiSearch onClick={handleSearchClick} />
+        <input
+          ref={inputRef}
+          type="text"
+          placeholder="Buscar"
+          name="Buscar"
+          value={searchValue}
+          onChange={(event) => setSearchValue(event.target.value)}
+          onFocus={() => setIsSearchFocused(true)}
+          //onBlur={() => setIsSearchFocused(false)}
+        />
+        <SearchBox className={isSearchFocused ? "show-background" : ""}>
+          <div className="close-icon" onClick={() => setIsSearchFocused(false)}>
+            <TfiClose />
+          </div>
+          {loadPlayersInProgress ? <Loading /> : ""}
+          {loadPlayersError && (
+            <p>Ha ocurrido un error en la búsqueda. Recargue la página</p>
+          )}
+          {!loadPlayersInProgress && !loadPlayersError ? (
+            <div className="results">
+              {!filteredPlayers && <p>Búsquedas recientes</p>}
+              {!filteredPlayers && <p>TODO</p>}
+              {(!filteredPlayers || filteredPlayers.length === 0) && (
+                <p>Empieza a escribir para buscar jugadores</p>
+              )}
+              {filteredPlayers.length > 0 && <p>Resultados</p>}
+              {filteredPlayers && (
+                <ul className="results-list">
+                  {filteredPlayers.map((player) => (
+                    <ItemSearch key={`players-${player.playerId}`}>
+                      <PlayerIcon>
+                        <ImageWithFallback
+                          src={player.discordAvatarURL || randomAvatar()}
+                          alt={player.username}
+                          fallbackSrc={randomAvatar()}
+                        />
+                      </PlayerIcon>
+                      <span>{player.username}</span>
+                      <span
+                        style={{
+                          fontStyle: "italic",
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          fontSize: "0.8rem",
+                        }}
+                      >
+                        <img
+                          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png"
+                          alt="discord"
+                          style={{
+                            width: "1.2rem",
+                            marginLeft: "1rem",
+                            marginRight: "0.5rem",
+                          }}
+                        />
+                        {player.discordUsername.replace("#0", "")}
+                      </span>
+                    </ItemSearch>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : (
+            ""
+          )}
+        </SearchBox>
+        <SearchBackground
+          className={isSearchFocused ? "show-background" : ""}
+        />
+      </Search>
       <div className="other-options">
         <Social>
           {/* Login loading */}
@@ -286,9 +431,11 @@ const NavBar = styled.header`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
   .nav-header {
     display: flex;
     align-items: center;
+    width: 30%;
 
     img {
       width: 80px;
@@ -319,6 +466,8 @@ const NavBar = styled.header`
   .other-options {
     display: flex;
     flex-direction: row;
+    justify-content: flex-end;
+    width: 30%;
   }
 
   .nav-toggle {
@@ -351,6 +500,162 @@ const NavBar = styled.header`
       align-items: center;
     }
   }
+`;
+
+const Search = styled.div`
+  display: flex;
+  align-items: center;
+  color: var(--clr-white);
+  background-color: var(--clr-grey-c);
+  border: 1px solid var(--clr-grey-e);
+  border-radius: 5px;
+  padding-left: 1rem;
+  height: 3rem;
+  width: 30%;
+
+  input,
+  svg {
+    z-index: 101;
+    position: relative;
+  }
+
+  svg {
+    background-color: var(--clr-grey-c);
+  }
+
+  input {
+    margin-left: 0.5rem;
+    background-color: var(--clr-grey-c);
+    color: var(--clr-white);
+    border: none;
+    height: 100%;
+    width: 100%;
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .show-background {
+    display: block;
+  }
+  .show-background {
+    display: flex;
+  }
+`;
+
+const SearchBox = styled.div`
+  color: var(--clr-white);
+  background-color: var(--clr-grey-c);
+  border: 1px solid var(--clr-grey-e);
+  border-radius: 10px;
+  overflow: auto;
+  z-index: 101;
+
+  position: fixed;
+  top: 6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  height: 80%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2rem;
+  display: none;
+
+  .results {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+  }
+
+  .results-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .close-icon {
+    width: 100%;
+    z-index: 10;
+    color: var(--clr-white);
+    display: flex;
+    justify-content: flex-end;
+    cursor: pointer;
+
+    *:hover {
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.5);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 10px 10px rgba(255, 255, 255, 0.2);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.5);
+      }
+    }
+  }
+`;
+
+const ItemSearch = styled.div`
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+`;
+
+const PlayerIcon = styled.div`
+  border-radius: 50%;
+  border: 1px solid var(--clr-violet);
+  padding: 0.6rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--clr-black);
+  width: 7rem;
+  height: 7rem;
+
+  img {
+    border-radius: 50%;
+    width: 6rem;
+    height: 6rem;
+  }
+
+  @media (max-width: 400px) {
+    img {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+`;
+
+const SearchBackground = styled.div`
+  background-color: rgba(0, 0, 0, 0.8);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  display: none;
 `;
 
 const Social = styled.div`

@@ -1,9 +1,9 @@
 export const links = [
-  /* {
+  {
     id: 1,
-    text: "Temporada 5",
-    url: "/temporada-5",
-  }, */
+    text: "Home",
+    url: "/",
+  },
   {
     id: 2,
     text: "Hall of fame",
@@ -2886,6 +2886,8 @@ export const api_v3_list_of_players_admin = (tournamentId, filterNoGroup) =>
   }`;
 export const api_v3_list_of_players_by_playerIds = (playerIds) =>
   `${backend_server_v3}/api/v1/player/?playerIds=${playerIds}`;
+export const api_v3_list_of_players = () =>
+  `${backend_server_v3}/api/v1/player/`;
 export const api_v3_list_of_players_by_tournamentId = (tournamentId) =>
   `${backend_server_v3}/api/v1/tournament/${tournamentId}/players`;
 export const api_v3_update_player_admin = (playerId) =>
