@@ -12,6 +12,7 @@ import {
   AW_PLAYER_B,
   AW_BOTH_PLAYERS,
   AW_REMOVE,
+  draftT8,
 } from "../utils/constants";
 
 // DateTimePicker
@@ -895,11 +896,13 @@ const MatchPage = () => {
             <Column>
               <h2>Antes de empezar</h2>
               <div className="draft-form">
-                <img
-                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                  alt="draft icon"
-                  className="draft-icon"
-                />
+                <a href={draftT8.draft_PA3.mapLink}>
+                  <img
+                    src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                    alt="draft icon"
+                    className="draft-icon"
+                  />
+                </a>
                 <span>Draft mapas:</span>
                 <input
                   type="text"
@@ -910,11 +913,13 @@ const MatchPage = () => {
                 />
               </div>
               <div className="draft-form">
-                <img
-                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                  alt="draft icon"
-                  className="draft-icon"
-                />
+                <a href={draftT8.draft_PA3.civLink}>
+                  <img
+                    src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                    alt="draft icon"
+                    className="draft-icon"
+                  />
+                </a>
                 <span>Draft civis:</span>
                 <input
                   type="text"

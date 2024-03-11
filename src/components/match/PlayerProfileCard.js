@@ -9,6 +9,7 @@ import {
   MATCH_STATUS_PENDING_DATE,
   MATCH_STATUS_FINISHED,
   MATCH_STATUS_REVIEWED,
+  api_v3_list_of_clans,
 } from "../../utils/constants";
 import { Loading, ImageWithFallback } from "../../components";
 
@@ -22,6 +23,10 @@ const PlayerProfileCard = ({
   const [matches, setMatches] = useState([]);
   const [loadingMatches, setLoadingMatches] = useState(true);
   const [errorMatches, setErrorMatches] = useState(false);
+
+  const [clansInProgress, setClansInProgress] = useState(false);
+  const [clansError, setClansError] = useState(false);
+  const [clanInfo, setClanInfo] = useState(null);
 
   useEffect(() => {
     const loadMatches = async () => {
@@ -50,8 +55,39 @@ const PlayerProfileCard = ({
       }
     };
 
-    //loadPlayer();
+    const loadClans = async () => {
+      if (player) {
+        try {
+          setClansInProgress(true);
+          setClansError(false);
+          const response = await axios.get(api_v3_list_of_clans());
+          if (response.status === 200) {
+            const clans_list = response.data;
+            setClanInfo(
+              clans_list.filter((clan) => clan.clanId === player.clanId)[0]
+            );
+            setClansInProgress(false);
+            setClansError(false);
+            return true;
+          } else {
+            console.log(`(${response.status}) response: ${response.data}`);
+            setClanInfo(null);
+            setClansInProgress(false);
+            setClansError(true);
+            return false;
+          }
+        } catch (error) {
+          setClansInProgress(false);
+          setClansError(true);
+          setClanInfo(null);
+          return false;
+        }
+      }
+    };
+
     loadMatches();
+    loadClans();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playerId, tournamentId]);
 
   if (loadingPlayer) {
@@ -76,6 +112,7 @@ const PlayerProfileCard = ({
             justifyContent: "left",
             alignItems: "center",
             width: "100%",
+            position: "relative",
           }}
         >
           <PlayerIcon>
@@ -85,14 +122,21 @@ const PlayerProfileCard = ({
               fallbackSrc={randomAvatar()}
             />
           </PlayerIcon>
-          <div style={{ display: "flex", flexDirection: "column" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              height: "100%",
+              width: "60%",
+            }}
+          >
             <span style={{ marginLeft: "1rem" }}>{player.username}</span>
             <span
               style={{
                 marginLeft: "1rem",
                 fontStyle: "italic",
                 display: "flex",
-                justifyContent: "center",
+                justifyContent: "left",
                 alignItems: "center",
                 fontSize: "0.8rem",
               }}
@@ -109,6 +153,19 @@ const PlayerProfileCard = ({
               {player.discordUsername.replace("#0", "")}
             </span>
           </div>
+          {clanInfo && (
+            <ClanIcon>
+              {clansInProgress ? (
+                <Loading />
+              ) : (
+                <img
+                  src={clanInfo.image}
+                  alt={clanInfo.name}
+                  title={clanInfo.name}
+                />
+              )}
+            </ClanIcon>
+          )}
         </div>
       </Row>
       <Row>
@@ -297,6 +354,7 @@ const Aoe2Links = styled.div`
 `;
 
 const PlayerIcon = styled.div`
+  position: relative;
   border-radius: 50%;
   border: 1px solid var(--clr-violet);
   padding: 0.6rem;
@@ -316,6 +374,21 @@ const PlayerIcon = styled.div`
       width: 4rem;
       height: 4rem;
     }
+  }
+`;
+
+const ClanIcon = styled.div`
+  background-color: var(--clr-primary-light-2);
+  border-radius: 50%;
+  width: 5rem;
+  height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  img {
+    width: 4rem; // Ajusta según sea necesario
+    height: 4rem; // Ajusta según sea necesario
+    border-radius: 50%; // Opcional, si quieres que la imagen del clan sea circular
   }
 `;
 

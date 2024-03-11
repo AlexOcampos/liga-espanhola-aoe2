@@ -54,7 +54,9 @@
 # T8 - Otros
 
 [x] Admin: Publicar jornada general tournament
-[ ] Buscador de players
+[x] Buscador de players
+[x] Mostrar clan en PlayerProfileCard
+[ ] Restyling Perfil de usuario
 [ ] Quiniela
 
 # T8 - Playoffs

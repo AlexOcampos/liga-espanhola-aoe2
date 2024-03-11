@@ -11,7 +11,13 @@ import {
 } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
-import { Loading, MatchSummary, PlayerProfileCard } from "../components";
+import {
+  Loading,
+  MatchSummary,
+  PlayerProfileCard,
+  InputFieldText,
+} from "../components";
+import { TfiClose } from "react-icons/tfi";
 
 const Profile = () => {
   const { playerId } = useParams();
@@ -20,10 +26,6 @@ const Profile = () => {
   const [clans, setClans] = useState([]);
   const [clansInProgress, setClansInProgress] = useState(false);
   const [clansError, setClansError] = useState(false);
-
-  const [clanImage, setClanImage] = useState("");
-  const [clanId, setClanId] = useState(-1);
-  const [clanName, setClanName] = useState("");
   const [editUsername, setEditUsername] = useState(false);
   const [username, setUsername] = useState("");
   const [showSaveUsername, setShowSaveUsername] = useState(false);
@@ -140,6 +142,7 @@ const Profile = () => {
 
   useEffect(() => {
     setUsername(userInfo && userInfo.username ? userInfo.username : "");
+    setSelectedClanId(userInfo && userInfo.clanId ? userInfo.clanId : "");
 
     loadMatches();
     loadClans();
@@ -153,16 +156,11 @@ const Profile = () => {
       var clan_filtered = clans.filter(
         (clan) => clan.clanId === clan_identifier
       );
-      console.log(`1clan_filtered: ${JSON.stringify(clan_filtered)}`);
       if (!clan_filtered || clan_filtered.length === 0) {
         clan_filtered = clans.filter((clan) => clan.name === "<No tengo clan>");
       }
-      console.log(`2clan_filtered: ${JSON.stringify(clan_filtered)}`);
 
       const { clanId, name, image } = clan_filtered[0];
-      setClanImage(image);
-      setClanName(name);
-      setClanId(clanId);
       setSelectedClanId(clanId);
       setUsername(userInfo && userInfo.username ? userInfo.username : "");
     }
@@ -213,9 +211,7 @@ const Profile = () => {
     console.log(
       `saveClan :: Selected clan: id=${clanId} | name=${name} | image=${image}`
     ); // DEBUG
-    setClanImage(image);
-    setClanName(name);
-    setClanId(clanId);
+    setSelectedClanId(clanId);
 
     var access_token = accessToken || localStorage.getItem("access_token");
     if (!access_token) {
@@ -256,61 +252,6 @@ const Profile = () => {
     setShowClanSelector(false);
   };
 
-  if (showClanSelector) {
-    if (clansInProgress) {
-      return (
-        <Wrapper>
-          <ClanSelector>
-            <div className="loading">
-              <div className="lds-dual-ring"></div>
-            </div>
-          </ClanSelector>
-        </Wrapper>
-      );
-    }
-
-    if (clansError) {
-      return (
-        <Wrapper>
-          <ClanSelector>
-            <h2>Error al cargar los clanes</h2>
-            <p>
-              Por favor, intenta más tarde o contacta con nosotros para
-              solucionarlo.
-            </p>
-          </ClanSelector>
-        </Wrapper>
-      );
-    }
-
-    return (
-      <Wrapper>
-        <ClanSelector>
-          <h2>Selecciona un clan</h2>
-          <div className="row-clan-selector">
-            {clans.map((clan) => {
-              return (
-                <div
-                  className={`clan-icon ${
-                    clan.clanId === selectedClanId ? "clan-selected" : ""
-                  }`}
-                  key={`clan-icon-${clan.clanId}-${clanId}`}
-                  onClick={() => setSelectedClanId(clan.clanId)}
-                >
-                  <img src={clan.image} alt={clan.name} />
-                  <span>{clan.name}</span>
-                </div>
-              );
-            })}
-          </div>
-          <button className="btn" onClick={saveClan}>
-            Guardar cambios
-          </button>
-        </ClanSelector>
-      </Wrapper>
-    );
-  }
-
   if (loadPlayerInProgress) {
     return <Loading />;
   }
@@ -333,31 +274,97 @@ const Profile = () => {
 
   return (
     <Wrapper>
-      <Column1>
-        <div className="row-fixed">
-          <div className="avatar">
-            <img src={userInfo.discordAvatarURL} alt={username} />
-          </div>
-          <div className="username">
-            {!editUsername ? (
-              <h4>{username}</h4>
-            ) : (
-              <div>
-                <input
-                  className="input-text-field"
-                  type="text"
-                  placeholder="username"
-                  value={username}
-                  name="username"
-                  onChange={handleUsernameChange}
-                />
-                <div className={`save ${!showSaveUsername ? "hide" : "show"}`}>
-                  <FaSave onClick={() => saveUsername()} />
-                </div>
+      {editUsername && (
+        <UsernameForm>
+          <div className="selector-container">
+            <div className="close-icon" onClick={() => setEditUsername(false)}>
+              <TfiClose />
+            </div>
+            <h3>Edita tu usuario</h3>
+            <div style={{ display: "flex", alignItems: "center" }}>
+              <InputFieldText
+                title="Usuario"
+                id="username"
+                name="username"
+                value={username}
+                onChange={handleUsernameChange}
+              />
+              <div
+                className={`save ${!showSaveUsername ? "hide" : "show"}`}
+                style={{ cursor: "pointer" }}
+              >
+                <FaSave onClick={() => saveUsername()} />
               </div>
-            )}
+            </div>
           </div>
+        </UsernameForm>
+      )}
+      {showClanSelector ? (
+        <ClanSelector>
+          {clansError && (
+            <p>
+              Error al cargar los clanes. Por favor, intenta más tarde o
+              contacta con nosotros para solucionarlo.
+            </p>
+          )}
+          {clansInProgress && <Loading />}
+          {!clansError && !clansInProgress && (
+            <div className="selector-container">
+              <div
+                className="close-icon"
+                onClick={() => setShowClanSelector(false)}
+              >
+                <TfiClose />
+              </div>
+              <h3>Selecciona un clan</h3>
+              <div className="clan-list">
+                {clans.map((clan) => {
+                  return (
+                    <div
+                      className={`clan-icon ${
+                        clan.clanId === selectedClanId ? "clan-selected" : ""
+                      }`}
+                      key={`clan-icon-${clan.clanId}-${selectedClanId}`}
+                      onClick={() => setSelectedClanId(clan.clanId)}
+                    >
+                      <img src={clan.image} alt={clan.name} />
+                      <span>{clan.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div style={{ marginTop: "2rem" }}>
+                ¿Falta tu clan? Ponte en contacto con los admins para añadirlo
+              </div>
+              <button className="btn" onClick={saveClan}>
+                Guardar cambios
+              </button>
+            </div>
+          )}
+        </ClanSelector>
+      ) : (
+        ""
+      )}
+
+      <Column1>
+        <div className="flag">
+          {userInfo ? (
+            <PlayerProfileCard
+              playerId={userInfo.playerId}
+              tournamentId={current_tournament}
+              player={{
+                ...userInfo,
+                username: username,
+                clanId: selectedClanId,
+              }}
+              loadingPlayer={false}
+              errorPlayer={false}
+            />
+          ) : (
+            ""
+          )}
         </div>
+
         {!isPublicProfile && (
           <div className="row-edition">
             <div
@@ -380,61 +387,6 @@ const Profile = () => {
             </div>
           </div>
         )}
-        <div className="row">
-          <div className="info-user-field">
-            <img
-              className="rss-icon"
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
-              alt="discord"
-            />{" "}
-            <span>{userInfo.discordUsername}</span>
-          </div>
-          <div className="info-user-field">
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-              alt="AoE2 Net"
-            />
-            <a
-              href={`https://aoe2.net/#aoe2de-profile-${userInfo.aoe2ProfileId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              AoE2.net
-            </a>
-          </div>
-          <div className="info-user-field">
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2insights.webp"
-              alt="AoE2 Net"
-            />
-            <a
-              href={`https://www.aoe2insights.com/user/${userInfo.aoe2ProfileId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              AoE2insights
-            </a>
-          </div>
-          <div className="info-user-field">
-            <img src={clanImage} alt={clanName} />
-            <span>{clanName}</span>
-          </div>
-        </div>
-
-        <div className="flag">
-          <h4>Perfil público</h4>
-          {userInfo ? (
-            <PlayerProfileCard
-              playerId={userInfo.playerId}
-              tournamentId={current_tournament}
-              player={userInfo}
-              loadingPlayer={false}
-              errorPlayer={false}
-            />
-          ) : (
-            ""
-          )}
-        </div>
       </Column1>
       <Column2>
         <div className="row-statistics">
@@ -643,9 +595,18 @@ const Column2 = styled.div`
 `;
 
 const ClanSelector = styled.div`
+  position: fixed; /* Sit on top of the page content */
+  /*display: none; /*Hidden by default */
+  width: 100%; /* Full width (cover the whole page) */
+  height: 100%; /* Full height (cover the whole page) */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
   display: flex;
-  width: 100%;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: center;
   align-items: center;
 
@@ -659,9 +620,10 @@ const ClanSelector = styled.div`
   .clan-icon {
     cursor: pointer;
     width: 6rem;
+    height: 10rem;
     padding: 0.2rem;
     margin: 0.2rem;
-    border: 1px solid #fff;
+    border: 1px solid var(--clr-grey-e);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -682,6 +644,161 @@ const ClanSelector = styled.div`
   }
   .clan-selected {
     background-color: var(--clr-primary-light-4);
+  }
+  .close-icon {
+    width: 100%;
+    z-index: 10;
+    color: var(--clr-black);
+    display: flex;
+    justify-content: flex-end;
+    cursor: pointer;
+
+    *:hover {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+      }
+    }
+  }
+  .selector-container {
+    width: 80%;
+    height: 80%;
+    background-color: var(--clr-grey-1);
+    z-index: 5;
+    color: var(--clr-black);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: auto;
+
+    .clan-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      height: 80%;
+    }
+
+    .clan-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 2rem;
+      -webkit-filter: grayscale(100%);
+      filter: grayscale(100%);
+
+      img {
+        width: 10rem;
+      }
+      span {
+        color: var(--clr-black);
+      }
+    }
+    .clan-item:hover {
+      -webkit-filter: grayscale(0);
+      filter: grayscale(0);
+    }
+  }
+`;
+
+const UsernameForm = styled.div`
+  position: fixed; /* Sit on top of the page content */
+  /*display: none; /*Hidden by default */
+  width: 100%; /* Full width (cover the whole page) */
+  height: 100%; /* Full height (cover the whole page) */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .close-icon {
+    width: 100%;
+    z-index: 10;
+    color: var(--clr-black);
+    display: flex;
+    justify-content: flex-end;
+    cursor: pointer;
+
+    *:hover {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+      }
+    }
+  }
+
+  .selector-container {
+    width: 80%;
+    height: 80%;
+    background-color: var(--clr-grey-1);
+    z-index: 5;
+    color: var(--clr-black);
+    padding: 2rem;
+
+    .map-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      height: 80%;
+    }
+
+    .map-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 2rem;
+      -webkit-filter: grayscale(100%);
+      filter: grayscale(100%);
+
+      img {
+        width: 10rem;
+      }
+      span {
+        color: var(--clr-black);
+      }
+    }
+    .map-item:hover {
+      -webkit-filter: grayscale(0);
+      filter: grayscale(0);
+    }
   }
 `;
 
