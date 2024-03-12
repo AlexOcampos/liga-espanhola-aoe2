@@ -28,7 +28,6 @@
 [x] Menú que se oculta
 [x] Actualizar favicon
 [x] Admin registrations: usar parámetro en url para gestionar distintos torneos
-[ ] Cargar usuarios T7
 [x] Registro: exigir aoe2ProfileId
 [x] Registro: Seleccionar clan
 
@@ -56,7 +55,8 @@
 [x] Admin: Publicar jornada general tournament
 [x] Buscador de players
 [x] Mostrar clan en PlayerProfileCard
-[ ] Restyling Perfil de usuario
+[x] Restyling Perfil de usuario
+[ ] Cargar usuarios T7
 [ ] Quiniela
 
 # T8 - Playoffs

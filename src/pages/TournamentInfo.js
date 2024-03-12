@@ -10,12 +10,13 @@ import {
   Calendar,
   NotificationHome,
   MatchSummary,
+  DivisionsList,
 } from "../components";
 import { useNavContext } from "../context/nav_context";
 import {
   current_tournament,
   eventsT8,
-  list_of_divisions_url,
+  api_v3_get_tournament_by_id,
   draftT8,
   match_list,
 } from "../utils/constants";
@@ -42,37 +43,37 @@ const TournamentInfo = () => {
 
   const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
 
-  /* useEffect(() => {
-    loadDivisions();
-    loadMatches();
-  }, []); */
+  useEffect(() => {
+    const loadDivisions = async () => {
+      const url = api_v3_get_tournament_by_id(current_tournament);
 
-  const loadDivisions = async () => {
-    const url = list_of_divisions_url;
-
-    try {
-      setDivisionsInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        const divs = response.data.sort((a, b) =>
-          a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
-        );
-        setDivisions(divs);
-        setDivisionsInProgress(false);
-        setDivisionsCompleted(true);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
+      try {
+        setDivisionsInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const divs = response.data.divisions.sort((a, b) =>
+            a.sequence > b.sequence ? 1 : -1
+          );
+          setDivisions(divs);
+          setDivisionsInProgress(false);
+          setDivisionsError(false);
+          setDivisionsCompleted(true);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setDivisionsInProgress(false);
+          setDivisionsError(true);
+          return false;
+        }
+      } catch (error) {
         setDivisionsInProgress(false);
         setDivisionsError(true);
         return false;
       }
-    } catch (error) {
-      setDivisionsInProgress(false);
-      setDivisionsError(true);
-      return false;
-    }
-  };
+    };
+
+    loadDivisions();
+  }, []);
 
   const loadMatches = async () => {
     // Obtener la fecha actual
@@ -424,7 +425,12 @@ const TournamentInfo = () => {
             </u>
           </p>
           <p>Los grupos estarán repartidos en las siguientes divisiones:</p>
-          <Divisions>
+          {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
+            <DivisionsList divisions={divisions} />
+          ) : (
+            ""
+          )}
+          {/* <Divisions>
             <img
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/paladines.png"
               alt="Paladines"
@@ -461,7 +467,7 @@ const TournamentInfo = () => {
               src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/lanceros.png"
               alt="Lanceros"
             />
-          </Divisions>
+          </Divisions> */}
         </ParallaxLayer>
         <ParallaxLayer
           offset={4.2}
