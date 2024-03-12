@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import {
   api_v3_get_matches_by_player_and_tournament,
@@ -130,7 +131,9 @@ const PlayerProfileCard = ({
               width: "60%",
             }}
           >
-            <span style={{ marginLeft: "1rem" }}>{player.username}</span>
+            <Link to={`/player/${player.playerId}`}>
+              <span style={{ marginLeft: "1rem" }}>{player.username}</span>
+            </Link>
             <span
               style={{
                 marginLeft: "1rem",
@@ -150,6 +153,7 @@ const PlayerProfileCard = ({
                   marginRight: "0.5rem",
                 }}
               />
+
               {player.discordUsername.replace("#0", "")}
             </span>
           </div>
