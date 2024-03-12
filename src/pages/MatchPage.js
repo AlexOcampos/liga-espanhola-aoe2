@@ -724,7 +724,11 @@ const MatchPage = () => {
               <div className="summary-column-right">
                 {divisionLoading ? <Loading /> : ""}
                 {!divisionLoading && !divisionError && division ? (
-                  <img src={division.image} alt={division.name} />
+                  <Link
+                    to={`/division/${match.divisionId}/group/${match.groupId}`}
+                  >
+                    <img src={division.image} alt={division.name} />
+                  </Link>
                 ) : (
                   ""
                 )}
@@ -738,7 +742,7 @@ const MatchPage = () => {
           </Row>
           <Row>
             <div className="result-info">
-              <PlayerIcon>
+              <PlayerIcon key={playerA.playerId}>
                 <ImageWithFallback
                   src={playerA.discordAvatarURL || randomAvatar()}
                   alt={playerA.username}
@@ -750,7 +754,7 @@ const MatchPage = () => {
                 {matchResultA} : {matchResultB}{" "}
                 <span style={{ fontSize: "0.8rem" }}>{matchResultAWB}</span>
               </div>
-              <PlayerIcon>
+              <PlayerIcon key={playerB.playerId}>
                 <ImageWithFallback
                   src={playerB.discordAvatarURL || randomAvatar()}
                   alt={playerB.username}
