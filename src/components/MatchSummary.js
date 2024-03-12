@@ -17,6 +17,7 @@ const MatchSummary = ({
   playerBusername,
   playerBresult,
   playerBaw,
+  divisionName,
   spoiler,
 }) => {
   const showSpoiler =
@@ -57,9 +58,21 @@ const MatchSummary = ({
       </WrapperBye>
     );
   }
+
+  const getDivNameShort = (divName) => {
+    var toRet = divName;
+    if (divName === "Espadas Largas") {
+      toRet = "Esp. Largas";
+    }
+    if (divName === "Hombre de Armas") {
+      toRet = "H. de Armas";
+    }
+    return toRet;
+  };
+
   return (
     <Wrapper>
-      <Link to={`/match/${matchId}/detail`}>
+      <Link to={`/match/${matchId}/detail`} className="link-match">
         <div
           className={`match-row  ${
             status === MATCH_STATUS_NOT_STARTED ||
@@ -75,7 +88,7 @@ const MatchSummary = ({
             ""
           )}
         </div>
-        <div className="match-row">
+        <div className={`match-row ${divisionName && "show-div"}`}>
           <span className={winnerA ? "winner-player" : ""}>
             {playerAusername}
           </span>
@@ -89,7 +102,7 @@ const MatchSummary = ({
             ""
           )}
         </div>
-        <div className="match-row">
+        <div className={`match-row ${divisionName && "show-div"}`}>
           <span className={winnerB ? "winner-player" : ""}>
             {playerBusername}
           </span>
@@ -104,6 +117,9 @@ const MatchSummary = ({
           )}
         </div>
       </Link>
+      {divisionName && (
+        <div className="div-name">{getDivNameShort(divisionName)}</div>
+      )}
     </Wrapper>
   );
 };
@@ -139,6 +155,7 @@ const WrapperPending = styled.section`
 `;
 
 const Wrapper = styled.section`
+  position: relative;
   border: solid 1px var(--clr-grey-1);
   border-radius: 8px;
   width: 16rem;
@@ -149,6 +166,12 @@ const Wrapper = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
+  .link-match {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
   .match-row {
     display: flex;
     justify-content: space-between;
@@ -171,7 +194,9 @@ const Wrapper = styled.section`
     border-top-right-radius: 8px;
   }
   .no-date {
-    height: 0rem;
+    height: 0;
+    padding: 0;
+    margin: 0;
   }
   .winner-player {
     font-weight: bold;
@@ -181,6 +206,24 @@ const Wrapper = styled.section`
   }
   .looser {
     color: var(--clr-red-dark);
+  }
+
+  .div-name {
+    position: absolute;
+    transform: rotate(-90deg);
+    transform-origin: top left;
+    left: 0;
+    top: 6rem;
+    background-color: var(--clr-grey-1);
+    color: black;
+    width: 6rem;
+    padding: 0.5rem;
+    text-align: center;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+  .show-div {
+    margin-left: 2.5rem;
   }
 `;
 

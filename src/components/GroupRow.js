@@ -130,6 +130,7 @@ const GroupRow = (player) => {
                     <MatchSummary
                       key={`matchsummary-${player.playerId}-${match.matchId}`}
                       {...match}
+                      divisionName={null} // Don't show division name
                     />
                   );
                 })

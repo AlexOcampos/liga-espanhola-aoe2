@@ -351,6 +351,7 @@ const CalendarHome = ({
                       playerBusername={match.playerBusername}
                       playerBresult={match.playerBresult}
                       playerBaw={match.playerBaw}
+                      divisionName={match.divisionName}
                     />
                   ))
                 ) : (
