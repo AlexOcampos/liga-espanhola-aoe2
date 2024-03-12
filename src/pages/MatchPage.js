@@ -1166,6 +1166,7 @@ const Wrapper = styled.div`
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
+  margin-bottom: 6rem;
 
   .status {
     color: var(--clr-black);
