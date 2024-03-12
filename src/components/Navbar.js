@@ -442,6 +442,7 @@ const NavBar = styled.header`
     display: flex;
     align-items: center;
     width: 30%;
+    cursor: pointer;
 
     img {
       width: 80px;
