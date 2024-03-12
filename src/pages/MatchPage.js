@@ -611,8 +611,7 @@ const MatchPage = () => {
       )}
       {!isPublic && changesPending2Publish && !updatingMatch ? (
         <Snackbar onClick={() => handlePublishUpdate()}>
-          ¿Has subido todos los cambios? Haz click aquí para publicar los
-          resultados
+          <h1 className="save-changes bounce">GUARDAR CAMBIOS</h1>
         </Snackbar>
       ) : (
         ""
@@ -1747,7 +1746,10 @@ const Snackbar = styled.div`
   left: 0;
   width: 100%;
   border-top: 1px solid var(--clr-grey-2);
-  padding: 10px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
   box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
   z-index: 1000;
   text-align: center;
@@ -1757,6 +1759,11 @@ const Snackbar = styled.div`
   &:hover {
     background-color: var(--clr-dark-violet-2);
     box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .save-changes {
+    font-size: 3rem;
+    margin: 0;
   }
 `;
 
