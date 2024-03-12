@@ -16,6 +16,7 @@ import {
   MatchSummary,
   PlayerProfileCard,
   InputFieldText,
+  TournamentHistory,
 } from "../components";
 import { TfiClose } from "react-icons/tfi";
 
@@ -139,6 +140,57 @@ const Profile = () => {
       }
     }
   };
+
+  const tournaments = [
+    {
+      tournamentId: "d896f010-9f12-412d-8c52-6caea6cb81fe",
+      image: "",
+      name: "Temporada 8",
+      link: null,
+      type: "LEA",
+      status: "registers",
+      startDate: "2024-03-05T00:00:00Z",
+      endDate: "2024-05-07T00:00:00Z",
+      timeCreated: "2024-02-11T15:44:35Z",
+      timeUpdated: "2024-02-11T15:44:35Z",
+    },
+    {
+      tournamentId: "2bb01780-2a6f-47d5-80ab-ceafb72b3744",
+      image: "",
+      name: "Temporada 7",
+      link: "/season7",
+      type: "LEA",
+      status: "finished",
+      startDate: "2023-05-30T00:00:00Z",
+      endDate: "2023-08-01T00:00:00Z",
+      timeCreated: "2024-02-11T15:45:19Z",
+      timeUpdated: "2024-02-11T15:45:19Z",
+    },
+    {
+      tournamentId: "81bb4008-9774-4a4b-8579-c7d8f237c16d",
+      image: "",
+      name: "Temporada 6",
+      link: null,
+      type: "LEA",
+      status: "finished",
+      startDate: "2023-01-18T00:00:00Z",
+      endDate: "2023-03-22T00:00:00Z",
+      timeCreated: "2024-02-11T15:46:02Z",
+      timeUpdated: "2024-02-11T15:46:02Z",
+    },
+    {
+      tournamentId: "e1ade38c-eb6b-4742-96cc-362f5b484699",
+      image: "",
+      name: "Temporada 5",
+      link: null,
+      type: "LEA",
+      status: "finished",
+      startDate: "2022-08-31T00:00:00Z",
+      endDate: "2022-11-05T00:00:00Z",
+      timeCreated: "2024-02-11T15:48:01Z",
+      timeUpdated: "2024-02-11T15:48:01Z",
+    },
+  ];
 
   useEffect(() => {
     setUsername(userInfo && userInfo.username ? userInfo.username : "");
@@ -364,29 +416,42 @@ const Profile = () => {
             ""
           )}
         </div>
-
         {!isPublicProfile && (
-          <div className="row-edition">
-            <div
-              className="row-edition-option"
-              onClick={() => setEditUsername(true)}
-            >
-              <div className="edit-icon">
-                <FaPen />
+          <div className="edit-your-data">
+            <h4>Edita tus datos</h4>
+            <div className="row-edition">
+              <div className="row-edition-option">
+                <div
+                  className="edit-icon"
+                  onClick={() => setEditUsername(true)}
+                >
+                  <FaPen />
+                </div>
+                <span onClick={() => setEditUsername(true)}>
+                  Editar nombre de usuario
+                </span>
               </div>
-              Editar nombre de usuario
-            </div>
-            <div
-              className="row-edition-option"
-              onClick={() => setShowClanSelector(true)}
-            >
-              <div className="edit-icon">
-                <FaPen />
+              <div className="row-edition-option">
+                <div
+                  className="edit-icon"
+                  onClick={() => setShowClanSelector(true)}
+                >
+                  <FaPen />
+                </div>
+                <span onClick={() => setShowClanSelector(true)}>
+                  Editar clan
+                </span>
               </div>
-              Editar clan
             </div>
           </div>
         )}
+        <div className="history-tournaments">
+          <h4>Histórico participaciones LEA</h4>
+          <TournamentHistory
+            tournamentHistory={userInfo.tournamentHistory}
+            tournaments={tournaments}
+          />
+        </div>
       </Column1>
       <Column2>
         <div className="row-statistics">
@@ -523,14 +588,23 @@ const Column1 = styled.div`
   }
   .row-edition-option {
     display: flex;
-    cursor: pointer;
-    :hover {
+
+    span {
+      cursor: pointer;
+    }
+
+    span:hover {
       color: var(--clr-red-light);
     }
   }
 
   .edit-icon {
     margin-right: 0.5rem;
+    cursor: pointer;
+  }
+
+  .edit-icon:hover {
+    color: var(--clr-red-light);
   }
 
   .save {
@@ -553,6 +627,19 @@ const Column1 = styled.div`
     span {
       margin-left: 0.3rem;
     }
+  }
+
+  .edit-your-data {
+    margin-left: 2rem;
+    margin-right: 2rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  .history-tournaments {
+    margin-left: 2rem;
+    margin-right: 2rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
   }
 `;
 

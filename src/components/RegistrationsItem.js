@@ -21,6 +21,7 @@ import {
 } from "react-icons/bs";
 import { TbZoomFilled } from "react-icons/tb";
 import { FaUserSlash, FaHourglass } from "react-icons/fa";
+import { TournamentHistory } from "../components/";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 const tournaments = [
@@ -73,72 +74,6 @@ const tournaments = [
     timeUpdated: "2024-02-11T15:48:01Z",
   },
 ];
-
-function TournamentHistory({ tournamentHistory }) {
-  return (
-    <div>
-      {tournamentHistory
-        ? tournaments
-            .slice() // Hacer una copia del array para evitar mutaciones
-            .sort((a, b) => a.name.localeCompare(b.name)) // Ordenar por el atributo "name"
-            .map((tournament) => {
-              const tournamentInfo = tournamentHistory.find(
-                (t) => t.tournamentId === tournament.tournamentId
-              );
-
-              let backgroundColor = "gray";
-              let tooltip = "No ha participado en el torneo";
-
-              if (tournamentInfo) {
-                switch (tournamentInfo.status) {
-                  case APPROBED:
-                    backgroundColor = "var(--clr-green-dark)";
-                    tooltip = "Participó en el torneo";
-                    break;
-                  case REJECTED:
-                    backgroundColor = "var(--clr-primary-dark-2)";
-                    tooltip = `Su inscripción en el torneo fue rechazada. #${tournamentInfo.comments}#`;
-                    break;
-                  case BANNED:
-                    backgroundColor = "var(--clr-violet)";
-                    tooltip = `Fue expulsado del torneo. #${tournamentInfo.comments}#`;
-                    break;
-                  case REV_IN_PROGRESS:
-                    backgroundColor = "var(--clr-orange-dark)";
-                    tooltip = `Inscripción en revisión`;
-                    break;
-                  case PENDING:
-                    backgroundColor = "var(--clr-red-light)";
-                    tooltip = `Pendiente revisar inscripción`;
-                    break;
-                  default:
-                    break;
-                }
-              }
-
-              return (
-                <div
-                  key={tournament.tournamentId}
-                  style={{
-                    backgroundColor,
-                    borderRadius: "10px",
-                    padding: "5px",
-                    margin: "5px",
-                    display: "inline-block",
-                    cursor: "help",
-                  }}
-                  title={tooltip}
-                >
-                  {tournament
-                    ? tournament.name.replace("Temporada", "T")
-                    : "Torneo Desconocido"}
-                </div>
-              );
-            })
-        : ""}
-    </div>
-  );
-}
 
 const RegistrationsItem = ({
   registration,

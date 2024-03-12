@@ -37,6 +37,7 @@ import PlayoffsView from "./PlayoffsView";
 import RegistrationsItem from "./RegistrationsItem";
 import RegistrationsList from "./RegistrationsList";
 import Sidebar from "./Sidebar";
+import TournamentHistory from "./TournamentHistory";
 import Lightbox from "./Lightbox";
 import CalendarHome from "./home/CalendarHome";
 import DivisionsList from "./home/DivisionsList";
@@ -88,4 +89,5 @@ export {
   RegistrationsItem,
   RegistrationsList,
   Sidebar,
+  TournamentHistory,
 };
