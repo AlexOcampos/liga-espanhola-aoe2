@@ -73,6 +73,18 @@ const tournaments = [
     timeCreated: "2024-02-11T15:48:01Z",
     timeUpdated: "2024-02-11T15:48:01Z",
   },
+  {
+    tournamentId: "d6bbae13-e8f8-4cbc-9f9c-08d78d01fdf9",
+    image: "",
+    name: "Temporada 4",
+    link: null,
+    type: "LEA",
+    status: "finished",
+    startDate: "2022-04-25T00:00:00Z",
+    endDate: "2022-06-19T00:00:00Z",
+    timeCreated: "2024-03-15T07:58:07Z",
+    timeUpdated: "2024-03-15T07:58:07Z",
+  },
 ];
 
 const RegistrationsItem = ({

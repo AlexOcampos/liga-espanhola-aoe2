@@ -56,7 +56,8 @@
 [x] Buscador de players
 [x] Mostrar clan en PlayerProfileCard
 [x] Restyling Perfil de usuario
-[ ] Cargar usuarios T7
+[x] Cargar usuarios T7, T6, T5, T4
+[ ] Streamers
 [ ] Quiniela
 
 # T8 - Playoffs

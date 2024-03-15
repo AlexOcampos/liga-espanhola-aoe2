@@ -23,7 +23,8 @@ import { TfiClose } from "react-icons/tfi";
 const Profile = () => {
   const { playerId } = useParams();
   const { user, accessToken, refreshUser } = useNavContext();
-  const [userInfo, setUserInfo] = useState(user);
+
+  const [userInfo, setUserInfo] = useState(null);
   const [clans, setClans] = useState([]);
   const [clansInProgress, setClansInProgress] = useState(false);
   const [clansError, setClansError] = useState(false);
@@ -40,6 +41,9 @@ const Profile = () => {
   const [loadPlayerError, setLoadPlayerError] = useState(false);
   const [isPublicProfile, setIsPublicProfile] = useState(false);
 
+  useEffect(() => {
+    setUserInfo(null);
+  }, [playerId]);
   useEffect(() => {
     const fetchPlayer = async (playerId) => {
       setLoadPlayerInProgress(true);
@@ -65,20 +69,21 @@ const Profile = () => {
     };
 
     // Load players
+    if (!userInfo && !loadPlayerInProgress) {
+      if (playerId) {
+        console.log(`Getting player details for ${playerId}`);
+        fetchPlayer(playerId);
+        setIsPublicProfile(true);
+      } else if (user) {
+        let userDetails = user;
 
-    if (playerId & !loadPlayerInProgress) {
-      console.log(`Getting player details for ${playerId}`);
-      fetchPlayer(playerId);
-      setIsPublicProfile(true);
-    } else if (user) {
-      let userDetails = user;
-
-      if (typeof userDetails === "string") {
-        userDetails = JSON.parse(user);
+        if (typeof userDetails === "string") {
+          userDetails = JSON.parse(user);
+        }
+        setUserInfo(userDetails);
       }
-      setUserInfo(userDetails);
     }
-  }, [user, playerId, loadPlayerInProgress]);
+  }, [user, playerId, userInfo]);
 
   const loadMatches = async () => {
     if (userInfo) {
@@ -177,6 +182,30 @@ const Profile = () => {
       endDate: "2023-03-22T00:00:00Z",
       timeCreated: "2024-02-11T15:46:02Z",
       timeUpdated: "2024-02-11T15:46:02Z",
+    },
+    {
+      tournamentId: "e1ade38c-eb6b-4742-96cc-362f5b484699",
+      image: "",
+      name: "Temporada 5",
+      link: null,
+      type: "LEA",
+      status: "finished",
+      startDate: "2022-08-31T00:00:00Z",
+      endDate: "2022-11-05T00:00:00Z",
+      timeCreated: "2024-02-11T15:48:01Z",
+      timeUpdated: "2024-02-11T15:48:01Z",
+    },
+    {
+      tournamentId: "d6bbae13-e8f8-4cbc-9f9c-08d78d01fdf9",
+      image: "",
+      name: "Temporada 4",
+      link: null,
+      type: "LEA",
+      status: "finished",
+      startDate: "2022-04-25T00:00:00Z",
+      endDate: "2022-06-19T00:00:00Z",
+      timeCreated: "2024-03-15T07:58:07Z",
+      timeUpdated: "2024-03-15T07:58:07Z",
     },
   ];
 
