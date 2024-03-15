@@ -116,25 +116,18 @@ const MatchPage = () => {
         if (response.status === 200) {
           var gamesTemplate = {};
 
-          console.log("format:");
-          console.log(response.data);
-          console.log(response.data.gamesFormat);
-
           if (response.data.gamesFormat === "PA3") {
-            console.log("Using PA3 template");
+            //console.log("Using PA3 template");
             gamesTemplate = gamesTemplate_PA3;
           } else if (response.data.gamesFormat === "BO5") {
-            console.log("Using BO5 template");
+            //console.log("Using BO5 template");
             gamesTemplate = gamesTemplate_BO5;
           } else {
             console.log("formato de partida desconocido");
           }
 
-          console.log("games before initialized");
-          console.log(response.data.games);
           var temp = initializeGames(response.data.games, gamesTemplate);
-          console.log("games after initialized");
-          console.log(temp);
+
           setCivA(temp[gameStep].gameCivA);
           setCivB(temp[gameStep].gameCivB);
           setMap(temp[gameStep].map);
@@ -181,7 +174,6 @@ const MatchPage = () => {
           setDivisionLoading(true);
           const response = await axios.get(url);
           if (response.status === 200) {
-            console.log(response.data);
             setDivision(response.data);
             setDivisionLoading(false);
             setDivisionError(false);
@@ -297,11 +289,11 @@ const MatchPage = () => {
         setMatchResultB(
           gamesTemp.filter((game) => game.gameWinner === playerBid).length
         );
-      } else {
+      } /* else {
         console.log("no calculo marcador");
         console.log(winner);
         console.log(match.games);
-      }
+      } */
     }
   }, [
     civA,
@@ -449,7 +441,6 @@ const MatchPage = () => {
   );
 
   const selectMap = (mapValue) => {
-    //console.log(`Selected Map: ${mapName}`);
     setMap(mapValue);
     setShowMapSelector(false);
   };
@@ -582,6 +573,10 @@ const MatchPage = () => {
   if (errorMatch || loadingPlayer) {
     return <p>Error cargando la información del partido.</p>;
   }
+
+  console.log(`Player A: ${match.playerAid}`);
+  console.log(`Player B: ${match.playerBid}`);
+  console.log(`User: ${user.playerId}`);
   return (
     <Wrapper>
       {updatingMatch ? (
