@@ -66,7 +66,7 @@ const Profile = () => {
 
     // Load players
 
-    if (playerId) {
+    if (playerId & !loadPlayerInProgress) {
       console.log(`Getting player details for ${playerId}`);
       fetchPlayer(playerId);
       setIsPublicProfile(true);
@@ -78,7 +78,7 @@ const Profile = () => {
       }
       setUserInfo(userDetails);
     }
-  }, [user, playerId]);
+  }, [user, playerId, loadPlayerInProgress]);
 
   const loadMatches = async () => {
     if (userInfo) {
@@ -178,26 +178,16 @@ const Profile = () => {
       timeCreated: "2024-02-11T15:46:02Z",
       timeUpdated: "2024-02-11T15:46:02Z",
     },
-    {
-      tournamentId: "e1ade38c-eb6b-4742-96cc-362f5b484699",
-      image: "",
-      name: "Temporada 5",
-      link: null,
-      type: "LEA",
-      status: "finished",
-      startDate: "2022-08-31T00:00:00Z",
-      endDate: "2022-11-05T00:00:00Z",
-      timeCreated: "2024-02-11T15:48:01Z",
-      timeUpdated: "2024-02-11T15:48:01Z",
-    },
   ];
 
   useEffect(() => {
     setUsername(userInfo && userInfo.username ? userInfo.username : "");
     setSelectedClanId(userInfo && userInfo.clanId ? userInfo.clanId : "");
 
-    loadMatches();
-    loadClans();
+    if (!matchesInProgress && !clansInProgress) {
+      loadMatches();
+      loadClans();
+    }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userInfo]);
@@ -402,12 +392,13 @@ const Profile = () => {
         <div className="flag">
           {userInfo ? (
             <PlayerProfileCard
+              key={`playerprofilecard-${playerId}`}
               playerId={userInfo.playerId}
               tournamentId={current_tournament}
               player={{
                 ...userInfo,
                 username: username,
-                clanId: selectedClanId,
+                clanId: playerId ? userInfo.clanId : selectedClanId,
               }}
               loadingPlayer={false}
               errorPlayer={false}

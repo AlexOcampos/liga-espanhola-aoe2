@@ -1,0 +1,5948 @@
+[
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "1512532",
+    "clanId": 4,
+    "comments": "15/Mayo: @rudyairlines cumple con todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/142257296381181952/6ede2aaaae354214f0a0849f771ff6a7.png",
+    "discordId": "142257296381181952",
+    "discordUsername": "m4rco#3210",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "marcoplc@hotmail.es",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "865b7d42-06db-4f9a-b01a-628c6e98ecd1",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:19:22",
+        "timeUpdated": "16-01-2023 11:19:22",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "1b5dfef9-dd6f-4fe3-b390-ef72a03065f2",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:19:22",
+        "timeUpdated": "16-01-2023 11:19:22",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "e85e2e1e-c0ff-4fd3-8d65-5de3ed76d770",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:19:22",
+        "timeUpdated": "16-01-2023 11:19:22",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "315dc6e8-a538-4cc4-8e86-ff4c203a9119",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:33:02",
+        "timeUpdated": "15-05-2023 08:33:02",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "d560d48a-7ca6-4d66-8d67-4c52c7cb08a2",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:33:02",
+        "timeUpdated": "15-05-2023 08:33:02",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "eb46332f-046f-40fb-a1a0-02c9bb083a95",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:33:02",
+        "timeUpdated": "15-05-2023 08:33:02",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines cumple con todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "15-01-2023 21:59:34",
+    "timeUpdated": "15-05-2023 08:33:02",
+    "userId": "72c432d6-587b-4efd-a9df-a5c31554ffb8",
+    "username": "m4rco"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "luis_champion9",
+    "aoe2ProfileId": "1474230",
+    "clanId": null,
+    "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+    "discordAvatarURL": null,
+    "discordId": "700497709651591266",
+    "discordUsername": "deca93#5731",
+    "eloAvg": 1313.5,
+    "eloRegistry": 1269.0,
+    "email": "ldecarlos93@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "39cc9aaf-a35c-4edf-8445-af631e34c7ac",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:35:26",
+        "timeUpdated": "15-05-2023 08:35:26",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "604522af-d8df-40d6-86e7-57dc4ca20a2b",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:35:26",
+        "timeUpdated": "15-05-2023 08:35:26",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "36ed0df6-afe1-4cf6-b3e3-64382b9efa52",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:35:26",
+        "timeUpdated": "15-05-2023 08:35:26",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198020427828",
+    "timeCreated": "03-05-2023 21:30:05",
+    "timeUpdated": "15-05-2023 08:35:26",
+    "userId": "cd9f74e0-2433-4e7f-9f68-f862b1ae13c3",
+    "username": "deca93#5731"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "independentziElRojo",
+    "aoe2ProfileId": "1918387",
+    "clanId": null,
+    "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/669665100726141007/e8fdf689a3176372c5d28ae2b519e6af.png",
+    "discordId": "669665100726141007",
+    "discordUsername": "independentzi17#7173",
+    "eloAvg": 1377.0,
+    "eloRegistry": 1311.0,
+    "email": "independentzi17@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "e0295023-9219-4392-9b16-8c912799539a",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:12",
+        "timeUpdated": "11-01-2023 22:34:12",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "ed257a93-e03b-4dbb-9c64-2b1b0a6aec2a",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:12",
+        "timeUpdated": "11-01-2023 22:34:12",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "97d16978-fcee-4ca4-9839-e79197b42f9a",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:12",
+        "timeUpdated": "11-01-2023 22:34:12",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "455880f4-d763-4172-9d1f-2c7dccba803b",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:39:16",
+        "timeUpdated": "15-05-2023 08:39:16",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "1edfe6fb-495e-4285-8215-2bf54e7d055c",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:39:16",
+        "timeUpdated": "15-05-2023 08:39:16",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "45e20aca-73ef-42b2-a1ab-8332e9c1b145",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:39:16",
+        "timeUpdated": "15-05-2023 08:39:16",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198869523045",
+    "timeCreated": "27-12-2022 13:22:55",
+    "timeUpdated": "15-05-2023 08:39:16",
+    "userId": "7542a6db-f804-4617-8816-6569e07def1c",
+    "username": "independentzi17#7173"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "8304427",
+    "clanId": 10,
+    "comments": "15/Mayo: (@rudyairlines) Cumple todas las condiciones. Aceptado",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/955548051320229950/0c1c219d60cd533bc5ee8087dd80a21e.png",
+    "discordId": "955548051320229950",
+    "discordUsername": "Pedro1502#4066",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "073cfda6-9f5e-4ad3-98fc-af2f0da775da",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 07:56:44",
+        "timeUpdated": "13-01-2023 07:56:44",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "c30062fe-01a3-4e79-b08f-b55ecc89f8d9",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 07:56:44",
+        "timeUpdated": "13-01-2023 07:56:44",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "015c0382-38fc-40d5-b2a2-c312b233305f",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 07:56:44",
+        "timeUpdated": "13-01-2023 07:56:44",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "77c90d5b-3f88-4f86-b8b4-f739ed693c96",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:39:57",
+        "timeUpdated": "15-05-2023 08:39:57",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "044b1107-3e06-4431-bd33-2d64c3801b15",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:39:57",
+        "timeUpdated": "15-05-2023 08:39:57",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "48c88c16-86c3-437e-be38-5c37a02f0acf",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:39:57",
+        "timeUpdated": "15-05-2023 08:39:57",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: (@rudyairlines) Cumple todas las condiciones. Aceptado",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "27-12-2022 08:43:01",
+    "timeUpdated": "15-05-2023 08:39:56",
+    "userId": "e01046bd-2ff5-489c-b299-32c513c91690",
+    "username": "[TdBar] LinZe "
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2113790",
+    "clanId": 12,
+    "comments": "15/Mayo: @rudyairlines en revisión. le faltan las 10 partidas. contactado por discord\n\n22/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/823146055519698945/d19e62e469978365fef73049705f212f.png",
+    "discordId": "823146055519698945",
+    "discordUsername": "Scorpio_10#9131",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "d77590e1-0858-45ea-b707-971bbdd3f8e5",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:08",
+        "timeUpdated": "11-01-2023 22:35:08",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "d89838c3-e5bd-4f59-be53-be8973dd94a3",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:08",
+        "timeUpdated": "11-01-2023 22:35:08",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "f0c8ed80-3902-45eb-ab4d-e49eeec7a7e4",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:08",
+        "timeUpdated": "11-01-2023 22:35:08",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "8490876f-ac09-4299-bf19-f3a989f9bf28",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:38:36",
+        "timeUpdated": "15-05-2023 08:38:36",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "01944d26-cd0e-41d4-8674-649dbe9cd64b",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:38:36",
+        "timeUpdated": "15-05-2023 08:38:36",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines en revisión. le faltan las 10 partidas. contactado por discord\n\n22/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "27-12-2022 06:07:19",
+    "timeUpdated": "22-05-2023 06:23:39",
+    "userId": "0cca6ce6-6e5b-4d18-a4e6-15cb337c13c5",
+    "username": "Scorpio_10#9131"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "GodricKus",
+    "aoe2ProfileId": "2626166",
+    "clanId": 5,
+    "comments": "28/Mayo: @rudyairlines -> es un sinvergüenza que se escondía en el listado de inscripciones, pero lo aceptamos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/721303153726849025/6f4b0b7ccf319e726e5f512a5bc716e8.png",
+    "discordId": "721303153726849025",
+    "discordUsername": "GodricKus#3403",
+    "eloAvg": 1700.5,
+    "eloRegistry": 1689.0,
+    "email": "proferubeninfantil@gmail.com",
+    "isAdmin": 1,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "a8335a59-2d85-4bda-b47a-c3de2948d113",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:26",
+        "timeUpdated": "11-01-2023 22:35:26",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "dd2476c9-e784-4c08-8d3c-523223174983",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:26",
+        "timeUpdated": "11-01-2023 22:35:26",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "a44e4e51-ee1e-4535-82c1-7ad646b71e35",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:26",
+        "timeUpdated": "11-01-2023 22:35:26",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "bdadf0d7-228f-45d3-aaf5-2502cec60a57",
+        "seasonId": 7,
+        "timeCreated": "28-05-2023 21:44:41",
+        "timeUpdated": "28-05-2023 21:44:41",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "d4c546a8-3bb3-4b2f-9af5-3c11e80236c4",
+        "seasonId": 7,
+        "timeCreated": "28-05-2023 21:44:41",
+        "timeUpdated": "28-05-2023 21:44:41",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "d3538dd9-50b6-47d6-9051-21ab37a94898",
+        "seasonId": 7,
+        "timeCreated": "28-05-2023 21:44:41",
+        "timeUpdated": "28-05-2023 21:44:41",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "28/Mayo: @rudyairlines -> es un sinvergüenza que se escondía en el listado de inscripciones, pero lo aceptamos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199044943360",
+    "timeCreated": "27-12-2022 10:16:28",
+    "timeUpdated": "28-05-2023 21:44:41",
+    "userId": "1dfcd759-020f-45f6-80d2-c440bf35fa8f",
+    "username": "GodricKus#3403"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Lil Capitolio",
+    "aoe2ProfileId": "3810018",
+    "clanId": null,
+    "comments": "17/Mayo: @rudyairlines cumple con todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/144031736244862976/87053bf354778675d4b53d272f0c7392.png",
+    "discordId": "144031736244862976",
+    "discordUsername": "Lil Capitolio#8383",
+    "eloAvg": 1207.0,
+    "eloRegistry": 1159.0,
+    "email": "capitanzh@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "9092fcb5-6b63-4a80-b881-b81090cf5ded",
+        "seasonId": 7,
+        "timeCreated": "17-05-2023 07:18:10",
+        "timeUpdated": "17-05-2023 07:18:10",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "73e082ed-a49e-4f0a-aa5d-826e9f26fa5d",
+        "seasonId": 7,
+        "timeCreated": "17-05-2023 07:18:10",
+        "timeUpdated": "17-05-2023 07:18:10",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "d6085b75-9bf8-43c0-b73c-e17b27c0e339",
+        "seasonId": 7,
+        "timeCreated": "17-05-2023 07:18:10",
+        "timeUpdated": "17-05-2023 07:18:10",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "17/Mayo: @rudyairlines cumple con todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198059966815",
+    "timeCreated": "03-05-2023 07:40:35",
+    "timeUpdated": "17-05-2023 07:18:10",
+    "userId": "7d2d34cc-e10d-4a5e-819a-03c21f4cc75d",
+    "username": "Lil Capitolio#8383"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Electrocollider",
+    "aoe2ProfileId": "3232000",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/692746134636068904/55f0e693fc8971ec44cd5342c1aefa0e.png",
+    "discordId": "692746134636068904",
+    "discordUsername": "Electrocollider#9824",
+    "eloAvg": 1228.5,
+    "eloRegistry": 1228.0,
+    "email": "nihonmidorikita@outlook.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "581854e9-8ecc-4701-91b2-3b48eecb3b7a",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:14",
+        "timeUpdated": "11-01-2023 22:34:14",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "fac1eaeb-a453-4563-b1cb-22c54b50d67c",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:14",
+        "timeUpdated": "11-01-2023 22:34:14",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "e63f90cf-7b22-46de-84a4-22f3081ca5e2",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:14",
+        "timeUpdated": "11-01-2023 22:34:14",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198976435906",
+    "timeCreated": "27-12-2022 00:12:53",
+    "timeUpdated": "18-05-2023 09:29:08",
+    "userId": "044927f2-f061-4e11-b7f7-d15de11a2178",
+    "username": "Electrocollider"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "478118",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/529909884653666304/c7516abc36f2d280ecdcd673c7764c40.png",
+    "discordId": "529909884653666304",
+    "discordUsername": "SeMuR#0588",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "elmurci_al3@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "fc6131b3-82cb-46db-bab1-cb4066e69194",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:33:45",
+        "timeUpdated": "11-01-2023 22:33:45",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "39afd14f-1da4-4b7a-b7f4-edeaf5b35d5b",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:33:45",
+        "timeUpdated": "11-01-2023 22:33:45",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "8562373b-58f3-4d50-a7fe-5675fc1c8403",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:33:45",
+        "timeUpdated": "11-01-2023 22:33:45",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "27-12-2022 11:19:48",
+    "timeUpdated": "18-05-2023 09:31:48",
+    "userId": "fe744826-b695-4b92-b3b7-091b68c66fea",
+    "username": "SeMuR#0588"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "manudq85",
+    "aoe2ProfileId": "5043635",
+    "clanId": 2,
+    "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "891330807975792680",
+    "discordUsername": "Manudq#8758",
+    "eloAvg": 1449.5,
+    "eloRegistry": 1432.0,
+    "email": "manudq85@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "f491fe85-b369-4551-ad65-eeccba85cb9b",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:30:29",
+        "timeUpdated": "11-01-2023 22:30:29",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "48c672ed-af68-4a11-bffc-8177636118c7",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:30:29",
+        "timeUpdated": "11-01-2023 22:30:29",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "8bdf8558-7a04-4577-b8cd-a585568fd4b7",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:30:29",
+        "timeUpdated": "11-01-2023 22:30:29",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "8306cb14-652a-40ce-9515-3e8e7ac3a553",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:52:31",
+        "timeUpdated": "21-05-2023 10:52:31",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "6feca087-9c7b-437d-bc87-33fa7cc80d62",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:52:31",
+        "timeUpdated": "21-05-2023 10:52:31",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "68ab0e88-fa16-41c5-b4c1-5f469892072b",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:52:31",
+        "timeUpdated": "21-05-2023 10:52:31",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198381760526",
+    "timeCreated": "26-12-2022 23:37:45",
+    "timeUpdated": "21-05-2023 10:53:17",
+    "userId": "fed11ec7-0b6d-4919-aeea-a9dc0d8ac930",
+    "username": "Manudq"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Kunsito",
+    "aoe2ProfileId": "221929",
+    "clanId": 11,
+    "comments": "15/Mayo: @rudyairlines en revisión. le faltan las 10 partidas. contactado por discord\n24/05: @SiGMe cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/463389369793904641/c98984d56d87db5e54f430bbc7d9c1b9.png",
+    "discordId": "463389369793904641",
+    "discordUsername": "Kunsito#8520",
+    "eloAvg": 1685.5,
+    "eloRegistry": 1656.0,
+    "email": "sergiozarza10@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "09a61f89-5dca-4481-be18-eb9f2ff8bdc7",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:18",
+        "timeUpdated": "11-01-2023 22:35:18",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "86219bcc-1e07-4d08-bd3e-df01245a82a7",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:18",
+        "timeUpdated": "11-01-2023 22:35:18",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "7c158080-bf75-4fb4-be64-54f2b6530a19",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:18",
+        "timeUpdated": "11-01-2023 22:35:18",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines en revisión. le faltan las 10 partidas. contactado por discord\n24/05: @SiGMe cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561197997247408",
+    "timeCreated": "27-12-2022 01:25:00",
+    "timeUpdated": "24-05-2023 06:25:04",
+    "userId": "3b9a1be3-e6cf-43c2-b82c-8907fdfd6cff",
+    "username": "Kunsito"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Russi18",
+    "aoe2ProfileId": "1967960",
+    "clanId": null,
+    "comments": "Cuenta smurf:\nhttps://aoe2.net/#aoe2de-profile-5018081\n\n23/Mayo: @rudyairlines cumple todos los requisitos.\n",
+    "discordAvatarURL": null,
+    "discordId": "808638938205650964",
+    "discordUsername": "Marcre18#3495",
+    "eloAvg": 1091.5,
+    "eloRegistry": 1084.0,
+    "email": "marcre91@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "72658716-07a6-4460-8d84-2da7d5f07592",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 23:14:40",
+        "timeUpdated": "11-01-2023 23:14:40",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "44df56a1-62bf-4c2d-a4f1-3aced7d0e6ac",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 23:14:40",
+        "timeUpdated": "11-01-2023 23:14:40",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "3e5e167f-2e34-4618-8b71-4a166a16d0e6",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 23:14:40",
+        "timeUpdated": "11-01-2023 23:14:40",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "6e0d6116-69c8-473f-a0c9-1db376d36925",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:02:27",
+        "timeUpdated": "23-05-2023 18:02:27",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "12e054ed-29c5-414d-a1d7-cc2e8107aac8",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:02:27",
+        "timeUpdated": "23-05-2023 18:02:27",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "1e82315a-4db7-4248-8c29-c9ee5408da62",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:02:27",
+        "timeUpdated": "23-05-2023 18:02:27",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "Cuenta smurf:\nhttps://aoe2.net/#aoe2de-profile-5018081\n\n23/Mayo: @rudyairlines cumple todos los requisitos.\n",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198035621950",
+    "timeCreated": "31-12-2022 17:12:01",
+    "timeUpdated": "23-05-2023 18:02:27",
+    "userId": "9586dbce-6d26-44ad-969c-435c3674232f",
+    "username": "Russi18"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Yocoyoco",
+    "aoe2ProfileId": "247477",
+    "clanId": null,
+    "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/144894060421840896/b89461afd1a90966018543dfca276873.png",
+    "discordId": "144894060421840896",
+    "discordUsername": "Yocoyoco#9720",
+    "eloAvg": 1116.0,
+    "eloRegistry": 1082.0,
+    "email": "victorgonzcuriel@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "b3bd7eb8-c4dd-472b-9936-39091fa45aaf",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:42:51",
+        "timeUpdated": "15-05-2023 08:42:51",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "846ee2be-a5fa-4f40-b5e3-90153b7d3b55",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:42:51",
+        "timeUpdated": "15-05-2023 08:42:51",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "b28be20d-0cd5-4b47-bc46-460cf48468bf",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:42:51",
+        "timeUpdated": "15-05-2023 08:42:51",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198019217404",
+    "timeCreated": "03-05-2023 11:16:44",
+    "timeUpdated": "18-07-2023 19:50:21",
+    "userId": "ca3ddb90-26f2-47a5-8961-84b595f462b2",
+    "username": "Yocoyoco"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "curro610",
+    "aoe2ProfileId": "903967",
+    "clanId": 16,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/300040252343451648/31d6c8b4b635b425a1cb2bebfdb69c58.png",
+    "discordId": "300040252343451648",
+    "discordUsername": "curro610#7701",
+    "eloAvg": 985.0,
+    "eloRegistry": 969.0,
+    "email": "curro610@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "cdc4e309-0b7e-4895-9f08-776ac15097d0",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 10:52:25",
+        "timeUpdated": "12-01-2023 10:52:25",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "114b161f-6b63-40bb-addf-8b829b70923b",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 10:52:25",
+        "timeUpdated": "12-01-2023 10:52:25",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "d57de9e9-7aff-4246-8d27-38193c3b7657",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 10:52:25",
+        "timeUpdated": "12-01-2023 10:52:25",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198362359132",
+    "timeCreated": "27-12-2022 15:20:31",
+    "timeUpdated": "24-05-2023 06:40:32",
+    "userId": "6dc780e1-7093-4263-ae49-43f8e13be97e",
+    "username": "curro610#7701"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2443663",
+    "clanId": null,
+    "comments": "@rudyairlines. solicitud rechazada a petición del usuario.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/380717187993698304/793dd1726ff6add8f3a951ae4f2d4a90.png",
+    "discordId": "380717187993698304",
+    "discordUsername": "mrkatering#6362",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "freire926@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "cda59848-fc98-4e6f-ada8-858ade180adb",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:21:06",
+        "timeUpdated": "16-01-2023 22:21:06",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "e245d743-a8dc-4f74-8206-bfa31344067c",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:09:19",
+        "timeUpdated": "12-01-2023 11:09:19",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "30f76192-014f-4a84-a4d0-09d125d5e67d",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:09:19",
+        "timeUpdated": "12-01-2023 11:09:19",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "@rudyairlines. solicitud rechazada a petición del usuario.",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "76561198989484092",
+    "timeCreated": "28-12-2022 12:58:36",
+    "timeUpdated": "06-05-2023 20:41:37",
+    "userId": "8ff95ee8-703a-4029-87d9-529f2f77d6af",
+    "username": "mrkatering#6362"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "DK_ManuRoki",
+    "aoe2ProfileId": "5082716",
+    "clanId": 1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/689904369663344729/8b6c74d6b34d650aa311cc03cce414b1.png",
+    "discordId": "689904369663344729",
+    "discordUsername": "manuroki#7766",
+    "eloAvg": 1519.5,
+    "eloRegistry": 1494.0,
+    "email": "manuroki@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "da70421a-cfd2-4746-b524-ecc8baeff4df",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 16:28:42",
+        "timeUpdated": "16-01-2023 16:28:42",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "c8783e17-f972-4316-8632-3088ce77619a",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 16:28:42",
+        "timeUpdated": "16-01-2023 16:28:42",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "434cc74c-5bfa-4a42-a80f-1a64d1b235d2",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 16:28:42",
+        "timeUpdated": "16-01-2023 16:28:42",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199049315917",
+    "timeCreated": "27-12-2022 17:32:40",
+    "timeUpdated": "18-05-2023 09:30:01",
+    "userId": "b30481c4-3a02-43b5-9882-112b036d391d",
+    "username": "DK_ManuRoki"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Firefarts",
+    "aoe2ProfileId": "903143",
+    "clanId": null,
+    "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+    "discordAvatarURL": null,
+    "discordId": "253941281833746434",
+    "discordUsername": "Firefarts#2925",
+    "eloAvg": 1207.0,
+    "eloRegistry": 1159.0,
+    "email": "leafar.zepol.85@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "e9e827ad-a6b4-45ba-8469-8432c71a7d27",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:43:19",
+        "timeUpdated": "15-05-2023 08:43:19",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "88c6f5f4-59df-4322-bfce-46dc0e8bdd52",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:43:19",
+        "timeUpdated": "15-05-2023 08:43:19",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "c0abe14a-8a07-45c9-8a08-6f594b0a016c",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:43:19",
+        "timeUpdated": "15-05-2023 08:43:19",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines cumple todos los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198088344214",
+    "timeCreated": "03-05-2023 21:28:13",
+    "timeUpdated": "15-05-2023 08:43:19",
+    "userId": "b2ca10cc-4ce0-486c-b0c5-c15b5f5cd582",
+    "username": "Firefarts"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2523869",
+    "clanId": 16,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/705521324109332560/c20c4440b4f4cf0e42b4f52a93be4f5a.png",
+    "discordId": "705521324109332560",
+    "discordUsername": "S I D I#8752",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "marcos.alon.g@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "53333841-2de4-4af0-85f1-e8491fd1b286",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:19:10",
+        "timeUpdated": "16-01-2023 22:19:10",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "87c1ddc1-0585-4dc9-9f3a-5b23390f2438",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:19:10",
+        "timeUpdated": "16-01-2023 22:19:10",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "8750d4b4-9eba-42ed-a9a5-0223da797e78",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:19:10",
+        "timeUpdated": "16-01-2023 22:19:10",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "27-12-2022 19:07:29",
+    "timeUpdated": "18-05-2023 09:30:14",
+    "userId": "cbb1b5c6-d62b-423d-a821-b760fb492988",
+    "username": "S I D I#8752"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Takii13",
+    "aoe2ProfileId": "2859826",
+    "clanId": 11,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/386972232259207168/8979a7980917ad979a70ad723d34f7a7.png",
+    "discordId": "386972232259207168",
+    "discordUsername": "Takii13#8311",
+    "eloAvg": 1660.5,
+    "eloRegistry": 1625.0,
+    "email": "javilu93@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "3046fa78-20c2-43f7-b6f6-9013f0cee024",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:57",
+        "timeUpdated": "11-01-2023 22:35:57",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "a2e8ef39-cbc1-4a29-9153-0f3b42dec429",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:57",
+        "timeUpdated": "11-01-2023 22:35:57",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "16b6777a-ac1b-4efc-95be-b32ba97471bb",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:57",
+        "timeUpdated": "11-01-2023 22:35:57",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561197995474109",
+    "timeCreated": "27-12-2022 15:46:40",
+    "timeUpdated": "18-05-2023 09:30:42",
+    "userId": "44968619-79bf-49ac-962e-44434c90e478",
+    "username": "Takii13"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "810914",
+    "clanId": 1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "980865239295873064",
+    "discordUsername": "DK_FofitoSpeed#5559",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "ebfd71ba-ced9-483e-af4e-51be67fa1154",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:02",
+        "timeUpdated": "11-01-2023 22:36:02",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "39c6dc13-f96c-488b-a701-8f968e441872",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:02",
+        "timeUpdated": "11-01-2023 22:36:02",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "7b60e47d-2e93-47d7-85c2-e5d92769a702",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:02",
+        "timeUpdated": "11-01-2023 22:36:02",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "27-12-2022 17:16:39",
+    "timeUpdated": "18-05-2023 09:33:27",
+    "userId": "5fee3338-fe3d-4cba-9189-31f471ff3ec3",
+    "username": "DK_FofitoSpeed"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Joseba77",
+    "aoe2ProfileId": "4279580",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "691042115215556680",
+    "discordUsername": "joseba77#4687",
+    "eloAvg": 1072.0,
+    "eloRegistry": 1029.0,
+    "email": "lizarragajoseba@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "054da5b7-c63e-4256-b13c-700abfcec201",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:22",
+        "timeUpdated": "11-01-2023 22:36:22",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "1f21cc58-4353-43be-a73d-f6c90dacc780",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:22",
+        "timeUpdated": "11-01-2023 22:36:22",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "e9846932-f30b-449d-a06f-1ea87584946b",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:22",
+        "timeUpdated": "11-01-2023 22:36:22",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199034703309",
+    "timeCreated": "28-12-2022 00:56:02",
+    "timeUpdated": "18-05-2023 09:33:36",
+    "userId": "f1d37ace-df21-4a43-956a-913e4a6e1f51",
+    "username": "joseba77#4687"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Tifus",
+    "aoe2ProfileId": "2589122",
+    "clanId": null,
+    "comments": "21/05-Rudy: le faltan las 10 partidas. Contactado por discord",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/690901820230467604/da5658e837aaf8469ce06c0a0a49e46e.png",
+    "discordId": "690901820230467604",
+    "discordUsername": "tifus#6403",
+    "eloAvg": 1294.0,
+    "eloRegistry": 1238.0,
+    "email": "tifus1990@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "c09f4e27-ff68-4ec8-a55c-0c2890488a70",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:56:00",
+        "timeUpdated": "21-05-2023 10:56:00",
+        "value": false
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "4360adb6-0eec-4978-9750-b73e692bf062",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:56:00",
+        "timeUpdated": "21-05-2023 10:56:00",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "a522a711-e407-409e-a7c6-b021a6a33c60",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:56:00",
+        "timeUpdated": "21-05-2023 10:56:00",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: le faltan las 10 partidas. Contactado por discord",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561197993216032",
+    "timeCreated": "28-12-2022 16:23:06",
+    "timeUpdated": "28-05-2023 15:56:39",
+    "userId": "a26ecb8d-e8cf-41af-8840-660c3a866a20",
+    "username": "tifus#6403"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Mataku",
+    "aoe2ProfileId": "4546796",
+    "clanId": null,
+    "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "787137846091579402",
+    "discordUsername": "mataku#8782",
+    "eloAvg": 1520.5,
+    "eloRegistry": 1438.0,
+    "email": "cacahuetetoxico@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "12866755-f821-4681-bb7a-4efdbd9d0d7c",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:37",
+        "timeUpdated": "11-01-2023 22:35:37",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "6c0435c9-6f43-48a3-a38a-434eafa02aaa",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:37",
+        "timeUpdated": "11-01-2023 22:35:37",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "c79da36f-ce20-4085-9818-431272d3aae8",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:35:37",
+        "timeUpdated": "11-01-2023 22:35:37",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "86d77e3f-b75b-4fb6-964e-083bbf7f6202",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:53:14",
+        "timeUpdated": "21-05-2023 10:53:14",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "e6598c62-6ca3-40a0-b126-d4e80e580fe0",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:53:14",
+        "timeUpdated": "21-05-2023 10:53:14",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "795b8dd1-be78-4d9d-bfa5-91c5c93e0dd3",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:53:14",
+        "timeUpdated": "21-05-2023 10:53:14",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198141832721",
+    "timeCreated": "27-12-2022 16:39:38",
+    "timeUpdated": "21-05-2023 10:53:14",
+    "userId": "e8d2501d-b666-436c-ba68-eb836516ad29",
+    "username": "mataku#8782"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "[KBRA] EagleK",
+    "aoe2ProfileId": "6161511",
+    "clanId": 16,
+    "comments": "18/05-SiGMe: Se le recuerda que juegue las 10 partidas recientes.\n26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/931936881371934790/7413b756950d8fd40158628449434642.png",
+    "discordId": "931936881371934790",
+    "discordUsername": "EagleK#9107",
+    "eloAvg": 1099.0,
+    "eloRegistry": 1090.0,
+    "email": "mnavque@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "374fe8da-c4e0-4922-bd9b-a07d68dd776a",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:18",
+        "timeUpdated": "11-01-2023 22:36:18",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "ba276c29-9e83-42d8-9618-4853c2127d01",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:19",
+        "timeUpdated": "11-01-2023 22:36:19",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "1aba310b-ec6e-472c-b18d-9e885db1e7f8",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:19",
+        "timeUpdated": "11-01-2023 22:36:19",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Se le recuerda que juegue las 10 partidas recientes.\n26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199191100564",
+    "timeCreated": "27-12-2022 23:05:05",
+    "timeUpdated": "26-05-2023 08:14:18",
+    "userId": "d1f34bf6-f1f1-448a-9632-b0d104c41f4d",
+    "username": "EagleK#9107"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "chinito110",
+    "aoe2ProfileId": "704015",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "515656666902167583",
+    "discordUsername": "mcanabal#3082",
+    "eloAvg": 1691.0,
+    "eloRegistry": 1588.0,
+    "email": "manuelcanabaljuanatey@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "777fc9e2-60fd-46ba-9da5-2913134e53d4",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:48",
+        "timeUpdated": "11-01-2023 22:36:48",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "87b0982c-dd87-40fe-a692-d9885e79f0fc",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:48",
+        "timeUpdated": "11-01-2023 22:36:48",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "57ef05ce-607b-4673-a243-1ba334bd6e7e",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:48",
+        "timeUpdated": "11-01-2023 22:36:48",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198822432913",
+    "timeCreated": "30-12-2022 13:38:11",
+    "timeUpdated": "18-05-2023 09:34:33",
+    "userId": "457ae64c-7194-4f88-b3bb-9639c1939638",
+    "username": "chini"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "[IRV] alexvolt4",
+    "aoe2ProfileId": "1886379",
+    "clanId": 0,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "267260043290869770",
+    "discordUsername": "Alexvolt4#6060",
+    "eloAvg": 1112.5,
+    "eloRegistry": 1073.0,
+    "email": "alexvolt4@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "8413ca32-cbaa-4004-9017-820db05c7909",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:27:55",
+        "timeUpdated": "12-01-2023 12:27:55",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "5b67137d-d066-4053-9ea9-66aa5f6745c8",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:27:55",
+        "timeUpdated": "12-01-2023 12:27:55",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "06b3e51d-3b02-4e78-acc8-93fb530d890f",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:27:55",
+        "timeUpdated": "12-01-2023 12:27:55",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198089702512",
+    "timeCreated": "29-12-2022 21:33:36",
+    "timeUpdated": "18-05-2023 09:34:53",
+    "userId": "6ef1f5bc-bf7a-454c-841d-f8a6dec43eab",
+    "username": "Alexvolt4"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "[TdBar] MagJeju",
+    "aoe2ProfileId": "1339545",
+    "clanId": 10,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/568504676706942992/0571d2121bfc6177632b9acfba590355.png",
+    "discordId": "568504676706942992",
+    "discordUsername": "MagJeju#4522",
+    "eloAvg": 1351.5,
+    "eloRegistry": 1330.0,
+    "email": "jejusoley@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "ccaf5b70-8c78-44bf-8de7-21a20c304190",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:40",
+        "timeUpdated": "11-01-2023 22:36:40",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "2258561d-c0de-425e-8b90-58c842f7d6db",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:40",
+        "timeUpdated": "11-01-2023 22:36:40",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "d9a92e52-8dbb-40dd-affa-d46eb527cc85",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:40",
+        "timeUpdated": "11-01-2023 22:36:40",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198233741772",
+    "timeCreated": "29-12-2022 12:26:18",
+    "timeUpdated": "18-05-2023 09:33:54",
+    "userId": "d8e082e2-9624-4fa4-a482-df819e896e62",
+    "username": "MagJeju#4522"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "DK_byktor",
+    "aoe2ProfileId": "2488162",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "783493880875057193",
+    "discordUsername": "Byktor92#5745",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "vmoragasaznar@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "e5e0749e-80f0-4ef1-8c8d-099e68d314a3",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:04",
+        "timeUpdated": "11-01-2023 22:37:04",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "59b545e0-4a10-4435-8b5f-d3a453d05783",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:05",
+        "timeUpdated": "11-01-2023 22:37:05",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "9bc8a5cd-1f93-4489-9887-69c78ab5b9ab",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:05",
+        "timeUpdated": "11-01-2023 22:37:05",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198396238690",
+    "timeCreated": "02-01-2023 17:13:12",
+    "timeUpdated": "18-05-2023 09:35:03",
+    "userId": "055c5b2d-efec-48ac-b13b-26c085968d05",
+    "username": "Byktor92#5745"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "ErAmo",
+    "aoe2ProfileId": "4392035",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/204057818125303808/a8cb530052777e1c1b252920313f052c.png",
+    "discordId": "204057818125303808",
+    "discordUsername": "ErAmo#1330",
+    "eloAvg": 1434.5,
+    "eloRegistry": 1345.0,
+    "email": "juansalvador_12@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "08a482fb-51df-48b8-82a1-89886e3f6afe",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:14:28",
+        "timeUpdated": "12-01-2023 11:14:28",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "fcb3cf9b-009c-4617-9fcc-06e0fc6d4d00",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:14:28",
+        "timeUpdated": "12-01-2023 11:14:28",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "ce06e3db-6cee-4917-901d-794661d7415f",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:14:28",
+        "timeUpdated": "12-01-2023 11:14:28",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198258428157",
+    "timeCreated": "30-12-2022 15:03:17",
+    "timeUpdated": "18-05-2023 09:35:14",
+    "userId": "21c4b0ed-b408-4a82-b3e5-7718f819180b",
+    "username": "ErAmo#1330"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Titof",
+    "aoe2ProfileId": "2548076",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/687422153246900243/e662f75c96b73dfe4d2e043d5573b374.png",
+    "discordId": "687422153246900243",
+    "discordUsername": "TITOF#3410",
+    "eloAvg": 1127.5,
+    "eloRegistry": 1124.0,
+    "email": "albertodrum91@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "5f7ba66f-e70a-4a73-9e57-b3bfd9169abf",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:25",
+        "timeUpdated": "11-01-2023 22:37:25",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "3e953f95-2a6b-45d2-a4e6-f4ab048e83a7",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:25",
+        "timeUpdated": "11-01-2023 22:37:25",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "fc18695a-f441-46fa-b8e4-ddca22b1d38b",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:25",
+        "timeUpdated": "11-01-2023 22:37:25",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198095154584",
+    "timeCreated": "29-12-2022 00:06:58",
+    "timeUpdated": "18-05-2023 09:35:26",
+    "userId": "3a31c29a-3d4e-4290-b435-a9172baacec6",
+    "username": "TITOF#3410"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "MiCalet",
+    "aoe2ProfileId": "3936544",
+    "clanId": 10,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "783682972120252428",
+    "discordUsername": "MiCalet#9684",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "maykeljfox@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "6e25d2d4-7e5c-495f-85b3-62c361467493",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:49:52",
+        "timeUpdated": "15-01-2023 17:49:52",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "59a7f03e-cdaa-47f4-b333-b2c93e838e6c",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:49:52",
+        "timeUpdated": "15-01-2023 17:49:52",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "abc2c928-7230-445e-b1d1-a38fa7663817",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:49:52",
+        "timeUpdated": "15-01-2023 17:49:52",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198037889507",
+    "timeCreated": "01-01-2023 18:06:30",
+    "timeUpdated": "30-05-2023 15:36:25",
+    "userId": "c6d10d91-91be-45e5-a8d3-780b0be27a22",
+    "username": "[TdBar] MiCalet"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Gauss",
+    "aoe2ProfileId": "447940",
+    "clanId": null,
+    "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/351028039691534339/4cd94b20130a8bf0d05dce8c437352e5.png",
+    "discordId": "351028039691534339",
+    "discordUsername": "Gauss#8338",
+    "eloAvg": 2004.0,
+    "eloRegistry": 2004.0,
+    "email": "gonzalo7lol@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "e22130a9-d117-42cd-8fef-985b6561c6f5",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:15",
+        "timeUpdated": "11-01-2023 22:37:15",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "bc2e5118-3770-491b-931f-c7210f6af65c",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:15",
+        "timeUpdated": "11-01-2023 22:37:15",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "efff41e1-ff8e-44cb-8f8a-98a92dcc99c8",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:58:54",
+        "timeUpdated": "21-05-2023 10:58:54",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "4b64a132-a3b7-4491-910f-9ae167d1360e",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:58:54",
+        "timeUpdated": "21-05-2023 10:58:54",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "e2ff04b1-999c-415c-8942-a31405ca1e9d",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 10:58:54",
+        "timeUpdated": "21-05-2023 10:58:54",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198122402209",
+    "timeCreated": "28-12-2022 23:31:18",
+    "timeUpdated": "21-05-2023 10:58:54",
+    "userId": "40456e17-113a-4b8e-b7b4-e9116ee2440c",
+    "username": "Gauss#8338"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "1759858",
+    "clanId": null,
+    "comments": "21/05-Rudy: Rechazado por ser de México",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/1036279667046502490/277305d39d671e2c97def40c1561af23.png",
+    "discordId": "1036279667046502490",
+    "discordUsername": "Esteban3264#1915",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "esteban3264@outlook.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: Rechazado por ser de México",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "03-05-2023 21:45:43",
+    "timeUpdated": "21-05-2023 20:09:29",
+    "userId": "4d5d7e7a-1a48-4ef9-a958-81390249cbad",
+    "username": "Esteban3264#1915"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "542233",
+    "clanId": null,
+    "comments": "28/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/690659266540994580/51fa9672fe0a96c3f0a624efc0d2fad9.png",
+    "discordId": "690659266540994580",
+    "discordUsername": "Bixiyo#8756",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "xk8bcn_1@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "43a720b9-da93-4f29-8fad-2057ebb1ddcd",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:36",
+        "timeUpdated": "11-01-2023 22:36:36",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "cbd59662-996a-417b-b67e-899eada250c3",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:36",
+        "timeUpdated": "11-01-2023 22:36:36",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "5900216d-8530-4a84-bc61-9150e690ed29",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:36:36",
+        "timeUpdated": "11-01-2023 22:36:36",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "28/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "29-12-2022 22:38:17",
+    "timeUpdated": "28-05-2023 07:39:46",
+    "userId": "36d4e3bf-851b-497e-939b-78b639e98ac2",
+    "username": "Bixiyo"
+  },
+  {
+    "aoe2Country": "dk",
+    "aoe2Name": "OppositePol",
+    "aoe2ProfileId": "1885074",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. \n28/05-SiGMe: Se le saca de la liga y se cancela la inscripción por petición suya.",
+    "discordAvatarURL": null,
+    "discordId": "745589393905156096",
+    "discordUsername": "Oppositepol#0815",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "polixe12@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "a7b9a9a0-0f18-4b59-8dc3-48f26e5587dc",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:31",
+        "timeUpdated": "11-01-2023 22:37:31",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "d83da43f-2ec9-4b53-b1a0-0484bf80f32a",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:31",
+        "timeUpdated": "11-01-2023 22:37:31",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "4e5ce9a9-d502-409d-b41a-4a2e7594da6f",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:31",
+        "timeUpdated": "11-01-2023 22:37:31",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. \n28/05-SiGMe: Se le saca de la liga y se cancela la inscripción por petición suya.",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "76561199033204593",
+    "timeCreated": "01-01-2023 19:37:43",
+    "timeUpdated": "29-05-2023 08:02:26",
+    "userId": "97175e37-8ea1-4357-8a37-0487fe0839a6",
+    "username": "Oppositepol#0815"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "DK_miguelmsk",
+    "aoe2ProfileId": "2493226",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "735602156958253069",
+    "discordUsername": "miguelmsk4#9406",
+    "eloAvg": 1416.5,
+    "eloRegistry": 1329.0,
+    "email": "miguelmsk4@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "32e2d3b5-b1a0-4073-a372-ec567a99fe8f",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:18:22",
+        "timeUpdated": "12-01-2023 11:18:22",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "1acc7876-7f0f-4ac6-973b-8287666dbd57",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:18:22",
+        "timeUpdated": "12-01-2023 11:18:22",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "258ae30d-92df-493e-b087-811187deab94",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:18:22",
+        "timeUpdated": "12-01-2023 11:18:22",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199035605541",
+    "timeCreated": "03-01-2023 11:14:25",
+    "timeUpdated": "18-05-2023 09:36:07",
+    "userId": "6b46f889-422f-444b-b107-44aeda3c4a55",
+    "username": "miguelmsk4#9406"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Gilpe",
+    "aoe2ProfileId": "2774548",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/726212200896921670/50d0315b3c5c96fd233cf077d1dfb79a.png",
+    "discordId": "726212200896921670",
+    "discordUsername": "gilpe#8623",
+    "eloAvg": 1039.0,
+    "eloRegistry": 1039.0,
+    "email": "javier.gil.perez@outlook.es",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "9efda2a5-ad8a-46fa-ac3e-593d27e67ab0",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:28:44",
+        "timeUpdated": "12-01-2023 12:28:44",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "7040d4fe-a043-4635-ba42-ca2672100b66",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:28:44",
+        "timeUpdated": "12-01-2023 12:28:44",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "bd951df8-d05c-42e4-8a9a-9b55e400d3d6",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:28:44",
+        "timeUpdated": "12-01-2023 12:28:44",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198964834859",
+    "timeCreated": "03-01-2023 10:39:42",
+    "timeUpdated": "18-05-2023 09:36:43",
+    "userId": "a8e5cabb-2027-4135-ae8e-90f2f1e8359b",
+    "username": "Gilpe"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "castany8",
+    "aoe2ProfileId": "6216515",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "1018869805513707604",
+    "discordUsername": "Castaño#7806",
+    "eloAvg": 1010.0,
+    "eloRegistry": 995.0,
+    "email": "castanyodavid@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "162c2d88-4be8-4afd-932e-2960c8a1abff",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:29:17",
+        "timeUpdated": "12-01-2023 12:29:17",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "83cea663-1d61-4d4c-a860-b46064944ac9",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:29:17",
+        "timeUpdated": "12-01-2023 12:29:17",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "6045bfa9-f820-4514-b0b1-85aeb0366c55",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:29:17",
+        "timeUpdated": "12-01-2023 12:29:17",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199194555013",
+    "timeCreated": "03-01-2023 12:06:38",
+    "timeUpdated": "18-05-2023 09:35:46",
+    "userId": "8468c1a4-5f7c-4351-97b7-3789c50f1f3e",
+    "username": "Castaño#7806"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "m0re",
+    "aoe2ProfileId": "279036",
+    "clanId": 4,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/317693416979038218/0857bbf83d24dc428fc4c20cfdffa1d8.png",
+    "discordId": "317693416979038218",
+    "discordUsername": "more#7195",
+    "eloAvg": 2195.5,
+    "eloRegistry": 2178.0,
+    "email": "jmoreno0257@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "9bc86081-b210-4821-a915-ca19e09dfb70",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:58",
+        "timeUpdated": "11-01-2023 22:37:58",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "f20d642d-67a1-4082-8444-f2895d43de94",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:58",
+        "timeUpdated": "11-01-2023 22:37:58",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "81f4c57e-03ab-42b9-8721-5a00c5545367",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:37:58",
+        "timeUpdated": "11-01-2023 22:37:58",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198314917416",
+    "timeCreated": "04-01-2023 00:12:40",
+    "timeUpdated": "18-05-2023 09:36:52",
+    "userId": "d21e9d71-ecde-48ab-a226-8dc04fcbfadf",
+    "username": "m0re"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "DK_rudyairlines",
+    "aoe2ProfileId": "6956546",
+    "clanId": 1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/401762141906141184/57ef7d30a0c88517f81fa170eb0d5ef6.png",
+    "discordId": "401762141906141184",
+    "discordUsername": "rudyairlines#6990",
+    "eloAvg": 1258.0,
+    "eloRegistry": 1200.0,
+    "email": "rudyairlines@gmail.com",
+    "isAdmin": 1,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "61180f7d-71cd-457c-85de-91b8f272212e",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 21:47:29",
+        "timeUpdated": "11-01-2023 21:47:29",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "bb488e36-78ba-4e07-9b99-dbc1761ac1d0",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 21:47:29",
+        "timeUpdated": "11-01-2023 21:47:29",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "602b5e4b-e8af-454a-80b7-32dd7f1dfa7f",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 21:47:29",
+        "timeUpdated": "11-01-2023 22:27:07",
+        "value": true
+      },
+      {
+        "name": "cond_bans",
+        "registerConditionId": "69fc9b55-771f-4ca6-b04d-9a776edfaedb",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:27:01",
+        "timeUpdated": "11-01-2023 22:28:36",
+        "value": false
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198083969089",
+    "timeCreated": "26-12-2022 20:48:34",
+    "timeUpdated": "18-05-2023 09:41:45",
+    "userId": "a4ac2add-9bf2-4813-ae31-9499bb7e7081",
+    "username": "DK_rudyairlines"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "Sangonera",
+    "aoe2ProfileId": "6295810",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "718184822539026464",
+    "discordUsername": "Sangonera#9560",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "dudu044@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "7288f4ab-c539-43f5-8626-ead4e213c645",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:50:52",
+        "timeUpdated": "15-01-2023 17:50:52",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "411adbdf-0ba1-487c-8c85-7f71d85104e0",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:50:52",
+        "timeUpdated": "15-01-2023 17:50:52",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "47ab44f7-1718-4f20-9d84-fb1b6c11a53a",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:50:52",
+        "timeUpdated": "15-01-2023 17:50:52",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198286125891",
+    "timeCreated": "04-01-2023 14:34:22",
+    "timeUpdated": "18-05-2023 09:41:59",
+    "userId": "d4f4058f-344c-48bb-9063-fe7e08388705",
+    "username": "Sangonera#9560"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Ratarax",
+    "aoe2ProfileId": "1948755",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "737665589593636914",
+    "discordUsername": "ratarax#6198",
+    "eloAvg": 1038.0,
+    "eloRegistry": 994.0,
+    "email": "aperezsaez89@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199035044754",
+    "timeCreated": "04-01-2023 20:08:37",
+    "timeUpdated": "26-05-2023 08:17:31",
+    "userId": "fef82a3b-0d04-4bce-b333-c07769888c73",
+    "username": "ratarax#6198"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Pichu",
+    "aoe2ProfileId": "11332958",
+    "clanId": null,
+    "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/256850914462138368/36b311b90876210fd12e47b47cfa126f.png",
+    "discordId": "256850914462138368",
+    "discordUsername": "Pichu#2191",
+    "eloAvg": 875.0,
+    "eloRegistry": 875.0,
+    "email": "javier.ubi1@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "2e362d01-54fd-4511-b885-be7aebaf31d9",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 11:02:59",
+        "timeUpdated": "21-05-2023 11:02:59",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "c863e812-00bf-4bc0-be03-5fa6cc1d030d",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 11:02:59",
+        "timeUpdated": "21-05-2023 11:02:59",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "a86ffd45-b7e2-4cde-9f35-1f5723fcc87c",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 11:02:59",
+        "timeUpdated": "21-05-2023 11:02:59",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198238122350",
+    "timeCreated": "04-05-2023 13:55:32",
+    "timeUpdated": "21-05-2023 11:02:59",
+    "userId": "bbad9c42-9ba3-4baa-a7ef-dc1451c0bd4e",
+    "username": "Pichu#2191"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "11446072",
+    "clanId": 20,
+    "comments": "21/05-Rudy: Cumple con todos los requisitos. \n25/Mayo-rudy: desapuntado a petición del usuario",
+    "discordAvatarURL": null,
+    "discordId": "724929013310685214",
+    "discordUsername": "hpbhi#3582",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "pasamarhector@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "581b9a34-28a5-4f0b-9f28-94cbc1fda864",
+        "seasonId": 6,
+        "timeCreated": "14-01-2023 17:43:16",
+        "timeUpdated": "14-01-2023 17:43:16",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "86936170-70e7-413c-a7e7-84a2b5257932",
+        "seasonId": 6,
+        "timeCreated": "14-01-2023 17:43:16",
+        "timeUpdated": "14-01-2023 17:43:16",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "2f4797c1-a90e-42a8-a54a-3205a55e0428",
+        "seasonId": 6,
+        "timeCreated": "14-01-2023 17:43:16",
+        "timeUpdated": "14-01-2023 17:43:16",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "45b02462-a159-4788-9fe6-165b9d8fbedd",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 20:10:12",
+        "timeUpdated": "21-05-2023 20:10:12",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "74bd08bc-30f6-4c35-87b3-6aadd668ab5e",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 20:10:12",
+        "timeUpdated": "21-05-2023 20:10:12",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "d4174ea9-dcd1-4e3b-9629-a269b6f878ee",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 20:10:12",
+        "timeUpdated": "21-05-2023 20:10:12",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: Cumple con todos los requisitos. \n25/Mayo-rudy: desapuntado a petición del usuario",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "26-12-2022 23:45:13",
+    "timeUpdated": "25-05-2023 06:34:59",
+    "userId": "16776f4a-7465-40fa-b409-5525947fb77e",
+    "username": "hpbhi#3582"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": null,
+    "clanId": null,
+    "comments": "21/05-Rudy: no está en el servidor de discord y falta su cuenta de aoe2net. contactado por email. \n23/Mayo: @rudyairlines: contactado por discord\n28/Mayo: @rudyairlines: no contesta. descartado",
+    "discordAvatarURL": null,
+    "discordId": "543427153426120704",
+    "discordUsername": "Porquepuedo#0602",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "javier.ubi@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: no está en el servidor de discord y falta su cuenta de aoe2net. contactado por email. \n23/Mayo: @rudyairlines: contactado por discord\n28/Mayo: @rudyairlines: no contesta. descartado",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "04-05-2023 13:55:07",
+    "timeUpdated": "27-05-2023 23:36:06",
+    "userId": "5a7aefdf-48f3-4845-a4ba-7bbeca2d72a3",
+    "username": "Porquepuedo#0602"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2303473",
+    "clanId": -1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/709461253529272322/70d8496d99ecf7c2232596ac4adac63f.png",
+    "discordId": "709461253529272322",
+    "discordUsername": "AndrewKimmi#9714",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "andreu.navarro.s@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "965c90c6-e045-4b76-aa68-621f39b2c808",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:58:40",
+        "timeUpdated": "15-01-2023 17:58:40",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "4062fcb6-30d1-45e9-af16-eaf3630417bf",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:58:40",
+        "timeUpdated": "15-01-2023 17:58:40",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "6f6d5994-36fe-4445-bf4b-c70ff03c2a1c",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:58:40",
+        "timeUpdated": "15-01-2023 17:58:40",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "05-01-2023 21:14:38",
+    "timeUpdated": "18-05-2023 09:42:25",
+    "userId": "48506106-f1be-49fb-815b-4e86dae702f8",
+    "username": "AndrewKimmi"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2974085",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "726210613696528507",
+    "discordUsername": "GrumazoGroove#7066",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "may_day16@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "8ecc98ef-f6c5-4903-b07a-905a8c6da705",
+        "seasonId": 6,
+        "timeCreated": "17-01-2023 15:28:15",
+        "timeUpdated": "17-01-2023 15:28:15",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "2a0d7947-2227-45c7-9dc9-cb16ad285406",
+        "seasonId": 6,
+        "timeCreated": "17-01-2023 15:28:15",
+        "timeUpdated": "17-01-2023 15:28:15",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "1fbf4ce6-ee82-4ba3-be6c-b530619ade2e",
+        "seasonId": 6,
+        "timeCreated": "17-01-2023 15:28:15",
+        "timeUpdated": "17-01-2023 15:28:15",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "02-01-2023 13:05:35",
+    "timeUpdated": "18-05-2023 09:42:35",
+    "userId": "27910b24-f419-4e99-8905-ae0a081a6886",
+    "username": "Pincho_Moreno"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2416615",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/321437435307491328/88714448b90460336e673eaa07f3b44f.png",
+    "discordId": "321437435307491328",
+    "discordUsername": "Nathan CT#2942",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "maverick7fox@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "a331f2fb-0d99-4578-8045-626a5f8f9770",
+        "seasonId": 6,
+        "timeCreated": "17-01-2023 08:47:20",
+        "timeUpdated": "17-01-2023 08:47:20",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "b5ed56c7-cc1a-4cdc-a2b1-1c39195b39aa",
+        "seasonId": 6,
+        "timeCreated": "17-01-2023 08:47:20",
+        "timeUpdated": "17-01-2023 08:47:20",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "04-01-2023 00:19:00",
+    "timeUpdated": "18-05-2023 09:42:54",
+    "userId": "a1ab4452-5321-4fcd-9c3c-95d7759df569",
+    "username": "Nathan CT#2942"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "holland89",
+    "aoe2ProfileId": "236788",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "695954866383618069",
+    "discordUsername": "holland89#5978",
+    "eloAvg": 1590.0,
+    "eloRegistry": 1530.0,
+    "email": "xabiol15@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "6f9dd13d-3845-47e9-8c2e-6ef72aa52dbf",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:14",
+        "timeUpdated": "11-01-2023 22:38:14",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "d5a3fb58-4281-476b-a8cd-892bd5ba5e43",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:14",
+        "timeUpdated": "11-01-2023 22:38:14",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "01ec127d-9776-4713-92d4-97360417a123",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:14",
+        "timeUpdated": "11-01-2023 22:38:14",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198447915364",
+    "timeCreated": "08-01-2023 18:16:42",
+    "timeUpdated": "18-05-2023 09:43:05",
+    "userId": "d93f5cea-52b8-4cd5-9aa0-b05061bf1e7a",
+    "username": "holland89#5978"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "9luk",
+    "aoe2ProfileId": "6315204",
+    "clanId": 10,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "241408164380147713",
+    "discordUsername": "waldrop13#7660",
+    "eloAvg": 1330.0,
+    "eloRegistry": 1308.0,
+    "email": "waldrop13@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198037461384",
+    "timeCreated": "09-01-2023 14:37:07",
+    "timeUpdated": "18-05-2023 09:42:18",
+    "userId": "ee4817df-55ca-4f98-970c-a846356cf27e",
+    "username": "9luk"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Nightclaim",
+    "aoe2ProfileId": "669752",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "815595985023139841",
+    "discordUsername": "nightclaim#7878",
+    "eloAvg": 1414.0,
+    "eloRegistry": 1407.0,
+    "email": "guerrero.galiana@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "b584f550-c1de-4e9f-948c-7ea81b3ccfc7",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 18:00:24",
+        "timeUpdated": "15-01-2023 18:00:24",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "12801a36-5b1e-4057-bfe1-28791db3edc2",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 18:00:24",
+        "timeUpdated": "15-01-2023 18:00:24",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "f2000517-fe2e-445a-a0c4-eb47bb7b6f1f",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 18:00:24",
+        "timeUpdated": "15-01-2023 18:00:24",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198024958739",
+    "timeCreated": "08-01-2023 11:49:44",
+    "timeUpdated": "18-05-2023 09:43:14",
+    "userId": "1ef2be19-16a5-4210-a1bf-009b31d62fd8",
+    "username": "nightclaim#7878"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "5720870",
+    "clanId": 10,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/428913811689308171/f5991060bbca9e1a77fa1c0fb9882c7b.png",
+    "discordId": "428913811689308171",
+    "discordUsername": "InSirius#5835",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "toniigm.98@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "59c7b180-8435-4150-942c-2f7579280fa3",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:26:12",
+        "timeUpdated": "16-01-2023 22:26:12",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "9a79b387-271b-48bf-b387-f91d82e290c1",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:26:12",
+        "timeUpdated": "16-01-2023 22:26:12",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "ce673b4f-e983-46dc-b1d7-3e89aa0e115c",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:26:12",
+        "timeUpdated": "16-01-2023 22:26:12",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "27-12-2022 23:07:58",
+    "timeUpdated": "18-05-2023 09:43:32",
+    "userId": "62d2fc57-45f5-4440-bbee-25da4dafec4f",
+    "username": "InSirius#5835"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "1534893",
+    "clanId": null,
+    "comments": "21/05-Rudy: Faltan datos y no está en el discord. Contactado por email. \n23/05-Rudy: Contactado. Se le piden 10 partidas.\n24/05: @SiGMe cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "1104345480470732801",
+    "discordUsername": "EL CID#4356",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "alvarolopezmarina@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "21/05-Rudy: Faltan datos y no está en el discord. Contactado por email. \n23/05-Rudy: Contactado. Se le piden 10 partidas.\n24/05: @SiGMe cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "06-05-2023 09:56:23",
+    "timeUpdated": "24-05-2023 06:26:12",
+    "userId": "a97aa180-69fd-4167-b601-a1269bc52af7",
+    "username": "EL CID"
+  },
+  {
+    "aoe2Country": "AR",
+    "aoe2Name": "pab.lo",
+    "aoe2ProfileId": "2466961",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Baneado la temporada anterior por AFK, cumple la temporada de sanción.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/692749467585347604/bfad198f29f963099d8e50346be90823.png",
+    "discordId": "692749467585347604",
+    "discordUsername": "pab.lo#6368",
+    "eloAvg": 1231.0,
+    "eloRegistry": 1223.0,
+    "email": "pablo.carle@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Baneado la temporada anterior por AFK, cumple la temporada de sanción.",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "76561198006176047",
+    "timeCreated": "06-01-2023 21:35:16",
+    "timeUpdated": "28-05-2023 15:58:20",
+    "userId": "205d3ae8-f5fd-476e-aa63-36624dcb6f30",
+    "username": "pab.lo#6368 (BAN)"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "Arkan",
+    "aoe2ProfileId": "222334",
+    "clanId": 5,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos. Lo dejo a la espera de decidir por qué se retiró de la anterior.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/184444242440093696/69ec64c62b2f7aa1185b935f74664531.png",
+    "discordId": "184444242440093696",
+    "discordUsername": "Arkan#2601",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "arkanz1986@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "28cb7cb6-a5ce-489f-bd20-c19b9d8bd212",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:27:06",
+        "timeUpdated": "16-01-2023 22:27:06",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "b9b0de2a-5306-4c0d-9582-52f1b29e8262",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:27:06",
+        "timeUpdated": "16-01-2023 22:27:06",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "04dc9b17-1047-4aaa-88a7-c44c1493882f",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:27:06",
+        "timeUpdated": "16-01-2023 22:27:06",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos. Lo dejo a la espera de decidir por qué se retiró de la anterior.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561197976506390",
+    "timeCreated": "26-12-2022 23:33:15",
+    "timeUpdated": "28-05-2023 15:56:45",
+    "userId": "45273fe7-05e4-4055-980b-e975d7365f33",
+    "username": "Arkan"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "3390212",
+    "clanId": 5,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/601539661797785635/81c30a0115c7680708dd40db7b09b07c.png",
+    "discordId": "601539661797785635",
+    "discordUsername": "Hocicofregao_treyRINI#7549",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "rene_santanero@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "08f59c6a-d3cd-4176-8a20-c35dc427a34c",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:30",
+        "timeUpdated": "11-01-2023 22:38:30",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "5c7ba5ea-4d79-49ae-a67a-374a5cff9545",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:30",
+        "timeUpdated": "11-01-2023 22:38:30",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "2f3477b1-0180-4b27-afd4-678dfcc62505",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:30",
+        "timeUpdated": "11-01-2023 22:38:30",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "06-01-2023 00:29:45",
+    "timeUpdated": "18-05-2023 09:43:52",
+    "userId": "bf564a69-4c72-4e22-82cf-103a70626be9",
+    "username": "Hocicofregao_treyRINI"
+  },
+  {
+    "aoe2Country": "AT",
+    "aoe2Name": "Rioukay",
+    "aoe2ProfileId": "510009",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/371718764653314048/8b0158348c7569e840ccaa22bae36488.png",
+    "discordId": "371718764653314048",
+    "discordUsername": "Rioukay#8248",
+    "eloAvg": 1405.5,
+    "eloRegistry": 1321.0,
+    "email": "kethewal@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198019618124",
+    "timeCreated": "08-01-2023 21:59:47",
+    "timeUpdated": "18-05-2023 09:44:20",
+    "userId": "8a36ebbd-0957-470b-87e1-4d0da43229b7",
+    "username": "Rioukay"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "[KBRA] Dios Cuenca",
+    "aoe2ProfileId": "3286377",
+    "clanId": 16,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/477182105575620619/bfa9087c87198be6c24e57376aa52448.png",
+    "discordId": "477182105575620619",
+    "discordUsername": "SOTL Cuenca#3153",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "alejandro.cuenca.fernandez@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "cd1353f5-7e8f-42be-a41a-c662edfe0b70",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:41",
+        "timeUpdated": "11-01-2023 22:38:41",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "bf66697b-72f8-45e2-8db8-8b6d580a063a",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:41",
+        "timeUpdated": "11-01-2023 22:38:41",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "bdbacf9b-a57b-4f34-86c6-d4b255c96386",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:41",
+        "timeUpdated": "11-01-2023 22:38:41",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198129536825",
+    "timeCreated": "01-01-2023 20:02:43",
+    "timeUpdated": "18-05-2023 09:44:02",
+    "userId": "d8191a76-eb85-4ce5-b93b-f023eab1d255",
+    "username": "Dios Cuenca"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "Tito_96",
+    "aoe2ProfileId": "1039889",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. \n\nSu cuanta de discord se Bombón asesino#9760, se ha cambiado el nombre",
+    "discordAvatarURL": null,
+    "discordId": "564503216239149106",
+    "discordUsername": "javier.merino88#9760",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "javier.merino88@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "2aeafeac-faba-4777-8785-b191ee86c63d",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:47",
+        "timeUpdated": "11-01-2023 22:38:47",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "149d8914-7e0f-4095-a820-e97f75f3cbac",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:47",
+        "timeUpdated": "11-01-2023 22:38:47",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "19c3c307-d7a6-4840-9b14-4b3be95a0f39",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:47",
+        "timeUpdated": "11-01-2023 22:38:47",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. \n\nSu cuanta de discord se Bombón asesino#9760, se ha cambiado el nombre",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198275653485",
+    "timeCreated": "27-12-2022 17:59:55",
+    "timeUpdated": "29-05-2023 11:24:51",
+    "userId": "2c8ba932-a5c6-46b9-8081-648e22ed11b1",
+    "username": "Bombón asesino#9760"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "MrOmwasa",
+    "aoe2ProfileId": "4748672",
+    "clanId": null,
+    "comments": "22/05-SiGMe: Se le solicita que juegue las 10 partidas recientes. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/735816923828453486/e7f4ad5a791a51d1328c2552f6a8c960.png",
+    "discordId": "735816923828453486",
+    "discordUsername": "MrOmwasa#2832",
+    "eloAvg": 1040.0,
+    "eloRegistry": 1018.0,
+    "email": "alvarosantamariagallego@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "871f4e4b-d5e5-40b9-aaa5-b1d7098286bb",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:35:57",
+        "timeUpdated": "16-01-2023 11:35:57",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "0468dcf2-a683-403a-976a-7be8e5be7561",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:35:57",
+        "timeUpdated": "16-01-2023 11:35:57",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "bd66008c-b413-4aad-ad7d-a3b2212145bc",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:35:57",
+        "timeUpdated": "16-01-2023 11:35:57",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Se le solicita que juegue las 10 partidas recientes. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198035792889",
+    "timeCreated": "10-01-2023 20:40:09",
+    "timeUpdated": "28-05-2023 15:58:39",
+    "userId": "3dc920f4-ac99-4a62-b42d-c987f55e6a8e",
+    "username": "MrOmwasa"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "3707183",
+    "clanId": null,
+    "comments": "Cumple las 10 partidas. Parece que no hay trampa alguna\n23/05-Rudy: aceptado",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/311856702687412235/cf8d9035f15a1d5cc9a84e5cf5786e61.png",
+    "discordId": "311856702687412235",
+    "discordUsername": "DK_jefrudi#3916",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "jefrudi@hotmail.es",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "Cumple las 10 partidas. Parece que no hay trampa alguna\n23/05-Rudy: aceptado",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "06-05-2023 11:24:29",
+    "timeUpdated": "27-05-2023 08:08:51",
+    "userId": "c01a9ac3-472d-4d98-94d6-f33a3f70b22e",
+    "username": "DK_jefrudi"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "[KBRA] SiGMe",
+    "aoe2ProfileId": "5114545",
+    "clanId": 16,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/368177797623185408/5c7c80a1db1dd4a617dd122df334ee48.png",
+    "discordId": "368177797623185408",
+    "discordUsername": "[KBRA] SiGMe#2654",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "julian4a@gmail.com",
+    "isAdmin": 1,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "ba4af958-e260-4f62-a533-ca9cfe33c4c8",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:38:15",
+        "timeUpdated": "12-01-2023 11:38:15",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "ea3978c0-5d88-41a2-b3f9-f6f9e5b54806",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 11:38:15",
+        "timeUpdated": "12-01-2023 11:38:15",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198022686305",
+    "timeCreated": "26-12-2022 22:39:20",
+    "timeUpdated": "18-05-2023 09:44:10",
+    "userId": "67fff7bd-6514-4eb7-a2c3-181af2c43ee5",
+    "username": "SiGMe"
+  },
+  {
+    "aoe2Country": "UY",
+    "aoe2Name": "URU | Duke Thomson",
+    "aoe2ProfileId": "233173",
+    "clanId": 4,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/347539956605911041/408a41c6582c21287bd9d040f362d9e0.png",
+    "discordId": "347539956605911041",
+    "discordUsername": "Duke Thomson#4929",
+    "eloAvg": 1858.5,
+    "eloRegistry": 1841.0,
+    "email": "tomas22val@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "4ef14ff3-ca94-4195-8dfc-5be71cb9f72d",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:19",
+        "timeUpdated": "11-01-2023 22:38:19",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "2f6ba78f-0d09-4edb-9235-e6f491503ad2",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:19",
+        "timeUpdated": "11-01-2023 22:38:19",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "8c3831c2-b596-4395-a361-423b808c66f8",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:38:19",
+        "timeUpdated": "11-01-2023 22:38:19",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198839950426",
+    "timeCreated": "27-12-2022 01:28:46",
+    "timeUpdated": "19-07-2023 10:24:08",
+    "userId": "8009dbfb-fee4-416d-9ac3-f766aac55a3f",
+    "username": "Duke Thomson"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "fonsii91",
+    "aoe2ProfileId": "911649",
+    "clanId": null,
+    "comments": "25/Mayo: @rudyairlines se acepta",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/337695717445337099/3280b91a1d449fdbaaca4643bc116a0e.png",
+    "discordId": "337695717445337099",
+    "discordUsername": "fonsi#7808",
+    "eloAvg": 1055.0,
+    "eloRegistry": 1027.0,
+    "email": "agarcia@ilerna.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "8809396d-b821-40ac-af81-41e9a78d828a",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 20:49:07",
+        "timeUpdated": "23-05-2023 20:49:07",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "2b60b0f7-2075-433c-a5a5-4e9b4614fcc3",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 20:49:07",
+        "timeUpdated": "23-05-2023 20:49:07",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "25/Mayo: @rudyairlines se acepta",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198356897119",
+    "timeCreated": "23-05-2023 18:47:29",
+    "timeUpdated": "23-05-2023 20:49:07",
+    "userId": "b12870a6-20b2-451c-a9c1-1f64b6fa4f9c",
+    "username": "fonsii"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "DM_The_Death",
+    "aoe2ProfileId": "234625",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Le faltan las partidas recientes. A la espera.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/294070907566292993/0f8aeeee22644361959c9dd5e735e349.png",
+    "discordId": "294070907566292993",
+    "discordUsername": "DM_The_Death#4440",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "alexfdezdm@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Le faltan las partidas recientes. A la espera.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198048284760",
+    "timeCreated": "27-12-2022 20:47:53",
+    "timeUpdated": "28-05-2023 15:58:29",
+    "userId": "f86b4431-0c67-46bc-9fe4-3dbdadc2427a",
+    "username": "DM_The_Death"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "WhirrumOfBligh",
+    "aoe2ProfileId": "931808",
+    "clanId": null,
+    "comments": "24/05: @SiGMe cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "834409136124330005",
+    "discordUsername": "Whirrum#1561",
+    "eloAvg": 1229.0,
+    "eloRegistry": 1229.0,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "24/05: @SiGMe cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199008657808",
+    "timeCreated": "23-05-2023 21:05:45",
+    "timeUpdated": "24-05-2023 06:37:15",
+    "userId": "556ad365-10a5-4b50-8458-ab99d766435a",
+    "username": "WhirrumOfBligh"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Odysseo",
+    "aoe2ProfileId": "272885",
+    "clanId": 1,
+    "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/393176071345930240/6e5d511c0b48f7d5b432e52c3b34c8e8.png",
+    "discordId": "393176071345930240",
+    "discordUsername": "Odysseo#4368",
+    "eloAvg": 1440.5,
+    "eloRegistry": 1394.0,
+    "email": "ulises.fnez@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198809347293",
+    "timeCreated": "15-05-2023 22:04:18",
+    "timeUpdated": "07-06-2023 10:37:28",
+    "userId": "af0c7514-ffae-464c-92ba-21a5cf44e8c6",
+    "username": "DK_Odysseo#4368"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "KarlStrange",
+    "clanId": null,
+    "comments": "21/Mayo: @rudyairlines faltan datos. Contactado por email. -> no contesta. rechazado",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/961446668945989673/5959eef50ebdb997a5ec73012ee3cbbf.png",
+    "discordId": "961446668945989673",
+    "discordUsername": "karlStrange#7168",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "carlos.agh@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "eeefb46a-1123-4250-8faf-529ca5224e98",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 20:18:55",
+        "timeUpdated": "21-05-2023 20:18:55",
+        "value": false
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/Mayo: @rudyairlines faltan datos. Contactado por email. -> no contesta. rechazado",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "15-05-2023 21:07:02",
+    "timeUpdated": "27-05-2023 08:09:59",
+    "userId": "59feea1f-4ee5-48c1-8681-8dcb20072e9e",
+    "username": "karlStrange#7168"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "716668",
+    "clanId": 3,
+    "comments": "18/May/23: @rudyairlines jugador sancionado. Contactado por Discord.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/303899991360012288/257dd26f7e186567e07db10c430adc93.png",
+    "discordId": "303899991360012288",
+    "discordUsername": "Forever#5521",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "nhnteam1.0@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_bans",
+        "registerConditionId": "7a939d3a-3aff-4507-b44e-90560af4cf75",
+        "seasonId": 7,
+        "timeCreated": "18-05-2023 17:16:14",
+        "timeUpdated": "18-05-2023 17:16:14",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/May/23: @rudyairlines jugador sancionado. Contactado por Discord.",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "12-05-2023 13:11:30",
+    "timeUpdated": "27-05-2023 23:44:02",
+    "userId": "59d4618d-159d-494a-81ce-7312b83e6a35",
+    "username": "NHN_Forever"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Tatanka",
+    "aoe2ProfileId": "11307541",
+    "clanId": null,
+    "comments": "Cumple los requisitos. No se ve nada raro",
+    "discordAvatarURL": null,
+    "discordId": "777988692991803462",
+    "discordUsername": "Torilo#9230",
+    "eloAvg": 991.0,
+    "eloRegistry": 922.0,
+    "email": "torilo10@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "Cumple los requisitos. No se ve nada raro",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199400287487",
+    "timeCreated": "14-05-2023 09:56:27",
+    "timeUpdated": "22-05-2023 19:31:33",
+    "userId": "2f9891e5-cf78-44d0-9360-05367656a524",
+    "username": "Tatanka#9230"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2956518",
+    "clanId": null,
+    "comments": "Si es stroke, el del perfil que he añadido cumple requisitos\n\n23/05-Rudy: cumple todos los requisitos",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/258579047066501122/3f3e942371d44d43310a286e75866fa9.png",
+    "discordId": "258579047066501122",
+    "discordUsername": "waldrop89#9912",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "juancarloswaldrop@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "f8c54ce5-4d81-46ac-8534-ed16187201cd",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 17:52:08",
+        "timeUpdated": "23-05-2023 17:52:08",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "a5790947-80fd-49dc-8130-f9b3e60088a9",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 17:52:08",
+        "timeUpdated": "23-05-2023 17:52:08",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "a17f2fed-337c-4577-ae27-ce24fd8f9d3d",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 17:52:08",
+        "timeUpdated": "23-05-2023 17:52:08",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "Si es stroke, el del perfil que he añadido cumple requisitos\n\n23/05-Rudy: cumple todos los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "13-05-2023 10:23:29",
+    "timeUpdated": "23-05-2023 17:52:08",
+    "userId": "c112306e-9824-4d12-860a-0c14562d4115",
+    "username": "stroke"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "1925297",
+    "clanId": 21,
+    "comments": "21/Mayo: @rudyairlines faltan datos. Contactado por email.\n23/05-Rudy: Cumple todos los requisitos",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/587577136978853920/f2030b9107b945fdd4451b9a18d49d66.png",
+    "discordId": "587577136978853920",
+    "discordUsername": "WIZI#3230",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "gonzaloguelu@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "8ba8a937-bb27-470d-a6c6-38325d47e4b8",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:32:42",
+        "timeUpdated": "23-05-2023 18:32:42",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "c5ba1e42-817e-40db-a4a2-db04e5f9e738",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:29:37",
+        "timeUpdated": "23-05-2023 18:29:37",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "ba11a6f8-fb9f-47dc-8d8f-b99cf112c81c",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:29:37",
+        "timeUpdated": "23-05-2023 18:29:37",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/Mayo: @rudyairlines faltan datos. Contactado por email.\n23/05-Rudy: Cumple todos los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "16-05-2023 15:15:57",
+    "timeUpdated": "23-05-2023 18:32:42",
+    "userId": "ceb62f2e-ead3-44d4-a821-b8ed1abafad2",
+    "username": "WIZI#3230"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2599637",
+    "clanId": 1,
+    "comments": "15/Mayo: @rudyairlines en revisión. le faltan las 10 partidas. contactado por discord.\n26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/618398991700459520/08777d2ae3b6efa1c7912e967f625efa.png",
+    "discordId": "618398991700459520",
+    "discordUsername": "Cid Campeador#3979",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "ferichana@hotmail.com",
+    "isAdmin": 1,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "912aa1e2-c6e0-438d-9651-e547c9266a58",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:10",
+        "timeUpdated": "11-01-2023 22:34:10",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "a1d9f4c9-4dff-424f-aa2c-b3d06e273dcf",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:10",
+        "timeUpdated": "11-01-2023 22:34:10",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "04aedaa2-8c47-48a5-8bad-61deb1d60e02",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:34:10",
+        "timeUpdated": "11-01-2023 22:34:10",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "03ae5f8f-d46a-4e01-9c45-1059fffc2f8f",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:37:05",
+        "timeUpdated": "15-05-2023 08:37:05",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "c908c852-5b7f-43f1-80a0-884863c33261",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:37:06",
+        "timeUpdated": "15-05-2023 08:37:06",
+        "value": false
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "2594078f-69be-4c0e-9648-adc9240ab693",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:37:06",
+        "timeUpdated": "15-05-2023 08:37:06",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/Mayo: @rudyairlines en revisión. le faltan las 10 partidas. contactado por discord.\n26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "27-12-2022 11:37:49",
+    "timeUpdated": "26-05-2023 08:14:48",
+    "userId": "3f86383d-9837-44f5-bb92-be8b3afe13a3",
+    "username": "DK_Cid Campeador"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2590388",
+    "clanId": -1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "939379321695531069",
+    "discordUsername": "Algarrobo#7439",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "19e5558f-133f-4ca0-bb5b-c5c4fdbe4c84",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 15:19:44",
+        "timeUpdated": "13-01-2023 15:19:44",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "2ed9ba4e-0bba-4c74-a0fd-0858332d9bdc",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 15:19:44",
+        "timeUpdated": "13-01-2023 15:19:44",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "aca347d4-40f7-4c27-9857-410c1d17534a",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 15:19:44",
+        "timeUpdated": "13-01-2023 15:19:44",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "12-01-2023 23:41:02",
+    "timeUpdated": "18-05-2023 09:45:14",
+    "userId": "59327502-a48b-492c-a0c5-499e15b326dd",
+    "username": "Algarrobo"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "4574855",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/759104006458441811/c2b9ccf5b056371f381a7955078671e0.png",
+    "discordId": "759104006458441811",
+    "discordUsername": "dekko89#3017",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "diegomarrugolopez@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "12-01-2023 06:39:27",
+    "timeUpdated": "28-05-2023 07:40:51",
+    "userId": "b7f31895-0a14-42c5-a73c-c2030a3351a0",
+    "username": "dekko89#3017"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "MrSeca09",
+    "aoe2ProfileId": "6013051",
+    "clanId": null,
+    "comments": "Tiene pocas partidas jugadas pero cumple las 10 y juega con tatanka...le doy voto de confianza",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/452796244390051840/11daf2567b32b25d43c7d5501b6818e2.png",
+    "discordId": "452796244390051840",
+    "discordUsername": "MrSeca#0045",
+    "eloAvg": 745.5,
+    "eloRegistry": 718.0,
+    "email": "mrseca09@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "Tiene pocas partidas jugadas pero cumple las 10 y juega con tatanka...le doy voto de confianza",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198838811926",
+    "timeCreated": "13-05-2023 12:33:04",
+    "timeUpdated": "22-05-2023 19:37:52",
+    "userId": "eefaf4f8-6816-4d2e-9585-3991f2210ecd",
+    "username": "MrSeca#0045"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "TTv.DrFergav",
+    "aoe2ProfileId": "550868",
+    "clanId": 1,
+    "comments": "Le faltan partidas, me pongo en contacto\n26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/689500989920772105/8e6b6a2652e31953d8d875d120b3c900.png",
+    "discordId": "689500989920772105",
+    "discordUsername": "Drfergav#6419",
+    "eloAvg": 1101.0,
+    "eloRegistry": 1084.0,
+    "email": "fgavira@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "Le faltan partidas, me pongo en contacto\n26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198071287278",
+    "timeCreated": "29-12-2022 23:08:18",
+    "timeUpdated": "26-05-2023 08:10:18",
+    "userId": "f66703e7-8869-449c-af2d-a5c3a67ab7f1",
+    "username": "DK_Drfergav"
+  },
+  {
+    "aoe2Country": "IE",
+    "aoe2Name": "[R1] Barrufet",
+    "aoe2ProfileId": "258668",
+    "clanId": 4,
+    "comments": "22/05-SiGMe: Cumple con todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/241683684632166401/a_bc155d016b20219f677255bee105cd04.png",
+    "discordId": "241683684632166401",
+    "discordUsername": "Barrufet#2000",
+    "eloAvg": 1792.5,
+    "eloRegistry": 1785.0,
+    "email": "igor.yago@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "b777b080-d761-4524-a300-a71da1e45390",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:39:27",
+        "timeUpdated": "11-01-2023 22:39:27",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "36a4a6a4-f36a-48e0-bd7a-8e03ed773e29",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:39:27",
+        "timeUpdated": "11-01-2023 22:39:27",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "477e3344-44a0-4e4f-920f-11ab9cf06771",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:39:27",
+        "timeUpdated": "11-01-2023 22:39:27",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Cumple con todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198004766765",
+    "timeCreated": "26-12-2022 23:47:07",
+    "timeUpdated": "08-07-2023 08:55:14",
+    "userId": "2174c442-d05b-4f1a-bcf1-3f1dfd855adb",
+    "username": "Barrufet"
+  },
+  {
+    "aoe2Country": "ar",
+    "aoe2Name": "AOP | Charli_Ros",
+    "aoe2ProfileId": "2465138",
+    "clanId": 12,
+    "comments": "27/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/459503402213441537/ee2e69f4341b520c733e3e1d658196e1.png",
+    "discordId": "459503402213441537",
+    "discordUsername": "Charli_Ros#5206",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "villafranca.carlos@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "0e17fa21-cf41-441b-9b85-34093167a0e8",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:52:23",
+        "timeUpdated": "15-01-2023 17:52:23",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "74a89854-24a8-4a28-96bd-4ccc47ce00f2",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:52:23",
+        "timeUpdated": "15-01-2023 17:52:23",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "27/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198287089698",
+    "timeCreated": "05-01-2023 13:43:54",
+    "timeUpdated": "27-05-2023 07:53:09",
+    "userId": "00fc7ee5-149a-49a4-b79e-9c63b0a4e9d7",
+    "username": "Charli_Ros#5206"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "RobertoelBruce",
+    "aoe2ProfileId": "3583130",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/554424272223862784/e4630aaadb9a3cf84df32e87a48a1400.png",
+    "discordId": "554424272223862784",
+    "discordUsername": "RobertoelBruce#6215",
+    "eloAvg": 1179.0,
+    "eloRegistry": 1093.0,
+    "email": "barrios.pastor@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "f215c443-408e-4990-a112-bdbeeb2f2103",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:17:05",
+        "timeUpdated": "13-01-2023 09:17:05",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "821f5976-0463-476d-9483-f8ca99c9a2b1",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:17:05",
+        "timeUpdated": "13-01-2023 09:17:05",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "603b6d15-e291-4c1f-a3e1-76c6bd3ed4be",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:17:05",
+        "timeUpdated": "13-01-2023 09:17:05",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198309979848",
+    "timeCreated": "12-01-2023 17:16:02",
+    "timeUpdated": "18-05-2023 09:45:23",
+    "userId": "d8ff6daa-b509-4646-9762-aab0aaa52a78",
+    "username": "RobertoelBruce#6215"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Bazing Hood",
+    "aoe2ProfileId": "2012897",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/705823223102701659/15112d3e6b4a11e559da9b4f7ab47440.png",
+    "discordId": "705823223102701659",
+    "discordUsername": "bazing hood#1992",
+    "eloAvg": 1785.0,
+    "eloRegistry": 1695.0,
+    "email": "cliville_11@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "f9142db1-fd51-497a-9aad-0a493c554a2f",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:39:33",
+        "timeUpdated": "11-01-2023 22:39:33",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "13efd4ea-4855-4ccb-b06a-44bbf10ca8d2",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:39:33",
+        "timeUpdated": "11-01-2023 22:39:33",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "99c34ded-2743-4cc2-aa56-5ecdfc0f2324",
+        "seasonId": 6,
+        "timeCreated": "11-01-2023 22:39:33",
+        "timeUpdated": "11-01-2023 22:39:33",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198151544667",
+    "timeCreated": "27-12-2022 16:32:18",
+    "timeUpdated": "18-05-2023 09:45:39",
+    "userId": "f5e07eb6-c1d6-4113-9b9f-cd1794adbf4d",
+    "username": "bazing hood"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "iN Moneimon",
+    "aoe2ProfileId": "249653",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/303310431987040256/f8a10686adb48be571ccc4609dce6d56.png",
+    "discordId": "303310431987040256",
+    "discordUsername": "Moneimon#8902",
+    "eloAvg": 2066.5,
+    "eloRegistry": 2030.0,
+    "email": "ironguardian_sk8@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "5d7d43fc-68ff-4602-a136-fb234410c6f9",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:17:19",
+        "timeUpdated": "13-01-2023 09:17:19",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "37388b59-60d8-491d-9a86-c0051c852bee",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:17:19",
+        "timeUpdated": "13-01-2023 09:17:19",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "0fa374a8-1484-49f0-a52e-63100658b60c",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:17:19",
+        "timeUpdated": "13-01-2023 09:17:19",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198058957875",
+    "timeCreated": "11-01-2023 17:25:27",
+    "timeUpdated": "26-05-2023 08:19:54",
+    "userId": "82aab534-f646-483d-923b-72c2f6a680af",
+    "username": "Moneimon#8902"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "DK_Wolfbrigade",
+    "aoe2ProfileId": "2063969",
+    "clanId": 1,
+    "comments": "21/May: @rudyairlines. Le faltan las 10 partidas\n28/May: @rudyairlines. jugadas las partidas. aceptado",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/705586022418743426/30fc44e26d6ea6a37305ff4c63a4263f.png",
+    "discordId": "705586022418743426",
+    "discordUsername": "Wolfbrigade#5986",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "lukanikospantani@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "6f495258-26b4-4110-901b-1300d2eab46e",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 20:17:29",
+        "timeUpdated": "21-05-2023 20:17:29",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "a6a51d60-63a1-4efc-95d5-d5b6c5380165",
+        "seasonId": 7,
+        "timeCreated": "21-05-2023 20:17:29",
+        "timeUpdated": "21-05-2023 20:17:29",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "21/May: @rudyairlines. Le faltan las 10 partidas\n28/May: @rudyairlines. jugadas las partidas. aceptado",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199034569349",
+    "timeCreated": "12-05-2023 20:08:29",
+    "timeUpdated": "27-05-2023 23:38:02",
+    "userId": "cdc1cdee-f61b-4f80-85f4-4e16434fb057",
+    "username": "DK_Wolfbrigade"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "[KBRA] Oeseka",
+    "aoe2ProfileId": "7575533",
+    "clanId": 16,
+    "comments": "18/05-SiGMe: Se le avisa de que juegue partidas recientes. Conocido.\n26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/284018492355641344/1d9586ac5a15c56906b4755c3bea0c42.png",
+    "discordId": "284018492355641344",
+    "discordUsername": "Oeseka#2020",
+    "eloAvg": 1143.0,
+    "eloRegistry": 1143.0,
+    "email": "suances_93@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Se le avisa de que juegue partidas recientes. Conocido.\n26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199217926816",
+    "timeCreated": "14-05-2023 16:33:57",
+    "timeUpdated": "26-05-2023 08:15:07",
+    "userId": "1b95f9b5-1fab-480d-93ad-2d352f3f5577",
+    "username": "[KBRA] Oeseka#2020"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "fonsii91",
+    "clanId": null,
+    "comments": "Todo tgs los que juega. Me pongo en contacto para las 10 partidas. No me sale en discord\n\n23/Mayo: @rudyairlines Contacto con fonsi#7808 ¿es el mismo? -> si. se cancela esta",
+    "discordAvatarURL": null,
+    "discordId": "1098629479158530098",
+    "discordUsername": "fonsi#8154",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "Todo tgs los que juega. Me pongo en contacto para las 10 partidas. No me sale en discord\n\n23/Mayo: @rudyairlines Contacto con fonsi#7808 ¿es el mismo? -> si. se cancela esta",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "13-05-2023 18:26:12",
+    "timeUpdated": "23-05-2023 20:46:37",
+    "userId": "bf4e572d-9cfb-4431-8297-ff377b57275f",
+    "username": "fonsi"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "ReyO",
+    "aoe2ProfileId": "429847",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/669245299885342761/1690296d4df6cd1ab49186dc948edb85.png",
+    "discordId": "669245299885342761",
+    "discordUsername": "ReyO#0533",
+    "eloAvg": 2079.0,
+    "eloRegistry": 2029.0,
+    "email": "oriol.lopez.calle@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "514417fc-7d51-4430-b4f2-48233c62775d",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:47:26",
+        "timeUpdated": "16-01-2023 11:47:26",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "d2b260b5-cc3b-4c59-965d-2442c1706929",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:47:26",
+        "timeUpdated": "16-01-2023 11:47:26",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "0cdebbc1-7e71-4c0b-85c1-e7450a5704fb",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:47:26",
+        "timeUpdated": "16-01-2023 11:47:26",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198000225321",
+    "timeCreated": "14-01-2023 18:35:05",
+    "timeUpdated": "27-05-2023 07:53:44",
+    "userId": "e53b6b53-464e-42a7-a5c5-4cba83e00718",
+    "username": "ReyO"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Khodama",
+    "aoe2ProfileId": "1914324",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "755432197980422215",
+    "discordUsername": "Shelrak#6798",
+    "eloAvg": 924.5,
+    "eloRegistry": 884.0,
+    "email": "karlestc@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "cef25994-9a58-4b6c-903d-e0eeb193558a",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:52:00",
+        "timeUpdated": "16-01-2023 11:52:00",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "bd40ac73-f472-4736-a444-f1dc23ad4f1e",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:52:00",
+        "timeUpdated": "16-01-2023 11:52:00",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "cd753b0d-63c0-4e64-b2f5-aff97fc664a4",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:52:00",
+        "timeUpdated": "16-01-2023 11:52:00",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198002982547",
+    "timeCreated": "15-01-2023 01:56:21",
+    "timeUpdated": "18-05-2023 09:45:52",
+    "userId": "ea6eb8c2-a27a-40f2-9d4c-dc4a9a3cc62b",
+    "username": "Khodama"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "12059179",
+    "clanId": null,
+    "comments": "15/May: @rudyairlines cumple los requisitos",
+    "discordAvatarURL": null,
+    "discordId": "1058001313994113044",
+    "discordUsername": "rodcamu#0559",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "rodcamu@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "7baf333c-da34-4398-b7fc-3ab29396e2a9",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 17:30:25",
+        "timeUpdated": "16-01-2023 17:30:25",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "2222f57d-7119-4718-b925-8d6266101011",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:25:05",
+        "timeUpdated": "15-05-2023 08:25:05",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "c76c6426-bc5c-4fa1-9d82-53cd3d15d4d8",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:25:05",
+        "timeUpdated": "15-05-2023 08:25:05",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "1af120bb-d220-44a8-9bf7-979b3e8c9b56",
+        "seasonId": 7,
+        "timeCreated": "15-05-2023 08:25:05",
+        "timeUpdated": "15-05-2023 08:25:05",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "15/May: @rudyairlines cumple los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "29-12-2022 12:40:47",
+    "timeUpdated": "01-06-2023 17:02:06",
+    "userId": "56f0a9e0-da13-44e6-80c8-18a904dd0892",
+    "username": "rodcamu"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Wincho DoBarro",
+    "aoe2ProfileId": "6620921",
+    "clanId": null,
+    "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "479768066327183381",
+    "discordUsername": "Wincho#0696",
+    "eloAvg": 1550.0,
+    "eloRegistry": 1503.0,
+    "email": "javiergarciacasco@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "6bb9d8d0-b2b9-4f90-98bc-f0b552a66a6c",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:48:54",
+        "timeUpdated": "16-01-2023 11:48:54",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "c73e20ef-8678-4ff3-b264-ec78ae173d57",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:48:54",
+        "timeUpdated": "16-01-2023 11:48:54",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "bc146dc8-46e1-4885-ad0c-2ebd5381c8bd",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:48:54",
+        "timeUpdated": "16-01-2023 11:48:54",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198019842335",
+    "timeCreated": "14-01-2023 19:12:10",
+    "timeUpdated": "22-05-2023 06:18:25",
+    "userId": "d93c59b5-7aad-481b-9c2f-7aa3e01260fe",
+    "username": "Wincho DoBarro"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "Hilariano",
+    "aoe2ProfileId": "59289",
+    "clanId": null,
+    "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/292682469751259138/7e007cffa08f465bf2b5a655fba59113.png",
+    "discordId": "292682469751259138",
+    "discordUsername": "Hilariano#4582",
+    "eloAvg": 1774.0,
+    "eloRegistry": 1719.0,
+    "email": "lucasmonserrat2000@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198144607804",
+    "timeCreated": "13-05-2023 17:15:35",
+    "timeUpdated": "22-05-2023 06:29:22",
+    "userId": "b5f6b70f-70b7-44a5-9e6f-35959d2c42eb",
+    "username": "Hilariano#4582"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "[CONQUIS] Iluvatar",
+    "aoe2ProfileId": "1881530",
+    "clanId": 2,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/480047209061023744/e3d4b4cb2e89a4521e7257e5f31c659f.png",
+    "discordId": "480047209061023744",
+    "discordUsername": "iluvatar#4589",
+    "eloAvg": 1219.5,
+    "eloRegistry": 1187.0,
+    "email": "dsaenz.dc@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "333c8efb-c3e0-4637-8185-de77187c6083",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 15:44:51",
+        "timeUpdated": "16-01-2023 15:44:51",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "f1c2e93e-5930-4456-8516-348331e2227b",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 15:44:51",
+        "timeUpdated": "16-01-2023 15:44:51",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "07c4d597-8e19-4800-b4ec-435fb29b4035",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 15:44:51",
+        "timeUpdated": "16-01-2023 15:44:51",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199033441277",
+    "timeCreated": "14-01-2023 16:56:10",
+    "timeUpdated": "26-05-2023 08:20:18",
+    "userId": "1dfcc471-c282-461e-8e64-9e63a800fbd0",
+    "username": "iluvatar#4589"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "10816438",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. \n27/05-rudy: solicita darse de baja",
+    "discordAvatarURL": null,
+    "discordId": "1003318761966796890",
+    "discordUsername": "millaaan#3502",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. \n27/05-rudy: solicita darse de baja",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "13-01-2023 13:37:52",
+    "timeUpdated": "27-05-2023 20:48:17",
+    "userId": "918e6ead-c6c9-4398-ba7d-18400e890a9d",
+    "username": "millaaan#3502"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "10542987",
+    "clanId": null,
+    "comments": "Le damos voto de confianza, parece que está empezando y cumple las 10 partidas",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/262931576545869826/27355a971f8182e39073352e9b6342ab.png",
+    "discordId": "262931576545869826",
+    "discordUsername": "Peibol_23#4378",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "peibolserreinor@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_bans",
+        "registerConditionId": "f8a97190-033f-4ed9-a7fd-ec074fddc45b",
+        "seasonId": 7,
+        "timeCreated": "22-05-2023 19:47:36",
+        "timeUpdated": "22-05-2023 19:47:36",
+        "value": false
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "Le damos voto de confianza, parece que está empezando y cumple las 10 partidas",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "17-05-2023 15:44:38",
+    "timeUpdated": "23-05-2023 18:09:43",
+    "userId": "3b1a4642-fe8b-4938-89c9-1580d2943076",
+    "username": "Peibol_23#4378"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "995219",
+    "clanId": null,
+    "comments": "Dentro",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/658438722731376640/db82370bb0c38ce1d968dc3fea2d34fd.png",
+    "discordId": "658438722731376640",
+    "discordUsername": "JayJotaOfficial#6842",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "jefmil2894@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "Dentro",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "17-05-2023 16:14:59",
+    "timeUpdated": "23-05-2023 18:09:57",
+    "userId": "c8325439-7605-4711-b9f8-569585cc8eee",
+    "username": "JayJotaOfficial"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "3459627",
+    "clanId": null,
+    "comments": "28/Mayo: @rudyairlines -> tiene pinta de estar bajando el elo deliberadamente. me descargué una partida suya y se retiró al momento. Tiene una bajada de elo muy sospechosa.\nSe decide darle un boto de confianza.",
+    "discordAvatarURL": null,
+    "discordId": "757281986405728337",
+    "discordUsername": "jimmy_formentera#6097",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "jaumecr25@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "20859196-6be2-4a22-943f-d6b9b8cfba1e",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:43:12",
+        "timeUpdated": "27-05-2023 23:43:12",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "796a93d3-653c-40fd-977d-a91e8c1f7ac5",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:43:12",
+        "timeUpdated": "27-05-2023 23:43:12",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "021a815d-e8c1-4c46-9565-8a039e49b4a8",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:43:12",
+        "timeUpdated": "27-05-2023 23:43:12",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "28/Mayo: @rudyairlines -> tiene pinta de estar bajando el elo deliberadamente. me descargué una partida suya y se retiró al momento. Tiene una bajada de elo muy sospechosa.\nSe decide darle un boto de confianza.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "23-05-2023 05:57:34",
+    "timeUpdated": "28-05-2023 12:18:43",
+    "userId": "aa5510a3-f8ca-4eda-90eb-e4a8d93636d0",
+    "username": "jimmy_formentera#6097"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "GzKernel",
+    "aoe2ProfileId": "267018",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/694935273225846895/d4ca5ae3c266230cc9a667060e4896ce.png",
+    "discordId": "694935273225846895",
+    "discordUsername": "GzKernel#0549",
+    "eloAvg": 1183.5,
+    "eloRegistry": 1138.0,
+    "email": "andonilarraurifernandez@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "34184575-b64a-415c-aa0a-efe185d439f1",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:32:29",
+        "timeUpdated": "12-01-2023 12:32:29",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "46e10c29-cdc9-4fd0-9edc-0fa6bb0d1c4b",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:32:29",
+        "timeUpdated": "12-01-2023 12:32:29",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "acdbf0f4-f38d-4154-8ff9-823f9a5d7021",
+        "seasonId": 6,
+        "timeCreated": "12-01-2023 12:32:29",
+        "timeUpdated": "12-01-2023 12:32:29",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198118075894",
+    "timeCreated": "05-01-2023 18:00:25",
+    "timeUpdated": "18-05-2023 09:36:35",
+    "userId": "f765f36d-5035-43fd-be28-125a9dc9a613",
+    "username": "GzKernel#0549"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "DK_MaCiro",
+    "aoe2ProfileId": "2281878",
+    "clanId": 1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/533742625421918208/d148817ec4ce76ed065e57f1bb106863.png",
+    "discordId": "533742625421918208",
+    "discordUsername": "Maciro#2430",
+    "eloAvg": 1384.0,
+    "eloRegistry": 1364.0,
+    "email": "macias-183@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "abb3778b-b6da-4894-b1e9-d2cf6be3ab78",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:18:05",
+        "timeUpdated": "13-01-2023 09:18:05",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "d5293b76-9411-4b25-8880-7395b664096f",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:18:05",
+        "timeUpdated": "13-01-2023 09:18:05",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "f427837d-7e34-40a3-91da-081214f43e0b",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 09:18:05",
+        "timeUpdated": "13-01-2023 09:18:05",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198078496560",
+    "timeCreated": "12-01-2023 13:23:40",
+    "timeUpdated": "18-05-2023 09:44:50",
+    "userId": "04ec77d0-4dde-4119-8ab9-bcab3e01d33a",
+    "username": "DK_MaCiro "
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": null,
+    "clanId": null,
+    "comments": "23/Mayo: @rudyairlines contacto con Manudq#8758 -> es el mismo. Se rechaza la esta y se acepta la otra.",
+    "discordAvatarURL": null,
+    "discordId": "918570684463067167",
+    "discordUsername": "Galendario_de_Adviento#0745",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "by_lolo85@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "23/Mayo: @rudyairlines contacto con Manudq#8758 -> es el mismo. Se rechaza la esta y se acepta la otra.",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "19-05-2023 19:17:17",
+    "timeUpdated": "23-05-2023 18:37:29",
+    "userId": "d6db26f0-f5b3-40cf-95ed-a46e641fd7a9",
+    "username": "Manudq85"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "643730",
+    "clanId": 2,
+    "comments": "22/05-SiGMe: Le falta alguna partida reciente pero es conocido de la temporada anterior y con división asignada. ",
+    "discordAvatarURL": null,
+    "discordId": "796055613406052402",
+    "discordUsername": "TurpiAcho#4247",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "turpiacho@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "b3bc4de9-9601-430c-8fbe-5fc7ef77ef59",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 15:48:16",
+        "timeUpdated": "16-01-2023 15:48:16",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "f8fe04c7-398f-476c-bec0-34e23242df24",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 15:48:16",
+        "timeUpdated": "16-01-2023 15:48:16",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "1efbb99c-1226-4e3f-9797-27a27cdabd44",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 15:48:16",
+        "timeUpdated": "16-01-2023 15:48:16",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Le falta alguna partida reciente pero es conocido de la temporada anterior y con división asignada. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "14-01-2023 19:21:00",
+    "timeUpdated": "22-05-2023 06:19:36",
+    "userId": "95b01717-061b-40b1-9d3f-aae2f31eb8b9",
+    "username": "TurpiAcho#4247"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "chemonoide",
+    "aoe2ProfileId": "3142878",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "756632147518816297",
+    "discordUsername": "chemonoide#1421",
+    "eloAvg": 1027.0,
+    "eloRegistry": 1019.0,
+    "email": "chemonoide@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198158545072",
+    "timeCreated": "24-05-2023 21:00:35",
+    "timeUpdated": "26-05-2023 08:11:05",
+    "userId": "8392a5c2-5d7f-474b-b7b8-64e958c11e42",
+    "username": "chemonoide"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "MA13",
+    "aoe2ProfileId": "12208202",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "871456686412542033",
+    "discordUsername": "MA13#6179",
+    "eloAvg": 1250.5,
+    "eloRegistry": 1235.0,
+    "email": "buenoc.mail@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199467986139",
+    "timeCreated": "25-05-2023 07:55:15",
+    "timeUpdated": "26-05-2023 08:12:13",
+    "userId": "0aa3cc41-5396-472f-aad8-3bb365d70d08",
+    "username": "MA13"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "pentagonator",
+    "aoe2ProfileId": "1802317",
+    "clanId": null,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/326628513165606912/3f86b7bb97d219fbbd86d4c5adf7ce80.png",
+    "discordId": "326628513165606912",
+    "discordUsername": "pentagonator#4300",
+    "eloAvg": 1403.5,
+    "eloRegistry": 1391.0,
+    "email": "juakofz@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198025275431",
+    "timeCreated": "26-05-2023 14:25:50",
+    "timeUpdated": "27-05-2023 07:54:08",
+    "userId": "5cce90e3-5e8f-417d-a440-ddeb1c5f61fe",
+    "username": "pentagonator#4300"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": null,
+    "clanId": null,
+    "comments": "21/Mayo: @rudyairlines Contactado por discord.\n23/Mayo: @rudyairlines Cancelada inscripción. la buena es aldama#5282",
+    "discordAvatarURL": null,
+    "discordId": "780146969762725962",
+    "discordUsername": "askywalker10#2329",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": null,
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "21/Mayo: @rudyairlines Contactado por discord.\n23/Mayo: @rudyairlines Cancelada inscripción. la buena es aldama#5282",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "17-05-2023 06:23:05",
+    "timeUpdated": "23-05-2023 17:35:22",
+    "userId": "5754af83-f418-414e-8079-9a7c5fc60f34",
+    "username": "askywalker10"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "FedeElManco",
+    "aoe2ProfileId": "3328124",
+    "clanId": null,
+    "comments": "27/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "769590436053647381",
+    "discordUsername": "fepe#9987",
+    "eloAvg": 1227.5,
+    "eloRegistry": 1213.0,
+    "email": "fedepe.ig@outlook.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "27/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198282571671",
+    "timeCreated": "26-05-2023 15:05:10",
+    "timeUpdated": "27-05-2023 07:54:38",
+    "userId": "a762bcbe-f22d-43b3-972d-7ad40971f86e",
+    "username": "fepe#9987"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "jzubiaa",
+    "aoe2ProfileId": "5040163",
+    "clanId": null,
+    "comments": "23/Mayo: @rudyairlines cumple todos los requisitos",
+    "discordAvatarURL": null,
+    "discordId": "406071424701431809",
+    "discordUsername": "zobalski#5692",
+    "eloAvg": 1154.0,
+    "eloRegistry": 1146.0,
+    "email": "jzubiaa@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "4d8c1673-b19b-4945-9e91-0611a1e17b3a",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:39:11",
+        "timeUpdated": "23-05-2023 18:39:11",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "b23c48e2-2447-4e4d-9152-a3590f278440",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:39:11",
+        "timeUpdated": "23-05-2023 18:39:11",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "f16ac942-37bc-4afa-a6a3-5f57607c3d3f",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:39:11",
+        "timeUpdated": "23-05-2023 18:39:11",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "23/Mayo: @rudyairlines cumple todos los requisitos",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199017495517",
+    "timeCreated": "22-05-2023 19:19:48",
+    "timeUpdated": "23-05-2023 18:39:11",
+    "userId": "eb384fe9-d029-4b72-ba41-b7393de3156e",
+    "username": "zobalski#5692"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "714188",
+    "clanId": null,
+    "comments": "24/05: @SiGMe cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "712380730516176922",
+    "discordUsername": "Victorero#2900",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "victorgds@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "24/05: @SiGMe cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "22-05-2023 19:23:35",
+    "timeUpdated": "24-05-2023 06:38:17",
+    "userId": "61cafc78-bb37-41ca-83da-2581da2686d8",
+    "username": "Victorero#2900"
+  },
+  {
+    "aoe2Country": "AR",
+    "aoe2Name": "[KBRA] BRUTAL",
+    "aoe2ProfileId": "2184320",
+    "clanId": 16,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/700773143207215154/917885383f3f2efa7118c9b421056e78.png",
+    "discordId": "700773143207215154",
+    "discordUsername": "BRUTAL#1229",
+    "eloAvg": 1412.0,
+    "eloRegistry": 1367.0,
+    "email": "adanlucioni@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198821802756",
+    "timeCreated": "25-05-2023 23:14:18",
+    "timeUpdated": "26-05-2023 08:12:27",
+    "userId": "ebca7fdc-5f9e-400a-aebc-0b531bf790b1",
+    "username": "BRUTAL#1229"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "Anomalía Pepe",
+    "aoe2ProfileId": "4299204",
+    "clanId": null,
+    "comments": "28/Mayo: @rudyairlines -> ha jugado menos de 10 partidas y no llega a las 50 partidas. ¿le dejamos?\nha jugado 8. le dejamos participar",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/485150740617232392/7c709506ac78e5feb5a140e7be337f10.png",
+    "discordId": "485150740617232392",
+    "discordUsername": "GABS#5802",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "ggavinafranco@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "1c1ac8a4-a310-43bc-9c4b-114b55d0ee8f",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:39:52",
+        "timeUpdated": "28-05-2023 12:23:08",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "93fd8348-0591-4d79-87c0-625f24e2d6f7",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:39:52",
+        "timeUpdated": "27-05-2023 23:39:52",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "e0b900a2-900b-44bb-8833-a0449fb13df7",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:39:52",
+        "timeUpdated": "27-05-2023 23:39:52",
+        "value": false
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "28/Mayo: @rudyairlines -> ha jugado menos de 10 partidas y no llega a las 50 partidas. ¿le dejamos?\nha jugado 8. le dejamos participar",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198997232544",
+    "timeCreated": "16-05-2023 19:06:33",
+    "timeUpdated": "28-05-2023 12:23:08",
+    "userId": "3348d89e-1995-4a7d-af1c-9fefca2a2ccc",
+    "username": "GABS#5802"
+  },
+  {
+    "aoe2Country": "AR",
+    "aoe2Name": "TynkerSuga",
+    "aoe2ProfileId": "822587",
+    "clanId": null,
+    "comments": "27/05-SiGMe: Se rechaza por ser una cuenta de argentina. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/379296013346668555/a35ddce730893c7bf71494e7396cd036.png",
+    "discordId": "379296013346668555",
+    "discordUsername": "Suga#1286",
+    "eloAvg": 1065.0,
+    "eloRegistry": 1065.0,
+    "email": "agusrodriguez1101@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "27/05-SiGMe: Se rechaza por ser una cuenta de argentina. ",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "76561198149847159",
+    "timeCreated": "27-05-2023 05:55:01",
+    "timeUpdated": "27-05-2023 07:55:12",
+    "userId": "0c7d13a9-7fbb-4925-b60a-da326f3a96fe",
+    "username": "Suga#1286"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Facundin",
+    "aoe2ProfileId": "2681270",
+    "clanId": 0,
+    "comments": "23/Mayo: @rudyairlines argentino viviendo en España. Cumple todos los requisitos ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/599062865915150368/19994943af7158d3e0410efb5a859ba4.png",
+    "discordId": "599062865915150368",
+    "discordUsername": "Facundin#2005",
+    "eloAvg": 1240.5,
+    "eloRegistry": 1233.0,
+    "email": "facupallotti@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "23/Mayo: @rudyairlines argentino viviendo en España. Cumple todos los requisitos ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198970635560",
+    "timeCreated": "17-05-2023 21:10:17",
+    "timeUpdated": "01-06-2023 09:22:22",
+    "userId": "25f54150-b76b-4268-be49-68543fe89428",
+    "username": "Facundin"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "580081",
+    "clanId": null,
+    "comments": "Yo a este no lo metía. Me suena que ya nos ha dado problemas otras veces. Abro debate\n\n23/mayo: @rudyairlines no tenemos nada apuntado ni en la web, ni en el excel de incidencias. estuve mirando conversación en los grupos de la organización y no hay nada. \nLe faltan las 10 partidas así que se le pide jugarlas antes del 27/Mayo. Si no juega las 10 se le rechaza.\n\n28/Mayo: @rudyairlines -> no juega sus partidas. descartado para esta temporada y comunicado por discord.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/418824416512966658/21577c8353ac81c811143d54fa51035a.png",
+    "discordId": "418824416512966658",
+    "discordUsername": "NHN_PhisysImperi#1322",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "morenosihacesol@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "4cddb9d2-105f-4557-8d39-3b84ae075994",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:27:49",
+        "timeUpdated": "23-05-2023 18:27:49",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "b9b22f4f-bd04-4a16-b986-ad7817e7f6c1",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 18:27:49",
+        "timeUpdated": "23-05-2023 18:27:49",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "Yo a este no lo metía. Me suena que ya nos ha dado problemas otras veces. Abro debate\n\n23/mayo: @rudyairlines no tenemos nada apuntado ni en la web, ni en el excel de incidencias. estuve mirando conversación en los grupos de la organización y no hay nada. \nLe faltan las 10 partidas así que se le pide jugarlas antes del 27/Mayo. Si no juega las 10 se le rechaza.\n\n28/Mayo: @rudyairlines -> no juega sus partidas. descartado para esta temporada y comunicado por discord.",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "16-05-2023 17:48:40",
+    "timeUpdated": "27-05-2023 23:35:36",
+    "userId": "047065b9-357e-4143-b1f8-778bc2dfb288",
+    "username": "NHN_PhisysImperi#1322"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2436461",
+    "clanId": -1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/613702620590243840/2a39a65bfed37b108af56402459b4378.png",
+    "discordId": "613702620590243840",
+    "discordUsername": "[Tukn] Eleich#9950",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "ompiap@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "5bc6db1f-1093-4080-a700-4b1d841d2901",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:22:31",
+        "timeUpdated": "16-01-2023 11:22:31",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "1c5b2fc2-6814-437f-85f7-b34c217d33b1",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:22:31",
+        "timeUpdated": "16-01-2023 11:22:31",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "88debb3f-cf55-4506-af46-674dcc294a10",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:22:31",
+        "timeUpdated": "16-01-2023 11:22:31",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "15-01-2023 14:05:23",
+    "timeUpdated": "18-05-2023 09:46:17",
+    "userId": "a33b566e-dec1-4fbd-8092-4949f65dc298",
+    "username": "Eleich"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Age of Empires II",
+    "aoe2ProfileId": "5078716",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "677697741513687070",
+    "discordUsername": "Alemairal#8896",
+    "eloAvg": 1310.0,
+    "eloRegistry": 1261.0,
+    "email": "alejandromairal1992@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "09a86325-b0a2-4892-9066-b3e9c5f1424e",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:50:22",
+        "timeUpdated": "15-01-2023 17:50:22",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "94e5b672-d4f9-46db-b8ae-8ebf1c5ee164",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:50:22",
+        "timeUpdated": "15-01-2023 17:50:22",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "00723c3a-d2da-4349-86ef-b47d4d548ccd",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:50:22",
+        "timeUpdated": "15-01-2023 17:50:22",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199141144698",
+    "timeCreated": "04-01-2023 00:10:56",
+    "timeUpdated": "26-05-2023 08:22:46",
+    "userId": "c81c7264-bb98-436b-a247-11658faf6d9e",
+    "username": "Age of Empire II"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2887868",
+    "clanId": 2,
+    "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/742768564552990780/5efe66018ec0a3c19327d824e7af9b47.png",
+    "discordId": "742768564552990780",
+    "discordUsername": "seronoser397#6009",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "seronoser397@hotmail.com",
+    "isAdmin": 1,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "4f0334de-0291-4404-9107-c171aea0dafa",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 12:17:43",
+        "timeUpdated": "16-01-2023 12:17:43",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "a66f1116-9017-426f-8c0e-d364d0e3559a",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 12:17:43",
+        "timeUpdated": "16-01-2023 12:17:43",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "913fd88d-4495-4837-ad31-7cd8cf3ee553",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 12:17:43",
+        "timeUpdated": "16-01-2023 12:17:43",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "03-01-2023 11:50:50",
+    "timeUpdated": "22-05-2023 06:20:00",
+    "userId": "d00bd709-6716-4404-9888-fea02b70986a",
+    "username": "seronoser397"
+  },
+  {
+    "aoe2Country": "ES",
+    "aoe2Name": "[TdBar] Sir Andrew",
+    "aoe2ProfileId": "1950646",
+    "clanId": 10,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/708457378403582005/371a65dfddbccaa7f3653aa60b833e7c.png",
+    "discordId": "708457378403582005",
+    "discordUsername": "Sir_Andrew#9847",
+    "eloAvg": 973.5,
+    "eloRegistry": 966.0,
+    "email": "toni.lins42@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199036138704",
+    "timeCreated": "15-01-2023 10:59:37",
+    "timeUpdated": "26-05-2023 08:23:07",
+    "userId": "f1433308-c913-4b63-adc8-c16490ac91c4",
+    "username": "[TdBar] Sir Andrew"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": "Summer Storm",
+    "aoe2ProfileId": "14034243",
+    "clanId": 2,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "984430034557206569",
+    "discordUsername": "Summer Storm#7389",
+    "eloAvg": 915.0,
+    "eloRegistry": 875.0,
+    "email": "ismapucelano@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199481755766",
+    "timeCreated": "23-05-2023 08:49:22",
+    "timeUpdated": "15-06-2023 05:58:48",
+    "userId": "13253e6d-fa15-4922-9fec-c6f5eecb7c60",
+    "username": "Summer Storm"
+  },
+  {
+    "aoe2Country": "DE",
+    "aoe2Name": "ignacioagustin.gm",
+    "aoe2ProfileId": "\t1010",
+    "clanId": null,
+    "comments": "26/05: SiGMe: No me ha pasado los datos a tiempo para inscribirse en la liga. ",
+    "discordAvatarURL": null,
+    "discordId": "692459396793499719",
+    "discordUsername": "guto95#5887",
+    "eloAvg": 1049.0,
+    "eloRegistry": 1010.0,
+    "email": "ignacioagustin.gm@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: No me ha pasado los datos a tiempo para inscribirse en la liga. ",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "76561199026818503",
+    "timeCreated": "25-05-2023 18:12:28",
+    "timeUpdated": "28-05-2023 15:59:29",
+    "userId": "ca3ee015-8b4a-45ac-b80f-2f204f20c674",
+    "username": "ignacioagustin.gm"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "J.ESCUDERODB",
+    "clanId": null,
+    "comments": "27/Mayo: @rudyairlines Contactado por email\n28/Mayo: @rudyairlines no contesta. descartado",
+    "discordAvatarURL": null,
+    "discordId": "763129894078906409",
+    "discordUsername": "juan.escuderodibrindisi#4744",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "j.escuderodb@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "27/Mayo: @rudyairlines Contactado por email\n28/Mayo: @rudyairlines no contesta. descartado",
+        "seasonId": 7,
+        "status": "REJECTED"
+      }
+    ],
+    "status": "REJECTED",
+    "steamId": "0",
+    "timeCreated": "26-05-2023 17:39:54",
+    "timeUpdated": "27-05-2023 23:40:36",
+    "userId": "2d4c91c0-f936-4155-bf43-6d3bb7c841dd",
+    "username": "juan.escuderodibrindisi#4744"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "3124947",
+    "clanId": 16,
+    "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/694956235929419866/fbcd6249b2094687e2c6cc1364fe3d43.png",
+    "discordId": "694956235929419866",
+    "discordUsername": "carrascorno#3970",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "carrascorno@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_3months",
+        "registerConditionId": "e244ab40-78d5-4f42-b3cd-74c23cc052d9",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:20:47",
+        "timeUpdated": "16-01-2023 11:20:47",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "cd5f3b85-f111-4246-9747-45b5a72ff985",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:20:47",
+        "timeUpdated": "16-01-2023 11:20:47",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "662b5dd2-05ba-4c6c-8d26-8ead2926aa65",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 11:20:47",
+        "timeUpdated": "16-01-2023 11:20:47",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "15-01-2023 20:32:03",
+    "timeUpdated": "28-05-2023 07:41:43",
+    "userId": "208950b2-620b-4757-bc1e-71e853f79708",
+    "username": "[KBRA] Carrascorno"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "chebeny_",
+    "aoe2ProfileId": "9594946",
+    "clanId": null,
+    "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": null,
+    "discordId": "869291879315951636",
+    "discordUsername": "chebeny#4778",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "josefernandezfdezz@hotmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561199243943525",
+    "timeCreated": "03-01-2023 13:19:43",
+    "timeUpdated": "22-05-2023 06:20:13",
+    "userId": "b1720610-0bcf-47a8-ab54-cb0acf388b17",
+    "username": "chebeny#4778"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "2180655",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Se le pide el perfil de aoe2, y se le pide que se una al discord de la comunidad. No le llega el mensaje.\n28/Mayo: @rudyairlines -> no contesta. descartado\n99/Mayo: @SiGMe Problema de comunicación un poco de mi lado, por lo que se le da hasta hoy 29 a las 20:00 para pasar su perfil y que se una a la comunidad. ME pasó la info y está aceptado",
+    "discordAvatarURL": null,
+    "discordId": "710935393247166534",
+    "discordUsername": "dufikis#7837",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "juanarizti@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Se le pide el perfil de aoe2, y se le pide que se una al discord de la comunidad. No le llega el mensaje.\n28/Mayo: @rudyairlines -> no contesta. descartado\n99/Mayo: @SiGMe Problema de comunicación un poco de mi lado, por lo que se le da hasta hoy 29 a las 20:00 para pasar su perfil y que se una a la comunidad. ME pasó la info y está aceptado",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "25-05-2023 19:10:27",
+    "timeUpdated": "29-05-2023 07:54:15",
+    "userId": "2e001e8f-8574-4aaf-8d30-4a87c91093fc",
+    "username": "dufikis"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "861763",
+    "clanId": null,
+    "comments": "23/Mayo: @rudyairlines cumple todos los requisitos.",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/333558014399479810/c25ad49c63f478997e627538c381946d.png",
+    "discordId": "333558014399479810",
+    "discordUsername": "aldama#5282",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "dmaldama@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "5913cbda-6c3f-4fb8-8994-086754dcf30f",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 17:40:46",
+        "timeUpdated": "23-05-2023 17:40:46",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "e4a93be3-755a-4210-b35c-3ed9edce6807",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 17:40:46",
+        "timeUpdated": "23-05-2023 17:40:46",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "0b8340d6-06de-49b7-ac7e-1663edb6efd4",
+        "seasonId": 7,
+        "timeCreated": "23-05-2023 17:40:46",
+        "timeUpdated": "23-05-2023 17:40:46",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "23/Mayo: @rudyairlines cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "23-05-2023 10:36:28",
+    "timeUpdated": "23-05-2023 17:40:46",
+    "userId": "a2e637f3-effb-479a-9028-4d442ad75005",
+    "username": "aldama#5282"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "DK_Dani",
+    "aoe2ProfileId": "1988166",
+    "clanId": 1,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/447080072747417600/fd50cd0674236e1813283528d4641b52.png",
+    "discordId": "447080072747417600",
+    "discordUsername": "Juambo#7276",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "doc9687@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "897e5762-cd9b-4c4d-bbaf-ec84db1fe691",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:23:39",
+        "timeUpdated": "16-01-2023 22:23:39",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "c3ce44b3-e517-4eab-8ad5-bd3f568da243",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 10:24:26",
+        "timeUpdated": "13-01-2023 10:24:26",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "ded00bc4-aeb6-4262-ae4d-6b756be7e49d",
+        "seasonId": 6,
+        "timeCreated": "13-01-2023 10:24:26",
+        "timeUpdated": "13-01-2023 10:24:26",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198157281647",
+    "timeCreated": "05-01-2023 14:04:23",
+    "timeUpdated": "18-05-2023 09:46:29",
+    "userId": "295d290d-a694-486f-8d23-f482d614d0b6",
+    "username": "DK_Dani"
+  },
+  {
+    "aoe2Country": "es",
+    "aoe2Name": "ShovaKo",
+    "aoe2ProfileId": "3225718",
+    "clanId": 0,
+    "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/419549352063926275/b278093f93df5be59989e088c752a6c6.png",
+    "discordId": "419549352063926275",
+    "discordUsername": "Piluvatar#1352",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "jvpineda92@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_50games",
+        "registerConditionId": "52a757d3-dc5a-494b-b0e9-f598302657fe",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:55:41",
+        "timeUpdated": "15-01-2023 17:55:41",
+        "value": true
+      },
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "8841f272-9866-4dd0-80fc-f62b6f9469a9",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:55:41",
+        "timeUpdated": "15-01-2023 17:55:41",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "8e79a34e-e165-47db-8680-c13191ef19f7",
+        "seasonId": 6,
+        "timeCreated": "15-01-2023 17:55:41",
+        "timeUpdated": "15-01-2023 17:55:41",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "18/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198811099399",
+    "timeCreated": "05-01-2023 16:14:32",
+    "timeUpdated": "18-05-2023 09:46:39",
+    "userId": "4472b221-61cb-4802-8612-8c9995bb1be6",
+    "username": "Piluvatar#1352"
+  },
+  {
+    "aoe2Country": "mx",
+    "aoe2Name": "[R1] Alchemist",
+    "aoe2ProfileId": "281756",
+    "clanId": 4,
+    "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+    "discordAvatarURL": "https://cdn.discordapp.com/avatars/537745767817805844/5f86b71cd75cb4835a4e731078974b9c.png",
+    "discordId": "537745767817805844",
+    "discordUsername": "Alchemist_28#4332",
+    "eloAvg": 0.0,
+    "eloRegistry": 0.0,
+    "email": "darkzucosos@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "99fbf5d1-f32c-47ab-a33f-bcf3ff1d922c",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:28:02",
+        "timeUpdated": "16-01-2023 22:28:02",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "d7c3b877-873e-4f5c-93ce-18959902a5bf",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:28:02",
+        "timeUpdated": "16-01-2023 22:28:02",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "4e1086fa-8c99-49dd-a44d-7ae8d15656bb",
+        "seasonId": 6,
+        "timeCreated": "16-01-2023 22:28:02",
+        "timeUpdated": "16-01-2023 22:28:02",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "22/05-SiGMe: Cumple con todos los requisitos. ",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "76561198215663545",
+    "timeCreated": "08-01-2023 18:07:26",
+    "timeUpdated": "22-05-2023 06:20:30",
+    "userId": "5ba487db-a2f0-4b8a-8f73-bf5dc8f8bea1",
+    "username": "Alchemist_28"
+  },
+  {
+    "aoe2Country": null,
+    "aoe2Name": null,
+    "aoe2ProfileId": "4571810",
+    "clanId": null,
+    "comments": "26/05: SiGMe: Perfil actualizado, pendiente de revisión para validar.\n28/Mayo: @rudyairlines -> cumple todos los requisitos.",
+    "discordAvatarURL": null,
+    "discordId": "698596750654570566",
+    "discordUsername": "Captain Jeminez#3349",
+    "eloAvg": null,
+    "eloRegistry": null,
+    "email": "jjim1894@gmail.com",
+    "isAdmin": 0,
+    "registerConditions": [
+      {
+        "name": "cond_10games_lastmonth",
+        "registerConditionId": "e9ed0803-f542-47eb-ac27-e06683d24271",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:41:53",
+        "timeUpdated": "27-05-2023 23:41:53",
+        "value": true
+      },
+      {
+        "name": "cond_3months",
+        "registerConditionId": "7c50979d-27e6-4744-95f2-a2e4a0227a44",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:41:53",
+        "timeUpdated": "27-05-2023 23:41:53",
+        "value": true
+      },
+      {
+        "name": "cond_50games",
+        "registerConditionId": "4f78c3b8-2d04-455e-908d-9afdf92f59e5",
+        "seasonId": 7,
+        "timeCreated": "27-05-2023 23:41:53",
+        "timeUpdated": "27-05-2023 23:41:53",
+        "value": true
+      }
+    ],
+    "seasonInfo": [
+      {
+        "comments": "26/05: SiGMe: Perfil actualizado, pendiente de revisión para validar.\n28/Mayo: @rudyairlines -> cumple todos los requisitos.",
+        "seasonId": 7,
+        "status": "APPROBED"
+      }
+    ],
+    "status": "APPROBED",
+    "steamId": "0",
+    "timeCreated": "17-01-2023 17:53:36",
+    "timeUpdated": "27-05-2023 23:41:53",
+    "userId": "bda2bddd-a00d-4e4e-a708-aa2cb507c7ff",
+    "username": "Captain Jeminez#3349"
+  }
+]

@@ -64,9 +64,10 @@ const PlayerProfileCard = ({
           const response = await axios.get(api_v3_list_of_clans());
           if (response.status === 200) {
             const clans_list = response.data;
-            setClanInfo(
-              clans_list.filter((clan) => clan.clanId === player.clanId)[0]
-            );
+            const clan_of_player = clans_list.filter(
+              (clan) => clan.clanId === player.clanId
+            )[0];
+            setClanInfo(clan_of_player);
             setClansInProgress(false);
             setClansError(false);
             return true;
@@ -118,6 +119,7 @@ const PlayerProfileCard = ({
         >
           <PlayerIcon>
             <ImageWithFallback
+              key={`imagefallback-${player.playerId}`}
               src={player.discordAvatarURL || randomAvatar()}
               alt={player.username}
               fallbackSrc={randomAvatar()}
@@ -163,6 +165,7 @@ const PlayerProfileCard = ({
                 <Loading />
               ) : (
                 <img
+                  key={`clanimage-${player.playerId}`}
                   src={clanInfo.image}
                   alt={clanInfo.name}
                   title={clanInfo.name}

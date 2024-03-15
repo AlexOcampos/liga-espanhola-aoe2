@@ -10,7 +10,6 @@ import {
 } from "../utils/constants";
 
 const TournamentHistory = ({ tournamentHistory, tournaments }) => {
-  console.log(tournamentHistory); // DEBUG
   return (
     <Wrapper>
       {tournamentHistory
