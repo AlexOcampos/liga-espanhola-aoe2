@@ -57,6 +57,7 @@
 [x] Mostrar clan en PlayerProfileCard
 [x] Restyling Perfil de usuario
 [x] Cargar usuarios T7, T6, T5, T4
+[x] Bug mostrar lan en PlayerProfileCard para matches
 [ ] Streamers
 [ ] Quiniela
 

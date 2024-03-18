@@ -8,6 +8,7 @@ import {
   api_v3_get_matches_by_player_and_tournament,
   current_tournament,
   api_v3_list_of_players_by_playerIds,
+  frontend_server,
 } from "../utils/constants";
 import { FaPen, FaSave } from "react-icons/fa";
 import axios from "axios";
@@ -248,6 +249,12 @@ const Profile = () => {
     }
   };
 
+  const handleLogoutClick = () => {
+    localStorage.clear();
+
+    window.location.href = frontend_server;
+  };
+
   const saveUsername = async () => {
     var access_token = accessToken || localStorage.getItem("access_token");
     if (!access_token) {
@@ -463,6 +470,10 @@ const Profile = () => {
                 </span>
               </div>
             </div>
+
+            <button className="btn2" onClick={() => handleLogoutClick()}>
+              Cerrar sesión
+            </button>
           </div>
         )}
         <div className="history-tournaments">

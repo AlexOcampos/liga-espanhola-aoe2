@@ -759,6 +759,7 @@ const MatchPage = () => {
           </Row>
         </WidgetHeader>
         <PlayerProfileCard
+          key={`player-card-${playerAid}`}
           playerId={playerAid}
           tournamentId={tournamentId}
           player={playerA}
@@ -766,6 +767,7 @@ const MatchPage = () => {
           errorPlayer={errorPlayer}
         />
         <PlayerProfileCard
+          key={`player-card-${playerBid}`}
           playerId={playerBid}
           tournamentId={tournamentId}
           player={playerB}
