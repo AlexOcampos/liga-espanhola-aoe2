@@ -39,6 +39,7 @@ import {
   getMatchStatusName,
   randomAvatar,
   api_v3_get_division_by_id,
+  api_v3_update_match_by_admin,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 
@@ -323,8 +324,10 @@ const MatchPage = () => {
     return () => clearTimeout(timer);
   }, [updatedMatchOk]);
 
-  const updateMatch = async (matchDetail) => {
-    const url = api_v3_update_match_by_players(matchId);
+  const updateMatch = async (matchDetail, isAdminOption) => {
+    const url = isAdminOption
+      ? api_v3_update_match_by_admin(matchId)
+      : api_v3_update_match_by_players(matchId);
     try {
       setUpdatingMatch(true);
       setErrorUpdatingMatch(false);
@@ -338,6 +341,8 @@ const MatchPage = () => {
       const config = {
         headers: { Authorization: `Bearer ${access_token}` },
       };
+      console.log(`Updating game:`);
+      console.log(matchDetail);
       const response = await axios.put(url, matchDetail, config);
       if (response.status === 200) {
         setUpdatedMatchOk(true);
@@ -494,14 +499,17 @@ const MatchPage = () => {
       setMatchResultA(3);
       setMatchResultB(0);
       setMatchStatus(MATCH_STATUS_REVIEWED);
-      updateMatch({
-        ...match,
-        playerAaw: "AW",
-        playerBaw: "",
-        playerAresult: 3,
-        playerBresult: 0,
-        status: MATCH_STATUS_REVIEWED,
-      });
+      updateMatch(
+        {
+          ...match,
+          playerAaw: "AW",
+          playerBaw: "",
+          playerAresult: 3,
+          playerBresult: 0,
+          status: MATCH_STATUS_REVIEWED,
+        },
+        true
+      );
     }
     if (option === AW_PLAYER_B) {
       setMatchResultAWA("");
@@ -509,14 +517,17 @@ const MatchPage = () => {
       setMatchResultA(0);
       setMatchResultB(3);
       setMatchStatus(MATCH_STATUS_REVIEWED);
-      updateMatch({
-        ...match,
-        playerAaw: "",
-        playerBaw: "AW",
-        playerAresult: 0,
-        playerBresult: 3,
-        status: MATCH_STATUS_REVIEWED,
-      });
+      updateMatch(
+        {
+          ...match,
+          playerAaw: "",
+          playerBaw: "AW",
+          playerAresult: 0,
+          playerBresult: 3,
+          status: MATCH_STATUS_REVIEWED,
+        },
+        true
+      );
     }
     if (option === AW_BOTH_PLAYERS) {
       setMatchResultAWA("AL");
@@ -524,14 +535,17 @@ const MatchPage = () => {
       setMatchResultA(0);
       setMatchResultB(0);
       setMatchStatus(MATCH_STATUS_REVIEWED);
-      updateMatch({
-        ...match,
-        playerAaw: "AL",
-        playerBaw: "AL",
-        playerAresult: 0,
-        playerBresult: 0,
-        status: MATCH_STATUS_REVIEWED,
-      });
+      updateMatch(
+        {
+          ...match,
+          playerAaw: "AL",
+          playerBaw: "AL",
+          playerAresult: 0,
+          playerBresult: 0,
+          status: MATCH_STATUS_REVIEWED,
+        },
+        true
+      );
     }
     if (option === AW_REMOVE) {
       setMatchResultA(0);
@@ -540,14 +554,17 @@ const MatchPage = () => {
       setMatchResultAWB("");
       setMatchStatus(MATCH_STATUS_NOT_STARTED);
 
-      updateMatch({
-        ...match,
-        playerAaw: "",
-        playerBaw: "",
-        playerAresult: 0,
-        playerBresult: 0,
-        status: MATCH_STATUS_NOT_STARTED,
-      });
+      updateMatch(
+        {
+          ...match,
+          playerAaw: "",
+          playerBaw: "",
+          playerAresult: 0,
+          playerBresult: 0,
+          status: MATCH_STATUS_NOT_STARTED,
+        },
+        true
+      );
     }
   };
 

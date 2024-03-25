@@ -2950,6 +2950,8 @@ export const api_v3_get_matches_by_tournament_division_group = (
   }`;
 export const api_v3_update_match_by_players = (matchId) =>
   `${backend_server_v3}/api/v1/matches/${matchId}`;
+export const api_v3_update_match_by_admin = (matchId) =>
+  `${backend_server_v3}/api/v1/matches/${matchId}/admin`;
 export const api_v3_get_matches_by_tournament_with_date = (tournamentId) =>
   `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&statuses=${MATCH_STATUS_NOT_STARTED},${MATCH_STATUS_FINISHED},${MATCH_STATUS_REVIEWED}`;
 export const api_v3_delete_matches_by_group = (groupId) =>
