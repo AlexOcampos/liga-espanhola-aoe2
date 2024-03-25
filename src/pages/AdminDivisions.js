@@ -200,6 +200,7 @@ const AdminDivisions = () => {
   const publishLeagueDay = async (leagueDay) => {
     try {
       setPublishLeagueDayBtnInProgress(true);
+      setPublishLeagueDayBtnError(false);
       setPublishLeagueDayBtnDone(false);
       var access_token = accessToken || localStorage.getItem("access_token");
       if (!access_token) {
@@ -213,16 +214,17 @@ const AdminDivisions = () => {
       };
 
       console.log(`leagueDay: ${leagueDay}`);
+      console.log(divisions);
       for (var i = 0; i < divisions.length; i++) {
         console.log(`division: ${divisions[i].name}`);
-        for (var j = 0; j < divisions[j].groups.length; j++) {
+        for (var j = 0; j < divisions[i].groups.length; j++) {
           console.log(
-            `publish -> /tournament/${divisions[i].tournamentId}/division/${divisions[i].divisionId}/group/${divisions[j].groups[j].groupId}/leagueDay/${leagueDay}`
+            `publish -> /tournament/${divisions[i].tournamentId}/division/${divisions[i].divisionId}/group/${divisions[i].groups[j].groupId}/leagueDay/${leagueDay}`
           );
           const url = api_v3_publish_matches_by_league_day(
             divisions[i].tournamentId,
             divisions[i].divisionId,
-            divisions[j].groups[j].groupId,
+            divisions[i].groups[j].groupId,
             leagueDay
           );
           const response = await axios.put(url, config);
