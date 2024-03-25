@@ -576,7 +576,7 @@ const MatchPage = () => {
 
   console.log(`Player A: ${match.playerAid}`);
   console.log(`Player B: ${match.playerBid}`);
-  console.log(`User: ${user.playerId}`);
+  console.log(`User: ${user ? user.playerId : ""}`);
   return (
     <Wrapper>
       {updatingMatch ? (
