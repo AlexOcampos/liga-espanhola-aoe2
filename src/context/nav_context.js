@@ -100,6 +100,17 @@ export const NavProvider = ({ children }) => {
     } catch (error) {
       console.error(`Error getting user detail: ${error}`);
       if (axios.isAxiosError(error)) {
+        if (
+          error.response.status === 403 &&
+          error.response.data.detail ===
+            "JWT validation error: Signature has expired."
+        ) {
+          console.log("Signature has expired");
+          localStorage.removeItem("access_token");
+          localStorage.removeItem("refresh_token");
+          localStorage.removeItem("user");
+          dispatch({ type: REFRESH_USER, payload: null });
+        }
         if (!error.response) {
           console.log(
             "Network Error: No se pudo establecer una conexión con el servidor."

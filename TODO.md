@@ -58,6 +58,8 @@
 [x] Restyling Perfil de usuario
 [x] Cargar usuarios T7, T6, T5, T4
 [x] Bug mostrar lan en PlayerProfileCard para matches
+[x] Bug clasificación criterio #05 duelos directos
+[x] Bug sesión expirada
 [ ] Streamers
 [ ] Quiniela
 

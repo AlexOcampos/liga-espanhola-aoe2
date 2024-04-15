@@ -39,7 +39,11 @@ const GroupRow = (player) => {
   return (
     <Wrapper>
       <>
-        <div className="row" onClick={() => setMatchesDetail(!matchesDetail)}>
+        <div
+          className="row"
+          onClick={() => setMatchesDetail(!matchesDetail)}
+          playerid={player.playerId}
+        >
           <div className={`position ${cssPosition}`} />
           <div className="x1">{player.position}</div>
           <div className="x3">{player.username}</div>
