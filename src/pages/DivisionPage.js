@@ -5,14 +5,16 @@ import styled from "styled-components";
 import {
   api_v3_get_division_by_id,
   api_v3_get_classification,
+  api_v3_get_tournament_by_id,
 } from "../utils/constants";
-import { ListView, PlayoffsView } from "../components";
+import { ListView, PlayoffsView, DivisionsList } from "../components";
 import { Link } from "react-router-dom";
 
 // URL: /division/:divisionId/group/:groupId
 const DivisionPage = () => {
   const { divisionId, groupId } = useParams();
   const [isRegularLeague, setIsRegularLeague] = useState(true);
+  const [showDivisions, setShowDivisions] = useState(false);
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(true);
   const [divisionsError, setDivisionsError] = useState(false);
@@ -25,6 +27,41 @@ const DivisionPage = () => {
   const [classificationError, setClassificationError] = useState(false);
   const [classification, setClassification] = useState();
 
+  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
+  const [divisions, setDivisions] = useState([]);
+
+  useEffect(() => {
+    const loadDivisions = async () => {
+      const url = api_v3_get_tournament_by_id(tournamentId);
+
+      try {
+        setDivisionsInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const divs = response.data.divisions.sort((a, b) =>
+            a.sequence > b.sequence ? 1 : -1
+          );
+          setDivisions(divs);
+          setDivisionsInProgress(false);
+          setDivisionsError(false);
+          setDivisionsCompleted(true);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setDivisionsInProgress(false);
+          setDivisionsError(true);
+          return false;
+        }
+      } catch (error) {
+        setDivisionsInProgress(false);
+        setDivisionsError(true);
+        return false;
+      }
+    };
+
+    if (tournamentId) loadDivisions();
+  }, [tournamentId]);
+
   useEffect(() => {
     const loadDivisionDetails = async (divisionId, groupId) => {
       const url = api_v3_get_division_by_id(divisionId, groupId);
@@ -36,6 +73,7 @@ const DivisionPage = () => {
           const divInfo = response.data;
           setTournamentId(divInfo.tournamentId);
           setDivision(divInfo);
+          console.log(divInfo);
           setDivisionsInProgress(false);
           setDivisionsError(false);
           return true;
@@ -122,10 +160,26 @@ const DivisionPage = () => {
           {/* TODO: cargar nombre torneo */}
           <span>Temporada 8</span>
           <span className="separator">&gt;</span>
-          <span>{division.name}</span>
+          <span
+            onClick={() => setShowDivisions(!showDivisions)}
+            className="div-name"
+          >
+            {division.name}
+          </span>
           <span className="separator">&gt;</span>
           <span>{groupInfo.name}</span>
         </p>
+        {showDivisions ? (
+          <div className="list-of-divisions">
+            {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
+              <DivisionsList divisions={divisions} />
+            ) : (
+              ""
+            )}
+          </div>
+        ) : (
+          ""
+        )}
         <GroupInfo>
           <div className="groups-list">
             {isRegularLeague
@@ -184,6 +238,10 @@ const Wrapper = styled.section`
 
   article {
     display: flex;
+  }
+
+  .div-name {
+    cursor: pointer;
   }
 
   .background {
