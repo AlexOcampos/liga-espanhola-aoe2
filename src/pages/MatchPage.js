@@ -913,7 +913,7 @@ const MatchPage = () => {
             <Column>
               <h2>Antes de empezar</h2>
               <div className="draft-form">
-                <a href={draftT8.draft_PA3.mapLink}>
+                <a target="_black" href={draftT8.draft_PA3.mapLink}>
                   <img
                     src="https://www.aoe2cm.net/images/aoe2cm2.png"
                     alt="draft icon"
@@ -930,7 +930,7 @@ const MatchPage = () => {
                 />
               </div>
               <div className="draft-form">
-                <a href={draftT8.draft_PA3.civLink}>
+                <a target="_black" href={draftT8.draft_PA3.civLink}>
                   <img
                     src="https://www.aoe2cm.net/images/aoe2cm2.png"
                     alt="draft icon"
