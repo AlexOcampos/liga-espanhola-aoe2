@@ -65,8 +65,13 @@
 
 # T8 - Playoffs
 
-[ ] (back) Generar automáticamente playoff
+[x] Generar matches manualmente
+[x] Adaptar pantalla de matches a BO5
+[ ] Quitar del SummaryCard los partidos de playoff (o marcarlos diferente)
+[ ] Bug selección de grupo
 [ ] Página playoff (¿modelo link pages para mostrar enlaces relacionados?)
+
+[ ] (back) Generar automáticamente playoff
 
 # Otras mejoras
 

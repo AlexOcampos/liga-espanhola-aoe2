@@ -121,7 +121,7 @@ const MatchPage = () => {
             //console.log("Using PA3 template");
             gamesTemplate = gamesTemplate_PA3;
           } else if (response.data.gamesFormat === "BO5") {
-            //console.log("Using BO5 template");
+            console.log("Using BO5 template");
             gamesTemplate = gamesTemplate_BO5;
           } else {
             console.log("formato de partida desconocido");
@@ -583,6 +583,28 @@ const MatchPage = () => {
     });
   };
 
+  const gameSelector = () => {
+    // Determinar el número de juegos según el formato del partido
+    const gamesCount =
+      match.gamesFormat === "PA3" ? 3 : match.gamesFormat === "BO5" ? 5 : 3;
+
+    // Crear un array de elementos de juego
+    const gameItems = [];
+    for (let i = 0; i < gamesCount; i++) {
+      gameItems.push(
+        <div
+          key={i}
+          className={`game-item ${gameStep === i ? "game-item-selected" : ""}`}
+          onClick={() => updateGameStep(i)}
+        >
+          <span className="game-number">Partida</span> {`${i + 1}`}
+        </div>
+      );
+    }
+
+    return <div className="game-selector">{gameItems}</div>;
+  };
+
   if (loadingMatch || loadingPlayer) {
     return <Loading />;
   }
@@ -727,7 +749,16 @@ const MatchPage = () => {
           <Row>
             <div className="info-match">
               <div className="summary-column-left">
-                <h2>Jornada {match.leagueDay}</h2>
+                {match.phase === "PLAYOFF" ? (
+                  <h2>Playoff {match.playoffType}</h2>
+                ) : (
+                  ""
+                )}
+                {match.phase === "REGULAR_LEAGUE" ? (
+                  <h2>Jornada {match.leagueDay}</h2>
+                ) : (
+                  ""
+                )}
                 <span>
                   <b>{playerA.username}</b> vs <b>{playerB.username}</b>
                 </span>
@@ -913,7 +944,14 @@ const MatchPage = () => {
             <Column>
               <h2>Antes de empezar</h2>
               <div className="draft-form">
-                <a target="_black" href={draftT8.draft_PA3.mapLink}>
+                <a
+                  target="_black"
+                  href={
+                    match.gamesFormat === "PA3"
+                      ? draftT8.draft_PA3.mapLink
+                      : draftT8.draft_BO5.mapLink
+                  }
+                >
                   <img
                     src="https://www.aoe2cm.net/images/aoe2cm2.png"
                     alt="draft icon"
@@ -930,7 +968,14 @@ const MatchPage = () => {
                 />
               </div>
               <div className="draft-form">
-                <a target="_black" href={draftT8.draft_PA3.civLink}>
+                <a
+                  target="_black"
+                  href={
+                    match.gamesFormat === "PA3"
+                      ? draftT8.draft_PA3.civLink
+                      : draftT8.draft_BO5.civLink
+                  }
+                >
                   <img
                     src="https://www.aoe2cm.net/images/aoe2cm2.png"
                     alt="draft icon"
@@ -1005,22 +1050,54 @@ const MatchPage = () => {
               <PlayInfo>
                 <div className="play-column-left">
                   <p>
-                    Sistema de competición: <b>PA3</b> (se juegan las 3
-                    partidas)
+                    Sistema de competición: <b>{match.gamesFormat}</b>{" "}
+                    {match.gamesFormat === "PA3"
+                      ? "(se juegan las 3 partidas)"
+                      : "(se juega al mejor de 5)"}
                   </p>
                   <p>{"  "}</p>
                   <p>Orden de juego de las partidas:</p>
-                  <div style={{ marginBottom: "1rem" }}>
-                    <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                      <div className="game-no">1</div> HM de {playerA.username}
+                  {match.gamesFormat === "PA3" ? (
+                    <div style={{ marginBottom: "1rem" }}>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">1</div> HM de{" "}
+                        {playerA.username}
+                      </div>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">2</div> HM de{" "}
+                        {playerB.username}
+                      </div>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">3</div> Mapa neutral
+                      </div>
                     </div>
-                    <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                      <div className="game-no">2</div> HM de {playerB.username}
+                  ) : (
+                    ""
+                  )}
+                  {match.gamesFormat === "BO5" ? (
+                    <div style={{ marginBottom: "1rem" }}>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">1</div> HM de{" "}
+                        {playerA.username}
+                      </div>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">2</div> HM de{" "}
+                        {playerB.username}
+                      </div>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">3</div> Mapa neutral
+                      </div>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">4</div> HM del que vaya
+                        perdiendo
+                      </div>
+                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
+                        <div className="game-no">5</div> HM restante
+                      </div>
                     </div>
-                    <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                      <div className="game-no">3</div> Mapa neutral
-                    </div>
-                  </div>
+                  ) : (
+                    ""
+                  )}
                   {/* <div className="faq">F.A.Q.</div> */}
                 </div>
                 {!isPublic ? (
@@ -1042,34 +1119,7 @@ const MatchPage = () => {
           <ResultsForm>
             <h2>{!isPublic ? "Publicar Resultados" : "Resultados"}</h2>
             <div className="games-form">
-              <div className="result-games">
-                <div className="game-selector">
-                  <div
-                    className={`game-item ${
-                      gameStep === 0 ? "game-item-selected" : ""
-                    }`}
-                    onClick={() => updateGameStep(0)}
-                  >
-                    Partida 1
-                  </div>
-                  <div
-                    className={`game-item ${
-                      gameStep === 1 ? "game-item-selected" : ""
-                    }`}
-                    onClick={() => updateGameStep(1)}
-                  >
-                    Partida 2
-                  </div>
-                  <div
-                    className={`game-item ${
-                      gameStep === 2 ? "game-item-selected" : ""
-                    }`}
-                    onClick={() => updateGameStep(2)}
-                  >
-                    Partida 3
-                  </div>
-                </div>
-              </div>
+              <div className="result-games">{gameSelector()}</div>
               <div className="map-and-civs">
                 <div className="civ" onClick={() => setShowCivASelector(true)}>
                   <img
@@ -1279,7 +1329,8 @@ const Wrapper = styled.div`
 const ColumnLeft = styled.div`
   width: 32vw;
   @media (max-width: 1100px) {
-    width: 80%;
+    width: 90%;
+    padding: 0.5rem;
   }
 `;
 const ColumnRight = styled.div`
@@ -1370,7 +1421,9 @@ const ColumnRight = styled.div`
   }
 
   @media (max-width: 1100px) {
-    width: 80%;
+    width: 90%;
+
+    padding: 0.5rem;
   }
 `;
 const WidgetHeader = styled.div`
@@ -1558,6 +1611,12 @@ const ResultsForm = styled.div`
     border: 1px solid var(--clr-grey-e);
   }
   @media (max-width: 550px) {
+    .game-number {
+      font-size: 10px;
+    }
+    .games-form {
+      padding: 0.5rem;
+    }
     .game-selector {
       padding-left: 0;
       padding-right: 0;
@@ -1777,7 +1836,7 @@ const Snackbar = styled.div`
   }
 
   .save-changes {
-    font-size: 3rem;
+    font-size: 2rem;
     margin: 0;
   }
 `;
