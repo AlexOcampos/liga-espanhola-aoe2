@@ -7,6 +7,7 @@ import {
   TfiUser,
   TfiViewListAlt,
   TfiLayoutListThumbAlt,
+  TfiLayoutColumn2,
 } from "react-icons/tfi";
 import { Loading, ImageWithFallback } from "../components";
 import { randomAvatar } from "../utils/constants";
@@ -107,6 +108,21 @@ const AdminHome = () => {
             fontSize="1.2em"
           />
           <p>Revisar partidos</p>
+        </div>
+
+        <div className="options">
+          <div className="icon">
+            <TfiLayoutColumn2 />
+          </div>
+
+          <ButtonModern
+            text="Crear partidos"
+            link={`/admin/tournament/${current_tournament}/matches/create`}
+            marginTop="0.5rem"
+            marginBottom="0.5rem"
+            fontSize="1.2em"
+          />
+          <p>Crear partidos manualmente</p>
         </div>
 
         {/* <p>Crear partidos manualmente:</p>

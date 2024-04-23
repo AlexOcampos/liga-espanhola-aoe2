@@ -2963,6 +2963,8 @@ export const api_v3_generate_matches_round_robin = (
 ) =>
   `${backend_server_v3}/api/v1/matches/tournament/${tournamentId}/division/${divisionId}/group/${groupId}/round-robin`;
 
+export const api_v3_create_match = () => `${backend_server_v3}/api/v1/matches/`;
+
 export const api_v3_publish_matches_by_league_day = (
   tournamentId,
   divisionId,

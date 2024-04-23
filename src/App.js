@@ -125,7 +125,11 @@ function App() {
               path="/admin/tournament/:tournamentId/matches"
               element={<AdminTournamentMatches />}
             />
-            <Route exact path="/admin/matches" element={<AdminMatches />} />
+            <Route
+              exact
+              path="/admin/tournament/:tournamentId/matches/create"
+              element={<AdminMatches />}
+            />
             <Route
               exact
               path="/admin/tournament/:tournamentId/division/:divisionId/group/:groupId"

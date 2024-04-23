@@ -1,26 +1,30 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import styled from "styled-components";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
 import {
   season_id,
-  list_of_divisions_url,
   group_detail_url,
   match_creation_url,
   MATCH_PHASE_TYPE_REGULAR_LEAGUE,
   MATCH_PHASE_TYPE_PLAYOFF,
   MATCH_FORMAT_PA3,
   MATCH_FORMAT_BO5,
+  api_v3_get_tournament_by_id,
+  api_v3_list_of_players,
+  api_v3_create_match,
 } from "../utils/constants";
 import { TfiAngleLeft, TfiClose } from "react-icons/tfi";
 import { ButtonModern } from "../components";
 
 const AdminMatches = () => {
+  const { tournamentId } = useParams();
   const { user, accessToken } = useNavContext();
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(true);
   const [divisionsError, setDivisionsError] = useState(false);
+  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
 
   const [playersInProgress, setPlayersInProgress] = useState(false);
   const [playersError, setPlayersError] = useState(false);
@@ -30,9 +34,8 @@ const AdminMatches = () => {
   const [showPhaseSelector, setShowPhaseSelector] = useState(false);
   const [showGroupSelector, setShowGroupSelector] = useState(false);
   const [showLeagueDaySelector, setShowLeagueDaySelector] = useState(false);
-  const [showPlayoffPhaseSelector, setShowPlayoffPhaseSelector] = useState(
-    false
-  );
+  const [showPlayoffPhaseSelector, setShowPlayoffPhaseSelector] =
+    useState(false);
   const [showMatchSystemSelector, setShowMatchSystemSelector] = useState(false);
   const [showPlayerASelector, setShowPlayerASelector] = useState(false);
   const [showPlayerBSelector, setShowPlayerBSelector] = useState(false);
@@ -86,8 +89,37 @@ const AdminMatches = () => {
   };
 
   useEffect(() => {
-    loadDivisions();
-  }, []);
+    const loadDivisions = async () => {
+      const url = api_v3_get_tournament_by_id(tournamentId);
+
+      try {
+        setDivisionsInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const divs = response.data.divisions.sort((a, b) =>
+            a.sequence > b.sequence ? 1 : -1
+          );
+          setDivisions(divs);
+          setDivisionsInProgress(false);
+          setDivisionsError(false);
+          setDivisionsCompleted(true);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setDivisionsInProgress(false);
+          setDivisionsError(true);
+          return false;
+        }
+      } catch (error) {
+        setDivisionsInProgress(false);
+        setDivisionsError(true);
+        return false;
+      }
+    };
+    if (tournamentId) {
+      loadDivisions();
+    }
+  }, [tournamentId]);
 
   useEffect(() => {
     if (selectedDivision || selectedGroup) {
@@ -95,60 +127,27 @@ const AdminMatches = () => {
     }
   }, [selectedDivision, selectedGroup]);
 
-  const loadDivisions = async () => {
-    const url = list_of_divisions_url;
-
-    try {
-      setDivisionsInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        const divs = response.data.sort((a, b) =>
-          a.name.toLowerCase() > b.name.toLowerCase() ? 1 : -1
-        );
-        setDivisions(divs);
-        setDivisionsInProgress(false);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
-        setDivisionsInProgress(false);
-        setDivisionsError(true);
-        return false;
-      }
-    } catch (error) {
-      setDivisionsInProgress(false);
-      setDivisionsError(true);
-      return false;
-    }
-  };
-
   const loadPlayers = async () => {
-    const url = group_detail_url;
-    var playersList = [];
+    const url = api_v3_list_of_players();
 
     try {
       setPlayersInProgress(true);
       setPlayersError(false);
-
-      // TODO: filter one group only if selectedGroup
-      const groups = divisions.filter(
-        (div) => div.divisionId === selectedDivision
-      )[0].groups;
-
-      for (var i = 0; i < groups.length; i++) {
-        const response = await axios.get(
-          url.replace(":groupId", groups[i].groupId)
+      const response = await axios.get(url);
+      if (response.status === 200) {
+        console.log(
+          `(${response.status}) response: ${JSON.stringify(response.data)}`
         );
-        if (response.status === 200) {
-          playersList.push(...response.data.players);
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          setPlayersInProgress(false);
-          setPlayersError(true);
-          return false;
-        }
+        setPlayers(
+          response.data.sort((a, b) => a.username.localeCompare(b.username))
+        );
+      } else {
+        console.log(`(${response.status}) response: ${response.data}`);
+        setPlayersInProgress(false);
+        setPlayersError(true);
+        return false;
       }
 
-      setPlayers(playersList);
       setPlayersInProgress(false);
       setPlayersError(false);
 
@@ -161,39 +160,26 @@ const AdminMatches = () => {
   };
 
   const createMatch = async () => {
-    var groupId = selectedGroup;
-    var groupName = "";
-
-    if (!selectedGroup) {
-      groupId = divisions.filter((d) => d.divisionId === selectedDivision)[0]
-        .groups[0].groupId;
-      groupName = divisions.filter((d) => d.divisionId === selectedDivision)[0]
-        .groups[0].name;
-    } else {
-      groupName = divisions
-        .filter((d) => d.divisionId === selectedDivision)[0]
-        .groups.filter((g) => g.groupId === selectedGroup)[0].name;
-    }
-
     console.log("create match"); // DEBUG
-    var template = {
-      seasonId: season_id,
+    console.log(selectedPlayerA);
+    console.log(selectedPlayerB);
+    const divName = divisions.filter(
+      (div) => div.divisionId === selectedDivision
+    )[0].name;
+    var matchTemplate = {
+      tournamentId: tournamentId,
       divisionId: selectedDivision,
-      divisionName: divisions.filter(
-        (d) => d.divisionId === selectedDivision
-      )[0].name,
-      groupId: groupId,
-      groupName: groupName,
+      divisionName: divName,
       leagueDay: selectedLeagueDay ? selectedLeagueDay : 0,
-      matchDate: "",
-      phase: selectedPhase,
       gamesFormat: selectedMatchSystem,
+      phase: selectedPhase,
       playoffType: selectedPlayoffPhase,
       status: "NOT_STARTED",
       playerAid: selectedPlayerA,
       playerBid: selectedPlayerB,
     };
-    console.log(JSON.stringify(template)); // DEBUG
+
+    console.log(JSON.stringify(matchTemplate)); // DEBUG
 
     setSaveBtnInProgress(true);
     try {
@@ -211,7 +197,11 @@ const AdminMatches = () => {
         },
       };
 
-      const response = await axios.post(match_creation_url, template, config);
+      const response = await axios.post(
+        api_v3_create_match(),
+        matchTemplate,
+        config
+      );
       if (response.status === 201) {
         setSaveBtnInProgress(false);
         setSaveBtnError(false);
@@ -244,7 +234,7 @@ const AdminMatches = () => {
     );
   }
 
-  if (user.isAdmin !== 1) {
+  if (!user.isAdmin) {
     return (
       <Wrapper className="page section section-center">
         Lo siento majete pero estás intentando acceder a donde no debes.
@@ -954,6 +944,7 @@ const Selector = styled.div`
     z-index: 5;
     color: var(--clr-black);
     padding: 2rem;
+    overflow: auto;
 
     .list {
       display: flex;
