@@ -9,8 +9,10 @@ import {
   match_creation_url,
   MATCH_PHASE_TYPE_REGULAR_LEAGUE,
   MATCH_PHASE_TYPE_PLAYOFF,
+  MATCH_PHASE_TYPE_PLAYIN,
   MATCH_FORMAT_PA3,
   MATCH_FORMAT_BO5,
+  MATCH_FORMAT_BO1,
   api_v3_get_tournament_by_id,
   api_v3_list_of_players,
   api_v3_create_match,
@@ -42,10 +44,14 @@ const AdminMatches = () => {
 
   // Form selectors data
   const [divisions, setDivisions] = useState([]);
-  const phases = [MATCH_PHASE_TYPE_REGULAR_LEAGUE, MATCH_PHASE_TYPE_PLAYOFF];
+  const phases = [
+    MATCH_PHASE_TYPE_REGULAR_LEAGUE,
+    MATCH_PHASE_TYPE_PLAYOFF,
+    MATCH_PHASE_TYPE_PLAYIN,
+  ];
   const league_days = [1, 2, 3, 4, 5, 6, 7];
-  const playoff_type = ["Ascenso", "Descenso", "Campeón división"];
-  const match_format = [MATCH_FORMAT_PA3, MATCH_FORMAT_BO5];
+  const playoff_type = ["Ascenso", "Descenso", "Campeón división", "Desempate"];
+  const match_format = [MATCH_FORMAT_PA3, MATCH_FORMAT_BO5, MATCH_FORMAT_BO1];
   const [players, setPlayers] = useState([]);
 
   const [selectedDivision, setSelectedDivision] = useState();
@@ -689,7 +695,9 @@ const AdminMatches = () => {
             )}
 
             {/* PLAYOFF_PHASE SELECTOR */}
-            {selectedDivision && selectedPhase === MATCH_PHASE_TYPE_PLAYOFF ? (
+            {selectedDivision &&
+            (selectedPhase === MATCH_PHASE_TYPE_PLAYOFF ||
+              selectedPhase === MATCH_PHASE_TYPE_PLAYIN) ? (
               <div className="new-match-form-selector">
                 <p className="explanation">Selecciona el tipo de playoff:</p>
                 <div

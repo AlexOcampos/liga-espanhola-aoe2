@@ -5,12 +5,18 @@ import { SlArrowRightCircle, SlPaypal } from "react-icons/sl";
 import { LiaDiscord } from "react-icons/lia";
 import axios from "axios";
 
-import { CalendarHome, DivisionsList, Loading } from "../components";
+import {
+  CalendarHome,
+  DivisionsList,
+  Loading,
+  PlayoffMatches,
+} from "../components";
 
 import {
   discordUrl,
   current_tournament,
   api_v3_get_tournament_by_id,
+  api_v3_get_playoff_matches_by_tournament,
 } from "../utils/constants";
 
 const HomePage2024 = () => {
@@ -18,6 +24,10 @@ const HomePage2024 = () => {
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
+
+  const [playoffMatches, setPlayoffMatches] = useState([]);
+  const [playoffInProgress, setPlayoffInProgress] = useState(true);
+  const [playoffError, setPlayoffError] = useState(false);
 
   useEffect(() => {
     const loadDivisions = async () => {
@@ -49,6 +59,34 @@ const HomePage2024 = () => {
     };
 
     loadDivisions();
+  }, []);
+
+  useEffect(() => {
+    const loadPlayoffs = async () => {
+      const url = api_v3_get_playoff_matches_by_tournament(current_tournament);
+
+      try {
+        setPlayoffInProgress(true);
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          const matches = response.data;
+          setPlayoffMatches(matches);
+          setPlayoffInProgress(false);
+          setPlayoffError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setPlayoffInProgress(false);
+          setPlayoffError(true);
+          return false;
+        }
+      } catch (error) {
+        setPlayoffInProgress(false);
+        setPlayoffError(true);
+        return false;
+      }
+    };
+    loadPlayoffs();
   }, []);
 
   return (
@@ -122,6 +160,26 @@ const HomePage2024 = () => {
 
           {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
             <DivisionsList divisions={divisions} />
+          ) : (
+            ""
+          )}
+        </Column12>
+      </Row>
+      <Row>
+        <Column12>
+          <Label>Temporada 8</Label>
+          <h4>Playoffs</h4>
+          {playoffInProgress ? <Loading /> : ""}
+          {playoffError ? (
+            <p>
+              Ha ocurrido un error cargando los partidos de playoff. Recarga la
+              página
+            </p>
+          ) : (
+            ""
+          )}
+          {!playoffInProgress && !playoffError && playoffMatches ? (
+            <PlayoffMatches matches={playoffMatches} />
           ) : (
             ""
           )}

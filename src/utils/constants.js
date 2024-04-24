@@ -2217,6 +2217,8 @@ export const draftT8 = {
   },
 };
 
+export const BO1T8Map = "Canberra";
+
 export const gamesTemplate_PA3 = [
   {
     sequence: 1,
@@ -2286,6 +2288,18 @@ export const gamesTemplate_BO5 = [
   },
   {
     sequence: 5,
+    gameAoe2Id: "",
+    gameWinner: "",
+    gameCivA: "",
+    gameCivB: "",
+    map: "",
+    gameRec: "",
+  },
+];
+
+export const gamesTemplate_BO1 = [
+  {
+    sequence: 1,
     gameAoe2Id: "",
     gameWinner: "",
     gameCivA: "",
@@ -2792,8 +2806,10 @@ export const AW_REMOVE = -1;
 
 export const MATCH_PHASE_TYPE_REGULAR_LEAGUE = "REGULAR_LEAGUE";
 export const MATCH_PHASE_TYPE_PLAYOFF = "PLAYOFF";
+export const MATCH_PHASE_TYPE_PLAYIN = "PLAYIN";
 export const MATCH_FORMAT_PA3 = "PA3";
 export const MATCH_FORMAT_BO5 = "BO5";
+export const MATCH_FORMAT_BO1 = "BO1";
 
 export const MATCH_STATUS_HIDDEN = "HIDDEN";
 export const MATCH_STATUS_PENDING_DATE = "PENDING_DATE";
@@ -2954,6 +2970,8 @@ export const api_v3_update_match_by_admin = (matchId) =>
   `${backend_server_v3}/api/v1/matches/${matchId}/admin`;
 export const api_v3_get_matches_by_tournament_with_date = (tournamentId) =>
   `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&statuses=${MATCH_STATUS_NOT_STARTED},${MATCH_STATUS_FINISHED},${MATCH_STATUS_REVIEWED}`;
+export const api_v3_get_playoff_matches_by_tournament = (tournamentId) =>
+  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&phases=PLAYOFF,PLAYIN`;
 export const api_v3_delete_matches_by_group = (groupId) =>
   `${backend_server_v3}/api/v1/matches/by_group/${groupId}`;
 export const api_v3_generate_matches_round_robin = (

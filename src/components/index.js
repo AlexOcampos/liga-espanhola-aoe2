@@ -41,6 +41,7 @@ import TournamentHistory from "./TournamentHistory";
 import Lightbox from "./Lightbox";
 import CalendarHome from "./home/CalendarHome";
 import DivisionsList from "./home/DivisionsList";
+import PlayoffMatches from "./home/PlayoffMatches";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 import PlayerProfileCard from "./match/PlayerProfileCard";
 
@@ -82,6 +83,7 @@ export {
   Navbar,
   Notification,
   NotificationHome,
+  PlayoffMatches,
   PlayoffsView,
   Player,
   PlayerProfileCard,

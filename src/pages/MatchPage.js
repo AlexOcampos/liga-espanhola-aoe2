@@ -13,6 +13,7 @@ import {
   AW_BOTH_PLAYERS,
   AW_REMOVE,
   draftT8,
+  BO1T8Map,
 } from "../utils/constants";
 
 // DateTimePicker
@@ -30,6 +31,7 @@ import {
   api_v3_list_of_players_by_playerIds,
   gamesTemplate_PA3,
   gamesTemplate_BO5,
+  gamesTemplate_BO1,
   getMapImage,
   api_v3_update_match_by_players,
   MATCH_STATUS_NOT_STARTED,
@@ -123,6 +125,9 @@ const MatchPage = () => {
           } else if (response.data.gamesFormat === "BO5") {
             console.log("Using BO5 template");
             gamesTemplate = gamesTemplate_BO5;
+          } else if (response.data.gamesFormat === "BO1") {
+            console.log("Using BO1 template");
+            gamesTemplate = gamesTemplate_BO1;
           } else {
             console.log("formato de partida desconocido");
           }
@@ -212,6 +217,14 @@ const MatchPage = () => {
     if (
       match.gamesFormat === "BO5" &&
       (matchResultA === 3 || matchResultB === 3) &&
+      matchStatus !== MATCH_STATUS_REVIEWED
+    ) {
+      setMatchStatus(MATCH_STATUS_FINISHED);
+      return;
+    }
+    if (
+      match.gamesFormat === "BO1" &&
+      (matchResultA === 1 || matchResultB === 1) &&
       matchStatus !== MATCH_STATUS_REVIEWED
     ) {
       setMatchStatus(MATCH_STATUS_FINISHED);
@@ -585,8 +598,17 @@ const MatchPage = () => {
 
   const gameSelector = () => {
     // Determinar el número de juegos según el formato del partido
-    const gamesCount =
-      match.gamesFormat === "PA3" ? 3 : match.gamesFormat === "BO5" ? 5 : 3;
+    var gamesCount = 0;
+
+    if (match.gamesFormat === "PA3") {
+      gamesCount = 3;
+    }
+    if (match.gamesFormat === "BO5") {
+      gamesCount = 5;
+    }
+    if (match.gamesFormat === "BO1") {
+      gamesCount = 1;
+    }
 
     // Crear un array de elementos de juego
     const gameItems = [];
@@ -943,70 +965,96 @@ const MatchPage = () => {
           <Row>
             <Column>
               <h2>Antes de empezar</h2>
-              <div className="draft-form">
-                <a
-                  target="_black"
-                  href={
-                    match.gamesFormat === "PA3"
-                      ? draftT8.draft_PA3.mapLink
-                      : draftT8.draft_BO5.mapLink
-                  }
-                >
-                  <img
-                    src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                    alt="draft icon"
-                    className="draft-icon"
+              {match.gamesFormat !== "BO1" ? (
+                <div className="draft-form">
+                  <a
+                    target="_black"
+                    href={
+                      match.gamesFormat === "PA3"
+                        ? draftT8.draft_PA3.mapLink
+                        : draftT8.draft_BO5.mapLink
+                    }
+                  >
+                    <img
+                      src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                      alt="draft icon"
+                      className="draft-icon"
+                    />
+                  </a>
+                  <span>Draft mapas:</span>
+                  <input
+                    type="text"
+                    className="input-medium"
+                    placeholder="link draft mapas"
+                    value={mapDraft}
+                    onChange={(event) => setMapDraft(event.target.value)}
                   />
-                </a>
-                <span>Draft mapas:</span>
-                <input
-                  type="text"
-                  className="input-medium"
-                  placeholder="link draft mapas"
-                  value={mapDraft}
-                  onChange={(event) => setMapDraft(event.target.value)}
-                />
-              </div>
-              <div className="draft-form">
-                <a
-                  target="_black"
-                  href={
-                    match.gamesFormat === "PA3"
-                      ? draftT8.draft_PA3.civLink
-                      : draftT8.draft_BO5.civLink
-                  }
-                >
-                  <img
-                    src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                    alt="draft icon"
-                    className="draft-icon"
+                </div>
+              ) : (
+                ""
+              )}
+              {match.gamesFormat !== "BO1" ? (
+                <div className="draft-form">
+                  <a
+                    target="_black"
+                    href={
+                      match.gamesFormat === "PA3"
+                        ? draftT8.draft_PA3.civLink
+                        : draftT8.draft_BO5.civLink
+                    }
+                  >
+                    <img
+                      src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                      alt="draft icon"
+                      className="draft-icon"
+                    />
+                  </a>
+                  <span>Draft civis:</span>
+                  <input
+                    type="text"
+                    className="input-medium"
+                    placeholder="link draft civis"
+                    value={civDraft}
+                    onChange={(event) => setCivDraft(event.target.value)}
                   />
-                </a>
-                <span>Draft civis:</span>
-                <input
-                  type="text"
-                  className="input-medium"
-                  placeholder="link draft civis"
-                  value={civDraft}
-                  onChange={(event) => setCivDraft(event.target.value)}
-                />
-              </div>
-              <div className="draft-info">
-                <TfiInfoAlt />
+                </div>
+              ) : (
+                ""
+              )}
+              {match.gamesFormat !== "BO1" ? (
+                <div className="draft-info">
+                  <TfiInfoAlt />
+                  <div>
+                    <p>Antes de comenzar a jugar debéis:</p>
+                    <p>
+                      {" "}
+                      - 1º draft de mapas (Anfitrión: {playerA.username} |
+                      Invitado: {playerB.username})
+                    </p>
+                    <p>
+                      {" "}
+                      - 2º draft de civis (Anfitrión: {playerA.username} |
+                      Invitado: {playerB.username})
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                ""
+              )}
+              {match.gamesFormat === "BO1" ? (
                 <div>
-                  <p>Antes de comenzar a jugar debéis:</p>
                   <p>
-                    {" "}
-                    - 1º draft de mapas (Anfitrión: {playerA.username} |
-                    Invitado: {playerB.username})
+                    No hay draft de mapas. Se juega el mapa decidido por la
+                    organización: {BO1T8Map}
                   </p>
                   <p>
-                    {" "}
-                    - 2º draft de civis (Anfitrión: {playerA.username} |
-                    Invitado: {playerB.username})
+                    Tampoco hay draft de civis. Se juega la civilización que
+                    queráis (free pick incluido "random" y "espejo")
                   </p>
                 </div>
-              </div>
+              ) : (
+                ""
+              )}
             </Column>
           </Row>
         ) : (
@@ -1053,10 +1101,20 @@ const MatchPage = () => {
                     Sistema de competición: <b>{match.gamesFormat}</b>{" "}
                     {match.gamesFormat === "PA3"
                       ? "(se juegan las 3 partidas)"
-                      : "(se juega al mejor de 5)"}
+                      : ""}
+                    {match.gamesFormat === "BO5"
+                      ? "(se juega al mejor de 5)"
+                      : ""}
+                    {match.gamesFormat === "BO1"
+                      ? "(se juega una sola partida)"
+                      : ""}
                   </p>
                   <p>{"  "}</p>
-                  <p>Orden de juego de las partidas:</p>
+                  {match.gamesFormat !== "BO1" ? (
+                    <p>Orden de juego de las partidas:</p>
+                  ) : (
+                    ""
+                  )}
                   {match.gamesFormat === "PA3" ? (
                     <div style={{ marginBottom: "1rem" }}>
                       <div style={{ display: "flex", marginBottom: "0.5rem" }}>
