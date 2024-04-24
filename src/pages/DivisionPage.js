@@ -208,12 +208,12 @@ const DivisionPage = () => {
             >
               Liga
             </div>{" "}
-            <div
+            {/* <div
               className={`group-sel ${!isRegularLeague ? "selected" : ""}`}
               onClick={() => setIsRegularLeague(false)}
             >
               Playoffs
-            </div>
+            </div> */}
           </div>
         </GroupInfo>
 
