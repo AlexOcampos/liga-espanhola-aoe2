@@ -98,9 +98,7 @@ const HomePage2024 = () => {
         </Link>
       </Notifications> */}
 
-      <Notifications>
-        Arranca la Jornada 4. Tenéis hasta el 09/Abr a las 23:59 para jugarla.
-      </Notifications>
+      <Notifications>Empiezan los playoff!</Notifications>
       <Row>
         <Column8Left>
           <Column1>
