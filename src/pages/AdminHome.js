@@ -21,18 +21,28 @@ const AdminHome = () => {
   const { user } = useNavContext();
   const [tournaments, setTournaments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [currentTournament, setCurrentTournament] =
-    useState(current_tournament);
+  const [selectedTournament, setSelectedTournament] = useState({
+    id: "",
+    name: "",
+  });
 
   useEffect(() => {
     const fetchTournaments = async () => {
       setIsLoading(true);
       try {
         const { data } = await axios.get(api_v3_list_of_tournaments());
+        // Ordenar las temporadas por fecha de inicio en orden descendente (más reciente primero)
         const sortedTournaments = data.sort(
-          (a, b) => new Date(a.startDate) - new Date(b.startDate)
+          (a, b) => new Date(b.startDate) - new Date(a.startDate)
         );
         setTournaments(sortedTournaments);
+        // Seleccionar la temporada más actual (la primera en la lista ordenada)
+        if (sortedTournaments.length > 0) {
+          setSelectedTournament({
+            id: sortedTournaments[0].tournamentId,
+            name: sortedTournaments[0].name,
+          });
+        }
       } catch (error) {
         console.error("Error fetching data:", error);
       } finally {
@@ -62,10 +72,10 @@ const AdminHome = () => {
       <WelcomeMessage user={user} />
       <TournamentList
         tournaments={tournaments}
-        currentTournament={currentTournament}
-        setCurrentTournament={setCurrentTournament}
+        currentTournament={selectedTournament}
+        setCurrentTournament={setSelectedTournament}
       />
-      <ActionButtons currentTournament={currentTournament} />
+      <ActionButtons currentTournament={selectedTournament} />
     </Wrapper>
   );
 };
@@ -107,11 +117,16 @@ const TournamentList = ({
       <div
         key={tournament.tournamentId}
         className={`tournament-item ${
-          currentTournament === tournament.tournamentId
+          currentTournament.id === tournament.tournamentId
             ? "tournament-item-selected"
             : ""
         }`}
-        onClick={() => setCurrentTournament(tournament.tournamentId)}
+        onClick={() =>
+          setCurrentTournament({
+            id: tournament.tournamentId,
+            name: tournament.name,
+          })
+        }
       >
         {tournament.name.replace("Temporada ", "T")}
       </div>
@@ -126,26 +141,32 @@ const ActionButtons = ({ currentTournament }) => (
   <Content>
     <ActionItem
       icon={<TfiUser />}
-      text="Inscripciones T8"
-      link={`/admin/registrations/${currentTournament}`}
+      text={`Inscripciones ${currentTournament.name.replace(
+        "Temporada ",
+        "T"
+      )}`}
+      link={`/admin/registrations/${currentTournament.id}`}
       description="Gestionar las inscripciones de jugadores"
     />
     <ActionItem
       icon={<TfiViewListAlt />}
-      text="Admin T8"
-      link={`/admin/tournament/${currentTournament}`}
+      text={`Admin ${currentTournament.name.replace("Temporada ", "T")}`}
+      link={`/admin/tournament/${currentTournament.id}`}
       description="Gestionar divisiones y grupos"
     />
     <ActionItem
       icon={<TfiLayoutListThumbAlt />}
-      text="Partidos T8"
-      link={`/admin/tournament/${currentTournament}/matches`}
+      text={`Partidos ${currentTournament.name.replace("Temporada ", "T")}`}
+      link={`/admin/tournament/${currentTournament.id}/matches`}
       description="Revisar partidos"
     />
     <ActionItem
       icon={<TfiLayoutColumn2 />}
-      text="Crear partidos"
-      link={`/admin/tournament/${currentTournament}/matches/create`}
+      text={`Crear partidos ${currentTournament.name.replace(
+        "Temporada ",
+        "T"
+      )}`}
+      link={`/admin/tournament/${currentTournament.id}/matches/create`}
       description="Crear partidos manualmente"
     />
   </Content>
