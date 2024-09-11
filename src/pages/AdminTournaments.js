@@ -36,85 +36,73 @@ const AdminTournaments = () => {
     axios
       .get(api_v3_list_of_tournaments())
       .then((response) => {
-        const sortedTournaments = response.data.sort((a, b) => {
-          return new Date(a.startDate) - new Date(b.startDate);
-        });
+        const sortedTournaments = response.data.sort(
+          (a, b) => new Date(a.startDate) - new Date(b.startDate)
+        );
         setTournaments(sortedTournaments);
         setIsLoading(false);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
+  const handleRequest = (method, url, data, callback) => {
+    setLoadingState({ isLoading: true, error: null });
+    axios({ method, url, data })
+      .then((response) => {
+        setLoadingState({ isLoading: false, error: false });
+        callback(response.data);
+      })
+      .catch((error) => {
+        setLoadingState({ isLoading: false, error: true });
+        console.error("Error:", error);
+      });
+  };
+
   const updateTournament = (tournamentId, newTournaments) => {
     const tournament = newTournaments.find(
       (t) => t.tournamentId === tournamentId
     );
+    if (!tournament) return console.error("Tournament not found");
 
-    if (!tournament) {
-      console.error("Tournament not found");
-      return;
-    }
-
-    setLoadingState({ isLoading: true, error: null });
-
-    axios
-      .put(api_v3_update_tournament_by_id(tournamentId), {
-        tournamentId: tournament.tournamentId,
+    handleRequest(
+      "put",
+      api_v3_update_tournament_by_id(tournamentId),
+      {
+        ...tournament,
         image: tournament.image || "", // Por si no tienes campo image
-        name: tournament.name,
-        link: tournament.link,
-        type: tournament.type,
-        status: tournament.status,
-        startDate: tournament.startDate,
-        endDate: tournament.endDate,
-      })
-      .then((response) => {
-        setLoadingState({ isLoading: false, error: false });
-        console.log("Tournament updated successfully:", response.data);
-      })
-      .catch((error) => {
-        setLoadingState({ isLoading: false, error: true });
-        console.error("Error updating tournament:", error);
-      });
+      },
+      (updatedTournament) => {
+        console.log("Tournament updated successfully:", updatedTournament);
+      }
+    );
   };
 
   const updateTournamentField = (tournamentId, field, value) => {
-    const newTournaments = tournaments.map((tournament) => {
-      if (tournament.tournamentId === tournamentId) {
-        return {
-          ...tournament,
-          [field]: value,
-        };
-      }
-      return tournament;
-    });
+    const newTournaments = tournaments.map((tournament) =>
+      tournament.tournamentId === tournamentId
+        ? { ...tournament, [field]: value }
+        : tournament
+    );
     setTournaments(newTournaments);
-
     updateTournament(tournamentId, newTournaments);
   };
 
   const createTournament = () => {
-    setLoadingState({ isLoading: true, error: null });
-
-    axios
-      .post(api_v3_create_tournament_by_id(), {
+    handleRequest(
+      "post",
+      api_v3_create_tournament_by_id(),
+      {
         ...newTournament,
         tournamentId: "", // El servidor debe generar esto
         image: "",
         timeCreated: new Date().toISOString(),
         timeUpdated: new Date().toISOString(),
-      })
-      .then((response) => {
-        setLoadingState({ isLoading: false, error: false });
-        console.log("Tournament created successfully:", response.data);
-
-        // Actualiza la lista de torneos
-        setTournaments([...tournaments, response.data]);
-      })
-      .catch((error) => {
-        setLoadingState({ isLoading: false, error: true });
-        console.error("Error creating tournament:", error);
-      });
+      },
+      (createdTournament) => {
+        setTournaments([...tournaments, createdTournament]);
+        console.log("Tournament created successfully:", createdTournament);
+      }
+    );
   };
 
   if (!user) {
@@ -128,7 +116,7 @@ const AdminTournaments = () => {
   if (!user.isAdmin) {
     return (
       <Wrapper className="page section section-center">
-        Lo siento majete pero estás intentando acceder a donde no debes.
+        Lo siento majete, pero estás intentando acceder a donde no debes.
       </Wrapper>
     );
   }
@@ -170,7 +158,7 @@ const AdminTournaments = () => {
       )}
 
       <div className="title">
-        <h2>Create tournament</h2>
+        <h2>Create Tournament</h2>
         <div className="underline"></div>
       </div>
       <div className="other-options">
@@ -181,103 +169,102 @@ const AdminTournaments = () => {
       </div>
 
       <Content>
-        {tournaments.map((tournament) => {
-          return (
-            <TournamentItems
-              key={tournament.tournamentId}
-              className={`tournament-item ${
-                currentTournament === tournament.tournamentId
-                  ? "tournament-item-selected"
-                  : ""
-              }`}
-              onClick={() => setCurrentTournament(tournament.tournamentId)}
-            >
-              <Field>
-                Name:
-                <input
-                  value={tournament.name ? tournament.name : ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "name",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                Link:
-                <input
-                  value={tournament.link ? tournament.link : ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "link",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                Type:
-                <input
-                  value={tournament.type ? tournament.type : ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "type",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                StartDate:
-                <input
-                  value={tournament.startDate ? tournament.startDate : ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "startDate",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                EndDate:
-                <input
-                  value={tournament.endDate ? tournament.endDate : ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "endDate",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                Status:
-                <select
-                  value={tournament.status ? tournament.status : ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "status",
-                      e.target.value
-                    )
-                  }
-                >
-                  <option value="private">Private</option>
-                  <option value="registers">Registers</option>
-                  <option value="on going">On Going</option>
-                  <option value="finished">Finished</option>
-                </select>
-              </Field>
-            </TournamentItems>
-          );
-        })}
+        {tournaments.map((tournament) => (
+          <TournamentItems
+            key={tournament.tournamentId}
+            className={`tournament-item ${
+              currentTournament === tournament.tournamentId
+                ? "tournament-item-selected"
+                : ""
+            }`}
+            onClick={() => setCurrentTournament(tournament.tournamentId)}
+          >
+            <Field>
+              Name:
+              <input
+                value={tournament.name || ""}
+                onChange={(e) =>
+                  updateTournamentField(
+                    tournament.tournamentId,
+                    "name",
+                    e.target.value
+                  )
+                }
+              />
+            </Field>
+            <Field>
+              Link:
+              <input
+                value={tournament.link || ""}
+                onChange={(e) =>
+                  updateTournamentField(
+                    tournament.tournamentId,
+                    "link",
+                    e.target.value
+                  )
+                }
+              />
+            </Field>
+            <Field>
+              Type:
+              <input
+                value={tournament.type || ""}
+                onChange={(e) =>
+                  updateTournamentField(
+                    tournament.tournamentId,
+                    "type",
+                    e.target.value
+                  )
+                }
+              />
+            </Field>
+            <Field>
+              StartDate:
+              <input
+                value={tournament.startDate || ""}
+                onChange={(e) =>
+                  updateTournamentField(
+                    tournament.tournamentId,
+                    "startDate",
+                    e.target.value
+                  )
+                }
+              />
+            </Field>
+            <Field>
+              EndDate:
+              <input
+                value={tournament.endDate || ""}
+                onChange={(e) =>
+                  updateTournamentField(
+                    tournament.tournamentId,
+                    "endDate",
+                    e.target.value
+                  )
+                }
+              />
+            </Field>
+            <Field>
+              Status:
+              <select
+                value={tournament.status || ""}
+                onChange={(e) =>
+                  updateTournamentField(
+                    tournament.tournamentId,
+                    "status",
+                    e.target.value
+                  )
+                }
+              >
+                <option value="private">Private</option>
+                <option value="registers">Registers</option>
+                <option value="on going">On Going</option>
+                <option value="finished">Finished</option>
+              </select>
+            </Field>
+          </TournamentItems>
+        ))}
+
         <div className="create-tournament">
           <h3>Create New Tournament</h3>
           <Field>
@@ -363,14 +350,6 @@ const Wrapper = styled.section`
   .underline {
     margin-left: 0;
   }
-  .error {
-    width: 100%;
-    height: 60vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
   .other-options {
     margin-bottom: 4rem;
   }
@@ -381,36 +360,6 @@ const Content = styled.div`
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-
-  .options {
-    background-color: var(--clr-grey-c);
-    border: 2px solid var(--clr-grey-d);
-    border-radius: 10px;
-    margin: 1rem;
-    padding: 1rem;
-    height: 14rem;
-    width: 24rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    p {
-      margin: 0.5rem;
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-  }
-  .icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 8rem;
-    height: 8rem;
-    > * {
-      width: 3rem;
-      height: 3rem;
-    }
-  }
 `;
 
 const TournamentItems = styled.div`
@@ -432,7 +381,8 @@ const Field = styled.div`
   display: flex;
   flex-direction: column;
   margin: 0.5rem;
-  input {
+  input,
+  select {
     background: transparent;
     height: 2rem;
     width: 80%;
@@ -441,6 +391,11 @@ const Field = styled.div`
     outline: 0;
     color: var(--clr-grey-1);
     transition: border-color 0.2s;
+  }
+
+  select option {
+    background-color: var(--clr-white);
+    color: var(--clr-black);
   }
 `;
 
