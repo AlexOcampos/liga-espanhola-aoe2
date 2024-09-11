@@ -1,22 +1,20 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { ButtonModern } from "../components";
+import { ButtonModern, Loading, ImageWithFallback } from "../components";
 import { useNavContext } from "../context/nav_context";
 import { FiSettings } from "react-icons/fi";
-
-import axios from "axios";
-import {
-  current_tournament,
-  api_v3_list_of_tournaments,
-} from "../utils/constants";
 import {
   TfiUser,
   TfiViewListAlt,
   TfiLayoutListThumbAlt,
   TfiLayoutColumn2,
 } from "react-icons/tfi";
-import { Loading, ImageWithFallback } from "../components";
-import { randomAvatar } from "../utils/constants";
+import axios from "axios";
+import {
+  current_tournament,
+  api_v3_list_of_tournaments,
+  randomAvatar,
+} from "../utils/constants";
 import { Link } from "react-router-dom";
 
 const AdminHome = () => {
@@ -27,162 +25,145 @@ const AdminHome = () => {
     useState(current_tournament);
 
   useEffect(() => {
-    setIsLoading(true);
-    axios
-      .get(api_v3_list_of_tournaments())
-      .then((response) => {
-        const sortedTournaments = response.data.sort((a, b) => {
-          return new Date(a.startDate) - new Date(b.startDate);
-        });
+    const fetchTournaments = async () => {
+      setIsLoading(true);
+      try {
+        const { data } = await axios.get(api_v3_list_of_tournaments());
+        const sortedTournaments = data.sort(
+          (a, b) => new Date(a.startDate) - new Date(b.startDate)
+        );
         setTournaments(sortedTournaments);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
         setIsLoading(false);
-      })
-      .catch((error) => console.error("Error fetching data:", error));
+      }
+    };
+    fetchTournaments();
   }, []);
 
   if (!user) {
-    console.log(user);
     return (
-      <Wrapper className="page section section-center">
-        Debes iniciar sesión para acceder a este perfil.
-      </Wrapper>
+      <Unauthorized message="Debes iniciar sesión para acceder a este perfil." />
     );
   }
 
   if (!user.isAdmin) {
     return (
-      <Wrapper className="page section section-center">
-        Lo siento majete pero estás intentando acceder a donde no debes.
-      </Wrapper>
+      <Unauthorized message="Lo siento, pero estás intentando acceder a donde no debes." />
     );
   }
 
-  if (isLoading) {
-    return <Loading />;
-  }
+  if (isLoading) return <Loading />;
 
   return (
     <Wrapper>
-      <div className="title">
-        <h2>Admin Panel</h2>
-        <div className="underline"></div>
-      </div>
-      <Hello>
-        <PlayerIcon>
-          <ImageWithFallback
-            src={user.discordAvatarURL || randomAvatar()}
-            alt={user.username}
-            fallbackSrc={randomAvatar()}
-          />
-        </PlayerIcon>
-        <div>
-          <p>Hola {user.username}, estás guapísimo como siempre :)</p>
-          <p>Que tengas un feliz día administrando la liga.</p>
-        </div>
-      </Hello>
-
-      <TournamentItems>
-        {tournaments.map((tournament) => {
-          return (
-            <div
-              key={tournament.tournamentId}
-              className={`tournament-item ${
-                currentTournament === tournament.tournamentId
-                  ? "tournament-item-selected"
-                  : ""
-              }`}
-              onClick={() => setCurrentTournament(tournament.tournamentId)}
-            >
-              {tournament.name.replace("Temporada ", "T")}
-            </div>
-          );
-        })}
-        <Link
-          to="/admin/tournament/admin"
-          className={`tournament-item-settings`}
-        >
-          <FiSettings />
-        </Link>
-      </TournamentItems>
-
-      <Content>
-        <div className="options">
-          <div className="icon">
-            <TfiUser />
-          </div>
-          <ButtonModern
-            text="Inscripciones T8"
-            link={`/admin/registrations/${current_tournament}`}
-            marginTop="0.5rem"
-            marginBottom="0.5rem"
-            fontSize="1.2em"
-          />
-          <p>Gestionar las inscripciones de jugadores</p>
-        </div>
-        <div className="options">
-          <div className="icon">
-            <TfiViewListAlt />
-          </div>
-
-          <ButtonModern
-            text="Admin T8"
-            link={`/admin/tournament/${current_tournament}`}
-            marginTop="0.5rem"
-            marginBottom="0.5rem"
-            fontSize="1.2em"
-          />
-          <p>Gestionar divisiones y grupos</p>
-        </div>
-
-        <div className="options">
-          <div className="icon">
-            <TfiLayoutListThumbAlt />
-          </div>
-
-          <ButtonModern
-            text="Partidos T8"
-            link={`/admin/tournament/${current_tournament}/matches`}
-            marginTop="0.5rem"
-            marginBottom="0.5rem"
-            fontSize="1.2em"
-          />
-          <p>Revisar partidos</p>
-        </div>
-
-        <div className="options">
-          <div className="icon">
-            <TfiLayoutColumn2 />
-          </div>
-
-          <ButtonModern
-            text="Crear partidos"
-            link={`/admin/tournament/${current_tournament}/matches/create`}
-            marginTop="0.5rem"
-            marginBottom="0.5rem"
-            fontSize="1.2em"
-          />
-          <p>Crear partidos manualmente</p>
-        </div>
-
-        {/* <p>Crear partidos manualmente:</p>
-            <ButtonModern
-              text="Crear Partidos"
-              link="/admin/matches"
-              marginTop="0.5rem"
-              marginBottom="0.5rem"
-              fontSize="1.2em"
-            /> */}
-        {/* <ButtonModern
-              text="Grupos"
-              link="/admin/groups"
-              marginTop="0.5rem"
-              marginBottom="0.5rem"
-              fontSize="1.2em"
-            /> */}
-      </Content>
+      <Header title="Admin Panel" />
+      <WelcomeMessage user={user} />
+      <TournamentList
+        tournaments={tournaments}
+        currentTournament={currentTournament}
+        setCurrentTournament={setCurrentTournament}
+      />
+      <ActionButtons currentTournament={currentTournament} />
     </Wrapper>
   );
 };
+
+const Unauthorized = ({ message }) => (
+  <Wrapper className="page section section-center">{message}</Wrapper>
+);
+
+const Header = ({ title }) => (
+  <div className="title">
+    <h2>{title}</h2>
+    <div className="underline"></div>
+  </div>
+);
+
+const WelcomeMessage = ({ user }) => (
+  <Hello>
+    <PlayerIcon>
+      <ImageWithFallback
+        src={user.discordAvatarURL || randomAvatar()}
+        alt={user.username}
+        fallbackSrc={randomAvatar()}
+      />
+    </PlayerIcon>
+    <div>
+      <p>Hola {user.username}, estás guapísimo como siempre :)</p>
+      <p>Que tengas un feliz día administrando la liga.</p>
+    </div>
+  </Hello>
+);
+
+const TournamentList = ({
+  tournaments,
+  currentTournament,
+  setCurrentTournament,
+}) => (
+  <TournamentItems>
+    {tournaments.map((tournament) => (
+      <div
+        key={tournament.tournamentId}
+        className={`tournament-item ${
+          currentTournament === tournament.tournamentId
+            ? "tournament-item-selected"
+            : ""
+        }`}
+        onClick={() => setCurrentTournament(tournament.tournamentId)}
+      >
+        {tournament.name.replace("Temporada ", "T")}
+      </div>
+    ))}
+    <Link to="/admin/tournament/admin" className="tournament-item-settings">
+      <FiSettings />
+    </Link>
+  </TournamentItems>
+);
+
+const ActionButtons = ({ currentTournament }) => (
+  <Content>
+    <ActionItem
+      icon={<TfiUser />}
+      text="Inscripciones T8"
+      link={`/admin/registrations/${currentTournament}`}
+      description="Gestionar las inscripciones de jugadores"
+    />
+    <ActionItem
+      icon={<TfiViewListAlt />}
+      text="Admin T8"
+      link={`/admin/tournament/${currentTournament}`}
+      description="Gestionar divisiones y grupos"
+    />
+    <ActionItem
+      icon={<TfiLayoutListThumbAlt />}
+      text="Partidos T8"
+      link={`/admin/tournament/${currentTournament}/matches`}
+      description="Revisar partidos"
+    />
+    <ActionItem
+      icon={<TfiLayoutColumn2 />}
+      text="Crear partidos"
+      link={`/admin/tournament/${currentTournament}/matches/create`}
+      description="Crear partidos manualmente"
+    />
+  </Content>
+);
+
+const ActionItem = ({ icon, text, link, description }) => (
+  <div className="options">
+    <div className="icon">{icon}</div>
+    <ButtonModern
+      text={text}
+      link={link}
+      marginTop="0.5rem"
+      marginBottom="0.5rem"
+      fontSize="1.2em"
+    />
+    <p>{description}</p>
+  </div>
+);
 
 const Wrapper = styled.section`
   display: flex;
@@ -230,18 +211,21 @@ const Content = styled.div`
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
+
     p {
       margin: 0.5rem;
       font-size: 0.9rem;
       font-style: italic;
     }
   }
+
   .icon {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 8rem;
     height: 8rem;
+
     > * {
       width: 3rem;
       height: 3rem;
@@ -276,6 +260,7 @@ const TournamentItems = styled.div`
   padding-right: 2rem;
   background-color: var(--clr-grey-d);
   border-radius: 10px;
+
   .tournament-item-settings {
     width: 4rem;
     margin-left: 2rem;
@@ -299,15 +284,18 @@ const TournamentItems = styled.div`
     cursor: pointer;
     border: 1px solid var(--clr-grey-d);
   }
+
   .tournament-item:hover {
     background-color: var(--clr-black);
     border-radius: 20px;
     border: 1px solid var(--clr-violet);
   }
+
   .tournament-item-selected {
     background-color: var(--clr-black);
     border-radius: 20px;
     border: 1px solid var(--clr-violet);
   }
 `;
+
 export default AdminHome;
