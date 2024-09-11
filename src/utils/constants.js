@@ -1,3 +1,7 @@
+//export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+export const backend_server_v3 = "http://127.0.0.1:8000";
+//export const backend_server_v3 = "https://leabe3.azurewebsites.net";
+
 export const links = [
   {
     id: 1,
@@ -2853,8 +2857,8 @@ export const BANNED = "BANNED";
 // 2024 =======================================================================
 export const static_server =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static";
-//export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const frontend_server = "http://localhost:3000";
+//export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 export const login_url_discord =
   "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
 export const redirect_login_url = `${frontend_server}`;
@@ -2891,9 +2895,6 @@ export const PLAYERDESCANSA = {
   timeCreated: "04-03-2024 08:08:27",
   timeUpdated: "04-03-2024 08:08:27",
 };
-
-export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-//export const backend_server_v3 = "http://127.0.0.1:8000";
 
 // Players APIs
 export const api_v3_list_of_players_admin = (tournamentId, filterNoGroup) =>
@@ -2933,6 +2934,12 @@ export const api_v3_list_of_tournaments = () =>
   `${backend_server_v3}/api/v1/tournament/`;
 export const api_v3_get_tournament_by_id = (tournamentId) =>
   `${backend_server_v3}/api/v1/tournament/${tournamentId}`;
+
+export const api_v3_update_tournament_by_id = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}`;
+
+export const api_v3_create_tournament_by_id = () =>
+  `${backend_server_v3}/api/v1/tournament`;
 
 // Division APIs
 export const api_v3_get_division_by_id = (divisionId) =>

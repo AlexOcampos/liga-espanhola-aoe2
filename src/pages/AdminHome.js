@@ -1,8 +1,14 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { ButtonModern } from "../components";
 import { useNavContext } from "../context/nav_context";
-import { current_tournament } from "../utils/constants";
+import { FiSettings } from "react-icons/fi";
+
+import axios from "axios";
+import {
+  current_tournament,
+  api_v3_list_of_tournaments,
+} from "../utils/constants";
 import {
   TfiUser,
   TfiViewListAlt,
@@ -11,24 +17,28 @@ import {
 } from "react-icons/tfi";
 import { Loading, ImageWithFallback } from "../components";
 import { randomAvatar } from "../utils/constants";
+import { Link } from "react-router-dom";
 
 const AdminHome = () => {
   const { user } = useNavContext();
-  /* const [divisions, setDivisions] = useState([]);
+  const [tournaments, setTournaments] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [currentTournament, setCurrentTournament] =
+    useState(current_tournament);
 
   useEffect(() => {
-    async function fetchData() {
-      // You can await here
-      try {
-        const response = await axios.get(`${divisions_url}5`);
-        const seasonDivision = response.data;
-        setDivisions(seasonDivision);
-      } catch (error) {
-        console.log("Error loading de divisions");
-      }
-    }
-    fetchData();
-  }, []); */
+    setIsLoading(true);
+    axios
+      .get(api_v3_list_of_tournaments())
+      .then((response) => {
+        const sortedTournaments = response.data.sort((a, b) => {
+          return new Date(a.startDate) - new Date(b.startDate);
+        });
+        setTournaments(sortedTournaments);
+        setIsLoading(false);
+      })
+      .catch((error) => console.error("Error fetching data:", error));
+  }, []);
 
   if (!user) {
     console.log(user);
@@ -45,6 +55,10 @@ const AdminHome = () => {
         Lo siento majete pero estás intentando acceder a donde no debes.
       </Wrapper>
     );
+  }
+
+  if (isLoading) {
+    return <Loading />;
   }
 
   return (
@@ -66,6 +80,31 @@ const AdminHome = () => {
           <p>Que tengas un feliz día administrando la liga.</p>
         </div>
       </Hello>
+
+      <TournamentItems>
+        {tournaments.map((tournament) => {
+          return (
+            <div
+              key={tournament.tournamentId}
+              className={`tournament-item ${
+                currentTournament === tournament.tournamentId
+                  ? "tournament-item-selected"
+                  : ""
+              }`}
+              onClick={() => setCurrentTournament(tournament.tournamentId)}
+            >
+              {tournament.name.replace("Temporada ", "T")}
+            </div>
+          );
+        })}
+        <Link
+          to="/admin/tournament/admin"
+          className={`tournament-item-settings`}
+        >
+          <FiSettings />
+        </Link>
+      </TournamentItems>
+
       <Content>
         <div className="options">
           <div className="icon">
@@ -224,6 +263,51 @@ const PlayerIcon = styled.div`
     border-radius: 50%;
     width: 6rem;
     height: 6rem;
+  }
+`;
+
+const TournamentItems = styled.div`
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  background-color: var(--clr-grey-d);
+  border-radius: 10px;
+  .tournament-item-settings {
+    width: 4rem;
+    margin-left: 2rem;
+    padding: 0.5rem;
+
+    :hover {
+      cursor: pointer;
+      background-color: var(--clr-black);
+    }
+  }
+
+  .tournament-item {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 0.3rem;
+    padding-top: 0.3rem;
+    margin-bottom: 0.3rem;
+    margin-top: 0.3rem;
+    cursor: pointer;
+    border: 1px solid var(--clr-grey-d);
+  }
+  .tournament-item:hover {
+    background-color: var(--clr-black);
+    border-radius: 20px;
+    border: 1px solid var(--clr-violet);
+  }
+  .tournament-item-selected {
+    background-color: var(--clr-black);
+    border-radius: 20px;
+    border: 1px solid var(--clr-violet);
   }
 `;
 export default AdminHome;

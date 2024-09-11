@@ -93,5 +93,25 @@
 [ ] Admin groups -> gestionar jugadores por grupo (mostrar solo jugadores sin grupo; ahora se muestra todos)
 [ ] Migración generación de grupos y divisiones de forma automática
 [ ] Migrar front a MUI X
-[ ] Actualizar estado de la temporada y cerrar inscripciones automáticamente
 [ ] Link tutorial de mapas
+
+# T9
+
+## Pre-registros
+
+[x] Crear nueva temporada
+[ ] Opciones de Admin con nueva temporada
+[ ] Habilitar registros nueva temporada
+[ ] Aviso mínimo de 10 partidas
+[ ] Actualizar estado de la temporada y cerrar inscripciones automáticamente
+[ ] Actualizar reglas
+
+# Pre-temporada
+
+[ ] Creación de grupos (ver con Sigme)
+[ ] Subir recs
+[ ] Comprimir recs
+
+# Otros
+
+[ ] Al crear temporada en AdminTournaments, que no se actualice cada vez que se escribe en un input. Esperar 1-2 segundos sin escribir o perder el foco del campo
