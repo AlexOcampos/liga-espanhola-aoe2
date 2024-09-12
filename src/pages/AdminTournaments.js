@@ -179,89 +179,92 @@ const AdminTournaments = () => {
             }`}
             onClick={() => setCurrentTournament(tournament.tournamentId)}
           >
-            <Field>
-              Name:
-              <input
-                value={tournament.name || ""}
-                onChange={(e) =>
-                  updateTournamentField(
-                    tournament.tournamentId,
-                    "name",
-                    e.target.value
-                  )
-                }
-              />
-            </Field>
-            <Field>
-              Link:
-              <input
-                value={tournament.link || ""}
-                onChange={(e) =>
-                  updateTournamentField(
-                    tournament.tournamentId,
-                    "link",
-                    e.target.value
-                  )
-                }
-              />
-            </Field>
-            <Field>
-              Type:
-              <input
-                value={tournament.type || ""}
-                onChange={(e) =>
-                  updateTournamentField(
-                    tournament.tournamentId,
-                    "type",
-                    e.target.value
-                  )
-                }
-              />
-            </Field>
-            <Field>
-              StartDate:
-              <input
-                value={tournament.startDate || ""}
-                onChange={(e) =>
-                  updateTournamentField(
-                    tournament.tournamentId,
-                    "startDate",
-                    e.target.value
-                  )
-                }
-              />
-            </Field>
-            <Field>
-              EndDate:
-              <input
-                value={tournament.endDate || ""}
-                onChange={(e) =>
-                  updateTournamentField(
-                    tournament.tournamentId,
-                    "endDate",
-                    e.target.value
-                  )
-                }
-              />
-            </Field>
-            <Field>
-              Status:
-              <select
-                value={tournament.status || ""}
-                onChange={(e) =>
-                  updateTournamentField(
-                    tournament.tournamentId,
-                    "status",
-                    e.target.value
-                  )
-                }
-              >
-                <option value="private">Private</option>
-                <option value="registers">Registers</option>
-                <option value="on going">On Going</option>
-                <option value="finished">Finished</option>
-              </select>
-            </Field>
+            <div className="tournament-id">Id: {tournament.tournamentId}</div>
+            <div className="tournament-fields">
+              <Field>
+                Name:
+                <input
+                  value={tournament.name || ""}
+                  onChange={(e) =>
+                    updateTournamentField(
+                      tournament.tournamentId,
+                      "name",
+                      e.target.value
+                    )
+                  }
+                />
+              </Field>
+              <Field>
+                Link:
+                <input
+                  value={tournament.link || ""}
+                  onChange={(e) =>
+                    updateTournamentField(
+                      tournament.tournamentId,
+                      "link",
+                      e.target.value
+                    )
+                  }
+                />
+              </Field>
+              <Field>
+                Type:
+                <input
+                  value={tournament.type || ""}
+                  onChange={(e) =>
+                    updateTournamentField(
+                      tournament.tournamentId,
+                      "type",
+                      e.target.value
+                    )
+                  }
+                />
+              </Field>
+              <Field>
+                StartDate:
+                <input
+                  value={tournament.startDate || ""}
+                  onChange={(e) =>
+                    updateTournamentField(
+                      tournament.tournamentId,
+                      "startDate",
+                      e.target.value
+                    )
+                  }
+                />
+              </Field>
+              <Field>
+                EndDate:
+                <input
+                  value={tournament.endDate || ""}
+                  onChange={(e) =>
+                    updateTournamentField(
+                      tournament.tournamentId,
+                      "endDate",
+                      e.target.value
+                    )
+                  }
+                />
+              </Field>
+              <Field>
+                Status:
+                <select
+                  value={tournament.status || ""}
+                  onChange={(e) =>
+                    updateTournamentField(
+                      tournament.tournamentId,
+                      "status",
+                      e.target.value
+                    )
+                  }
+                >
+                  <option value="private">Private</option>
+                  <option value="registers">Registers</option>
+                  <option value="on going">On Going</option>
+                  <option value="finished">Finished</option>
+                </select>
+              </Field>
+            </div>
           </TournamentItems>
         ))}
 
@@ -364,8 +367,9 @@ const Content = styled.div`
 
 const TournamentItems = styled.div`
   display: flex;
+  flex-direction: column;
   width: 100%;
-  flex-direction: row;
+
   justify-content: space-evenly;
   align-items: center;
   padding-left: 2rem;
@@ -375,6 +379,15 @@ const TournamentItems = styled.div`
   margin-top: 1rem;
   margin-bottom: 1rem;
   padding: 0.8rem;
+
+  .tournament-id {
+    font-style: italic;
+    font-size: small;
+    color: var(--clr-grey-4);
+  }
+  .tournament-fields {
+    display: flex;
+  }
 `;
 
 const Field = styled.div`

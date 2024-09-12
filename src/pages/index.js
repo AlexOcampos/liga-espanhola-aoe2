@@ -15,6 +15,7 @@ import Group from "./Group";
 import HallOfFamePage from "./HallOfFamePage";
 import HallOfFamePageT5 from "./HallOfFamePageT5";
 import HomePage2024 from "./HomePage2024";
+import HomeTournament from "./HomeTournament";
 import Home from "./TournamentInfo";
 import MatchPage from "./MatchPage";
 import MatchOldPage from "./MatchOldPage";
@@ -51,6 +52,7 @@ export {
   HallOfFamePage,
   HallOfFamePageT5,
   HomePage2024,
+  HomeTournament,
   Home,
   MatchPage,
   MatchOldPage,

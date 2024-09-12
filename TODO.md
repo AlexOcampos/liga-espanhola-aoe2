@@ -100,9 +100,10 @@
 ## Pre-registros
 
 [x] Crear nueva temporada
-[ ] Opciones de Admin con nueva temporada
+[x] Opciones de Admin con nueva temporada
 [ ] Habilitar registros nueva temporada
 [ ] Aviso mínimo de 10 partidas
+[ ] Home Hall of fame genérica
 [ ] Actualizar estado de la temporada y cerrar inscripciones automáticamente
 [ ] Actualizar reglas
 

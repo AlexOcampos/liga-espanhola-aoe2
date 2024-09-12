@@ -18,6 +18,7 @@ import {
   HallOfFamePage,
   HallOfFamePageT5,
   HomePage2024,
+  HomeTournament,
   Home,
   MatchPage,
   MatchOldPage,
@@ -53,6 +54,11 @@ function App() {
           <Routes>
             <Route exact path="/" element={<HomePage2024 />} />
             <Route exact path="/season7" element={<T7DivisionListPage />} />
+            <Route
+              exact
+              path="/tournament/:tournamentId/home"
+              element={<HomeTournament />}
+            />
             <Route exact path="/old-home" element={<Home />} />
             <Route path="/announcement" element={<BigAnnouncement />} />
             <Route exact path="/profile" element={<Profile />} />
