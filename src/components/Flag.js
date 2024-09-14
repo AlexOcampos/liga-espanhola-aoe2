@@ -45,7 +45,7 @@ const Flag = ({
         ></div>
         <img
           className="lea-logo"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
           alt="Liga Española"
         />
         {playerClan && playerClan.length > 1 ? (

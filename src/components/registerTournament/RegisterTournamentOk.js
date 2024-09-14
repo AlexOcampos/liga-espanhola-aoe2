@@ -321,6 +321,14 @@ const RegisterTournamentOk = ({ tournamentId }) => {
               alt="discord"
               onClick={() => window.open(discordUrl, "_blank")}
             />
+            <Warning>
+              <h2>Requisito OBLIGATORIO para todos los jugadores</h2>
+              Entre el 15/Ago y el 07/Ago a las 20:00 debes tener un mínimo de
+              10 partidas 1vs1 ranked jugadas. Este requisito se aplica a todos
+              los jugadores y será comprobado por la organización mediante un
+              proceso automático. Aquellos jugadores que no cumplan el requisito
+              no podran participar en el torneo.
+            </Warning>
             <h4>Otros datos opcionales</h4>
             <div className="row-edition-option">
               <div
@@ -426,7 +434,7 @@ const Wrapper = styled.section`
 const Content = styled.div`
   width: 100%;
   height: 50vh;
-  margin-top: 25vh;
+  margin-top: 2vh;
   margin-bottom: 25vh;
   display: flex;
   flex-direction: column;
@@ -558,6 +566,10 @@ const ClanSelector = styled.div`
   .clan-selected {
     background-color: var(--clr-primary-light-4);
   }
+`;
+
+const Warning = styled.div`
+  background-color: crimson;
 `;
 
 export default RegisterTournamentOk;

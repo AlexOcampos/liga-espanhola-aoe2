@@ -34,7 +34,7 @@ const Sidebar = () => {
       >
         <div className="sidebar-header">
           <img
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
+            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
             alt="Liga Española"
           />
           <div className="close-icon" onClick={closeSidebar}>

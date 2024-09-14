@@ -136,7 +136,7 @@ const TournamentInfo = () => {
         <ParallaxLayer offset={0} speed={2.5}>
           <div className="container">
             <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
+              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
               alt="logo liga española AoE2"
               style={{
                 marginTop: "10vh",

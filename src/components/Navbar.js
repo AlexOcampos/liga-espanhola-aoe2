@@ -271,7 +271,7 @@ const Nav = () => {
     <NavBar style={{ display: `${isNavbarOpen ? "flex" : "none"}` }}>
       <div className="nav-header">
         <img
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t8.png"
+          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
           alt="Liga Española"
           onClick={openSidebar}
         />

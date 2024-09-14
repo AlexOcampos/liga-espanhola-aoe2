@@ -29,7 +29,7 @@ const RegisterTournamentPage = () => {
   const [registerCompleted, setRegisterCompleted] = useState(false);
   const [error, setError] = useState();
   const { accessToken } = useNavContext();
-  const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
+  const [registersClosed, setRegistersClosed] = useState(false); // TODO: hacerlo en función del estado del torneo
 
   useEffect(() => {
     var url = new URL(
@@ -367,7 +367,7 @@ const Wrapper = styled.section`
 const Content = styled.div`
   width: 100%;
   height: 50vh;
-  margin-top: 25vh;
+  margin-top: 10vh;
   margin-bottom: 25vh;
   display: flex;
   flex-direction: column;

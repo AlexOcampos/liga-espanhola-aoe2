@@ -113,6 +113,8 @@
 [ ] Subir recs
 [ ] Comprimir recs
 
-# Otros
+# Deuda técnica
 
 [ ] Al crear temporada en AdminTournaments, que no se actualice cada vez que se escribe en un input. Esperar 1-2 segundos sin escribir o perder el foco del campo
+[ ] En el proceso de registro, cargar las fechas dinámicamente de la info de tournament
+[ ] A la información del torneo añadir la url del logo
