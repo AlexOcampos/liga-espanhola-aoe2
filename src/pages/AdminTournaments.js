@@ -258,10 +258,12 @@ const AdminTournaments = () => {
                     )
                   }
                 >
-                  <option value="private">Private</option>
-                  <option value="registers">Registers</option>
-                  <option value="on going">On Going</option>
-                  <option value="finished">Finished</option>
+                  <option value="private">private</option>
+                  <option value="registers">registers</option>
+                  <option value="registers-closed">registers-closed</option>
+                  <option value="on going">on going</option>
+                  <option value="playoffs">playoffs</option>
+                  <option value="finished">finished</option>
                 </select>
               </Field>
             </div>

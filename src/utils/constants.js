@@ -2863,7 +2863,7 @@ export const login_url_discord =
   "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
 export const redirect_login_url = `${frontend_server}`;
 
-export const current_tournament = "d896f010-9f12-412d-8c52-6caea6cb81fe";
+export const current_tournament = "335342ba-56bb-4c46-a573-5f2153092545";
 
 export const register_ok_redirect_uri = () =>
   `${frontend_server}/tournament/register-ok`;

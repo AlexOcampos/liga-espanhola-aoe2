@@ -20,13 +20,14 @@ import {
 } from "../utils/constants";
 
 const HomePage2024 = () => {
-  const [divisionsInProgress, setDivisionsInProgress] = useState(true);
+  const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
+  const [tournament, setTournament] = useState({});
 
   const [playoffMatches, setPlayoffMatches] = useState([]);
-  const [playoffInProgress, setPlayoffInProgress] = useState(true);
+  const [playoffInProgress, setPlayoffInProgress] = useState(false);
   const [playoffError, setPlayoffError] = useState(false);
 
   useEffect(() => {
@@ -40,6 +41,7 @@ const HomePage2024 = () => {
           const divs = response.data.divisions.sort((a, b) =>
             a.sequence > b.sequence ? 1 : -1
           );
+          setTournament(response.data);
           setDivisions(divs);
           setDivisionsInProgress(false);
           setDivisionsError(false);
@@ -86,24 +88,33 @@ const HomePage2024 = () => {
         return false;
       }
     };
-    loadPlayoffs();
-  }, []);
+    if (
+      tournament.status &&
+      !["private", "registers", "registers-closed", "on going"].includes(
+        tournament.status
+      )
+    ) {
+      loadPlayoffs();
+    }
+  }, [tournament]);
 
   return (
     <Wrapper>
-      {/* <Notifications>
+      <Notifications>
         Inscripciones para la nueva temporada abiertas hasta el 1 de Marzo!
         <Link to={`/register/tournament/${current_tournament}`}>
           INSCRÍBETE AQUÍ
         </Link>
-      </Notifications> */}
+      </Notifications>
 
-      <Notifications>Empiezan los playoff!</Notifications>
+      {/* <Notifications>Empiezan los playoff!</Notifications> */}
       <Row>
         <Column8Left>
           <Column1>
-            <Label>2024 - Split 1</Label>
-            <h4>Temporada 8</h4>
+            <Label>
+              {tournament.startDate ? tournament.startDate.slice(0, 4) : ""}
+            </Label>
+            <h4>{tournament.name}</h4>
             <p>
               Ya está aquí la nueva temporada, como siempre cargada de
               novedades. Preparad vuestros teclados y ratones porque la
@@ -150,125 +161,68 @@ const HomePage2024 = () => {
           </RowVertical>
         </Column2Right>
       </Row>
-      <Row>
-        <Column12>
-          <Label>Temporada 8</Label>
-          <h4>Divisiones</h4>
-          {divisionsInProgress ? <Loading /> : ""}
+      {tournament.status &&
+      tournament.status !== "private" &&
+      tournament.status !== "registers" &&
+      tournament.status !== "registers-closed" ? (
+        <Row>
+          <Column12>
+            <Label>{tournament.name}</Label>
+            <h4>Divisiones</h4>
+            {divisionsInProgress ? <Loading /> : ""}
 
-          {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
-            <DivisionsList divisions={divisions} />
-          ) : (
-            ""
-          )}
-        </Column12>
-      </Row>
+            {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
+              <DivisionsList divisions={divisions} />
+            ) : (
+              ""
+            )}
+          </Column12>
+        </Row>
+      ) : (
+        ""
+      )}
+      {tournament.status &&
+      tournament.status !== "private" &&
+      tournament.status !== "registers" &&
+      tournament.status !== "registers-closed" &&
+      tournament.status !== "on going" ? (
+        <Row>
+          <Column12>
+            <Label>{tournament.name}</Label>
+            <h4>Playoffs</h4>
+            {playoffInProgress ? <Loading /> : ""}
+            {playoffError ? (
+              <p>
+                Ha ocurrido un error cargando los partidos de playoff. Recarga
+                la página
+              </p>
+            ) : (
+              ""
+            )}
+            {!playoffInProgress && !playoffError && playoffMatches ? (
+              <PlayoffMatches matches={playoffMatches} />
+            ) : (
+              ""
+            )}
+          </Column12>
+        </Row>
+      ) : (
+        ""
+      )}
       <Row>
-        <Column12>
-          <Label>Temporada 8</Label>
-          <h4>Playoffs</h4>
-          {playoffInProgress ? <Loading /> : ""}
-          {playoffError ? (
-            <p>
-              Ha ocurrido un error cargando los partidos de playoff. Recarga la
-              página
-            </p>
-          ) : (
-            ""
-          )}
-          {!playoffInProgress && !playoffError && playoffMatches ? (
-            <PlayoffMatches matches={playoffMatches} />
-          ) : (
-            ""
-          )}
-        </Column12>
-      </Row>
-      <Row>
-        {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
+        {tournament &&
+        tournament.startDate &&
+        tournament.endDate &&
+        tournament.milestones &&
+        tournament.periods &&
+        !divisionsError &&
+        !divisionsInProgress ? (
           <CalendarHome
-            startDate={"12-02-2024 00:00:00"}
-            endDate={"09-05-2024 00:00:00"}
-            periods={[
-              {
-                startDate: "12-02-2024 00:00:00",
-                endDate: "01-03-2024 00:00:00",
-                color: "#818d08",
-                name: "Inscripciones",
-              },
-              {
-                startDate: "01-03-2024 00:00:00",
-                endDate: "04-03-2024 00:00:00",
-                color: "#414141",
-                name: "",
-              },
-              {
-                startDate: "05-03-2024 00:00:00",
-                endDate: "23-04-2024 23:59:00",
-                color: "#FF0000",
-                name: "Liga regular",
-              },
-              {
-                startDate: "24-04-2024 00:00:00",
-                endDate: "07-05-2024 23:59:00",
-                color: "#5865f2",
-                name: "Playoffs",
-              },
-            ]}
-            milestones={[
-              {
-                date: "01-03-2024 00:00:00",
-                name: "Cierre inscripciones",
-              },
-              {
-                date: "05-03-2024 00:00:00",
-                name: "Inicio de jornada 1",
-              },
-              {
-                date: "12-03-2024 00:00:00",
-                name: "Inicio de jornada 2",
-              },
-              {
-                date: "19-03-2024 00:00:00",
-                name: "Fin de jornada 1",
-              },
-              {
-                date: "19-03-2024 00:00:00",
-                name: "Inicio de jornada 3",
-              },
-              {
-                date: "26-03-2024 00:00:00",
-                name: "Fin de jornada 2",
-              },
-              {
-                date: "26-03-2024 00:00:00",
-                name: "Inicio de jornada 4",
-              },
-              {
-                date: "02-04-2024 00:00:00",
-                name: "Fin de jornada 3",
-              },
-              {
-                date: "02-04-2024 00:00:00",
-                name: "Inicio de jornadas 5, 6 y 7",
-              },
-              {
-                date: "09-04-2024 00:00:00",
-                name: "Fin de jornada 4",
-              },
-              {
-                date: "23-04-2024 00:00:00",
-                name: "Fin de jornadas 5, 6 y 7",
-              },
-              {
-                date: "24-04-2024 00:00:00",
-                name: "Arranque de playoffs",
-              },
-              {
-                date: "07-05-2024 00:00:00",
-                name: "Fin de playoffs",
-              },
-            ]}
-            tournamentId={current_tournament}
+            startDate={tournament.startDate}
+            endDate={tournament.endDate}
+            periods={tournament.periods}
+            milestones={tournament.milestones}
+            tournamentId={tournament.tournamentId}
             divisions={divisions}
           />
         ) : (

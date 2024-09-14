@@ -146,37 +146,38 @@ const HomeTournament = () => {
       <Row>
         {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
           <CalendarHome
-            startDate={"12-02-2024 00:00:00"}
-            endDate={"09-05-2024 00:00:00"}
+            startDate={"09-09-2024 00:00:00"}
+            endDate={"15-12-2024 00:00:00"}
             periods={[
               {
-                startDate: "12-02-2024 00:00:00",
-                endDate: "01-03-2024 00:00:00",
+                startDate: "14-09-2024 00:00:00",
+                endDate: "07-10-2024 20:00:00",
                 color: "#818d08",
                 name: "Inscripciones",
               },
               {
-                startDate: "01-03-2024 00:00:00",
-                endDate: "04-03-2024 00:00:00",
+                startDate: "07-10-2024 20:01:00",
+                endDate: "08-10-2024 00:00:00",
                 color: "#414141",
                 name: "",
               },
               {
-                startDate: "05-03-2024 00:00:00",
-                endDate: "23-04-2024 23:59:00",
+                startDate: "08-10-2024 00:00:00",
+                endDate: "26-11-2024 23:59:00",
                 color: "#FF0000",
                 name: "Liga regular",
               },
               {
-                startDate: "24-04-2024 00:00:00",
-                endDate: "07-05-2024 23:59:00",
+                startDate: "27-04-2024 00:00:00",
+                endDate: "10-12-2024 23:59:00",
                 color: "#5865f2",
                 name: "Playoffs",
               },
             ]}
-            milestones={[
-              {
-                date: "01-03-2024 00:00:00",
+            milestones={
+              [
+                /* {
+                date: "07-10-2024 20:00:00",
                 name: "Cierre inscripciones",
               },
               {
@@ -226,8 +227,9 @@ const HomeTournament = () => {
               {
                 date: "07-05-2024 00:00:00",
                 name: "Fin de playoffs",
-              },
-            ]}
+              }, */
+              ]
+            }
             tournamentId={tournamentId}
             divisions={divisions}
           />

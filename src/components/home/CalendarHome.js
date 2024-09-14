@@ -28,26 +28,35 @@ const CalendarHome = ({
     const loadMatches = async () => {
       setLoadingMatches(true);
       setErrorMatches(false);
+
       try {
-        setLoadingMatches(true);
         const response = await axios.get(
           api_v3_get_matches_by_tournament_with_date(tournamentId)
         );
+
         if (response.status === 200) {
+          // Si la respuesta es exitosa, actualiza los partidos
           setMatches(response.data);
           setLoadingMatches(false);
           setErrorMatches(false);
-          return true;
         } else {
           console.log(`(${response.status}) response: ${response.data}`);
           setLoadingMatches(false);
           setErrorMatches(true);
-          return false;
         }
       } catch (error) {
-        setLoadingMatches(false);
-        setErrorMatches(true);
-        return false;
+        // Manejo específico para errores 404
+        if (error.response && error.response.status === 404) {
+          console.log("404: No se encontraron partidos.");
+          setMatches([]); // Limpia los partidos
+          setLoadingMatches(false); // Detén la carga
+          setErrorMatches(false); // No se considera un error
+        } else {
+          // Maneja otros tipos de errores
+          console.log("Error:", error);
+          setLoadingMatches(false);
+          setErrorMatches(true);
+        }
       }
     };
 
@@ -76,14 +85,16 @@ const CalendarHome = ({
   };
 
   const parseDate = (dateStr) => {
-    const [datePart, timePart] = dateStr.split(" ");
-    const [day, month, year] = datePart.split("-").map(Number);
-    const [hours, minutes, seconds] = timePart.split(":").map(Number);
-    return new Date(year, month - 1, day, hours, minutes, seconds);
+    return new Date(dateStr); // Usa el constructor Date para manejar fechas ISO
   };
 
   const start = parseDate(startDate);
   const end = parseDate(endDate);
+
+  if (!start || !end) {
+    // Maneja el caso donde start o end son null
+    return <p>Error: Fechas inválidas</p>;
+  }
 
   const getWeeksArray = () => {
     const oneDay = 24 * 60 * 60 * 1000;
@@ -259,7 +270,7 @@ const CalendarHome = ({
     return false;
   };
 
-  if (loadingMatches) {
+  if (loadingMatches || !startDate || !endDate || !periods || !milestones) {
     return <Loading />;
   }
 
