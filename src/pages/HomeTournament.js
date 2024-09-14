@@ -146,90 +146,10 @@ const HomeTournament = () => {
       <Row>
         {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
           <CalendarHome
-            startDate={"09-09-2024 00:00:00"}
-            endDate={"15-12-2024 00:00:00"}
-            periods={[
-              {
-                startDate: "14-09-2024 00:00:00",
-                endDate: "07-10-2024 20:00:00",
-                color: "#818d08",
-                name: "Inscripciones",
-              },
-              {
-                startDate: "07-10-2024 20:01:00",
-                endDate: "08-10-2024 00:00:00",
-                color: "#414141",
-                name: "",
-              },
-              {
-                startDate: "08-10-2024 00:00:00",
-                endDate: "26-11-2024 23:59:00",
-                color: "#FF0000",
-                name: "Liga regular",
-              },
-              {
-                startDate: "27-04-2024 00:00:00",
-                endDate: "10-12-2024 23:59:00",
-                color: "#5865f2",
-                name: "Playoffs",
-              },
-            ]}
-            milestones={
-              [
-                /* {
-                date: "07-10-2024 20:00:00",
-                name: "Cierre inscripciones",
-              },
-              {
-                date: "05-03-2024 00:00:00",
-                name: "Inicio de jornada 1",
-              },
-              {
-                date: "12-03-2024 00:00:00",
-                name: "Inicio de jornada 2",
-              },
-              {
-                date: "19-03-2024 00:00:00",
-                name: "Fin de jornada 1",
-              },
-              {
-                date: "19-03-2024 00:00:00",
-                name: "Inicio de jornada 3",
-              },
-              {
-                date: "26-03-2024 00:00:00",
-                name: "Fin de jornada 2",
-              },
-              {
-                date: "26-03-2024 00:00:00",
-                name: "Inicio de jornada 4",
-              },
-              {
-                date: "02-04-2024 00:00:00",
-                name: "Fin de jornada 3",
-              },
-              {
-                date: "02-04-2024 00:00:00",
-                name: "Inicio de jornadas 5, 6 y 7",
-              },
-              {
-                date: "09-04-2024 00:00:00",
-                name: "Fin de jornada 4",
-              },
-              {
-                date: "23-04-2024 00:00:00",
-                name: "Fin de jornadas 5, 6 y 7",
-              },
-              {
-                date: "24-04-2024 00:00:00",
-                name: "Arranque de playoffs",
-              },
-              {
-                date: "07-05-2024 00:00:00",
-                name: "Fin de playoffs",
-              }, */
-              ]
-            }
+            startDate={tournament.startDate}
+            endDate={tournament.endDate}
+            periods={tournament.periods}
+            milestones={tournament.milestones}
             tournamentId={tournamentId}
             divisions={divisions}
           />
