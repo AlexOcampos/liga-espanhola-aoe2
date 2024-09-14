@@ -507,7 +507,7 @@ const Prizes = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 5rem;
+  padding: 1rem;
   p,
   ul,
   li {
