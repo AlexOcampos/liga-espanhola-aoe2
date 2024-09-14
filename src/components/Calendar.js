@@ -2,9 +2,11 @@ import React from "react";
 import styled from "styled-components";
 
 const Calendar = ({ events, filterEvents }) => {
+  console.log(events);
   const filter = filterEvents ? filterEvents : false;
   const now = new Date(new Date().setHours(0, 0, 0, 0));
 
+  // Filtramos los eventos según si queremos solo los eventos futuros
   const filteredEvents = filter
     ? events.filter((event) => {
         const eventDate = new Date(new Date(event.date).setHours(0, 0, 0, 0));
@@ -13,18 +15,21 @@ const Calendar = ({ events, filterEvents }) => {
     : events;
 
   const getMonthName = (month) => {
-    if (month === 0) return "Ene";
-    if (month === 1) return "Feb";
-    if (month === 2) return "Mar";
-    if (month === 3) return "Abr";
-    if (month === 4) return "May";
-    if (month === 5) return "Jun";
-    if (month === 6) return "Jul";
-    if (month === 7) return "Ago";
-    if (month === 8) return "Sep";
-    if (month === 9) return "Oct";
-    if (month === 10) return "Nov";
-    if (month === 11) return "Dic";
+    const months = [
+      "Ene",
+      "Feb",
+      "Mar",
+      "Abr",
+      "May",
+      "Jun",
+      "Jul",
+      "Ago",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dic",
+    ];
+    return months[month];
   };
 
   const todayHasEvent = (events) => {
@@ -32,30 +37,25 @@ const Calendar = ({ events, filterEvents }) => {
       const eventDate = new Date(new Date(event.date).setHours(0, 0, 0, 0));
       return eventDate.getTime() === now.getTime();
     });
-    //console.log(today);
-    return today && today.length > 0 ? true : false;
+    return today && today.length > 0;
   };
 
-  //console.log(`todayHasEvent? ${todayHasEvent(filteredEvents)}`);
+  // Si no hay eventos hoy, añadimos uno para representar el día de hoy
   if (!todayHasEvent(filteredEvents)) {
-    // Insert TODAY event
     filteredEvents.push({
       eventId: 0,
       date: now.toISOString(),
-      eventDescs: [""],
+      name: "",
     });
   }
 
-  //console.log(filteredEvents);
-
-  filteredEvents.sort(function(a, b) {
+  // Ordenamos los eventos por fecha
+  filteredEvents.sort((a, b) => {
     return (
       new Date(a.date).setHours(0, 0, 0, 0) -
       new Date(b.date).setHours(0, 0, 0, 0)
     );
   });
-
-  //console.log(filteredEvents);
 
   return (
     <Wrapper>
@@ -68,24 +68,20 @@ const Calendar = ({ events, filterEvents }) => {
           );
           const today = now.getTime() === event_date.getTime();
 
-          /* if (index > 3) {return "";} */
           return (
-            <li key={event.eventId} className="event">
+            <li key={index} className="event">
               <span className={today ? "dot-today" : "dot"}></span>
               <span>
                 <b>
                   {today
                     ? "HOY"
-                    : `${new Date(event.date).getDate()}/${getMonthName(
-                        new Date(event.date).getMonth()
+                    : `${event_date.getDate()}/${getMonthName(
+                        event_date.getMonth()
                       )}`}
                 </b>
               </span>
-              {event.eventDescs.map((desc, index) => {
-                return <span key={`${event.eventId}-${index}`}>{desc}</span>;
-              })}
-              {event.eventDescs.length === 1 ? <span>&nbsp;</span> : ""}
-              <span></span>
+              <span>{event.name}</span>
+              <span>&nbsp;</span>
             </li>
           );
         })}
@@ -155,8 +151,6 @@ const Wrapper = styled.section`
     width: 180vw;
   }
 
-  .today {
-  }
   .dot-today {
     position: relative;
     top: -10%;

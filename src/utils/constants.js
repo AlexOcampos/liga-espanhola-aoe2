@@ -2221,6 +2221,265 @@ export const draftT8 = {
   },
 };
 
+export const draftT9 = {
+  draft_PA3: {
+    mapLink: "https://aoe2cm.net/preset/dLkpb",
+    mapTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 7,
+        player: "playerB",
+        action: "PICK",
+      },
+    ],
+    civLink: "https://aoe2cm.net/preset/oedks",
+    civTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 7,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 8,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 9,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 10,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 11,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 12,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 13,
+        player: "playerA",
+        action: "SNIPE",
+      },
+      {
+        turn: 14,
+        player: "playerB",
+        action: "SNIPE",
+      },
+    ],
+  },
+  draft_BO5: {
+    mapLink: "https://aoe2cm.net/preset/qkjRv",
+    mapTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 7,
+        player: "playerB",
+        action: "PICK",
+      },
+    ],
+    civLink: "https://aoe2cm.net/preset/ZmWRi",
+    civTurns: [
+      {
+        turn: 1,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 2,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 3,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 4,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 5,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 6,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 7,
+        player: "playerA",
+        action: "BAN",
+      },
+      {
+        turn: 8,
+        player: "playerB",
+        action: "BAN",
+      },
+      {
+        turn: 9,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 10,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 11,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 12,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 13,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 14,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 15,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 16,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 17,
+        player: "playerA",
+        action: "PICK",
+      },
+      {
+        turn: 18,
+        player: "playerB",
+        action: "PICK",
+      },
+      {
+        turn: 19,
+        player: "playerA",
+        action: "SNIPE",
+      },
+      {
+        turn: 20,
+        player: "playerB",
+        action: "SNIPE",
+      },
+    ],
+  },
+};
+
 export const BO1T8Map = "Canberra";
 
 export const gamesTemplate_PA3 = [
@@ -2864,6 +3123,8 @@ export const login_url_discord =
 export const redirect_login_url = `${frontend_server}`;
 
 export const current_tournament = "335342ba-56bb-4c46-a573-5f2153092545";
+export const current_background_video =
+  "https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4";
 
 export const register_ok_redirect_uri = () =>
   `${frontend_server}/tournament/register-ok`;

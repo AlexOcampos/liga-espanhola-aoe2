@@ -101,9 +101,9 @@
 
 [x] Crear nueva temporada
 [x] Opciones de Admin con nueva temporada
-[ ] Habilitar registros nueva temporada
-[ ] Aviso mínimo de 10 partidas
-[ ] Home Hall of fame genérica
+[x] Habilitar registros nueva temporada
+[x] Aviso mínimo de 10 partidas
+[x] Home Hall of fame genérica
 [ ] Actualizar estado de la temporada y cerrar inscripciones automáticamente
 [ ] Actualizar reglas
 
@@ -118,3 +118,5 @@
 [ ] Al crear temporada en AdminTournaments, que no se actualice cada vez que se escribe en un input. Esperar 1-2 segundos sin escribir o perder el foco del campo
 [ ] En el proceso de registro, cargar las fechas dinámicamente de la info de tournament
 [ ] A la información del torneo añadir la url del logo
+[ ] Info de los drafts en api tournament en lugar de en constantes
+[ ] Estrategia de ir liberando mapas automáticamente

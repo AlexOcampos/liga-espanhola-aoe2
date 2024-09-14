@@ -101,7 +101,8 @@ const HomePage2024 = () => {
   return (
     <Wrapper>
       <Notifications>
-        Inscripciones para la nueva temporada abiertas hasta el 1 de Marzo!
+        Inscripciones para la nueva temporada abiertas hasta el 7 de Octubre a
+        las 20:00!
         <Link to={`/register/tournament/${current_tournament}`}>
           INSCRÍBETE AQUÍ
         </Link>

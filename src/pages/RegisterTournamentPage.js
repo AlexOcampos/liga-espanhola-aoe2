@@ -4,10 +4,10 @@ import styled from "styled-components";
 import axios from "axios";
 import { FaArrowAltCircleRight } from "react-icons/fa";
 import {
-  register_url,
   register_ok_redirect_uri,
   api_v3_user_register_tournament,
   season_id,
+  current_background_video,
 } from "../utils/constants";
 import {
   register_ok_title,
@@ -79,7 +79,7 @@ const RegisterTournamentPage = () => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            src={current_background_video}
             muted
             autoPlay
             preload="auto"
@@ -98,7 +98,7 @@ const RegisterTournamentPage = () => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            src={current_background_video}
             muted
             autoPlay
             preload="auto"
@@ -134,7 +134,7 @@ const RegisterTournamentPage = () => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            src={current_background_video}
             muted
             autoPlay
             preload="auto"
@@ -159,7 +159,7 @@ const RegisterTournamentPage = () => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            src={current_background_video}
             muted
             autoPlay
             preload="auto"
@@ -191,7 +191,7 @@ const RegisterTournamentPage = () => {
       <div className="container">
         <video
           className="background-video"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+          src={current_background_video}
           muted
           autoPlay
           preload="auto"

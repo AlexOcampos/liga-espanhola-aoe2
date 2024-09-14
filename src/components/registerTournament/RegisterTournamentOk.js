@@ -12,6 +12,7 @@ import {
   api_v3_user_detail_update,
   api_v3_list_of_clans,
   discordUrl,
+  current_background_video,
 } from "../../utils/constants";
 
 const RegisterTournamentOk = ({ tournamentId }) => {
@@ -234,7 +235,7 @@ const RegisterTournamentOk = ({ tournamentId }) => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            src={current_background_video}
             muted
             autoPlay
             preload="auto"
@@ -268,7 +269,7 @@ const RegisterTournamentOk = ({ tournamentId }) => {
         <div className="container">
           <video
             className="background-video"
-            src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+            src={current_background_video}
             muted
             autoPlay
             preload="auto"
@@ -323,7 +324,7 @@ const RegisterTournamentOk = ({ tournamentId }) => {
             />
             <Warning>
               <h2>Requisito OBLIGATORIO para todos los jugadores</h2>
-              Entre el 15/Ago y el 07/Ago a las 20:00 debes tener un mínimo de
+              Entre el 15/Ago y el 07/Oct a las 20:00 debes tener un mínimo de
               10 partidas 1vs1 ranked jugadas. Este requisito se aplica a todos
               los jugadores y será comprobado por la organización mediante un
               proceso automático. Aquellos jugadores que no cumplan el requisito
@@ -360,7 +361,7 @@ const RegisterTournamentOk = ({ tournamentId }) => {
       <div className="container">
         <video
           className="background-video"
-          src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+          src={current_background_video}
           muted
           autoPlay
           preload="auto"

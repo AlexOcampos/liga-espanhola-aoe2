@@ -17,8 +17,9 @@ import {
   current_tournament,
   eventsT8,
   api_v3_get_tournament_by_id,
-  draftT8,
+  draftT9,
   match_list,
+  current_background_video,
 } from "../utils/constants";
 
 const TournamentInfo = () => {
@@ -35,13 +36,14 @@ const TournamentInfo = () => {
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
+  const [tournament, setTournament] = useState({});
 
   const [matchesInProgress, setMatchesInProgress] = useState(true);
   const [matchesError, setMatchesError] = useState(false);
   const [matchesCompleted, setMatchesCompleted] = useState(false);
   const [matches, setMatches] = useState([]);
 
-  const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
+  const [registersClosed, setRegistersClosed] = useState(false); // TODO: hacerlo en función del estado del torneo
 
   useEffect(() => {
     const loadDivisions = async () => {
@@ -54,6 +56,7 @@ const TournamentInfo = () => {
           const divs = response.data.divisions.sort((a, b) =>
             a.sequence > b.sequence ? 1 : -1
           );
+          setTournament(response.data);
           setDivisions(divs);
           setDivisionsInProgress(false);
           setDivisionsError(false);
@@ -124,7 +127,7 @@ const TournamentInfo = () => {
           <div className="container">
             <video
               className="background-video"
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t7_v2.mp4"
+              src={current_background_video}
               muted
               autoPlay
               preload="auto"
@@ -171,7 +174,7 @@ const TournamentInfo = () => {
             ""
           ) : (
             <h3>
-              La T8 viene cargada de novedades así que no te lo pienses más
+              La T9 viene cargada de novedades así que no te lo pienses más
               y....
             </h3>
           )}
@@ -188,81 +191,6 @@ const TournamentInfo = () => {
               />
             </div>
           )}
-          {/* <h3>Próximos partidos</h3>
-          <MatchCalendar>
-            {matchesInProgress ? (
-              <div className="loading">
-                <div className="lds-dual-ring"></div>
-              </div>
-            ) : (
-              ""
-            )}
-            {matchesError ? (
-              <div className="error">
-                Ha ocurrido un error cargando los próximos partidos
-              </div>
-            ) : (
-              ""
-            )}
-            {matchesCompleted ? (
-              <div className="matches-list">
-                {matches.map((match) => {
-                  return (
-                    <MatchSummary
-                      key={`matchsummary-${match.matchId}`}
-                      {...match}
-                      spoiler={false}
-                    />
-                  );
-                })}
-              </div>
-            ) : (
-              ""
-            )}
-          </MatchCalendar>
-          <h3>Divisiones</h3>
-          <DivisionList>
-            {divisionsInProgress ? (
-              <div className="loading">
-                <div className="lds-dual-ring"></div>
-              </div>
-            ) : (
-              ""
-            )}
-            {divisionsError ? (
-              <div className="error">
-                Ha ocurrido un error cargando las divisiones
-              </div>
-            ) : (
-              ""
-            )}
-
-            
-            {divisionsCompleted
-              ? divisions.map((division) => {
-                  return (
-                    <Division key={division.divisionId}>
-                      <img src={division.image} alt={division.name} />
-                      <div className="group-list">
-                        {division.groups.map((group) => {
-                          return (
-                            <span
-                              key={`${division.divisionId}-${group.groupId}`}
-                            >
-                              <Link
-                                to={`/season/${season_id}/group/${group.groupId}`}
-                              >
-                                {group.name}
-                              </Link>
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </Division>
-                  );
-                })
-              : ""}
-          </DivisionList> */}
           <div className="registers">
             <Link to={`/registers/${current_tournament}`}>Ver inscritos</Link>
           </div>
@@ -293,14 +221,27 @@ const TournamentInfo = () => {
             Microsoft suele hacer mantenimientos los miércoles, por lo que esta
             temporada el <b>inicio y fin de las jornadas será los Martes</b>.
           </p>
-          <Calendar events={eventsT8} filterEvents={false} />
+          {divisionsCompleted && tournament && tournament.milestones ? (
+            <Calendar events={tournament.milestones} filterEvents={false} />
+          ) : (
+            <p style={{ color: "var(--clr-red)" }}>
+              Error cargando el calendario <br />
+              {divisionsCompleted} <br />
+              {JSON.stringify(tournament)}
+            </p>
+          )}
+
           <p style={{ color: "var(--clr-black)" }}>
-            Tendréis 2 semanas para jugar cada jornada. <br />
-            Esta temporada, como novedad,{" "}
-            <b>se publicarán las jornadas 5, 6 y 7 juntas</b> para que tengáis 3
-            semanas para jugar 3 jornadas.
+            Tendréis 2 semanas para jugar cada jornada.{" "}
           </p>
-          <p>En el inicio de cada jornada iremos revelando tu próximo rival.</p>
+          <p style={{ color: "var(--clr-black)" }}>
+            Esta temporada, como novedad,{" "}
+            <b>volveremos a publicar las jornadas 6 y 7 juntas</b> para que
+            tengáis 2 semanas para jugar 2 jornadas.
+          </p>
+          <p style={{ color: "var(--clr-black)" }}>
+            En el inicio de cada jornada iremos revelando tu próximo rival.
+          </p>
         </ParallaxLayer>
         <ParallaxLayer
           offset={2.6}
@@ -318,61 +259,66 @@ const TournamentInfo = () => {
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Winged.png"
-                alt="LEA_Arabia"
-              />
-              <div>Winged</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_migration.png"
-                alt="Migración"
-              />
-              <div>Migración</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Canberra.png"
-                alt="Canberra"
-              />
-              <div>Canberra</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Arena.png"
-                alt="Arena"
-              />
-              <div>Arena</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Hippopotamus.png"
-                alt="Hippopotamus"
-              />
-              <div>Hippopotamus</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Carlo-Africano.png"
-                alt="Carlo Africano"
-              />
-              <div>"Carlo Africano"</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
-                alt="Arabia"
+                alt="cm_generic.png"
               />
               <div>Arabia</div>
             </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                alt="cm_generic.png"
+              />
+              <div>17/Sept</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                alt="cm_generic.png"
+              />
+              <div>17/Sept</div>
+            </Map>
+
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                alt="cm_generic.png"
+              />
+              <div>19/Sept</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                alt="cm_generic.png"
+              />
+              <div>24/Sept</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                alt="cm_generic.png"
+              />
+              <div>26/Sept</div>
+            </Map>
+            <Map>
+              <img
+                className="fade-slide-down-opacity-2"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                alt="Arabia"
+              />
+              <div>26/Sept</div>
+            </Map>
           </Maps>
           <p>
+            - Publicaremos un mod con todos los mapas una vez los hayamos
+            revelado todos -
+          </p>
+          {/* <p>
             Suscríbete al mod{" "}
             <a
               href="https://www.ageofempires.com/mods/details/212701"
@@ -385,23 +331,34 @@ const TournamentInfo = () => {
             para tenerlos en el juego. Publicaremos un mod con todos los mapas,
             una vez que sean todos anunciados.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
-          </p>
+          </p> */}
           <Drafts>
             <h2>Drafts de mapas y civis</h2>
+
             <div className="links-drafts">
               <button className="btn">
-                <a href={draftT8.draft_PA3.mapLink}>Draft de mapas PA3</a>
+                <a href={draftT9.draft_PA3.civLink}>Draft de civis PA3</a>
               </button>
               <button className="btn">
-                <a href={draftT8.draft_PA3.civLink}>Draft de civis PA3</a>
+                <a href={draftT9.draft_BO5.civLink}>Draft de civis BO5</a>
+              </button>
+              {/* <button className="btn">
+                <a href={draftT9.draft_PA3.mapLink}>Draft de mapas PA3</a>
               </button>
               <button className="btn">
-                <a href={draftT8.draft_BO5.mapLink}>Draft de mapas BO5</a>
+                <a href={draftT9.draft_PA3.civLink}>Draft de civis PA3</a>
               </button>
               <button className="btn">
-                <a href={draftT8.draft_BO5.civLink}>Draft de civis BO5</a>
+                <a href={draftT9.draft_BO5.mapLink}>Draft de mapas BO5</a>
               </button>
+              <button className="btn">
+                <a href={draftT9.draft_BO5.civLink}>Draft de civis BO5</a>
+              </button> */}
             </div>
+            <p>
+              - Publicaremos los drafts de mapas una vez hayamos publicado todos
+              -
+            </p>
           </Drafts>
         </ParallaxLayer>
         <ParallaxLayer
@@ -418,7 +375,7 @@ const TournamentInfo = () => {
         >
           <h1 className="dark-special-title">Divisiones</h1>
           <p style={{ color: "var(--clr-black)" }}>
-            En la temporada anterior os ha gustado el formato así que hemos
+            En las pasadas temporadas os ha gustado el formato así que hemos
             tomado nota y lo repetiremos.{" "}
             <u>
               Grupos de 8 jugadores en los que se jugará todos contra todos.
@@ -430,44 +387,12 @@ const TournamentInfo = () => {
           ) : (
             ""
           )}
-          {/* <Divisions>
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/paladines.png"
-              alt="Paladines"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/campeones.png"
-              alt="Campeones"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/mandobles.png"
-              alt="Mandobles"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/espadas-largas.png"
-              alt="Espadas Largas"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/hombres-de-armas.png"
-              alt="Hombre de Armas"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png"
-              alt="Alabarderos"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/milicias.png"
-              alt="Milicias"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/piqueros.png"
-              alt="Piqueros"
-            />
-            <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/lanceros.png"
-              alt="Lanceros"
-            />
-          </Divisions> */}
+          <p style={{ color: "var(--clr-black)" }}>
+            En función del número de participantes, intentaremos equilibrar
+            algunas divisiones en las que había diferencias de ELO muy
+            significativas, por lo que puede que se produzcan algunos ascensos
+            administrativos, siempre por el bien de la competición.
+          </p>
         </ParallaxLayer>
         <ParallaxLayer
           offset={4.2}
@@ -504,13 +429,13 @@ const TournamentInfo = () => {
               jugadores lo paséis bien.
             </p>
             <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
-            <p>
+            <p style={{ marginTop: "2rem" }}>
               <a
-                href="https://docs.google.com/document/d/1YJtHYRZgqtd6lzFlziqa-qva-81KldZz/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                href="https://docs.google.com/document/d/1FjRE71cCgyZNgVvvynmMtX7zRycSfutl/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <button className="btn">Handbook T8</button>
+                <button className="btn">Handbook {tournament.name}</button>
               </a>
             </p>
           </div>
@@ -529,7 +454,7 @@ const TournamentInfo = () => {
         >
           <h1 className="dark-special-title">Premios</h1>
           <Prizes>
-            <div className="column-1">
+            <div>
               <p>
                 Como sabéis, la intención es que la Comunidad siga creciendo y
                 la competitividad (sana) también. Por ello es bueno que haya
@@ -539,7 +464,7 @@ const TournamentInfo = () => {
               </p>
               <ul>
                 <li>
-                  <b>Paladines</b>: Recibirán premio económico los 3 primeros
+                  <b>Paladines</b>: Recibirán premio económico los 2 primeros
                   clasificados.
                 </li>
                 <li>
@@ -549,22 +474,24 @@ const TournamentInfo = () => {
                   <b>Mandobles</b>: Recibirá premio económico el campeón.
                 </li>
               </ul>
-              <p>
+              <p style={{ marginTop: "2rem" }}>
                 Para el resto de divisiones en lugar de recibir un premio
-                económico (el a medida que bajamos de división este es más
-                bajo), creemos que es un mejor premio el tener 1h de coaching
-                con un jugador top de la comunidad. En este caso el encargado
-                será <a href="https://www.twitch.tv/m0re_aoe">m0re_aoe</a> uno
-                de los mejores jugadores de la Comunidad Española que ha dado
-                muchas sorpresas este año. Estamos seguros que de su mano los
-                campeones de cada división darán un salto de calidad.
+                económico, creemos que es un mejor premio el tener 1h de
+                coaching con un jugador de más nivel de la comunidad.
               </p>
             </div>
-            <div className="column-2">
+            <div>
+              Todos los campeones además, se llevarán de premio una taza
+              personalizada con su logo y su división. Esta fue la taza de la
+              pasada temporada, aunque el diseño de esta aún está por
+              determinar:
+            </div>
+            <div style={{ marginTop: "2rem" }}>
               <img
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/more.png"
-                alt="m0re"
-                className="img-more"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/tazas.png"
+                alt="tazas"
+                className="img-tazas"
+                style={{ width: "75%" }}
               />
             </div>
           </Prizes>
@@ -577,9 +504,10 @@ const TournamentInfo = () => {
 const Prizes = styled.div`
   color: var(--clr-black);
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 5rem;
   p,
   ul,
   li {
@@ -595,24 +523,9 @@ const Prizes = styled.div`
     color: var(--clr-primary);
   }
 
-  .column-1 {
-    width: 70%;
-  }
-  .column-2 {
-    width: 20%;
-  }
-  .img-more {
-    width: 8rem;
-  }
-
   @media (max-width: 992px) {
     margin-bottom: 2rem;
-    .column-1 {
-      width: 60%;
-    }
-    .column-2 {
-      width: 20%;
-    }
+    padding: 2rem;
   }
 `;
 
@@ -701,6 +614,7 @@ const Map = styled.div`
   margin: 1rem;
   img {
     width: 16rem;
+    max-height: 8rem;
   }
   div {
     transform: rotate(-28deg);
