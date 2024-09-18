@@ -260,25 +260,25 @@ const TournamentInfo = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
-                alt="cm_generic.png"
+                alt="Arabia"
               />
               <div>Arabia</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
-                alt="cm_generic.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_golden_lakes.png"
+                alt="Golden Lakes"
               />
-              <div>17/Sept</div>
+              <div>Golden Lakes</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
-                alt="cm_generic.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_border_dispute.png"
+                alt="Border Dispute"
               />
-              <div>17/Sept</div>
+              <div>Border Dispute</div>
             </Map>
 
             <Map>

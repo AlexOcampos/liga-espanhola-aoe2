@@ -125,12 +125,20 @@ const HomePage2024 = () => {
             <br />
             <br />
             <br />
-            <Link to={`/tournament/${current_tournament}`}>
-              <button className="btn2">
-                <SlArrowRightCircle />
-                Leer más
-              </button>
-            </Link>
+            <div className="buttons-container">
+              <Link to={`/tournament/${current_tournament}`}>
+                <button className="btn2">
+                  <SlArrowRightCircle />
+                  Leer más
+                </button>
+              </Link>
+              <Link to={`/register/tournament/${current_tournament}`}>
+                <button className="btn2">
+                  <SlArrowRightCircle />
+                  Inscríbete ya
+                </button>
+              </Link>
+            </div>
           </Column1>
         </Column8Left>
         <Column2Right>
@@ -369,6 +377,13 @@ const Column12 = styled.div`
 
 const Wrapper = styled.main`
   margin: 2rem;
+  .buttons-container {
+    display: flex;
+
+    a {
+      margin-right: 1rem;
+    }
+  }
 
   @media (max-width: 1000px) {
     margin: 0rem;
