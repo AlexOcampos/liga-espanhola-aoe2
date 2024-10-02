@@ -284,34 +284,34 @@ const TournamentInfo = () => {
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
-                alt="cm_generic.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_andalucia.png"
+                alt="Andalucia"
               />
-              <div>19/Sept</div>
+              <div>Andalucía</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_mired.png"
                 alt="cm_generic.png"
               />
-              <div>24/Sept</div>
+              <div>Mired</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_rocky_forest.png"
                 alt="cm_generic.png"
               />
-              <div>26/Sept</div>
+              <div>Rocky Forest</div>
             </Map>
             <Map>
               <img
                 className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/cm_generic.png"
+                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png"
                 alt="Arabia"
               />
-              <div>26/Sept</div>
+              <div>Islands</div>
             </Map>
           </Maps>
           <p>
