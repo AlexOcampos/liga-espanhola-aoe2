@@ -314,35 +314,29 @@ const TournamentInfo = () => {
               <div>Islands</div>
             </Map>
           </Maps>
-          <p>
+          {/* <p>
             - Publicaremos un mod con todos los mapas una vez los hayamos
             revelado todos -
-          </p>
-          {/* <p>
+          </p> */}
+          <p>
             Suscríbete al mod{" "}
             <a
-              href="https://www.ageofempires.com/mods/details/212701"
+              href="https://www.ageofempires.com/mods/details/309249"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "var(--clr-yellow-dark)" }}
             >
-              LEA-LigaEspanolaT8
+              LEA-LigaEspanolaT9
             </a>{" "}
             para tenerlos en el juego. Publicaremos un mod con todos los mapas,
             una vez que sean todos anunciados.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
-          </p> */}
+          </p>
           <Drafts>
             <h2>Drafts de mapas y civis</h2>
 
             <div className="links-drafts">
               <button className="btn">
-                <a href={draftT9.draft_PA3.civLink}>Draft de civis PA3</a>
-              </button>
-              <button className="btn">
-                <a href={draftT9.draft_BO5.civLink}>Draft de civis BO5</a>
-              </button>
-              {/* <button className="btn">
                 <a href={draftT9.draft_PA3.mapLink}>Draft de mapas PA3</a>
               </button>
               <button className="btn">
@@ -353,12 +347,8 @@ const TournamentInfo = () => {
               </button>
               <button className="btn">
                 <a href={draftT9.draft_BO5.civLink}>Draft de civis BO5</a>
-              </button> */}
+              </button>
             </div>
-            <p>
-              - Publicaremos los drafts de mapas una vez hayamos publicado todos
-              -
-            </p>
           </Drafts>
         </ParallaxLayer>
         <ParallaxLayer

@@ -2223,7 +2223,7 @@ export const draftT8 = {
 
 export const draftT9 = {
   draft_PA3: {
-    mapLink: "https://aoe2cm.net/preset/dLkpb",
+    mapLink: "https://aoe2cm.net/preset/BmkzH",
     mapTurns: [
       {
         turn: 1,
@@ -2336,7 +2336,7 @@ export const draftT9 = {
     ],
   },
   draft_BO5: {
-    mapLink: "https://aoe2cm.net/preset/qkjRv",
+    mapLink: "https://aoe2cm.net/preset/wYMfC",
     mapTurns: [
       {
         turn: 1,
