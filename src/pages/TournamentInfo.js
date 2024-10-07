@@ -293,7 +293,7 @@ const TournamentInfo = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_mired.png"
-                alt="cm_generic.png"
+                alt="mired"
               />
               <div>Mired</div>
             </Map>
@@ -301,7 +301,7 @@ const TournamentInfo = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_rocky_forest.png"
-                alt="cm_generic.png"
+                alt="Rocky Forest"
               />
               <div>Rocky Forest</div>
             </Map>
@@ -309,7 +309,7 @@ const TournamentInfo = () => {
               <img
                 className="fade-slide-down-opacity-2"
                 src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png"
-                alt="Arabia"
+                alt="Islands"
               />
               <div>Islands</div>
             </Map>
