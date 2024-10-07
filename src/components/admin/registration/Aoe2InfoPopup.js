@@ -42,6 +42,7 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
     accountOlderThan3Months,
     numberOfGamesInLast45Days,
     olderFirstGameDate,
+    numberOfGames,
   } = playerInfo.aoe2Info;
 
   // Datos para el gráfico
@@ -115,7 +116,7 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
           </p>
           <p>
             <strong>Ha jugado 50 partidas:</strong>{" "}
-            {hasPlayed50Games ? "Sí" : "No"}
+            {hasPlayed50Games ? "Sí" : "No"} ({numberOfGames})
           </p>
           <p>
             <strong>Ha jugado 10 partidas en los últimos 45 días:</strong>{" "}
