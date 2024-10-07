@@ -370,13 +370,7 @@ const RegistrationsItem = ({
     <Wrapper>
       <div className="register">
         <div className="row">
-          <div className="column">
-            Registrado: {editedRegistration.timeCreated}
-          </div>
-          <div className="column">
-            Actualizado: {editedRegistration.timeUpdated}
-          </div>
-
+          <div className="column">Id: {editedRegistration.playerId}</div>
           <div className="column">
             Discord: {editedRegistration.discordUsername}
           </div>
