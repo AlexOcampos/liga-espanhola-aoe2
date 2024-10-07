@@ -3009,6 +3009,132 @@ export const mapsT8 = [
   },
 ];
 
+export const mapsT9 = [
+  {
+    id: 1,
+    name: "Arabia",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png",
+  },
+  {
+    id: 9,
+    name: "Golden Lakes",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_golden_lakes.png",
+  },
+  {
+    id: 10,
+    name: "Border Dispute",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_border_dispute.png",
+  },
+  {
+    id: 11,
+    name: "Andalucia",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_andalucia.png",
+  },
+  {
+    id: 12,
+    name: "Mired",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_mired.png",
+  },
+  {
+    id: 13,
+    name: "Rocky Forest",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_rocky_forest.png",
+  },
+  {
+    id: 14,
+    name: "Islands",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png",
+  },
+];
+
+export const maps = [
+  {
+    id: 1,
+    name: "Arabia",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png",
+  },
+  {
+    id: 2,
+    name: "Migración",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_migration.png",
+  },
+  {
+    id: 3,
+    name: "Winged",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Winged.png",
+  },
+  {
+    id: 4,
+    name: "Canberra",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Canberra.png",
+  },
+  {
+    id: 5,
+    name: "Arena",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Arena.png",
+  },
+  {
+    id: 6,
+    name: "Hippopotamus",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Hippopotamus.png",
+  },
+  {
+    id: 7,
+    name: "Carlo Africano",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Carlo-Africano.png",
+  },
+  {
+    id: 9,
+    name: "Golden Lakes",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_golden_lakes.png",
+  },
+  {
+    id: 10,
+    name: "Border Dispute",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_border_dispute.png",
+  },
+  {
+    id: 11,
+    name: "Andalucia",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_andalucia.png",
+  },
+  {
+    id: 12,
+    name: "Mired",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_mired.png",
+  },
+  {
+    id: 13,
+    name: "Rocky Forest",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_rocky_forest.png",
+  },
+  {
+    id: 14,
+    name: "Islands",
+    image:
+      "https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png",
+  },
+];
+
 export const getMapImage = (mapName, maps) => {
   const map = maps.find((map) => map.name === mapName);
   return map ? map.image : null;

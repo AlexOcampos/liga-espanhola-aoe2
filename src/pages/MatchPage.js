@@ -7,12 +7,13 @@ import { TfiClose } from "react-icons/tfi";
 import {
   static_server,
   civs,
-  mapsT8,
+  maps,
+  mapsT9,
   AW_PLAYER_A,
   AW_PLAYER_B,
   AW_BOTH_PLAYERS,
   AW_REMOVE,
-  draftT8,
+  draftT9,
   BO1T8Map,
 } from "../utils/constants";
 
@@ -684,7 +685,7 @@ const MatchPage = () => {
             </div>
             <h3>Selecciona el mapa</h3>
             <div className="map-list">
-              {mapsT8.map((map) => (
+              {mapsT9.map((map) => (
                 <div
                   className="map-item"
                   onClick={() => selectMap(map.name)}
@@ -971,8 +972,8 @@ const MatchPage = () => {
                     target="_black"
                     href={
                       match.gamesFormat === "PA3"
-                        ? draftT8.draft_PA3.mapLink
-                        : draftT8.draft_BO5.mapLink
+                        ? draftT9.draft_PA3.mapLink
+                        : draftT9.draft_BO5.mapLink
                     }
                   >
                     <img
@@ -999,8 +1000,8 @@ const MatchPage = () => {
                     target="_black"
                     href={
                       match.gamesFormat === "PA3"
-                        ? draftT8.draft_PA3.civLink
-                        : draftT8.draft_BO5.civLink
+                        ? draftT9.draft_PA3.civLink
+                        : draftT9.draft_BO5.civLink
                     }
                   >
                     <img
@@ -1118,15 +1119,14 @@ const MatchPage = () => {
                   {match.gamesFormat === "PA3" ? (
                     <div style={{ marginBottom: "1rem" }}>
                       <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">1</div> HM de{" "}
-                        {playerA.username}
+                        <div className="game-no">1</div> Mapa neutral
                       </div>
                       <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">2</div> HM de{" "}
-                        {playerB.username}
+                        <div className="game-no">2</div> Perdedor elige
+                        siguiente mapa
                       </div>
                       <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">3</div> Mapa neutral
+                        <div className="game-no">3</div> Último mapa que queda
                       </div>
                     </div>
                   ) : (
@@ -1193,8 +1193,8 @@ const MatchPage = () => {
                 <div className="map" onClick={() => setShowMapSelector(true)}>
                   <img
                     src={
-                      map && getMapImage(map, mapsT8)
-                        ? getMapImage(map, mapsT8)
+                      map && getMapImage(map, maps)
+                        ? getMapImage(map, maps)
                         : generic_map
                     }
                     alt={map || ""}

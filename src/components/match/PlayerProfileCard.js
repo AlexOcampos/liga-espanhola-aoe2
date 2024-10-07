@@ -1,3 +1,5 @@
+// PlayerProfileCard.jsx
+
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
@@ -14,6 +16,7 @@ import {
 } from "../../utils/constants";
 import { Loading, ImageWithFallback } from "../../components";
 
+// Custom hook para obtener los partidos del jugador
 const useMatches = (playerId, tournamentId) => {
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,8 +24,8 @@ const useMatches = (playerId, tournamentId) => {
 
   useEffect(() => {
     const loadMatches = async () => {
+      setLoading(true);
       try {
-        setLoading(true);
         const url = api_v3_get_matches_by_player_and_tournament(
           playerId,
           tournamentId
@@ -46,12 +49,15 @@ const useMatches = (playerId, tournamentId) => {
       }
     };
 
-    loadMatches();
+    if (playerId && tournamentId) {
+      loadMatches();
+    }
   }, [playerId, tournamentId]);
 
   return { matches, loading, error };
 };
 
+// Custom hook para obtener la información del clan
 const useClanInfo = (player) => {
   const [clanInfo, setClanInfo] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -59,10 +65,8 @@ const useClanInfo = (player) => {
 
   useEffect(() => {
     const loadClanInfo = async () => {
-      if (!player) return;
-
+      setLoading(true);
       try {
-        setLoading(true);
         const response = await axios.get(api_v3_list_of_clans());
         if (response.status === 200) {
           const clansList = response.data;
@@ -86,7 +90,9 @@ const useClanInfo = (player) => {
       }
     };
 
-    loadClanInfo();
+    if (player) {
+      loadClanInfo();
+    }
   }, [player]);
 
   return { clanInfo, loading, error };
@@ -99,11 +105,16 @@ const PlayerProfileCard = ({
   loadingPlayer,
   errorPlayer,
 }) => {
-  const { matches, loadingMatches, errorMatches } = useMatches(
-    playerId,
-    tournamentId
-  );
-  const { clanInfo, clansInProgress, clansError } = useClanInfo(player);
+  const {
+    matches,
+    loading: loadingMatches,
+    error: errorMatches,
+  } = useMatches(playerId, tournamentId);
+  const {
+    clanInfo,
+    loading: loadingClan,
+    error: errorClan,
+  } = useClanInfo(player);
 
   if (loadingPlayer)
     return (
@@ -119,7 +130,7 @@ const PlayerProfileCard = ({
       <PlayerInfo
         player={player}
         clanInfo={clanInfo}
-        clansInProgress={clansInProgress}
+        loadingClan={loadingClan}
       />
       <MatchHistory
         matches={matches}
@@ -132,17 +143,8 @@ const PlayerProfileCard = ({
   );
 };
 
-const PlayerInfo = ({ player, clanInfo, clansInProgress }) => (
-  <div
-    style={{
-      display: "flex",
-      flexDirection: "row",
-      justifyContent: "left",
-      alignItems: "center",
-      width: "100%",
-      position: "relative",
-    }}
-  >
+const PlayerInfo = ({ player, clanInfo, loadingClan }) => (
+  <PlayerInfoContainer>
     <PlayerIcon>
       <ImageWithFallback
         key={`imagefallback-${player.playerId}`}
@@ -151,33 +153,15 @@ const PlayerInfo = ({ player, clanInfo, clansInProgress }) => (
         fallbackSrc={randomAvatar()}
       />
     </PlayerIcon>
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-        width: "60%",
-      }}
-    >
+    <PlayerDetails>
       <Link to={`/player/${player.playerId}`}>
-        <span style={{ marginLeft: "1rem" }}>{player.username}</span>
+        <span className="username">{player.username}</span>
       </Link>
-      <span
-        style={{
-          marginLeft: "1rem",
-          fontStyle: "italic",
-          display: "flex",
-          justifyContent: "left",
-          alignItems: "center",
-          fontSize: "0.8rem",
-        }}
-      >
-        {player.discordUsername}
-      </span>
-    </div>
+      <span className="discord-username">{player.discordUsername}</span>
+    </PlayerDetails>
     {clanInfo && (
       <ClanIcon>
-        {clansInProgress ? (
+        {loadingClan ? (
           <Loading />
         ) : (
           <img
@@ -189,14 +173,14 @@ const PlayerInfo = ({ player, clanInfo, clansInProgress }) => (
         )}
       </ClanIcon>
     )}
-  </div>
+  </PlayerInfoContainer>
 );
 
 const MatchHistory = ({ matches, loading, error, playerId }) => (
   <MatchHistoryWrapper>
-    {loading ? <Loading /> : null}
-    {error ? <p>Error cargando el histórico de partidos</p> : null}
-    {!loading && !error && (
+    {loading && <Loading />}
+    {error && <p>Error cargando el histórico de partidos</p>}
+    {!loading && !error && matches && (
       <div className="match-history">
         {matches.map((match) => {
           const win =
@@ -305,25 +289,42 @@ const Aoe2Links = ({ player }) => (
   </Aoe2LinksWrapper>
 );
 
+// Estilos con styled-components
+
 const Wrapper = styled.section`
   border: 1px solid var(--clr-violet);
   border-radius: 20px;
   padding: 1rem;
   margin-bottom: 2rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+`;
 
-  .info-user {
-    display: flex;
-    align-items: center;
-    margin: 1rem;
-    font-size: 10px;
+const PlayerInfoContainer = styled.div`
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+  align-items: center;
+  width: 100%;
+  position: relative;
+`;
 
-    img {
-      width: 1.2rem;
-    }
-    a {
-      margin-left: 0.3rem;
-    }
+const PlayerDetails = styled.div`
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 60%;
+
+  .username {
+    margin-left: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+
+  .discord-username {
+    margin-left: 1rem;
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--clr-grey-5);
   }
 `;
 
@@ -351,7 +352,6 @@ const MatchHistoryWrapper = styled.div`
     .win {
       background-color: var(--clr-green-dark);
     }
-
     .defeat {
       background-color: var(--clr-red-dark);
     }
@@ -370,6 +370,20 @@ const Aoe2LinksWrapper = styled.div`
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+
+  .info-user {
+    display: flex;
+    align-items: center;
+    margin: 1rem;
+    font-size: 10px;
+
+    img {
+      width: 1.2rem;
+    }
+    a {
+      margin-left: 0.3rem;
+    }
+  }
 `;
 
 const PlayerIcon = styled.div`
@@ -404,10 +418,11 @@ const ClanIcon = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+
   img {
-    width: 4rem; // Ajusta según sea necesario
-    height: 4rem; // Ajusta según sea necesario
-    border-radius: 50%; // Opcional, si quieres que la imagen del clan sea circular
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
   }
 `;
 
