@@ -44,6 +44,7 @@ import DivisionsList from "./home/DivisionsList";
 import PlayoffMatches from "./home/PlayoffMatches";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 import PlayerProfileCard from "./match/PlayerProfileCard";
+import Aoe2InfoPopup from "./admin/registration/Aoe2InfoPopup";
 
 export {
   AdminGroupDragList,
@@ -52,6 +53,7 @@ export {
   AdminGroupPlayerList,
   AdminGroupRow,
   AdminListView,
+  Aoe2InfoPopup,
   ButtonModern,
   Calendar,
   CalendarHome,

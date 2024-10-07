@@ -3,15 +3,13 @@ import styled from "styled-components";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
 import {
-  api_v3_update_player_admin,
-  api_v3_update_player_tournament_status_admin,
-} from "../utils/constants";
-import {
   PENDING,
   REV_IN_PROGRESS,
   APPROBED,
   REJECTED,
   BANNED,
+  api_v3_update_player_admin,
+  api_v3_update_player_tournament_status_admin,
 } from "../utils/constants";
 
 import {
@@ -21,7 +19,7 @@ import {
 } from "react-icons/bs";
 import { TbZoomFilled } from "react-icons/tb";
 import { FaUserSlash, FaHourglass } from "react-icons/fa";
-import { TournamentHistory } from "../components/";
+import { TournamentHistory, Aoe2InfoPopup } from "../components/";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 const tournaments = [
@@ -85,7 +83,7 @@ const tournaments = [
     timeCreated: "2024-03-15T07:58:07Z",
     timeUpdated: "2024-03-15T07:58:07Z",
   },
-];
+]; // TODO: cargar las temporadas en un contexto y recuperarlas
 
 const RegistrationsItem = ({
   registration,
@@ -97,6 +95,8 @@ const RegistrationsItem = ({
   const { accessToken } = useNavContext();
 
   // Buttons state
+  const [openPopup, setOpenPopup] = useState(false);
+
   const [saveChangesButton, setSaveChangesButton] = useState(false);
   const [saveBtnInProgress, setSaveBtnInProgress] = useState(false);
   const [saveBtnDone, setSaveBtnDone] = useState(false);
@@ -525,11 +525,26 @@ const RegistrationsItem = ({
                   />{" "}
                   ¿La cuenta tiene más de 3 meses de antigüedad?
                 </p>
+                <button
+                  className="btn btn-primary btn-small"
+                  onClick={() => setOpenPopup(true)}
+                >
+                  Open AoE2 info
+                </button>
+                {openPopup ? (
+                  <Aoe2InfoPopup
+                    setOpenPopup={setOpenPopup}
+                    user={editedRegistration}
+                  />
+                ) : (
+                  ""
+                )}
               </div>
             ) : (
               ""
             )}
           </div>
+
           <div className="column last-column">
             {clanImage ? (
               <div className="clan-icon">
