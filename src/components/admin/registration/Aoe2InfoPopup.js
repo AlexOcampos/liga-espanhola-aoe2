@@ -101,6 +101,14 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
           <TfiClose />
         </div>
         <h3>Aoe2 Info</h3>
+        {avgElo === 0 ? (
+          <p className="error">
+            Error obteniendo la info. Revisar perfil manualmente
+          </p>
+        ) : (
+          ""
+        )}
+
         <div className="info-container">
           <p>
             <strong>Elo Promedio:</strong> {avgElo}
@@ -189,6 +197,10 @@ const Wrapper = styled.div`
 
   .info-container {
     margin-bottom: 2rem;
+  }
+
+  .error {
+    color: red !important;
   }
 `;
 
