@@ -155,6 +155,12 @@ const ActionButtons = ({ currentTournament }) => (
       description="Gestionar divisiones y grupos"
     />
     <ActionItem
+      icon={<TfiViewListAlt />}
+      text={`Admin ${currentTournament.name.replace("Temporada ", "T")} Groups`}
+      link={`/admin/tournament/${currentTournament.id}/groups-management`}
+      description="Gestionar divisiones y grupos"
+    />
+    <ActionItem
       icon={<TfiLayoutListThumbAlt />}
       text={`Partidos ${currentTournament.name.replace("Temporada ", "T")}`}
       link={`/admin/tournament/${currentTournament.id}/matches`}

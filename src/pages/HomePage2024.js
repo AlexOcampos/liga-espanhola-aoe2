@@ -100,13 +100,13 @@ const HomePage2024 = () => {
 
   return (
     <Wrapper>
-      <Notifications>
+      {/* <Notifications>
         Inscripciones para la nueva temporada abiertas hasta el 7 de Octubre a
         las 20:00!
         <Link to={`/register/tournament/${current_tournament}`}>
           INSCRÍBETE AQUÍ
         </Link>
-      </Notifications>
+      </Notifications> */}
 
       {/* <Videos>
         <div>¿Quién será "el-que-no-puede-ser-nombrado"?</div>
@@ -139,12 +139,12 @@ const HomePage2024 = () => {
                   Leer más
                 </button>
               </Link>
-              <Link to={`/register/tournament/${current_tournament}`}>
+              {/* <Link to={`/register/tournament/${current_tournament}`}>
                 <button className="btn2">
                   <SlArrowRightCircle />
                   Inscríbete ya
                 </button>
-              </Link>
+              </Link> */}
             </div>
           </Column1>
         </Column8Left>

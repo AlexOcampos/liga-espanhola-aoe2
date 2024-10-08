@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Navbar, Sidebar } from "./components";
 import {
   About,
+  AdminCreateGroups,
   AdminDivisions,
   AdminGroupPlayers,
   AdminHome,
@@ -126,6 +127,11 @@ function App() {
               exact
               path="/admin/tournament/:tournamentId"
               element={<AdminDivisions />}
+            />
+            <Route
+              exact
+              path="/admin/tournament/:tournamentId/groups-management"
+              element={<AdminCreateGroups />}
             />
             <Route
               exact

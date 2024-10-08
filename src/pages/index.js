@@ -1,5 +1,6 @@
 import About from "./AboutPage";
 import AdminClassification from "./AdminClassification";
+import AdminCreateGroups from "./AdminCreateGroups";
 import AdminDivisions from "./AdminDivisions";
 import AdminGroupPlayers from "./AdminGroupPlayers";
 import AdminGroups from "./AdminGroups";
@@ -39,6 +40,7 @@ export {
   AdminDivisions,
   AdminGroupPlayers,
   AdminGroups,
+  AdminCreateGroups,
   AdminHome,
   AdminMatches,
   AdminRegistrations,

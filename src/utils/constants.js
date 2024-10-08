@@ -3302,6 +3302,9 @@ export const api_v3_update_player_tournament_status_admin = (
 ) =>
   `${backend_server_v3}/api/v1/player/${playerId}/tournament/${tournamentId}/status`;
 
+export const api_v3_get_aoe2_player_info = (playerId) =>
+  `${backend_server_v3}/api/v1/player/${playerId}/aoe2info`;
+
 // User APIs
 export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;
 export const api_v3_user_detail_update = () =>
@@ -3335,6 +3338,7 @@ export const api_v3_get_division_by_id = (divisionId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}`;
 export const api_v3_update_division_by_id = (divisionId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}`;
+
 export const api_v3_get_classification = (divisionId, groupId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}/group/${groupId}/classification`;
 export const api_v3_update_players_to_group = (divisionId, groupId) =>

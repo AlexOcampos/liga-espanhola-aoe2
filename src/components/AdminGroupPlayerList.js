@@ -539,7 +539,7 @@ const AdminGroupPlayerList = ({ context }) => {
             )}
 
             {!publishLeagueDayBtnError && !publishLeagueDayBtnInProgress
-              ? [1, 2, 3, 4, 5, 6, 7].map((value) => (
+              ? [1, 2, 3, 4, 5, 6, 7, 8, 9].map((value) => (
                   <div
                     key={`publish-${value}`}
                     className="btn"
