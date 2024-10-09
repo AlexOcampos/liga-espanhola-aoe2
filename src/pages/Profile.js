@@ -223,7 +223,7 @@ const Profile = () => {
         data,
         config
       );
-      if (response.status === 201) {
+      if (response.status === 200) {
         await refreshUser();
         setEditUsername(false);
       }
@@ -246,7 +246,7 @@ const Profile = () => {
         data,
         config
       );
-      if (response.status === 201) {
+      if (response.status === 200) {
         await refreshUser();
         setShowClanSelector(false);
       }
@@ -456,6 +456,10 @@ const Wrapper = styled.section`
       align-items: center;
     }
   }
+
+  .save-icon {
+    color: black;
+  }
 `;
 
 const Column = styled.div`
@@ -521,9 +525,10 @@ const Modal = styled.div`
     background: var(--clr-grey-1);
     padding: 2rem;
     position: relative;
-    max-width: 500px;
-    width: 90%;
+    width: 90vw;
+    overflow-y: auto;
     border-radius: 8px; /* Esquinas redondeadas para una mejor estética */
+    color: black;
 
     .close-icon {
       position: absolute;
