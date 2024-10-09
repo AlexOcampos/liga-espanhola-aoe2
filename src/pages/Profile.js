@@ -381,31 +381,34 @@ const Profile = () => {
       </Column>
       <Column>
         <div className="row-statistics">
-          {tournaments.map((tournament) => (
-            <div key={tournament.tournamentId}>
-              <h4>{tournament.name}</h4>
-              {matchesByTournament[tournament.tournamentId] ? (
-                <>
-                  <MatchesList
-                    title="Playoffs"
-                    matches={matchesByTournament[
-                      tournament.tournamentId
-                    ].filter((match) => match.phase === "PLAYOFF")}
-                  />
-                  <MatchesList
-                    title="Liga"
-                    matches={matchesByTournament[
-                      tournament.tournamentId
-                    ].filter((match) => match.phase === "REGULAR_LEAGUE")}
-                  />
-                </>
-              ) : error.matches ? (
-                <p>Error al cargar los partidos.</p>
-              ) : (
-                <Loading />
-              )}
-            </div>
-          ))}
+          {tournaments
+            .slice() // Hacer una copia del array para evitar mutaciones
+            .sort((a, b) => b.name.localeCompare(a.name)) // Ordenar por el atributo "name"
+            .map((tournament) => (
+              <div key={tournament.tournamentId}>
+                <h4>{tournament.name}</h4>
+                {matchesByTournament[tournament.tournamentId] ? (
+                  <>
+                    <MatchesList
+                      title="Playoffs"
+                      matches={matchesByTournament[
+                        tournament.tournamentId
+                      ].filter((match) => match.phase === "PLAYOFF")}
+                    />
+                    <MatchesList
+                      title="Liga"
+                      matches={matchesByTournament[
+                        tournament.tournamentId
+                      ].filter((match) => match.phase === "REGULAR_LEAGUE")}
+                    />
+                  </>
+                ) : error.matches ? (
+                  <p>No hay partidas</p>
+                ) : (
+                  <Loading />
+                )}
+              </div>
+            ))}
         </div>
       </Column>
     </Wrapper>
