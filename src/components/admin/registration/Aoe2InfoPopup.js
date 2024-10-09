@@ -46,10 +46,12 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
   } = playerInfo.aoe2Info;
 
   // Datos para el gráfico
-  const ratings = playerInfo.aoe2Info.ratings.map((rating) => ({
-    elo: rating.elo,
-    date: new Date(rating.date).toLocaleDateString(),
-  }));
+  const ratings = playerInfo.aoe2Info.ratings
+    .map((rating) => ({
+      elo: rating.elo,
+      date: new Date(rating.date), // Convertimos a objeto Date para poder ordenar
+    }))
+    .sort((a, b) => a.date - b.date); // Ordenamos de la fecha más antigua a la más reciente
 
   // Opciones para el gráfico de área a gran escala con dataZoom
   const chartOptions = {
@@ -61,7 +63,7 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
     },
     xAxis: {
       type: "category",
-      data: ratings.map((r) => r.date),
+      data: ratings.map((r) => r.date.toLocaleDateString()), // Pasamos las fechas en el orden correcto
       name: "Fecha",
       boundaryGap: false,
     },
