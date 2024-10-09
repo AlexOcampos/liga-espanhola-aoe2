@@ -43,7 +43,7 @@ const TournamentInfo = () => {
   const [matchesCompleted, setMatchesCompleted] = useState(false);
   const [matches, setMatches] = useState([]);
 
-  const [registersClosed, setRegistersClosed] = useState(false); // TODO: hacerlo en función del estado del torneo
+  const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
 
   useEffect(() => {
     const loadDivisions = async () => {
