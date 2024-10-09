@@ -8,12 +8,9 @@ import {
   api_v3_user_register_tournament,
   season_id,
   current_background_video,
+  current_tournament,
+  api_v3_get_tournament_by_id,
 } from "../utils/constants";
-import {
-  register_ok_title,
-  register_ok_description_part_01,
-  register_ok_description_part_02,
-} from "../utils/texts";
 import { useNavContext } from "../context/nav_context";
 import { Link } from "react-router-dom";
 import { Loading, RegisterTournamentOk } from "../components";
@@ -29,7 +26,8 @@ const RegisterTournamentPage = () => {
   const [registerCompleted, setRegisterCompleted] = useState(false);
   const [error, setError] = useState();
   const { accessToken } = useNavContext();
-  const [registersClosed, setRegistersClosed] = useState(false); // TODO: hacerlo en función del estado del torneo
+  const [tournament, setTournament] = useState({});
+  const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
 
   useEffect(() => {
     var url = new URL(
@@ -42,6 +40,30 @@ const RegisterTournamentPage = () => {
     var new_url = url.toString();
     setDiscordUrl(new_url);
     console.log(new_url);
+  }, []);
+
+  useEffect(() => {
+    const loadDivisions = async () => {
+      const url = api_v3_get_tournament_by_id(current_tournament);
+
+      try {
+        const response = await axios.get(url);
+        if (response.status === 200) {
+          setTournament(response.data);
+          if (tournament.status === "registers") {
+            setRegistersClosed(false);
+          }
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          return false;
+        }
+      } catch (error) {
+        return false;
+      }
+    };
+
+    loadDivisions();
   }, []);
 
   const registerInTournament = async () => {

@@ -43,7 +43,7 @@ const TournamentInfo = () => {
   const [matchesCompleted, setMatchesCompleted] = useState(false);
   const [matches, setMatches] = useState([]);
 
-  const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
+  const [registersClosed, setRegistersClosed] = useState(true);
 
   useEffect(() => {
     const loadDivisions = async () => {
@@ -61,6 +61,10 @@ const TournamentInfo = () => {
           setDivisionsInProgress(false);
           setDivisionsError(false);
           setDivisionsCompleted(true);
+
+          if (tournament.status === "registers") {
+            setRegistersClosed(false);
+          }
           return true;
         } else {
           console.log(`(${response.status}) response: ${response.data}`);
@@ -119,6 +123,10 @@ const TournamentInfo = () => {
       return false;
     }
   };
+
+  useEffect(() => {
+    loadMatches();
+  }, []);
 
   return (
     <Wrapper>

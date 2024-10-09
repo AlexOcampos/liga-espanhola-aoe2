@@ -100,13 +100,17 @@ const HomePage2024 = () => {
 
   return (
     <Wrapper>
-      {/* <Notifications>
-        Inscripciones para la nueva temporada abiertas hasta el 7 de Octubre a
-        las 20:00!
-        <Link to={`/register/tournament/${current_tournament}`}>
-          INSCRÍBETE AQUÍ
-        </Link>
-      </Notifications> */}
+      {tournament.status === "registers" ? (
+        <Notifications>
+          Inscripciones para la nueva temporada abiertas hasta el 7 de Octubre a
+          las 20:00!
+          <Link to={`/register/tournament/${current_tournament}`}>
+            INSCRÍBETE AQUÍ
+          </Link>
+        </Notifications>
+      ) : (
+        ""
+      )}
 
       {/* <Videos>
         <div>¿Quién será "el-que-no-puede-ser-nombrado"?</div>
@@ -139,12 +143,16 @@ const HomePage2024 = () => {
                   Leer más
                 </button>
               </Link>
-              {/* <Link to={`/register/tournament/${current_tournament}`}>
-                <button className="btn2">
-                  <SlArrowRightCircle />
-                  Inscríbete ya
-                </button>
-              </Link> */}
+              {tournament.status === "registers" ? (
+                <Link to={`/register/tournament/${current_tournament}`}>
+                  <button className="btn2">
+                    <SlArrowRightCircle />
+                    Inscríbete ya
+                  </button>
+                </Link>
+              ) : (
+                ""
+              )}
             </div>
           </Column1>
         </Column8Left>
