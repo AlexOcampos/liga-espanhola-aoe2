@@ -86,19 +86,12 @@ const Profile = () => {
       (!userInfo && !loading.player) ||
       (!loading.player && userInfo && userInfo.playerId !== playerId)
     ) {
-      console.log(`UseEffect :: playerId: ${playerId}`);
       if (playerId) {
         fetchPlayer(playerId);
         setIsPublicProfile(true);
       } else if (user) {
         setUserInfo(typeof user === "string" ? JSON.parse(user) : user);
       }
-    } else {
-      console.log(
-        `UseEffect :: playerId: ${playerId} | user: ${JSON.stringify(
-          user
-        )} | userInfo: ${JSON.stringify(userInfo)}`
-      );
     }
   }, [playerId, user]);
 
