@@ -29,6 +29,7 @@ import {
   TournamentHistory,
 } from "../components";
 import { TfiClose } from "react-icons/tfi";
+import { FaCaretDown } from "react-icons/fa";
 
 const Profile = () => {
   const { playerId } = useParams();
@@ -50,6 +51,7 @@ const Profile = () => {
     player: false,
     clans: false,
     tournaments: false,
+    matches: false,
   });
   const [error, setError] = useState({
     player: false,
@@ -64,140 +66,7 @@ const Profile = () => {
   );
 
   const [tournaments, setTournaments] = useState([]);
-
-  const fetchPlayer = useCallback(async (id) => {
-    setLoading((prev) => ({ ...prev, player: true }));
-    try {
-      const response = await axios.get(api_v3_list_of_players_by_playerIds(id));
-      if (response.status === 200 && response.data.length > 0) {
-        setUserInfo(response.data[0]);
-      } else {
-        setError((prev) => ({ ...prev, player: true }));
-      }
-    } catch {
-      setError((prev) => ({ ...prev, player: true }));
-    } finally {
-      setLoading((prev) => ({ ...prev, player: false }));
-    }
-  }, []);
-
-  useEffect(() => {
-    if (
-      (!userInfo && !loading.player) ||
-      (!loading.player && userInfo && userInfo.playerId !== playerId)
-    ) {
-      if (playerId) {
-        fetchPlayer(playerId);
-        setIsPublicProfile(true);
-      } else if (user) {
-        setUserInfo(typeof user === "string" ? JSON.parse(user) : user);
-      }
-    }
-  }, [playerId, user]);
-
-  const clansLoaded = useRef(false);
-
-  // Cargar clanes al montar el componente
-  useEffect(() => {
-    if (!clansLoaded.current) {
-      const loadClans = async () => {
-        setLoading((prev) => ({ ...prev, clans: true }));
-        try {
-          const response = await axios.get(api_v3_list_of_clans());
-          if (response.status === 200) {
-            const clansList = response.data.sort((a, b) =>
-              a.name.localeCompare(b.name)
-            );
-            setClans(clansList);
-          } else {
-            setError((prev) => ({ ...prev, clans: true }));
-          }
-        } catch {
-          setError((prev) => ({ ...prev, clans: true }));
-        } finally {
-          setLoading((prev) => ({ ...prev, clans: false }));
-        }
-      };
-
-      loadClans();
-      clansLoaded.current = true;
-    }
-  }, []);
-
-  // Cargar torneos al montar el componente
-  useEffect(() => {
-    const loadTournaments = async () => {
-      setLoading((prev) => ({ ...prev, tournaments: true }));
-      try {
-        const response = await axios.get(api_v3_list_of_tournaments());
-        if (response.status === 200) {
-          setTournaments(response.data);
-        } else {
-          setError((prev) => ({ ...prev, tournaments: true }));
-        }
-      } catch (error) {
-        setError((prev) => ({ ...prev, tournaments: true }));
-      } finally {
-        setLoading((prev) => ({ ...prev, tournaments: false }));
-      }
-    };
-
-    loadTournaments();
-  }, []);
-
-  // Actualizar username y clanId cuando userInfo cambie
-  useEffect(() => {
-    if (userInfo) {
-      setUsername(userInfo.username || "");
-      setSelectedClanId(userInfo.clanId || -1);
-    }
-  }, [userInfo]);
-
-  // Cargar partidos
-  useEffect(() => {
-    if (userInfo && tournaments.length > 0) {
-      const fetchMatches = async () => {
-        for (const tournament of tournaments) {
-          if (!matchesByTournament[tournament.tournamentId]) {
-            try {
-              const url = api_v3_get_matches_by_player_and_tournament(
-                userInfo.playerId,
-                tournament.tournamentId,
-                false
-              );
-              const response = await axios.get(url);
-              if (response.status === 200) {
-                const matchesList = response.data.sort(
-                  (a, b) => a.leagueDay - b.leagueDay
-                );
-                setMatchesByTournament((prev) => ({
-                  ...prev,
-                  [tournament.tournamentId]: matchesList,
-                }));
-              } else {
-                setError((prev) => ({ ...prev, matches: true }));
-              }
-            } catch (error) {
-              setError((prev) => ({ ...prev, matches: true }));
-            }
-          }
-        }
-      };
-
-      fetchMatches();
-    }
-  }, [userInfo, tournaments]);
-
-  useEffect(() => {
-    if (clans.length > 0 && userInfo) {
-      const clan =
-        clans.find((clan) => clan.clanId === userInfo.clanId) ||
-        clans.find((clan) => clan.name === "<No tengo clan>");
-      if (clan) {
-        setSelectedClanId(clan.clanId);
-      }
-    }
-  }, [clans, userInfo]);
+  const [selectedTournamentId, setSelectedTournamentId] = useState(null);
 
   const handleUsernameChange = (event) => {
     const newUsername = event.target.value;
@@ -256,6 +125,136 @@ const Profile = () => {
     } catch (error) {
       console.error("Error al guardar el clan:", error);
     }
+  };
+
+  const fetchPlayer = useCallback(async (id) => {
+    setLoading((prev) => ({ ...prev, player: true }));
+    try {
+      const response = await axios.get(api_v3_list_of_players_by_playerIds(id));
+      if (response.status === 200 && response.data.length > 0) {
+        setUserInfo(response.data[0]);
+      } else {
+        setError((prev) => ({ ...prev, player: true }));
+      }
+    } catch {
+      setError((prev) => ({ ...prev, player: true }));
+    } finally {
+      setLoading((prev) => ({ ...prev, player: false }));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (
+      (!userInfo && !loading.player) ||
+      (!loading.player && userInfo && userInfo.playerId !== playerId)
+    ) {
+      if (playerId) {
+        fetchPlayer(playerId);
+        setIsPublicProfile(true);
+      } else if (user) {
+        setUserInfo(typeof user === "string" ? JSON.parse(user) : user);
+      }
+    }
+  }, [playerId, user]);
+
+  const clansLoaded = useRef(false);
+
+  useEffect(() => {
+    if (!clansLoaded.current) {
+      const loadClans = async () => {
+        setLoading((prev) => ({ ...prev, clans: true }));
+        try {
+          const response = await axios.get(api_v3_list_of_clans());
+          if (response.status === 200) {
+            const clansList = response.data.sort((a, b) =>
+              a.name.localeCompare(b.name)
+            );
+            setClans(clansList);
+          } else {
+            setError((prev) => ({ ...prev, clans: true }));
+          }
+        } catch {
+          setError((prev) => ({ ...prev, clans: true }));
+        } finally {
+          setLoading((prev) => ({ ...prev, clans: false }));
+        }
+      };
+
+      loadClans();
+      clansLoaded.current = true;
+    }
+  }, []);
+
+  useEffect(() => {
+    const loadTournaments = async () => {
+      setLoading((prev) => ({ ...prev, tournaments: true }));
+      try {
+        const response = await axios.get(api_v3_list_of_tournaments());
+        if (response.status === 200) {
+          setTournaments(response.data);
+          setSelectedTournamentId(
+            response.data[response.data.length - 1]?.tournamentId || ""
+          ); // Seleccionar la última temporada por defecto
+        } else {
+          setError((prev) => ({ ...prev, tournaments: true }));
+        }
+      } catch (error) {
+        setError((prev) => ({ ...prev, tournaments: true }));
+      } finally {
+        setLoading((prev) => ({ ...prev, tournaments: false }));
+      }
+    };
+
+    loadTournaments();
+  }, []);
+
+  useEffect(() => {
+    if (userInfo) {
+      setUsername(userInfo.username || "");
+      setSelectedClanId(userInfo.clanId || -1);
+    }
+  }, [userInfo]);
+
+  const fetchMatchesByTournament = useCallback(
+    async (tournamentId) => {
+      if (userInfo && tournamentId) {
+        setLoading((prev) => ({ ...prev, matches: true }));
+        try {
+          const url = api_v3_get_matches_by_player_and_tournament(
+            userInfo.playerId,
+            tournamentId,
+            false
+          );
+          const response = await axios.get(url);
+          if (response.status === 200) {
+            const matchesList = response.data.sort(
+              (a, b) => a.leagueDay - b.leagueDay
+            );
+            setMatchesByTournament((prev) => ({
+              ...prev,
+              [tournamentId]: matchesList,
+            }));
+          } else {
+            setError((prev) => ({ ...prev, matches: true }));
+          }
+        } catch (error) {
+          setError((prev) => ({ ...prev, matches: true }));
+        } finally {
+          setLoading((prev) => ({ ...prev, matches: false }));
+        }
+      }
+    },
+    [userInfo]
+  );
+
+  useEffect(() => {
+    if (selectedTournamentId) {
+      fetchMatchesByTournament(selectedTournamentId);
+    }
+  }, [selectedTournamentId, fetchMatchesByTournament]);
+
+  const handleTournamentChange = (event) => {
+    setSelectedTournamentId(event.target.value);
   };
 
   if (loading.player) {
@@ -384,41 +383,49 @@ const Profile = () => {
       </Column>
       <Column>
         <div className="row-statistics">
-          {tournaments
-            .slice() // Hacer una copia del array para evitar mutaciones
-            .sort((a, b) => b.name.localeCompare(a.name)) // Ordenar por el atributo "name"
-            .map((tournament) => (
-              <div key={tournament.tournamentId}>
-                <h4>{tournament.name}</h4>
-                {matchesByTournament[tournament.tournamentId] ? (
-                  <>
-                    <MatchesList
-                      title="Playoffs"
-                      matches={matchesByTournament[
-                        tournament.tournamentId
-                      ].filter((match) => match.phase === "PLAYOFF")}
-                    />
-                    <MatchesList
-                      title="Liga"
-                      matches={matchesByTournament[
-                        tournament.tournamentId
-                      ].filter((match) => match.phase === "REGULAR_LEAGUE")}
-                    />
-                  </>
-                ) : error.matches ? (
-                  <p>No hay partidas</p>
-                ) : (
-                  <Loading />
+          <SelectContainer>
+            <Select
+              value={selectedTournamentId || ""}
+              onChange={handleTournamentChange}
+            >
+              {tournaments.map((tournament) => (
+                <option
+                  key={tournament.tournamentId}
+                  value={tournament.tournamentId}
+                >
+                  {tournament.name}
+                </option>
+              ))}
+            </Select>
+            <FaCaretDown />
+          </SelectContainer>
+
+          {selectedTournamentId && matchesByTournament[selectedTournamentId] ? (
+            <>
+              <MatchesList
+                title="Playoffs"
+                matches={matchesByTournament[selectedTournamentId].filter(
+                  (match) => match.phase === "PLAYOFF"
                 )}
-              </div>
-            ))}
+              />
+              <MatchesList
+                title="Liga"
+                matches={matchesByTournament[selectedTournamentId].filter(
+                  (match) => match.phase === "REGULAR_LEAGUE"
+                )}
+              />
+            </>
+          ) : error.matches ? (
+            <p>No hay partidas</p>
+          ) : (
+            <Loading />
+          )}
         </div>
       </Column>
     </Wrapper>
   );
 };
 
-// Componente MatchesList
 const MatchesList = ({ title, matches }) => (
   <MatchesContainer>
     <h5>{title}</h5>
@@ -436,8 +443,6 @@ const MatchesList = ({ title, matches }) => (
     </div>
   </MatchesContainer>
 );
-
-// Estilos con styled-components
 
 const Wrapper = styled.section`
   display: flex;
@@ -468,50 +473,61 @@ const Wrapper = styled.section`
   }
 `;
 
+const Select = styled.select`
+  padding: 0.75rem 1rem;
+  background-color: #2c2c2c;
+  color: #ffffff;
+  border: 1px solid #444444;
+  border-radius: 4px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  &:focus {
+    outline: none;
+    border-color: #888888;
+  }
+
+  option {
+    background-color: #2c2c2c;
+    color: #ffffff;
+  }
+`;
+
+const SelectContainer = styled.div`
+  position: relative;
+  width: 100%;
+
+  svg {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #ffffff;
+  }
+`;
+
 const Column = styled.div`
   flex: 1;
   min-width: 300px;
   margin: 1rem;
 
-  .profile-card {
-    margin-bottom: 2rem;
-  }
-
-  .edit-section,
-  .history-section,
-  .matches-section,
-  .row-statistics {
-    margin-bottom: 2rem;
-  }
-
-  .edit-options {
+  .tournament-selector {
+    cursor: pointer;
+    padding: 1rem;
+    background-color: transparent;
+    color: white;
+    font-size: 1.5rem;
     display: flex;
-    flex-direction: column;
-
-    .option {
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      margin-bottom: 1rem;
-
-      svg {
-        margin-right: 0.5rem;
-      }
-
-      &:hover {
-        color: var(--clr-red-light);
-      }
-    }
-  }
-
-  .btn {
-    margin-top: 1rem;
-  }
-
-  /* Estilos responsivos */
-  @media (max-width: 992px) {
-    width: 100%;
-    max-width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    outline: none;
+    margin-bottom: 1rem;
   }
 `;
 
@@ -521,11 +537,11 @@ const Modal = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Fondo semi-transparente */
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000; /* Asegura que el modal esté por encima de otros elementos */
+  z-index: 1000;
 
   .modal-content {
     background: var(--clr-grey-1);
@@ -533,7 +549,7 @@ const Modal = styled.div`
     position: relative;
     width: 90vw;
     overflow-y: auto;
-    border-radius: 8px; /* Esquinas redondeadas para una mejor estética */
+    border-radius: 8px;
     color: black;
 
     .close-icon {
@@ -582,7 +598,7 @@ const Modal = styled.div`
 
         img {
           width: 100%;
-          border-radius: 50%; /* Para imágenes circulares */
+          border-radius: 50%;
         }
 
         span {
