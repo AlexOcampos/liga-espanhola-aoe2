@@ -630,10 +630,11 @@ const MatchesContainer = styled.div`
   }
   .list {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
 
     .match {
       margin-bottom: 1rem;
+      margin-right: 3rem;
     }
   }
 `;
