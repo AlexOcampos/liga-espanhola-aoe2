@@ -23,6 +23,7 @@ import MatchOldPage from "./MatchOldPage";
 import Profile from "./Profile";
 import RegisterT5 from "./RegisterT5Page";
 import RegisterTournamentPage from "./RegisterTournamentPage";
+import RegisterStreamerTournamentPage from "./RegisterStreamerTournamentPage";
 import RegisterTournamentOkPage from "./RegisterTournamentOkPage";
 import RegistersListPage from "./RegistersListPage";
 import Temp3 from "./Temp3Page";
@@ -60,6 +61,7 @@ export {
   MatchOldPage,
   Profile,
   RegisterT5,
+  RegisterStreamerTournamentPage,
   RegisterTournamentPage,
   RegisterTournamentOkPage,
   RegistersListPage,

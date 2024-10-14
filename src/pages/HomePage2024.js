@@ -153,6 +153,12 @@ const HomePage2024 = () => {
               ) : (
                 ""
               )}
+              <Link to={`/register/${current_tournament}/streamer`}>
+                <button className="btn2">
+                  <SlArrowRightCircle />
+                  Registrate como streamer
+                </button>
+              </Link>
             </div>
           </Column1>
         </Column8Left>

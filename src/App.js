@@ -26,6 +26,7 @@ import {
   Profile,
   RegisterTournamentOkPage,
   RegisterTournamentPage,
+  RegisterStreamerTournamentPage,
   RegistersListPage,
   Temp3,
   Temp4,
@@ -116,6 +117,11 @@ function App() {
               element={<MatchPage />}
             />
             <Route exact path="/match/:matchId" element={<MatchOldPage />} />
+            <Route
+              exact
+              path="/register/:tournamentId/streamer"
+              element={<RegisterStreamerTournamentPage />}
+            />
             {/* ========================== ADMIN PAGES ========================== */}
             <Route exact path="/admin" element={<AdminHome />} />
             <Route
