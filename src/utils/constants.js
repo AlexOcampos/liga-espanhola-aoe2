@@ -3301,7 +3301,6 @@ export const api_v3_update_player_tournament_status_admin = (
   tournamentId
 ) =>
   `${backend_server_v3}/api/v1/player/${playerId}/tournament/${tournamentId}/status`;
-
 export const api_v3_get_aoe2_player_info = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}/aoe2info`;
 
@@ -3317,6 +3316,8 @@ export const api_v3_user_register_tournament = (tournamentId) =>
   `${backend_server_v3}/api/v1/users/tournament/${tournamentId}/sign-up`;
 export const api_v3_user_aoe2_info = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}/aoe2info`;
+export const api_v3_player_register_streamer = (tournamentId) =>
+  `${backend_server_v3}/api/v1/users/tournament/${tournamentId}/streamer`;
 
 // Clan APIs
 export const api_v3_list_of_clans = () => `${backend_server_v3}/api/v1/clans/`;
@@ -3396,3 +3397,15 @@ export const api_v3_get_matches_by_tournament_by_states = (
   statuses
 ) =>
   `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&statuses=${statuses}&excludedLeagueDays=0`;
+
+export const api_v3_get_streaming_by_match = (matchId) =>
+  `${backend_server_v3}/api/v1/matches/${matchId}/streaming`;
+
+export const api_v3_update_streaming_by_match = (matchStreamingId) =>
+  `${backend_server_v3}/api/v1/matches/streaming/${matchStreamingId}`;
+
+export const api_v3_create_streaming_by_match = () =>
+  `${backend_server_v3}/api/v1/matches/streaming`;
+
+export const api_v3_delete_streaming_by_match = (matchStreamingId) =>
+  `${backend_server_v3}/api/v1/matches/streaming/${matchStreamingId}`;

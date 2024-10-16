@@ -45,6 +45,7 @@ import {
   api_v3_update_match_by_admin,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import StreamerMenu from "../components/match/StreamerMenu";
 
 const MatchPage = () => {
   const { matchId } = useParams();
@@ -847,6 +848,11 @@ const MatchPage = () => {
         />
       </ColumnLeft>
       <ColumnRight>
+        <StreamerMenu
+          matchId={matchId}
+          tournamentId={tournamentId}
+          isAdmin={isAdmin}
+        />
         {isAdmin ? (
           <AdminOptions>
             <h4>Opciones de Admin</h4>
