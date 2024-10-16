@@ -84,7 +84,7 @@ const RegisterStreamerTournamentPage = () => {
         {}, // no body
         config
       );
-      if (response.status === 202) {
+      if (response.status === 200) {
         console.log("User registered as streamer");
         setError("");
         setRegisterCompleted(true);
