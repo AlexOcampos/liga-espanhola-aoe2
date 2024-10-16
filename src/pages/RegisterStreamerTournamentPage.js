@@ -149,8 +149,10 @@ const RegisterStreamerTournamentPage = () => {
 
   if (
     user &&
-    ((user.seasonInfo &&
-      user.seasonInfo.filter((s) => s.seasonId === season_id).length > 0) ||
+    ((user.tournamentHistory &&
+      user.tournamentHistory.filter(
+        (t) => t.tournamentId === tournamentId && t?.isStreamer === true
+      ).length > 0) ||
       registerCompleted)
   ) {
     return <RegisterStreamerTournamentOk tournamentId={tournamentId} />;
