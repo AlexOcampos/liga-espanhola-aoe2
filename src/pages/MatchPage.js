@@ -17,11 +17,10 @@ import {
   BO1T8Map,
 } from "../utils/constants";
 
-// Importaciones necesarias
+// Importaciones de dayjs y MUI X Date Pickers
 import dayjs from "dayjs";
 import "dayjs/locale/es"; // Importa la localización en español
 
-// Importaciones de MUI X Date Pickers
 import { StaticDateTimePicker } from "@mui/x-date-pickers";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -98,14 +97,6 @@ const MatchPage = () => {
 
   const [isPublic, setIsPublic] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
-
-  // Establece la localización a español
-  dayjs.locale("es");
-
-  // Actualiza la configuración de la localización para que la semana comience en lunes
-  dayjs.updateLocale("es", {
-    weekStart: 1, // 1 es lunes
-  });
 
   useEffect(() => {
     if (playerAid && playerBid && user) {
@@ -967,7 +958,7 @@ const MatchPage = () => {
                   onAccept={(newValue) => onChangeDateTimePicker(newValue)}
                   slotProps={{
                     calendar: {
-                      firstDayOfWeek: 1, // Establece el inicio de la semana en lunes
+                      firstDayOfWeek: 1, // La semana comienza en lunes
                     },
                   }}
                 />
