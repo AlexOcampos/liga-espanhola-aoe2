@@ -955,7 +955,7 @@ const MatchPage = () => {
                       ? dayjs(matchDate)
                       : null
                   }
-                  onAccept={(newValue) => onChangeDateTimePicker(newValue)}
+                  onChange={(newValue) => onChangeDateTimePicker(newValue)}
                   slotProps={{
                     calendar: {
                       firstDayOfWeek: 1, // La semana comienza en lunes
