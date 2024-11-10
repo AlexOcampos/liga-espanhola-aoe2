@@ -3409,3 +3409,6 @@ export const api_v3_create_streaming_by_match = () =>
 
 export const api_v3_delete_streaming_by_match = (matchStreamingId) =>
   `${backend_server_v3}/api/v1/matches/streaming/${matchStreamingId}`;
+
+export const api_v3_get_streamings_by_tournament = (tournamentId) =>
+  `${backend_server_v3}/api/v1/matches/streamings/?tournamentId=${tournamentId}`;

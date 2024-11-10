@@ -10,6 +10,7 @@ import {
   DivisionsList,
   Loading,
   PlayoffMatches,
+  Streamings,
 } from "../components";
 
 import {
@@ -118,6 +119,9 @@ const HomePage2024 = () => {
           
         </div>
       </Videos> */}
+      {/* <Row>
+        <Streamings tournamentId={current_tournament} />
+      </Row> */}
 
       {/* <Notifications>Empiezan los playoff!</Notifications> */}
       <Row>

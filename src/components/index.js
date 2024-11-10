@@ -38,6 +38,7 @@ import RegistrationsItem from "./RegistrationsItem";
 import RegistrationsList from "./RegistrationsList";
 import RegisterStreamerTournamentOk from "./registerStreamerTournament/RegisterStreamerTournamentOk";
 import Sidebar from "./Sidebar";
+import Streamings from "./home/Streamings";
 import TournamentHistory from "./TournamentHistory";
 import Lightbox from "./Lightbox";
 import CalendarHome from "./home/CalendarHome";
@@ -95,5 +96,6 @@ export {
   RegistrationsList,
   RegisterStreamerTournamentOk,
   Sidebar,
+  Streamings,
   TournamentHistory,
 };
