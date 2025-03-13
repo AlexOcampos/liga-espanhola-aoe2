@@ -26,7 +26,7 @@ const AdminTournaments = () => {
     name: "",
     link: "",
     type: "",
-    status: "private", // Valor por defecto
+    status: "private",
     startDate: "",
     endDate: "",
   });
@@ -58,25 +58,22 @@ const AdminTournaments = () => {
       });
   };
 
-  const updateTournament = (tournamentId, newTournaments) => {
-    const tournament = newTournaments.find(
-      (t) => t.tournamentId === tournamentId
-    );
+  // Función para enviar al servidor los cambios del torneo
+  const handleSaveTournament = (tournamentId) => {
+    const tournament = tournaments.find((t) => t.tournamentId === tournamentId);
     if (!tournament) return console.error("Tournament not found");
 
     handleRequest(
       "put",
       api_v3_update_tournament_by_id(tournamentId),
-      {
-        ...tournament,
-        image: tournament.image || "", // Por si no tienes campo image
-      },
+      { ...tournament, image: tournament.image || "" },
       (updatedTournament) => {
         console.log("Tournament updated successfully:", updatedTournament);
       }
     );
   };
 
+  // Actualiza el estado local sin guardar automáticamente
   const updateTournamentField = (tournamentId, field, value) => {
     const newTournaments = tournaments.map((tournament) =>
       tournament.tournamentId === tournamentId
@@ -84,7 +81,96 @@ const AdminTournaments = () => {
         : tournament
     );
     setTournaments(newTournaments);
-    updateTournament(tournamentId, newTournaments);
+  };
+
+  // Gestión local de periods
+  const updatePeriodField = (tournamentId, index, field, value) => {
+    const newTournaments = tournaments.map((tournament) => {
+      if (tournament.tournamentId === tournamentId) {
+        const updatedPeriods = tournament.periods
+          ? [...tournament.periods]
+          : [];
+        updatedPeriods[index] = { ...updatedPeriods[index], [field]: value };
+        return { ...tournament, periods: updatedPeriods };
+      }
+      return tournament;
+    });
+    setTournaments(newTournaments);
+  };
+
+  const addPeriod = (tournamentId) => {
+    const newPeriod = {
+      name: "",
+      startDate: "",
+      endDate: "",
+      color: "#000000",
+    };
+    const newTournaments = tournaments.map((tournament) => {
+      if (tournament.tournamentId === tournamentId) {
+        const updatedPeriods = tournament.periods
+          ? [...tournament.periods, newPeriod]
+          : [newPeriod];
+        return { ...tournament, periods: updatedPeriods };
+      }
+      return tournament;
+    });
+    setTournaments(newTournaments);
+  };
+
+  const removePeriod = (tournamentId, index) => {
+    const newTournaments = tournaments.map((tournament) => {
+      if (tournament.tournamentId === tournamentId && tournament.periods) {
+        const updatedPeriods = [...tournament.periods];
+        updatedPeriods.splice(index, 1);
+        return { ...tournament, periods: updatedPeriods };
+      }
+      return tournament;
+    });
+    setTournaments(newTournaments);
+  };
+
+  // Gestión local de milestones
+  const updateMilestoneField = (tournamentId, index, field, value) => {
+    const newTournaments = tournaments.map((tournament) => {
+      if (tournament.tournamentId === tournamentId) {
+        const updatedMilestones = tournament.milestones
+          ? [...tournament.milestones]
+          : [];
+        updatedMilestones[index] = {
+          ...updatedMilestones[index],
+          [field]: value,
+        };
+        return { ...tournament, milestones: updatedMilestones };
+      }
+      return tournament;
+    });
+    setTournaments(newTournaments);
+  };
+
+  const addMilestone = (tournamentId) => {
+    const newMilestone = { name: "", date: "" };
+    const newTournaments = tournaments.map((tournament) => {
+      if (tournament.tournamentId === tournamentId) {
+        const updatedMilestones = tournament.milestones
+          ? [...tournament.milestones, newMilestone]
+          : [newMilestone];
+        return { ...tournament, milestones: updatedMilestones };
+      }
+      return tournament;
+    });
+    setTournaments(newTournaments);
+  };
+
+  const removeMilestone = (tournamentId, index) => {
+    const newTournaments = tournaments.map((tournament) => {
+      if (tournament.tournamentId === tournamentId && tournament.milestones) {
+        const updatedMilestones = [...tournament.milestones];
+        updatedMilestones.splice(index, 1);
+        return { ...tournament, milestones: updatedMilestones };
+      }
+      return tournament;
+    });
+    setTournaments(newTournaments);
   };
 
   const createTournament = () => {
@@ -93,7 +179,7 @@ const AdminTournaments = () => {
       api_v3_create_tournament_by_id(),
       {
         ...newTournament,
-        tournamentId: "", // El servidor debe generar esto
+        tournamentId: "",
         image: "",
         timeCreated: new Date().toISOString(),
         timeUpdated: new Date().toISOString(),
@@ -158,7 +244,7 @@ const AdminTournaments = () => {
       )}
 
       <div className="title">
-        <h2>Create Tournament</h2>
+        <h2>Administrar Torneos</h2>
         <div className="underline"></div>
       </div>
       <div className="other-options">
@@ -223,7 +309,12 @@ const AdminTournaments = () => {
               <Field>
                 StartDate:
                 <input
-                  value={tournament.startDate || ""}
+                  type="datetime-local"
+                  value={
+                    tournament.startDate
+                      ? tournament.startDate.substring(0, 16)
+                      : ""
+                  }
                   onChange={(e) =>
                     updateTournamentField(
                       tournament.tournamentId,
@@ -236,7 +327,12 @@ const AdminTournaments = () => {
               <Field>
                 EndDate:
                 <input
-                  value={tournament.endDate || ""}
+                  type="datetime-local"
+                  value={
+                    tournament.endDate
+                      ? tournament.endDate.substring(0, 16)
+                      : ""
+                  }
                   onChange={(e) =>
                     updateTournamentField(
                       tournament.tournamentId,
@@ -267,11 +363,161 @@ const AdminTournaments = () => {
                 </select>
               </Field>
             </div>
+
+            {/* Gestión de periods */}
+            <div className="periods">
+              <h4>Periods</h4>
+              {tournament.periods && tournament.periods.length > 0 ? (
+                tournament.periods.map((period, idx) => (
+                  <div key={idx} className="period">
+                    <Field>
+                      Name:
+                      <input
+                        value={period.name || ""}
+                        onChange={(e) =>
+                          updatePeriodField(
+                            tournament.tournamentId,
+                            idx,
+                            "name",
+                            e.target.value
+                          )
+                        }
+                      />
+                    </Field>
+                    <Field>
+                      Start Date:
+                      <input
+                        type="datetime-local"
+                        value={
+                          period.startDate
+                            ? period.startDate.substring(0, 16)
+                            : ""
+                        }
+                        onChange={(e) =>
+                          updatePeriodField(
+                            tournament.tournamentId,
+                            idx,
+                            "startDate",
+                            e.target.value
+                          )
+                        }
+                      />
+                    </Field>
+                    <Field>
+                      End Date:
+                      <input
+                        type="datetime-local"
+                        value={
+                          period.endDate ? period.endDate.substring(0, 16) : ""
+                        }
+                        onChange={(e) =>
+                          updatePeriodField(
+                            tournament.tournamentId,
+                            idx,
+                            "endDate",
+                            e.target.value
+                          )
+                        }
+                      />
+                    </Field>
+                    <Field>
+                      Color:
+                      <input
+                        type="color"
+                        value={period.color || "#000000"}
+                        onChange={(e) =>
+                          updatePeriodField(
+                            tournament.tournamentId,
+                            idx,
+                            "color",
+                            e.target.value
+                          )
+                        }
+                      />
+                    </Field>
+                    <button
+                      onClick={() => removePeriod(tournament.tournamentId, idx)}
+                    >
+                      Eliminar Period
+                    </button>
+                  </div>
+                ))
+              ) : (
+                <p>No hay periods.</p>
+              )}
+              <button onClick={() => addPeriod(tournament.tournamentId)}>
+                Agregar Period
+              </button>
+            </div>
+
+            {/* Gestión de milestones */}
+            <div className="milestones">
+              <h4>Milestones</h4>
+              {tournament.milestones && tournament.milestones.length > 0 ? (
+                tournament.milestones.map((milestone, idx) => (
+                  <div key={idx} className="milestone">
+                    <Field>
+                      Name:
+                      <input
+                        value={milestone.name || ""}
+                        onChange={(e) =>
+                          updateMilestoneField(
+                            tournament.tournamentId,
+                            idx,
+                            "name",
+                            e.target.value
+                          )
+                        }
+                      />
+                    </Field>
+                    <Field>
+                      Date:
+                      <input
+                        type="datetime-local"
+                        value={
+                          milestone.date ? milestone.date.substring(0, 16) : ""
+                        }
+                        onChange={(e) =>
+                          updateMilestoneField(
+                            tournament.tournamentId,
+                            idx,
+                            "date",
+                            e.target.value
+                          )
+                        }
+                      />
+                    </Field>
+                    <button
+                      onClick={() =>
+                        removeMilestone(tournament.tournamentId, idx)
+                      }
+                    >
+                      Eliminar Milestone
+                    </button>
+                  </div>
+                ))
+              ) : (
+                <p>No hay milestones.</p>
+              )}
+              <button onClick={() => addMilestone(tournament.tournamentId)}>
+                Agregar Milestone
+              </button>
+            </div>
+
+            {/* Botón para guardar los cambios del torneo */}
+            <div className="save-button">
+              <button
+                onClick={() => handleSaveTournament(tournament.tournamentId)}
+              >
+                Guardar Cambios
+              </button>
+            </div>
           </TournamentItems>
         ))}
 
+        {/* Sección para crear un nuevo torneo */}
         <div className="create-tournament">
-          <h3>Create New Tournament</h3>
+          <h3>Crear Nuevo Torneo</h3>
           <Field>
             Name:
             <input
@@ -302,6 +548,7 @@ const AdminTournaments = () => {
           <Field>
             StartDate:
             <input
+              type="datetime-local"
               value={newTournament.startDate}
               onChange={(e) =>
                 setNewTournament({
@@ -314,6 +561,7 @@ const AdminTournaments = () => {
           <Field>
             EndDate:
             <input
+              type="datetime-local"
               value={newTournament.endDate}
               onChange={(e) =>
                 setNewTournament({ ...newTournament, endDate: e.target.value })
@@ -335,7 +583,7 @@ const AdminTournaments = () => {
             </select>
           </Field>
           <button className="btn" onClick={createTournament}>
-            Create Tournament
+            Crear Torneo
           </button>
         </div>
       </Content>
@@ -344,72 +592,100 @@ const AdminTournaments = () => {
 };
 
 const Wrapper = styled.section`
-  display: flex;
-  flex-direction: column;
   margin: 2rem;
-
   .title {
     text-align: left;
-    margin-bottom: 4rem;
+    margin-bottom: 2rem;
   }
   .underline {
+    width: 50px;
+    height: 4px;
+    background: var(--clr-primary);
     margin-left: 0;
+    margin-bottom: 1rem;
   }
   .other-options {
-    margin-bottom: 4rem;
+    margin-bottom: 2rem;
   }
 `;
 
 const Content = styled.div`
   display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 2rem;
 `;
 
 const TournamentItems = styled.div`
+  padding: 1rem;
+  border: 1px solid var(--clr-grey-1);
+  border-radius: 10px;
+  background-color: var(--clr-grey-d);
+  color: var(--clr-grey-1);
   display: flex;
   flex-direction: column;
-  width: 100%;
-
-  justify-content: space-evenly;
-  align-items: center;
-  padding-left: 2rem;
-  padding-right: 2rem;
-  background-color: var(--clr-grey-d);
-  border-radius: 10px;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  padding: 0.8rem;
+  gap: 1rem;
 
   .tournament-id {
     font-style: italic;
     font-size: small;
-    color: var(--clr-grey-4);
   }
+
   .tournament-fields {
     display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .periods,
+  .milestones {
+    background: var(--clr-black);
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  h4 {
+    margin-bottom: 0.5rem;
+  }
+
+  .period,
+  .milestone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .save-button {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  button {
+    padding: 0.3rem 0.6rem;
+    background: var(--clr-primary);
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--clr-primary-dark);
   }
 `;
 
 const Field = styled.div`
   display: flex;
   flex-direction: column;
-  margin: 0.5rem;
+  margin-bottom: 0.5rem;
+
   input,
   select {
-    background: transparent;
-    height: 2rem;
-    width: 80%;
-    border: 0;
-    border-bottom: 1px solid var(--clr-grey-1);
-    outline: 0;
-    color: var(--clr-grey-1);
-    transition: border-color 0.2s;
-  }
-
-  select option {
-    background-color: var(--clr-white);
+    padding: 0.3rem;
+    border: 1px solid var(--clr-grey-1);
+    border-radius: 4px;
+    background: var(--clr-white);
     color: var(--clr-black);
   }
 `;
@@ -427,31 +703,12 @@ const LoadingOverlay = styled.div`
   z-index: 9999;
 
   .loading-content {
-    background-color: white;
-    color: var(--clr-black);
+    background-color: #fff;
     padding: 2rem;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-
     p {
-      margin-bottom: 1.5rem;
-      font-size: 1.2rem;
       color: var(--clr-black);
-    }
-
-    button {
-      padding: 0.5rem 1rem;
-      background-color: var(--clr-grey-3);
-      color: var(--clr-black);
-      border: 1px solid var(--clr-violet);
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    button:hover {
-      background-color: var(--clr-grey-5);
     }
   }
 `;
