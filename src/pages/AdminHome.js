@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import { ButtonModern, Loading, ImageWithFallback } from "../components";
+import {
+  ButtonModern,
+  Loading,
+  ImageWithFallback,
+  TournamentSelector,
+} from "../components";
 import { useNavContext } from "../context/nav_context";
 import { FiSettings } from "react-icons/fi";
 import {
@@ -112,29 +117,19 @@ const TournamentList = ({
   currentTournament,
   setCurrentTournament,
 }) => (
-  <TournamentItems>
-    {tournaments.map((tournament) => (
-      <div
-        key={tournament.tournamentId}
-        className={`tournament-item ${
-          currentTournament.id === tournament.tournamentId
-            ? "tournament-item-selected"
-            : ""
-        }`}
-        onClick={() =>
-          setCurrentTournament({
-            id: tournament.tournamentId,
-            name: tournament.name,
-          })
-        }
-      >
-        {tournament.name.replace("Temporada ", "T")}
-      </div>
-    ))}
-    <Link to="/admin/tournament/admin" className="tournament-item-settings">
-      <FiSettings />
-    </Link>
-  </TournamentItems>
+  <TournamentSelector
+    tournaments={tournaments}
+    currentTournament={currentTournament.id}
+    setCurrentTournament={(tournamentId) => {
+      const tournament = tournaments.find(
+        (t) => t.tournamentId === tournamentId
+      );
+      setCurrentTournament({
+        id: tournamentId,
+        name: tournament ? tournament.name : "",
+      });
+    }}
+  />
 );
 
 const ActionButtons = ({ currentTournament }) => (
@@ -174,6 +169,12 @@ const ActionButtons = ({ currentTournament }) => (
       )}`}
       link={`/admin/tournament/${currentTournament.id}/matches/create`}
       description="Crear partidos manualmente"
+    />
+    <ActionItem
+      icon={<FiSettings />}
+      text={`Detalles ${currentTournament.name.replace("Temporada ", "T")}`}
+      link={`/admin/tournament/${currentTournament.id}/details`}
+      description="Editar detalles del torneo (mapas, imagen, descripciones, etc.)"
     />
   </Content>
 );
@@ -274,54 +275,6 @@ const PlayerIcon = styled.div`
     border-radius: 50%;
     width: 6rem;
     height: 6rem;
-  }
-`;
-
-const TournamentItems = styled.div`
-  display: flex;
-  width: 100%;
-  flex-direction: row;
-  justify-content: space-evenly;
-  align-items: center;
-  padding-left: 2rem;
-  padding-right: 2rem;
-  background-color: var(--clr-grey-d);
-  border-radius: 10px;
-
-  .tournament-item-settings {
-    width: 4rem;
-    margin-left: 2rem;
-    padding: 0.5rem;
-
-    :hover {
-      cursor: pointer;
-      background-color: var(--clr-black);
-    }
-  }
-
-  .tournament-item {
-    width: 40%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 0.3rem;
-    padding-top: 0.3rem;
-    margin-bottom: 0.3rem;
-    margin-top: 0.3rem;
-    cursor: pointer;
-    border: 1px solid var(--clr-grey-d);
-  }
-
-  .tournament-item:hover {
-    background-color: var(--clr-black);
-    border-radius: 20px;
-    border: 1px solid var(--clr-violet);
-  }
-
-  .tournament-item-selected {
-    background-color: var(--clr-black);
-    border-radius: 20px;
-    border: 1px solid var(--clr-violet);
   }
 `;
 

@@ -11,6 +11,7 @@ import {
   AdminHome,
   AdminMatches,
   AdminRegistrations,
+  AdminTournamentDetails,
   BigAnnouncement,
   DivisionPage,
   Donations,
@@ -153,6 +154,11 @@ function App() {
               exact
               path="/admin/tournament/:tournamentId/matches/create"
               element={<AdminMatches />}
+            />
+            <Route
+              exact
+              path="/admin/tournament/:tournamentId/details"
+              element={<AdminTournamentDetails />}
             />
             <Route
               exact

@@ -10,7 +10,7 @@ import {
   api_v3_update_tournament_by_id,
   api_v3_create_tournament_by_id,
 } from "../utils/constants";
-import { Loading } from "../components";
+import { Loading, TournamentSelector } from "../components";
 
 const AdminTournaments = () => {
   const { user } = useNavContext();
@@ -254,266 +254,281 @@ const AdminTournaments = () => {
         </Link>
       </div>
 
+      <TournamentSelector
+        tournaments={tournaments}
+        currentTournament={currentTournament}
+        setCurrentTournament={setCurrentTournament}
+        showSettings={false}
+      />
+
       <Content>
-        {tournaments.map((tournament) => (
-          <TournamentItems
-            key={tournament.tournamentId}
-            className={`tournament-item ${
-              currentTournament === tournament.tournamentId
-                ? "tournament-item-selected"
-                : ""
-            }`}
-            onClick={() => setCurrentTournament(tournament.tournamentId)}
-          >
-            <div className="tournament-id">Id: {tournament.tournamentId}</div>
-            <div className="tournament-fields">
-              <Field>
-                Name:
-                <input
-                  value={tournament.name || ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "name",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                Link:
-                <input
-                  value={tournament.link || ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "link",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                Type:
-                <input
-                  value={tournament.type || ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "type",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                StartDate:
-                <input
-                  type="datetime-local"
-                  value={
-                    tournament.startDate
-                      ? tournament.startDate.substring(0, 16)
-                      : ""
-                  }
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "startDate",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                EndDate:
-                <input
-                  type="datetime-local"
-                  value={
-                    tournament.endDate
-                      ? tournament.endDate.substring(0, 16)
-                      : ""
-                  }
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "endDate",
-                      e.target.value
-                    )
-                  }
-                />
-              </Field>
-              <Field>
-                Status:
-                <select
-                  value={tournament.status || ""}
-                  onChange={(e) =>
-                    updateTournamentField(
-                      tournament.tournamentId,
-                      "status",
-                      e.target.value
-                    )
-                  }
+        {tournaments
+          .filter((tournament) => tournament.tournamentId === currentTournament)
+          .map((tournament) => (
+            <TournamentItems
+              key={tournament.tournamentId}
+              className={`tournament-item ${
+                currentTournament === tournament.tournamentId
+                  ? "tournament-item-selected"
+                  : ""
+              }`}
+              onClick={() => setCurrentTournament(tournament.tournamentId)}
+            >
+              <div className="tournament-id">Id: {tournament.tournamentId}</div>
+              <div className="tournament-fields">
+                <Field>
+                  Name:
+                  <input
+                    value={tournament.name || ""}
+                    onChange={(e) =>
+                      updateTournamentField(
+                        tournament.tournamentId,
+                        "name",
+                        e.target.value
+                      )
+                    }
+                  />
+                </Field>
+                <Field>
+                  Link:
+                  <input
+                    value={tournament.link || ""}
+                    onChange={(e) =>
+                      updateTournamentField(
+                        tournament.tournamentId,
+                        "link",
+                        e.target.value
+                      )
+                    }
+                  />
+                </Field>
+                <Field>
+                  Type:
+                  <input
+                    value={tournament.type || ""}
+                    onChange={(e) =>
+                      updateTournamentField(
+                        tournament.tournamentId,
+                        "type",
+                        e.target.value
+                      )
+                    }
+                  />
+                </Field>
+                <Field>
+                  StartDate:
+                  <input
+                    type="datetime-local"
+                    value={
+                      tournament.startDate
+                        ? tournament.startDate.substring(0, 16)
+                        : ""
+                    }
+                    onChange={(e) =>
+                      updateTournamentField(
+                        tournament.tournamentId,
+                        "startDate",
+                        e.target.value
+                      )
+                    }
+                  />
+                </Field>
+                <Field>
+                  EndDate:
+                  <input
+                    type="datetime-local"
+                    value={
+                      tournament.endDate
+                        ? tournament.endDate.substring(0, 16)
+                        : ""
+                    }
+                    onChange={(e) =>
+                      updateTournamentField(
+                        tournament.tournamentId,
+                        "endDate",
+                        e.target.value
+                      )
+                    }
+                  />
+                </Field>
+                <Field>
+                  Status:
+                  <select
+                    value={tournament.status || ""}
+                    onChange={(e) =>
+                      updateTournamentField(
+                        tournament.tournamentId,
+                        "status",
+                        e.target.value
+                      )
+                    }
+                  >
+                    <option value="private">private</option>
+                    <option value="registers">registers</option>
+                    <option value="registers-closed">registers-closed</option>
+                    <option value="on going">on going</option>
+                    <option value="playoffs">playoffs</option>
+                    <option value="finished">finished</option>
+                  </select>
+                </Field>
+              </div>
+
+              {/* Gestión de periods */}
+              <div className="periods">
+                <h4>Periods</h4>
+                {tournament.periods && tournament.periods.length > 0 ? (
+                  tournament.periods.map((period, idx) => (
+                    <div key={idx} className="period">
+                      <Field>
+                        Name:
+                        <input
+                          value={period.name || ""}
+                          onChange={(e) =>
+                            updatePeriodField(
+                              tournament.tournamentId,
+                              idx,
+                              "name",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </Field>
+                      <Field>
+                        Start Date:
+                        <input
+                          type="datetime-local"
+                          value={
+                            period.startDate
+                              ? period.startDate.substring(0, 16)
+                              : ""
+                          }
+                          onChange={(e) =>
+                            updatePeriodField(
+                              tournament.tournamentId,
+                              idx,
+                              "startDate",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </Field>
+                      <Field>
+                        End Date:
+                        <input
+                          type="datetime-local"
+                          value={
+                            period.endDate
+                              ? period.endDate.substring(0, 16)
+                              : ""
+                          }
+                          onChange={(e) =>
+                            updatePeriodField(
+                              tournament.tournamentId,
+                              idx,
+                              "endDate",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </Field>
+                      <Field>
+                        Color:
+                        <input
+                          type="color"
+                          value={period.color || "#000000"}
+                          onChange={(e) =>
+                            updatePeriodField(
+                              tournament.tournamentId,
+                              idx,
+                              "color",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </Field>
+                      <button
+                        onClick={() =>
+                          removePeriod(tournament.tournamentId, idx)
+                        }
+                      >
+                        Eliminar Period
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <p>No hay periods.</p>
+                )}
+                <button onClick={() => addPeriod(tournament.tournamentId)}>
+                  Agregar Period
+                </button>
+              </div>
+
+              {/* Gestión de milestones */}
+              <div className="milestones">
+                <h4>Milestones</h4>
+                {tournament.milestones && tournament.milestones.length > 0 ? (
+                  tournament.milestones.map((milestone, idx) => (
+                    <div key={idx} className="milestone">
+                      <Field>
+                        Name:
+                        <input
+                          value={milestone.name || ""}
+                          onChange={(e) =>
+                            updateMilestoneField(
+                              tournament.tournamentId,
+                              idx,
+                              "name",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </Field>
+                      <Field>
+                        Date:
+                        <input
+                          type="datetime-local"
+                          value={
+                            milestone.date
+                              ? milestone.date.substring(0, 16)
+                              : ""
+                          }
+                          onChange={(e) =>
+                            updateMilestoneField(
+                              tournament.tournamentId,
+                              idx,
+                              "date",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </Field>
+                      <button
+                        onClick={() =>
+                          removeMilestone(tournament.tournamentId, idx)
+                        }
+                      >
+                        Eliminar Milestone
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <p>No hay milestones.</p>
+                )}
+                <button onClick={() => addMilestone(tournament.tournamentId)}>
+                  Agregar Milestone
+                </button>
+              </div>
+
+              {/* Botón para guardar los cambios del torneo */}
+              <div className="save-button">
+                <button
+                  onClick={() => handleSaveTournament(tournament.tournamentId)}
                 >
-                  <option value="private">private</option>
-                  <option value="registers">registers</option>
-                  <option value="registers-closed">registers-closed</option>
-                  <option value="on going">on going</option>
-                  <option value="playoffs">playoffs</option>
-                  <option value="finished">finished</option>
-                </select>
-              </Field>
-            </div>
-
-            {/* Gestión de periods */}
-            <div className="periods">
-              <h4>Periods</h4>
-              {tournament.periods && tournament.periods.length > 0 ? (
-                tournament.periods.map((period, idx) => (
-                  <div key={idx} className="period">
-                    <Field>
-                      Name:
-                      <input
-                        value={period.name || ""}
-                        onChange={(e) =>
-                          updatePeriodField(
-                            tournament.tournamentId,
-                            idx,
-                            "name",
-                            e.target.value
-                          )
-                        }
-                      />
-                    </Field>
-                    <Field>
-                      Start Date:
-                      <input
-                        type="datetime-local"
-                        value={
-                          period.startDate
-                            ? period.startDate.substring(0, 16)
-                            : ""
-                        }
-                        onChange={(e) =>
-                          updatePeriodField(
-                            tournament.tournamentId,
-                            idx,
-                            "startDate",
-                            e.target.value
-                          )
-                        }
-                      />
-                    </Field>
-                    <Field>
-                      End Date:
-                      <input
-                        type="datetime-local"
-                        value={
-                          period.endDate ? period.endDate.substring(0, 16) : ""
-                        }
-                        onChange={(e) =>
-                          updatePeriodField(
-                            tournament.tournamentId,
-                            idx,
-                            "endDate",
-                            e.target.value
-                          )
-                        }
-                      />
-                    </Field>
-                    <Field>
-                      Color:
-                      <input
-                        type="color"
-                        value={period.color || "#000000"}
-                        onChange={(e) =>
-                          updatePeriodField(
-                            tournament.tournamentId,
-                            idx,
-                            "color",
-                            e.target.value
-                          )
-                        }
-                      />
-                    </Field>
-                    <button
-                      onClick={() => removePeriod(tournament.tournamentId, idx)}
-                    >
-                      Eliminar Period
-                    </button>
-                  </div>
-                ))
-              ) : (
-                <p>No hay periods.</p>
-              )}
-              <button onClick={() => addPeriod(tournament.tournamentId)}>
-                Agregar Period
-              </button>
-            </div>
-
-            {/* Gestión de milestones */}
-            <div className="milestones">
-              <h4>Milestones</h4>
-              {tournament.milestones && tournament.milestones.length > 0 ? (
-                tournament.milestones.map((milestone, idx) => (
-                  <div key={idx} className="milestone">
-                    <Field>
-                      Name:
-                      <input
-                        value={milestone.name || ""}
-                        onChange={(e) =>
-                          updateMilestoneField(
-                            tournament.tournamentId,
-                            idx,
-                            "name",
-                            e.target.value
-                          )
-                        }
-                      />
-                    </Field>
-                    <Field>
-                      Date:
-                      <input
-                        type="datetime-local"
-                        value={
-                          milestone.date ? milestone.date.substring(0, 16) : ""
-                        }
-                        onChange={(e) =>
-                          updateMilestoneField(
-                            tournament.tournamentId,
-                            idx,
-                            "date",
-                            e.target.value
-                          )
-                        }
-                      />
-                    </Field>
-                    <button
-                      onClick={() =>
-                        removeMilestone(tournament.tournamentId, idx)
-                      }
-                    >
-                      Eliminar Milestone
-                    </button>
-                  </div>
-                ))
-              ) : (
-                <p>No hay milestones.</p>
-              )}
-              <button onClick={() => addMilestone(tournament.tournamentId)}>
-                Agregar Milestone
-              </button>
-            </div>
-
-            {/* Botón para guardar los cambios del torneo */}
-            <div className="save-button">
-              <button
-                onClick={() => handleSaveTournament(tournament.tournamentId)}
-              >
-                Guardar Cambios
-              </button>
-            </div>
-          </TournamentItems>
-        ))}
+                  Guardar Cambios
+                </button>
+              </div>
+            </TournamentItems>
+          ))}
 
         {/* Sección para crear un nuevo torneo */}
         <div className="create-tournament">

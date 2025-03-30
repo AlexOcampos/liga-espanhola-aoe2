@@ -47,6 +47,8 @@ import PlayoffMatches from "./home/PlayoffMatches";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 import PlayerProfileCard from "./match/PlayerProfileCard";
 import Aoe2InfoPopup from "./admin/registration/Aoe2InfoPopup";
+import TournamentMaps from "./TournamentMaps";
+import TournamentSelector from "./TournamentSelector";
 
 export {
   AdminGroupDragList,
@@ -98,4 +100,6 @@ export {
   Sidebar,
   Streamings,
   TournamentHistory,
+  TournamentMaps,
+  TournamentSelector,
 };

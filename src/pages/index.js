@@ -33,6 +33,7 @@ import Temp5InfoPage from "./Temp5InfoPage";
 import Temp5PlayoffPage from "./Temp5PlayoffPage";
 import TournamentInfo from "./TournamentInfo";
 import AdminTournaments from "./AdminTournaments";
+import AdminTournamentDetails from "./AdminTournamentDetails";
 import T7DivisionListPage from "./T7DivisionListPage";
 
 export {
@@ -47,6 +48,7 @@ export {
   AdminRegistrations,
   AdminTournaments,
   AdminTournamentMatches,
+  AdminTournamentDetails,
   BigAnnouncement,
   DivisionPage,
   Donations,

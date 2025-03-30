@@ -11,16 +11,18 @@ import {
   NotificationHome,
   MatchSummary,
   DivisionsList,
+  TournamentMaps,
 } from "../components";
 import { useNavContext } from "../context/nav_context";
 import {
   current_tournament,
   eventsT8,
   api_v3_get_tournament_by_id,
-  draftT9,
+  api_v3_get_tournament_details,
   match_list,
   current_background_video,
 } from "../utils/constants";
+import { transformDate } from "../utils/time";
 
 const TournamentInfo = () => {
   const { tournamentId } = useParams();
@@ -37,6 +39,10 @@ const TournamentInfo = () => {
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
   const [tournament, setTournament] = useState({});
+  const [tournamentDetails, setTournamentDetails] = useState(null);
+  const [tournamentDetailsLoading, setTournamentDetailsLoading] =
+    useState(true);
+  const [tournamentDetailsError, setTournamentDetailsError] = useState(false);
 
   const [matchesInProgress, setMatchesInProgress] = useState(true);
   const [matchesError, setMatchesError] = useState(false);
@@ -128,6 +134,37 @@ const TournamentInfo = () => {
     loadMatches();
   }, []);
 
+  useEffect(() => {
+    const loadTournamentDetails = async () => {
+      try {
+        setTournamentDetailsLoading(true);
+        const url = api_v3_get_tournament_details(
+          tournamentId || current_tournament
+        );
+        const response = await axios.get(url);
+
+        if (response.status === 200) {
+          setTournamentDetails(response.data);
+          setTournamentDetailsLoading(false);
+          setTournamentDetailsError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setTournamentDetailsLoading(false);
+          setTournamentDetailsError(true);
+          return false;
+        }
+      } catch (error) {
+        console.error("Error loading tournament details:", error);
+        setTournamentDetailsLoading(false);
+        setTournamentDetailsError(true);
+        return false;
+      }
+    };
+
+    loadTournamentDetails();
+  }, [tournamentId]);
+
   return (
     <Wrapper>
       <Parallax pages={6.2} style={{ top: "10vh", left: "0", height: "90vh" }}>
@@ -147,7 +184,10 @@ const TournamentInfo = () => {
         <ParallaxLayer offset={0} speed={2.5}>
           <div className="container">
             <img
-              src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
+              src={
+                tournamentDetails?.image ||
+                "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
+              }
               alt="logo liga española AoE2"
               style={{
                 marginTop: "10vh",
@@ -182,7 +222,7 @@ const TournamentInfo = () => {
             ""
           ) : (
             <h3>
-              La T9 viene cargada de novedades así que no te lo pienses más
+              La T10 viene cargada de novedades así que no te lo pienses más
               y....
             </h3>
           )}
@@ -263,71 +303,9 @@ const TournamentInfo = () => {
           }}
         >
           <h1 className="special-title">Pool de mapas y Drafts</h1>
-          <Maps>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_arabia.png"
-                alt="Arabia"
-              />
-              <div>Arabia</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_golden_lakes.png"
-                alt="Golden Lakes"
-              />
-              <div>Golden Lakes</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_border_dispute.png"
-                alt="Border Dispute"
-              />
-              <div>Border Dispute</div>
-            </Map>
-
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_andalucia.png"
-                alt="Andalucia"
-              />
-              <div>Andalucía</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_mired.png"
-                alt="mired"
-              />
-              <div>Mired</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_rocky_forest.png"
-                alt="Rocky Forest"
-              />
-              <div>Rocky Forest</div>
-            </Map>
-            <Map>
-              <img
-                className="fade-slide-down-opacity-2"
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/maps/LEA_Islands.png"
-                alt="Islands"
-              />
-              <div>Islands</div>
-            </Map>
-          </Maps>
-          {/* <p>
-            - Publicaremos un mod con todos los mapas una vez los hayamos
-            revelado todos -
-          </p> */}
+          <TournamentMaps maps={tournamentDetails?.maps} />
           <p>
-            Suscríbete al mod{" "}
+            {/* Suscríbete al mod{" "}
             <a
               href="https://www.ageofempires.com/mods/details/309249"
               target="_blank"
@@ -336,28 +314,48 @@ const TournamentInfo = () => {
             >
               LEA-LigaEspanolaT9
             </a>{" "}
-            para tenerlos en el juego. Publicaremos un mod con todos los mapas,
-            una vez que sean todos anunciados.{" "}
+            para tenerlos en el juego. */}{" "}
+            Publicaremos un mod con todos los mapas, una vez que sean todos
+            anunciados.{" "}
             <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
           </p>
-          <Drafts>
-            <h2>Drafts de mapas y civis</h2>
-
-            <div className="links-drafts">
-              <button className="btn">
-                <a href={draftT9.draft_PA3.mapLink}>Draft de mapas PA3</a>
-              </button>
-              <button className="btn">
-                <a href={draftT9.draft_PA3.civLink}>Draft de civis PA3</a>
-              </button>
-              <button className="btn">
-                <a href={draftT9.draft_BO5.mapLink}>Draft de mapas BO5</a>
-              </button>
-              <button className="btn">
-                <a href={draftT9.draft_BO5.civLink}>Draft de civis BO5</a>
-              </button>
-            </div>
-          </Drafts>
+          {tournamentDetails && tournamentDetails.drafts ? (
+            <Drafts>
+              <h2>Drafts de mapas y civis</h2>
+              <div className="links-drafts">
+                {tournamentDetails.drafts.draft_PA3.mapLink && (
+                  <button className="btn">
+                    <a href={tournamentDetails.drafts.draft_PA3.mapLink}>
+                      Draft de mapas PA3
+                    </a>
+                  </button>
+                )}
+                {tournamentDetails.drafts.draft_PA3.civLink && (
+                  <button className="btn">
+                    <a href={tournamentDetails.drafts.draft_PA3.civLink}>
+                      Draft de civis PA3
+                    </a>
+                  </button>
+                )}
+                {tournamentDetails.drafts.draft_BO5.mapLink && (
+                  <button className="btn">
+                    <a href={tournamentDetails.drafts.draft_BO5.mapLink}>
+                      Draft de mapas BO5
+                    </a>
+                  </button>
+                )}
+                {tournamentDetails.drafts.draft_BO5.civLink && (
+                  <button className="btn">
+                    <a href={tournamentDetails.drafts.draft_BO5.civLink}>
+                      Draft de civis BO5
+                    </a>
+                  </button>
+                )}
+              </div>
+            </Drafts>
+          ) : (
+            <p>Cargando información de drafts...</p>
+          )}
         </ParallaxLayer>
         <ParallaxLayer
           offset={3.5}
@@ -429,7 +427,7 @@ const TournamentInfo = () => {
             <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
             <p style={{ marginTop: "2rem" }}>
               <a
-                href="https://docs.google.com/document/d/1FjRE71cCgyZNgVvvynmMtX7zRycSfutl/edit?usp=sharing&ouid=101891344918082115048&rtpof=true&sd=true"
+                href={tournamentDetails?.handbookLink || ""}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -451,48 +449,20 @@ const TournamentInfo = () => {
           }}
         >
           <h1 className="dark-special-title">Premios</h1>
-          <Prizes>
-            <div>
-              <p>
-                Como sabéis, la intención es que la Comunidad siga creciendo y
-                la competitividad (sana) también. Por ello es bueno que haya
-                premios y para ello este año las donaciones las utilizaremos de
-                la siguiente manera (los % de los premios aún están por
-                determinar):
-              </p>
-              <ul>
-                <li>
-                  <b>Paladines</b>: Recibirán premio económico los 2 primeros
-                  clasificados.
-                </li>
-                <li>
-                  <b>Campeones</b>: Recibirá premio económico el campeón.
-                </li>
-                <li>
-                  <b>Mandobles</b>: Recibirá premio económico el campeón.
-                </li>
-              </ul>
-              <p style={{ marginTop: "2rem" }}>
-                Para el resto de divisiones en lugar de recibir un premio
-                económico, creemos que es un mejor premio el tener 1h de
-                coaching con un jugador de más nivel de la comunidad.
-              </p>
-            </div>
-            <div>
-              Todos los campeones además, se llevarán de premio una taza
-              personalizada con su logo y su división. Esta fue la taza de la
-              pasada temporada, aunque el diseño de esta aún está por
-              determinar:
-            </div>
-            <div style={{ marginTop: "2rem" }}>
-              <img
-                src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/tazas.png"
-                alt="tazas"
-                className="img-tazas"
-                style={{ width: "75%" }}
-              />
-            </div>
-          </Prizes>
+          {tournamentDetails && tournamentDetails.tournamentDescriptions
+            ? tournamentDetails.tournamentDescriptions.map((description) => {
+                if (description.title === "Premios") {
+                  return (
+                    <Prizes key={description.id}>
+                      <div
+                        dangerouslySetInnerHTML={{ __html: description.text }}
+                      />
+                    </Prizes>
+                  );
+                }
+                return null;
+              })
+            : ""}
         </ParallaxLayer>
       </Parallax>
     </Wrapper>
@@ -599,29 +569,6 @@ const MoreNews = styled.div`
 const MoreNews2 = styled.div`
   position: relative;
   bottom: -6rem;
-`;
-
-const Maps = styled.div`
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-`;
-
-const Map = styled.div`
-  margin: 1rem;
-  img {
-    width: 16rem;
-    max-height: 8rem;
-  }
-  div {
-    transform: rotate(-28deg);
-    width: 6rem;
-    /* background-color: brown; */
-    position: relative;
-    top: -2rem;
-    left: 11rem;
-  }
 `;
 
 const Divisions = styled.div`

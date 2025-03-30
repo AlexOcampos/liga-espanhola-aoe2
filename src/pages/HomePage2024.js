@@ -15,7 +15,7 @@ import {
 
 import {
   discordUrl,
-  current_tournament,
+  api_v1_get_current_tournament,
   api_v3_get_tournament_by_id,
   api_v3_get_playoff_matches_by_tournament,
 } from "../utils/constants";
@@ -26,14 +26,41 @@ const HomePage2024 = () => {
   const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
   const [tournament, setTournament] = useState({});
+  const [currentTournamentId, setCurrentTournamentId] = useState("");
+  const [isLoadingCurrentTournament, setIsLoadingCurrentTournament] =
+    useState(true);
 
   const [playoffMatches, setPlayoffMatches] = useState([]);
   const [playoffInProgress, setPlayoffInProgress] = useState(false);
   const [playoffError, setPlayoffError] = useState(false);
 
+  // Obtener el ID del torneo actual desde la API
+  useEffect(() => {
+    const fetchCurrentTournament = async () => {
+      try {
+        setIsLoadingCurrentTournament(true);
+        const response = await axios.get(api_v1_get_current_tournament());
+        if (response.status === 200 && response.data.tournamentId) {
+          setCurrentTournamentId(response.data.tournamentId);
+        } else {
+          console.error("Error al obtener el torneo actual:", response);
+        }
+      } catch (error) {
+        console.error("Error al obtener el torneo actual:", error);
+      } finally {
+        setIsLoadingCurrentTournament(false);
+      }
+    };
+
+    fetchCurrentTournament();
+  }, []);
+
+  // Cargar las divisiones una vez que tengamos el ID del torneo actual
   useEffect(() => {
     const loadDivisions = async () => {
-      const url = api_v3_get_tournament_by_id(current_tournament);
+      if (!currentTournamentId) return;
+
+      const url = api_v3_get_tournament_by_id(currentTournamentId);
 
       try {
         setDivisionsInProgress(true);
@@ -62,11 +89,13 @@ const HomePage2024 = () => {
     };
 
     loadDivisions();
-  }, []);
+  }, [currentTournamentId]);
 
   useEffect(() => {
     const loadPlayoffs = async () => {
-      const url = api_v3_get_playoff_matches_by_tournament(current_tournament);
+      if (!currentTournamentId) return;
+
+      const url = api_v3_get_playoff_matches_by_tournament(currentTournamentId);
 
       try {
         setPlayoffInProgress(true);
@@ -97,15 +126,20 @@ const HomePage2024 = () => {
     ) {
       loadPlayoffs();
     }
-  }, [tournament]);
+  }, [tournament, currentTournamentId]);
+
+  // Si estamos cargando el torneo actual, mostramos un indicador de carga
+  if (isLoadingCurrentTournament) {
+    return <Loading />;
+  }
 
   return (
     <Wrapper>
       {tournament.status === "registers" ? (
         <Notifications>
-          Inscripciones para la nueva temporada abiertas hasta el 7 de Octubre a
+          Inscripciones para la nueva temporada abiertas hasta el 27 de Abril a
           las 20:00!
-          <Link to={`/register/tournament/${current_tournament}`}>
+          <Link to={`/register/tournament/${currentTournamentId}`}>
             INSCRÍBETE AQUÍ
           </Link>
         </Notifications>
@@ -120,7 +154,7 @@ const HomePage2024 = () => {
         </div>
       </Videos> */}
       {/* <Row>
-        <Streamings tournamentId={current_tournament} />
+        <Streamings tournamentId={currentTournamentId} />
       </Row> */}
 
       {/* <Notifications>Empiezan los playoff!</Notifications> */}
@@ -141,14 +175,14 @@ const HomePage2024 = () => {
             <br />
             <br />
             <div className="buttons-container">
-              <Link to={`/tournament/${current_tournament}`}>
+              <Link to={`/tournament/${currentTournamentId}`}>
                 <button className="btn2">
                   <SlArrowRightCircle />
                   Leer más
                 </button>
               </Link>
               {tournament.status === "registers" ? (
-                <Link to={`/register/tournament/${current_tournament}`}>
+                <Link to={`/register/tournament/${currentTournamentId}`}>
                   <button className="btn2">
                     <SlArrowRightCircle />
                     Inscríbete ya
@@ -157,7 +191,7 @@ const HomePage2024 = () => {
               ) : (
                 ""
               )}
-              <Link to={`/register/${current_tournament}/streamer`}>
+              <Link to={`/register/${currentTournamentId}/streamer`}>
                 <button className="btn2">
                   <SlArrowRightCircle />
                   Registrate como streamer
@@ -256,7 +290,7 @@ const HomePage2024 = () => {
             endDate={tournament.endDate}
             periods={tournament.periods}
             milestones={tournament.milestones}
-            tournamentId={tournament.tournamentId}
+            tournamentId={tournament.tournamentId || currentTournamentId}
             divisions={divisions}
           />
         ) : (

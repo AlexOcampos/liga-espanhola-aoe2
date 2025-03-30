@@ -3249,6 +3249,9 @@ export const login_url_discord =
 export const redirect_login_url = `${frontend_server}`;
 
 export const current_tournament = "ac2392e3-05a2-4ecf-b516-93a1da96ecec";
+// API para obtener el torneo actual
+export const api_v1_get_current_tournament = () =>
+  `${backend_server_v3}/api/v1/tournament/current`;
 export const current_background_video =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4";
 
@@ -3412,3 +3415,12 @@ export const api_v3_delete_streaming_by_match = (matchStreamingId) =>
 
 export const api_v3_get_streamings_by_tournament = (tournamentId) =>
   `${backend_server_v3}/api/v1/matches/streamings/?tournamentId=${tournamentId}`;
+
+export const api_v3_get_tournament_details = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}/details`;
+
+export const api_v3_get_tournament_details_admin = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}/details/admin`;
+
+export const api_v3_update_tournament_details = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}/details`;
