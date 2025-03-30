@@ -284,7 +284,7 @@ const TournamentInfo = () => {
           </p>
           <p style={{ color: "var(--clr-black)" }}>
             Esta temporada, como novedad,{" "}
-            <b>volveremos a publicar las jornadas 6 y 7 juntas</b> para que
+            <b>volveremos a publicar las jornadas 5, 6 y 7 juntas</b> para que
             tengáis 2 semanas para jugar 2 jornadas.
           </p>
           <p style={{ color: "var(--clr-black)" }}>
