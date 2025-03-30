@@ -1,5 +1,5 @@
-//export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-export const backend_server_v3 = "http://127.0.0.1:8000";
+export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+// export const backend_server_v3 = "http://127.0.0.1:8000";
 //export const backend_server_v3 = "https://leabe3.azurewebsites.net";
 
 export const links = [
