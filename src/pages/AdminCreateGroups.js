@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
+import * as XLSX from "xlsx";
 import {
   api_v3_get_tournament_by_id,
   api_v3_list_of_tournaments,
@@ -25,6 +26,67 @@ const AdminCreateGroups = () => {
   const [loadingTournament, setLoadingTournament] = useState(false);
   const [loadingClassifications, setLoadingClassifications] = useState(false);
   const [loadingPlayers, setLoadingPlayers] = useState(false);
+  const [playerEloMap, setPlayerEloMap] = useState({}); // Estado para almacenar el avgElo de cada jugador
+  const [loadingElo, setLoadingElo] = useState({}); // Estado para el loading de cada jugador
+
+  // Función para exportar la lista de jugadores a Excel
+  const exportPlayersToExcel = (playersList) => {
+    if (!playersList || playersList.length === 0) {
+      alert("No hay jugadores para exportar");
+      return;
+    }
+
+    // Preparamos los datos para el Excel
+    const worksheetData = playersList.map((player) => {
+      // Obtenemos la división del jugador
+      const divisionId = playerDivisionMap[player.playerId];
+      const division = tournamentInfo?.divisions.find(
+        (div) => div.divisionId === divisionId
+      );
+
+      // Verificamos si el jugador está en promoción o relegación
+      const isInPromotion = promotionsNames.includes(player.username);
+      const isInRelegation = relegationNames.includes(player.username);
+
+      // Creamos el objeto con los datos del jugador
+      return {
+        ID: player.playerId,
+        Username: player.username,
+        "Discord ID": player.discordId,
+        Division: division ? division.name : "Sin asignar",
+        ELO: playerEloMap[player.playerId] || "Sin ELO",
+        Promoción: isInPromotion ? "Sí" : "No",
+        Relegación: isInRelegation ? "Sí" : "No",
+      };
+    });
+
+    // Creamos el libro de Excel
+    const worksheet = XLSX.utils.json_to_sheet(worksheetData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Jugadores");
+
+    // Ajustamos el ancho de las columnas
+    const columnWidths = [
+      { wch: 40 }, // ID
+      { wch: 20 }, // Username
+      { wch: 20 }, // Discord ID
+      { wch: 15 }, // Division
+      { wch: 10 }, // ELO
+      { wch: 10 }, // Promoción
+      { wch: 10 }, // Relegación
+    ];
+    worksheet["!cols"] = columnWidths;
+
+    // Generamos el nombre del archivo con la fecha actual
+    const date = new Date();
+    const dateStr = `${date.getFullYear()}-${String(
+      date.getMonth() + 1
+    ).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    const fileName = `jugadores_${dateStr}.xlsx`;
+
+    // Descargamos el archivo
+    XLSX.writeFile(workbook, fileName);
+  };
 
   const promotionsNames = [
     "DM The Death",
@@ -123,7 +185,30 @@ const AdminCreateGroups = () => {
     setLoadingClassifications(false);
   };
 
-  // Función para obtener la lista de jugadores, solo si el torneo ha sido seleccionado
+  // Función para obtener el avgElo de cada jugador
+  const fetchPlayerElo = async (playerId) => {
+    setLoadingElo((prev) => ({ ...prev, [playerId]: true })); // Activamos el loading para el jugador
+
+    try {
+      const response = await axios.get(api_v3_get_aoe2_player_info(playerId), {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+
+      const avgElo = response.data.aoe2Info.avgElo;
+
+      setPlayerEloMap((prev) => ({
+        ...prev,
+        [playerId]: avgElo, // Guardamos el avgElo del jugador
+      }));
+    } catch (error) {
+      console.error(`Error fetching elo for player ${playerId}:`, error);
+    }
+
+    setLoadingElo((prev) => ({ ...prev, [playerId]: false })); // Desactivamos el loading para el jugador
+  };
+
   // Función para obtener la lista de jugadores, solo si el torneo ha sido seleccionado
   const fetchPlayers = async (tournamentId) => {
     setLoadingPlayers(true);
@@ -147,6 +232,13 @@ const AdminCreateGroups = () => {
       );
 
       setPlayers(approvedPlayers);
+
+      // Obtenemos el ELO de cada jugador
+      approvedPlayers.forEach((player) => {
+        if (!playerEloMap[player.playerId]) {
+          fetchPlayerElo(player.playerId);
+        }
+      });
     } catch (error) {
       console.error("Error fetching players:", error);
     }
@@ -205,6 +297,9 @@ const AdminCreateGroups = () => {
           loadingPlayers={loadingPlayers}
           accessToken={accessToken}
           handleDivisionChange={handleDivisionChange} // Pasamos la función de manejo de selección de división
+          playerEloMap={playerEloMap}
+          loadingElo={loadingElo}
+          exportPlayersToExcel={exportPlayersToExcel}
         />
       </article>
     </Wrapper>
@@ -314,6 +409,9 @@ const PlayerList = ({
   loadingPlayers,
   accessToken,
   handleDivisionChange,
+  playerEloMap,
+  loadingElo,
+  exportPlayersToExcel,
 }) => {
   const promotions = [
     "6fc11755-19ea-44cd-8512-13305c9e9ab5",
@@ -351,8 +449,6 @@ const PlayerList = ({
     "7fd389d9-0846-4e1b-8f40-694c8a140d68",
     "9b8c942d-9cfe-4991-b47e-b94aaba522dd",
   ];
-  const [playerEloMap, setPlayerEloMap] = useState({}); // Estado para almacenar el avgElo de cada jugador
-  const [loadingElo, setLoadingElo] = useState({}); // Estado para el loading de cada jugador
 
   const getAvgElo = (playerId) => {
     let avg_elo = playerEloMap[playerId];
@@ -379,38 +475,6 @@ const PlayerList = ({
     }
   };
 
-  // Función para obtener el avgElo de cada jugador
-  const fetchPlayerElo = async (playerId) => {
-    setLoadingElo((prev) => ({ ...prev, [playerId]: true })); // Activamos el loading para el jugador
-
-    try {
-      const response = await axios.get(api_v3_get_aoe2_player_info(playerId), {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-
-      const avgElo = response.data.aoe2Info.avgElo;
-
-      setPlayerEloMap((prev) => ({
-        ...prev,
-        [playerId]: avgElo, // Guardamos el avgElo del jugador
-      }));
-    } catch (error) {
-      console.error(`Error fetching elo for player ${playerId}:`, error);
-    }
-
-    setLoadingElo((prev) => ({ ...prev, [playerId]: false })); // Desactivamos el loading para el jugador
-  };
-
-  useEffect(() => {
-    players.forEach((player) => {
-      if (!playerEloMap[player.playerId]) {
-        fetchPlayerElo(player.playerId); // Llamamos a la API para obtener el avgElo si no lo tenemos aún
-      }
-    });
-  }, [players]);
-
   const sortedPlayers = [...players].sort((a, b) => {
     const eloA = getAvgElo(a.playerId); // Si no tiene elo, le damos 0 temporalmente
     const eloB = getAvgElo(b.playerId); // Si no tiene elo, le damos 0 temporalmente
@@ -423,7 +487,16 @@ const PlayerList = ({
 
   return (
     <PlayerListWrapper>
-      <h3>Players ({players.length})</h3>
+      <div className="player-list-header">
+        <h3>Players ({players.length})</h3>
+        <button
+          className="btn"
+          onClick={() => exportPlayersToExcel(players)}
+          disabled={players.length === 0}
+        >
+          Export to Excel
+        </button>
+      </div>
       <ul>
         {sortedPlayers.map((player) => {
           // Obtenemos la división de este jugador o '?' si no tiene división en este torneo
@@ -512,7 +585,13 @@ const PlayerList = ({
   );
 };
 
-const Wrapper = styled.section``;
+const Wrapper = styled.section`
+  .other-options {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+`;
 
 const TournamentSelectorWrapper = styled.div`
   margin: 1rem 0;
@@ -553,6 +632,17 @@ const DivisionListWrapper = styled.div`
 
 const PlayerListWrapper = styled.div`
   margin: 2rem 0;
+
+  .player-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    button {
+      margin-left: 1rem;
+    }
+  }
 
   ul {
     list-style-type: none;

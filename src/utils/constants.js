@@ -1,5 +1,5 @@
-export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-//export const backend_server_v3 = "http://127.0.0.1:8000";
+//export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+export const backend_server_v3 = "http://127.0.0.1:8000";
 //export const backend_server_v3 = "https://leabe3.azurewebsites.net";
 
 export const links = [
@@ -3242,13 +3242,13 @@ export const BANNED = "BANNED";
 // 2024 =======================================================================
 export const static_server =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static";
-//export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const frontend_server = "http://localhost:3000";
+//export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 export const login_url_discord =
   "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join";
 export const redirect_login_url = `${frontend_server}`;
 
-export const current_tournament = "335342ba-56bb-4c46-a573-5f2153092545";
+export const current_tournament = "ac2392e3-05a2-4ecf-b516-93a1da96ecec";
 export const current_background_video =
   "https://alexocampos.github.io/liga-espanhola-aoe2-static/videos/home-video-t6.mp4";
 
