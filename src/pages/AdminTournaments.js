@@ -9,6 +9,8 @@ import {
   api_v3_list_of_tournaments,
   api_v3_update_tournament_by_id,
   api_v3_create_tournament_by_id,
+  api_v1_get_current_tournament,
+  api_v1_update_current_tournament,
 } from "../utils/constants";
 import { Loading, TournamentSelector } from "../components";
 
@@ -18,6 +20,7 @@ const AdminTournaments = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [currentTournament, setCurrentTournament] =
     useState(current_tournament);
+  const [activeTournament, setActiveTournament] = useState(null);
   const [loadingState, setLoadingState] = useState({
     isLoading: false,
     error: null,
@@ -33,16 +36,35 @@ const AdminTournaments = () => {
 
   useEffect(() => {
     setIsLoading(true);
-    axios
-      .get(api_v3_list_of_tournaments())
-      .then((response) => {
-        const sortedTournaments = response.data.sort(
+
+    // Fetch list of tournaments
+    const fetchTournaments = axios.get(api_v3_list_of_tournaments());
+
+    // Fetch current active tournament
+    const fetchActiveTournament = axios.get(api_v1_get_current_tournament());
+
+    // Wait for both requests to complete
+    Promise.all([fetchTournaments, fetchActiveTournament])
+      .then(([tournamentsResponse, activeTournamentResponse]) => {
+        const sortedTournaments = tournamentsResponse.data.sort(
           (a, b) => new Date(a.startDate) - new Date(b.startDate)
         );
         setTournaments(sortedTournaments);
+
+        // Set the active tournament
+        if (
+          activeTournamentResponse.data &&
+          activeTournamentResponse.data.tournamentId
+        ) {
+          setActiveTournament(activeTournamentResponse.data.tournamentId);
+        }
+
         setIsLoading(false);
       })
-      .catch((error) => console.error("Error fetching data:", error));
+      .catch((error) => {
+        console.error("Error fetching data:", error);
+        setIsLoading(false);
+      });
   }, []);
 
   const handleRequest = (method, url, data, callback) => {
@@ -69,6 +91,19 @@ const AdminTournaments = () => {
       { ...tournament, image: tournament.image || "" },
       (updatedTournament) => {
         console.log("Tournament updated successfully:", updatedTournament);
+      }
+    );
+  };
+
+  // Función para activar un torneo
+  const handleActivateTournament = (tournamentId) => {
+    handleRequest(
+      "put",
+      api_v1_update_current_tournament(),
+      { tournamentId },
+      (response) => {
+        setActiveTournament(tournamentId);
+        console.log("Tournament activated successfully:", response);
       }
     );
   };
@@ -519,10 +554,29 @@ const AdminTournaments = () => {
                 </button>
               </div>
 
-              {/* Botón para guardar los cambios del torneo */}
+              {/* Botones para guardar los cambios del torneo y activar/desactivar */}
               <div className="save-button">
                 <button
-                  onClick={() => handleSaveTournament(tournament.tournamentId)}
+                  className={`active-button ${
+                    activeTournament === tournament.tournamentId
+                      ? "is-active"
+                      : "not-active"
+                  }`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleActivateTournament(tournament.tournamentId);
+                  }}
+                  disabled={activeTournament === tournament.tournamentId}
+                >
+                  {activeTournament === tournament.tournamentId
+                    ? "Torneo Activo"
+                    : "Activar Torneo"}
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleSaveTournament(tournament.tournamentId);
+                  }}
                 >
                   Guardar Cambios
                 </button>
@@ -674,6 +728,7 @@ const TournamentItems = styled.div`
   .save-button {
     display: flex;
     justify-content: flex-end;
+    gap: 0.5rem;
   }
 
   button {
@@ -687,6 +742,22 @@ const TournamentItems = styled.div`
 
   button:hover {
     background: var(--clr-primary-dark);
+  }
+
+  .active-button {
+    background-color: var(--clr-grey-a);
+  }
+
+  .active-button.is-active {
+    background-color: #28a745;
+  }
+
+  .active-button.not-active {
+    border: 1px solid var(--clr-red);
+  }
+
+  .active-button:disabled {
+    cursor: default;
   }
 `;
 
