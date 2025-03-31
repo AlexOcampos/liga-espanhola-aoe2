@@ -323,12 +323,13 @@ const RegisterTournamentOk = ({ tournamentId }) => {
               onClick={() => window.open(discordUrl, "_blank")}
             />
             <Warning>
-              <h2>Requisito OBLIGATORIO para todos los jugadores</h2>
-              Entre el 15/Ago y el 07/Oct a las 20:00 debes tener un mínimo de
-              10 partidas 1vs1 ranked jugadas. Este requisito se aplica a todos
-              los jugadores y será comprobado por la organización mediante un
-              proceso automático. Aquellos jugadores que no cumplan el requisito
-              no podran participar en el torneo.
+              <h2>Requisito OBLIGATORIO para todos los NUEVOS jugadores</h2>
+              Entre el 31/Marzo y el 27 de Abril a las 20:00 debes tener un
+              mínimo de 10 partidas 1vs1 ranked jugadas. Este requisito se
+              aplica solo a los jugadores nuevos en la comunidad y será
+              comprobado por la organización mediante un proceso automático.
+              Aquellos jugadores que no cumplan el requisito no podran
+              participar en el torneo.
             </Warning>
             <h4>Otros datos opcionales</h4>
             <div className="row-edition-option">

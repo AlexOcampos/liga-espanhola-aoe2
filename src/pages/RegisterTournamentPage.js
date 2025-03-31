@@ -50,7 +50,8 @@ const RegisterTournamentPage = () => {
         const response = await axios.get(url);
         if (response.status === 200) {
           setTournament(response.data);
-          if (tournament.status === "registers") {
+          if (response.data.status === "registers") {
+            console.log("registers open");
             setRegistersClosed(false);
           }
           return true;
