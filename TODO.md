@@ -104,14 +104,19 @@
 [x] Habilitar registros nueva temporada
 [x] Aviso mínimo de 10 partidas
 [x] Home Hall of fame genérica
-[ ] Actualizar estado de la temporada y cerrar inscripciones automáticamente
-[ ] Actualizar reglas
+[x] Actualizar estado de la temporada y cerrar inscripciones automáticamente
+[x] Actualizar reglas
 
 # Pre-temporada
 
-[ ] Creación de grupos (ver con Sigme)
+[x] Creación de grupos (ver con Sigme)
 [ ] Subir recs
 [ ] Comprimir recs
+
+# Deuda técnica
+
+[ ] Actualizar textos registro con las fechas automáticamente
+[ ] Abrir/cerrar registros basándose en los milestones
 
 # Deuda técnica
 
