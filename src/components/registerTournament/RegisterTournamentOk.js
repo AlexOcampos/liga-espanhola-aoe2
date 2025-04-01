@@ -11,6 +11,7 @@ import {
 import {
   api_v3_user_detail_update,
   api_v3_list_of_clans,
+  api_v3_get_tournament_by_id,
   discordUrl,
   current_background_video,
 } from "../../utils/constants";
@@ -18,6 +19,7 @@ import {
 const RegisterTournamentOk = ({ tournamentId }) => {
   const { user, accessToken, refreshUser } = useNavContext();
   const [userInfo, setUserInfo] = useState(user);
+  const [tournamentInfo, setTournamentInfo] = useState(null);
   const [aoe2ProfileId, setAoe2ProfileId] = useState();
   const [dataComplete, setDataComplete] = useState(false);
 
@@ -32,6 +34,20 @@ const RegisterTournamentOk = ({ tournamentId }) => {
   const [clanName, setClanName] = useState("");
 
   useEffect(() => {
+    const loadTournamentInfo = async () => {
+      try {
+        const response = await axios.get(
+          api_v3_get_tournament_by_id(tournamentId)
+        );
+        if (response.status === 200) {
+          setTournamentInfo(response.data);
+        }
+      } catch (error) {
+        console.error("Error loading tournament info:", error);
+      }
+    };
+    loadTournamentInfo();
+
     const loadClans = async () => {
       try {
         setClansInProgress(true);
@@ -323,13 +339,31 @@ const RegisterTournamentOk = ({ tournamentId }) => {
               onClick={() => window.open(discordUrl, "_blank")}
             />
             <Warning>
-              <h2>Requisito OBLIGATORIO para todos los NUEVOS jugadores</h2>
-              Entre el 31/Marzo y el 27 de Abril a las 20:00 debes tener un
-              mínimo de 10 partidas 1vs1 ranked jugadas. Este requisito se
-              aplica solo a los jugadores nuevos en la comunidad y será
-              comprobado por la organización mediante un proceso automático.
-              Aquellos jugadores que no cumplan el requisito no podran
-              participar en el torneo.
+              <h2>
+                Requisito OBLIGATORIO para inscribirse en la{" "}
+                {tournamentInfo?.name}
+              </h2>
+              El periodo de inscripciones es del{" "}
+              {
+                tournamentInfo?.periods
+                  .find((p) => p.name === "Inscripciones")
+                  ?.startDate.split("T")[0]
+              }{" "}
+              hasta el{" "}
+              {
+                tournamentInfo?.periods
+                  .find((p) => p.name === "Inscripciones")
+                  ?.endDate.split("T")[0]
+              }{" "}
+              a las{" "}
+              {tournamentInfo?.periods
+                .find((p) => p.name === "Inscripciones")
+                ?.endDate.split("T")[1]
+                .slice(0, 5)}
+              . Durante este periodo deberás haber completado el registro para
+              poder participar en el torneo. La organización se reserva el
+              derecho a revisar y confirmar las inscripciones. Si no cumples los
+              requisitos establecidos, no podrás participar en el torneo.
             </Warning>
             <h4>Otros datos opcionales</h4>
             <div className="row-edition-option">
