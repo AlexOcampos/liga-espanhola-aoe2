@@ -13,10 +13,28 @@ const ClanSelector = ({
   loading,
   error,
 }) => {
+  React.useEffect(() => {
+    const handleEsc = (event) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [onClose]);
+
   if (!isOpen) return null;
 
+  const handleOverlayClick = (event) => {
+    if (event.target === event.currentTarget) {
+      onClose();
+    }
+  };
+
   return (
-    <Modal>
+    <Modal onClick={handleOverlayClick}>
       <div className="modal-content">
         <div className="close-icon" onClick={onClose}>
           <TfiClose />
