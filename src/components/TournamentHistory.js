@@ -15,7 +15,12 @@ const TournamentHistory = ({ tournamentHistory, tournaments }) => {
       {tournamentHistory
         ? tournaments
             .slice() // Hacer una copia del array para evitar mutaciones
-            .sort((a, b) => a.name.localeCompare(b.name)) // Ordenar por el atributo "name"
+            .sort((a, b) => {
+              // Extraer los números de los nombres de torneo (ej: "T4" -> 4)
+              const numA = parseInt(a.name.match(/\d+/)[0]);
+              const numB = parseInt(b.name.match(/\d+/)[0]);
+              return numA - numB; // Ordenar numéricamente
+            })
             .map((tournament) => {
               const tournamentInfo = tournamentHistory.find(
                 (t) => t.tournamentId === tournament.tournamentId
