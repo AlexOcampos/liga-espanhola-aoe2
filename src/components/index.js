@@ -1,4 +1,5 @@
 import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
+import ClanSelector from "./ClanSelector";
 import AdminGroupDragList from "./AdminGroupDragList";
 import AdminGroupItem from "./AdminGroupItem";
 import AdminGroupPlayerList from "./AdminGroupPlayerList";
@@ -53,6 +54,7 @@ import TournamentSelector from "./TournamentSelector";
 export {
   AdminGroupDragList,
   AdminGroupDraggableElement,
+  ClanSelector,
   AdminGroupItem,
   AdminGroupPlayerList,
   AdminGroupRow,

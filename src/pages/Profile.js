@@ -27,6 +27,7 @@ import {
   PlayerProfileCard,
   InputFieldText,
   TournamentHistory,
+  ClanSelector,
 } from "../components";
 import { TfiClose } from "react-icons/tfi";
 import { FaCaretDown } from "react-icons/fa";
@@ -303,44 +304,16 @@ const Profile = () => {
           </div>
         </Modal>
       )}
-      {showClanSelector && (
-        <Modal>
-          <div className="modal-content">
-            <div
-              className="close-icon"
-              onClick={() => setShowClanSelector(false)}
-            >
-              <TfiClose />
-            </div>
-            <h3>Selecciona un clan</h3>
-            {loading.clans ? (
-              <Loading />
-            ) : error.clans ? (
-              <p>Error al cargar los clanes. Intenta más tarde.</p>
-            ) : (
-              <>
-                <div className="clan-list">
-                  {clans.map((clan) => (
-                    <div
-                      key={clan.clanId}
-                      className={`clan-item ${
-                        clan.clanId === selectedClanId ? "selected" : ""
-                      }`}
-                      onClick={() => setSelectedClanId(clan.clanId)}
-                    >
-                      <img src={clan.image} alt={clan.name} />
-                      <span>{clan.name}</span>
-                    </div>
-                  ))}
-                </div>
-                <button className="btn" onClick={saveClan}>
-                  Guardar cambios
-                </button>
-              </>
-            )}
-          </div>
-        </Modal>
-      )}
+      <ClanSelector
+        isOpen={showClanSelector}
+        onClose={() => setShowClanSelector(false)}
+        clans={clans}
+        selectedClanId={selectedClanId}
+        onSelectClan={setSelectedClanId}
+        onSave={saveClan}
+        loading={loading.clans}
+        error={error.clans}
+      />
       <Column>
         <div className="profile-card">
           <PlayerProfileCard
@@ -543,83 +516,18 @@ const Modal = styled.div`
   align-items: center;
   z-index: 1000;
 
-  .modal-content {
-    background: var(--clr-grey-1);
-    padding: 2rem;
-    position: relative;
-    width: 90vw;
-    overflow-y: auto;
-    border-radius: 8px;
-    color: black;
+  .input-group {
+    display: flex;
+    align-items: center;
 
-    .close-icon {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
+    .save-icon {
+      margin-left: 0.5rem;
       cursor: pointer;
       font-size: 1.5rem;
 
       &:hover {
-        color: var(--clr-red-light);
+        color: var(--clr-green-dark);
       }
-    }
-
-    h3 {
-      margin-bottom: 1.5rem;
-    }
-
-    .input-group {
-      display: flex;
-      align-items: center;
-
-      .save-icon {
-        margin-left: 0.5rem;
-        cursor: pointer;
-        font-size: 1.5rem;
-
-        &:hover {
-          color: var(--clr-green-dark);
-        }
-      }
-    }
-
-    .clan-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 1rem;
-
-      .clan-item {
-        cursor: pointer;
-        width: 6rem;
-        margin: 0.5rem;
-        text-align: center;
-        transition: transform 0.2s;
-
-        img {
-          width: 100%;
-          border-radius: 50%;
-        }
-
-        span {
-          margin-top: 0.5rem;
-          display: block;
-          font-size: 0.9rem;
-        }
-
-        &.selected {
-          border: 2px solid var(--clr-primary);
-        }
-
-        &:hover {
-          transform: scale(1.05);
-        }
-      }
-    }
-
-    .btn {
-      margin-top: 1.5rem;
-      width: 100%;
     }
   }
 `;
