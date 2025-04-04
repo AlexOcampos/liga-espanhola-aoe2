@@ -743,9 +743,9 @@ export const clans = [
     image: "no-clan.png",
   },
   {
-    id: 12,
-    name: "Age of Pandemia",
-    image: "AoP.png",
+    id: 18,
+    name: "Alianza Atántica AoE",
+    image: "AAA.png",
   },
   {
     id: 20,
@@ -753,9 +753,9 @@ export const clans = [
     image: "AO.png",
   },
   {
-    id: 18,
-    name: "Alianza Atántica AoE",
-    image: "AAA.png",
+    id: 12,
+    name: "Age of Pandemia",
+    image: "AoP.png",
   },
   {
     id: 13,
@@ -767,7 +767,6 @@ export const clans = [
     name: "BOBOS",
     image: "BOBOS.png",
   },
-
   {
     id: 5,
     name: "Chirimoyos",
@@ -778,7 +777,6 @@ export const clans = [
     name: "Clan Templario",
     image: "CT.png",
   },
-
   {
     id: 16,
     name: "Comando KBRA",
@@ -788,6 +786,21 @@ export const clans = [
     id: 2,
     name: "Conquistadores Españoles",
     image: "CONQUIS.png",
+  },
+  {
+    id: 1,
+    name: "Dark Knight",
+    image: "DK.png",
+  },
+  {
+    id: 22,
+    name: "Emputors",
+    image: "emputors.jpg",
+  },
+  {
+    id: 11,
+    name: "Forocoches of Empires",
+    image: "FoE.png",
   },
   {
     id: 15,
@@ -800,26 +813,14 @@ export const clans = [
     image: "GZAS.png",
   },
   {
-    id: 14,
-    name: "Lanceros Esteparios",
-    image: "latest.png",
-  },
-
-  {
-    id: 1,
-    name: "Dark Knight",
-    image: "DK.png",
-  },
-
-  {
-    id: 11,
-    name: "Forocoches of Empires",
-    image: "FoE.png",
-  },
-  {
     id: 8,
     name: "Indeseables",
     image: "IN.png",
+  },
+  {
+    id: 14,
+    name: "Lanceros Esteparios",
+    image: "latest.png",
   },
   {
     id: 19,
@@ -836,7 +837,6 @@ export const clans = [
     name: "Rank1",
     image: "R1.png",
   },
-
   {
     id: 10,
     name: "Trifulca de Bar",
