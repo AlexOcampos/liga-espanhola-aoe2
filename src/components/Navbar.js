@@ -16,7 +16,8 @@ import {
 import { useNavContext } from "../context/nav_context";
 import { MdErrorOutline } from "react-icons/md";
 import { TfiSearch, TfiClose } from "react-icons/tfi";
-import { Loading, ImageWithFallback } from "../components";
+import { Loading } from "../components";
+import { ImageWithFallback } from "../components/match";
 
 const Nav = () => {
   const inputRef = useRef(null);

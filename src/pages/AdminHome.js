@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
-import {
-  ButtonModern,
-  Loading,
-  ImageWithFallback,
-  TournamentSelector,
-} from "../components";
+import { ButtonModern, Loading, TournamentSelector } from "../components";
+import { ImageWithFallback } from "../components/match";
 import { useNavContext } from "../context/nav_context";
 import { FiSettings } from "react-icons/fi";
 import {

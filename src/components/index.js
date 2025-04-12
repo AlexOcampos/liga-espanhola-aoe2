@@ -16,7 +16,7 @@ import GameResultsManagement from "./GameResultsManagement";
 import GroupRow from "./GroupRow";
 import GroupRowOld from "./GroupRowOld";
 import Hero from "./Hero";
-import ImageWithFallback from "./match/ImageWithFallback";
+import ImageWithFallback from "./match/components/ImageWithFallback";
 import InputFieldText from "./InputFieldText";
 import ListView from "./ListView";
 import ListViewOld from "./ListViewOld";
@@ -46,7 +46,8 @@ import CalendarHome from "./home/CalendarHome";
 import DivisionsList from "./home/DivisionsList";
 import PlayoffMatches from "./home/PlayoffMatches";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
-import PlayerProfileCard from "./match/PlayerProfileCard";
+import PlayerProfileCard from "./match/components/PlayerProfileCard";
+import StreamerMenu from "./match/components/StreamerMenu";
 import Aoe2InfoPopup from "./admin/registration/Aoe2InfoPopup";
 import TournamentMaps from "./TournamentMaps";
 import TournamentSelector from "./TournamentSelector";
@@ -104,4 +105,5 @@ export {
   TournamentHistory,
   TournamentMaps,
   TournamentSelector,
+  StreamerMenu,
 };

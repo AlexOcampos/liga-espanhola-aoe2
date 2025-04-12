@@ -8,12 +8,8 @@ import {
   current_tournament,
 } from "../utils/constants";
 import axios from "axios";
-import {
-  Loading,
-  PlayerProfileCard,
-  TournamentHistory,
-  ClanSelector,
-} from "../components";
+import { Loading, TournamentHistory, ClanSelector } from "../components";
+import { PlayerProfileCard } from "../components/match";
 
 import { usePlayerData } from "../hooks/usePlayerData";
 import { useTournamentData } from "../hooks/useTournamentData";

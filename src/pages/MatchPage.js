@@ -26,7 +26,12 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 import { TfiCalendar, TfiInfoAlt } from "react-icons/tfi";
-import { Loading, PlayerProfileCard, ImageWithFallback } from "../components";
+import {
+  Loading,
+  PlayerProfileCard,
+  ImageWithFallback,
+  StreamerMenu,
+} from "../components";
 import {
   api_v3_get_match_by_id,
   generic_map,
@@ -47,7 +52,6 @@ import {
   api_v3_update_match_by_admin,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
-import StreamerMenu from "../components/match/StreamerMenu";
 
 const MatchPage = () => {
   const { matchId } = useParams();
