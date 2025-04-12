@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
@@ -24,6 +24,55 @@ import { TournamentHistory, Aoe2InfoPopup, Loading } from "../components/";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
+const DEFAULT_CLAN = {
+  clanId: -1,
+  name: "<No tengo clan>",
+  image: "",
+};
+
+const REGISTRATION_STATUS_ICONS = {
+  [PENDING]: { Icon: FaHourglass, title: "Pendiente revisar" },
+  [REV_IN_PROGRESS]: { Icon: TbZoomFilled, title: "Revisión en curso" },
+  [APPROBED]: { Icon: BsFillHandThumbsUpFill, title: "Aceptado" },
+  [REJECTED]: { Icon: BsFillHandThumbsDownFill, title: "Rechazado" },
+  [BANNED]: { Icon: BsBanFill, title: "Baneado" },
+};
+
+const AOE2_RESOURCES = [
+  {
+    url: "https://aoe2.net/#aoe2de-profile-",
+    icon: "aoe2net.png",
+    alt: "AoE2 Net",
+  },
+  {
+    url: "https://smurf.new-chapter.eu/check_player?player_id=",
+    icon: "smurf.svg",
+    alt: "Smurf database",
+  },
+  {
+    url: "https://www.aoe2insights.com/user/",
+    icon: "aoe2insights.webp",
+    alt: "AoE2 Insights",
+  },
+  {
+    url: "https://aoe2.gg/profile/",
+    icon: "aoe2.gg.svg",
+    alt: "AoE2.gg",
+  },
+];
+
+const CONDITIONS = [
+  { name: "cond_50games", label: "¿Ha jugado 50 games?" },
+  {
+    name: "cond_10games_lastmonth",
+    label: "¿Ha jugado 10 games en el último mes?",
+  },
+  {
+    name: "cond_3months",
+    label: "¿La cuenta tiene más de 3 meses de antigüedad?",
+  },
+];
+
 const RegistrationsItem = ({
   registration,
   tournamentId,
@@ -38,173 +87,136 @@ const RegistrationsItem = ({
     tournaments,
   } = useTournamentData();
 
-  // Buttons state
-  const [openPopup, setOpenPopup] = useState(false);
+  const [uiState, setUiState] = useState({
+    openPopup: false,
+    showClanSelector: false,
+  });
 
-  const [saveChangesButton, setSaveChangesButton] = useState(false);
-  const [saveBtnInProgress, setSaveBtnInProgress] = useState(false);
-  const [saveBtnDone, setSaveBtnDone] = useState(false);
-  const [saveBtnError, setSaveBtnError] = useState(false);
+  const [saveState, setSaveState] = useState({
+    showButton: false,
+    inProgress: false,
+    done: false,
+    error: false,
+  });
 
-  const [clanId, setClanId] = useState(-1);
-  const [clanName, setClanName] = useState("");
-  const [clanImage, setClanImage] = useState("");
-  const [showClanSelector, setShowClanSelector] = useState(false);
+  const [clanState, setClanState] = useState({
+    id: -1,
+    name: "",
+    image: "",
+  });
 
   const [editedRegistration, setEditedRegistration] = useState({
     ...registration,
   });
-  const currentTournament = registration.tournamentHistory.filter(
-    (t) => t.tournamentId === tournamentId
-  )[0];
-  const [currentTournamentStatus, setCurrentTournamentStatus] = useState(
-    currentTournament ? currentTournament.status : ""
-  );
-  const [currentTournamentComments, setCurrentTournamentComments] = useState(
-    currentTournament ? currentTournament.comments : ""
+
+  const currentTournament = useMemo(
+    () =>
+      registration.tournamentHistory.find(
+        (t) => t.tournamentId === tournamentId
+      ),
+    [registration.tournamentHistory, tournamentId]
   );
 
-  // Reg conditions
-  const conditions = registration.tournamentHistory.filter(
-    (cond) => cond.tournamentId === tournamentId
-  );
-  var cond_50games = false;
-  var cond_10games_lastmonth = false;
-  var cond_3months = false;
+  const [tournamentState, setTournamentState] = useState({
+    status: currentTournament?.status || "",
+    comments: currentTournament?.comments || "",
+  });
 
-  if (conditions.length > 0) {
-    conditions[0].registerConditions.forEach((cond) => {
-      if (cond.name === "cond_50games") {
-        cond_50games = cond.value;
-      }
-      if (cond.name === "cond_10games_lastmonth") {
-        cond_10games_lastmonth = cond.value;
-      }
-      if (cond.name === "cond_3months") {
-        cond_3months = cond.value;
-      }
-    });
-  }
+  // Get registration conditions from the tournament history
+  const conditions = useMemo(() => {
+    const currentConditions =
+      registration.tournamentHistory.find(
+        (t) => t.tournamentId === tournamentId
+      )?.registerConditions || [];
+
+    return CONDITIONS.reduce((acc, condition) => {
+      acc[condition.name] =
+        currentConditions.find((c) => c.name === condition.name)?.value ||
+        false;
+      return acc;
+    }, {});
+  }, [registration.tournamentHistory, tournamentId]);
 
   useEffect(() => {
-    if (saveBtnDone) {
+    if (saveState.done) {
       setTimeout(() => {
-        setSaveBtnDone(false);
-        setSaveChangesButton(false);
+        setSaveState((prev) => ({ ...prev, done: false, showButton: false }));
       }, 3000);
     }
-  }, [saveBtnDone]);
+  }, [saveState.done]);
 
   const handleChangeForm = (e) => {
-    setSaveChangesButton(true);
     const { name, value } = e.target;
-    setEditedRegistration({
-      ...editedRegistration,
+    setSaveState((prev) => ({ ...prev, showButton: true }));
+    setEditedRegistration((prev) => ({
+      ...prev,
       [name]: value,
-    });
+    }));
   };
 
   const handleRegStatusChange = (status) => {
-    // If not currentTournamentStatus, player is not register in the current tournament
-    if (currentTournamentStatus) {
-      setSaveChangesButton(true);
-
-      setCurrentTournamentStatus(status);
+    if (tournamentState.status) {
+      setSaveState((prev) => ({ ...prev, showButton: true }));
+      setTournamentState((prev) => ({ ...prev, status }));
     }
   };
 
   const handleCommentChange = (e) => {
-    const { name, value } = e.target;
-    setSaveChangesButton(true);
-
-    setCurrentTournamentComments(value);
+    const { value } = e.target;
+    setSaveState((prev) => ({ ...prev, showButton: true }));
+    setTournamentState((prev) => ({ ...prev, comments: value }));
   };
 
-  /* const handleRegChange = (event, registration) => {
-    setSaveChangesButton(true);
-    console.log(`name: ${event.target.name}`);
-    console.log(`value: ${event.target.value}`);
-    console.log(typeof event.target.value);
-    console.log(event.target.value === "on");
-    console.log(`registration:`);
-    console.log(registration);
-    const newTournamentHistory = registration.tournamentHistory.map((item) => {
-      if (item.tournamentId === current_tournament) {
-        return { ...item, [event.target.name]: event.target.value === "on" };
-      }
-      return item;
-    });
-
-    setEditedRegistration({
-      ...editedRegistration,
-      tournamentHistory: newTournamentHistory,
-    });
-    
-
-    handleChange(event, {
-      ...registration,
-      tournamentHistory: newTournamentHistory,
-    }); 
-  }; */
-
   const handleRegChange = (event) => {
-    setSaveChangesButton(true);
     const { name, checked } = event.target;
-    const { tournamentHistory } = editedRegistration;
+    setSaveState((prev) => ({ ...prev, showButton: true }));
 
-    // Encuentra el torneo actual dentro del historial
-    const currentTournamentIndex = tournamentHistory.findIndex(
-      (tournament) => tournament.tournamentId === tournamentId
-    );
+    setEditedRegistration((prev) => {
+      const updatedRegistration = { ...prev };
+      const currentTournamentIndex =
+        updatedRegistration.tournamentHistory.findIndex(
+          (tournament) => tournament.tournamentId === tournamentId
+        );
 
-    if (currentTournamentIndex !== -1) {
-      // Copia el objeto registration para evitar mutar el estado directamente
-      const updatedRegistration = { ...editedRegistration };
-
-      // Encuentra el condición actual en el torneo actual
-      const currentConditionIndex = updatedRegistration.tournamentHistory[
-        currentTournamentIndex
-      ].registerConditions.findIndex((condition) => condition.name === name);
-
-      if (currentConditionIndex !== -1) {
-        // Actualiza el valor de la condición en el torneo actual
-        updatedRegistration.tournamentHistory[
+      if (currentTournamentIndex !== -1) {
+        const currentConditionIndex = updatedRegistration.tournamentHistory[
           currentTournamentIndex
-        ].registerConditions[currentConditionIndex].value = checked;
+        ].registerConditions.findIndex((condition) => condition.name === name);
 
-        // Actualiza el estado con el nuevo objeto modificado
-        setEditedRegistration(updatedRegistration);
-      } else {
-        // La condición no existe, añádela al torneo actual
-        updatedRegistration.tournamentHistory[
-          currentTournamentIndex
-        ].registerConditions.push({ name, value: checked });
+        if (currentConditionIndex !== -1) {
+          updatedRegistration.tournamentHistory[
+            currentTournamentIndex
+          ].registerConditions[currentConditionIndex].value = checked;
+        } else {
+          updatedRegistration.tournamentHistory[
+            currentTournamentIndex
+          ].registerConditions.push({ name, value: checked });
+        }
       }
-    }
+
+      return updatedRegistration;
+    });
   };
 
   const saveRegister = async () => {
-    setSaveBtnInProgress(true);
+    setSaveState((prev) => ({ ...prev, inProgress: true, error: false }));
 
     try {
-      console.log(`Saving....: ${editedRegistration.username}`);
-      console.log(editedRegistration);
-
-      var new_reg_info = { ...editedRegistration, clanId: clanId };
+      const new_reg_info = { ...editedRegistration, clanId: clanState.id };
 
       const tournamentIndex = new_reg_info.tournamentHistory.findIndex(
         (tournament) => tournament.tournamentId === tournamentId
       );
-      const tournamentInfo = new_reg_info.tournamentHistory[tournamentIndex];
-      tournamentInfo.status = currentTournamentStatus;
-      tournamentInfo.comments = currentTournamentComments;
+
+      const tournamentInfo = {
+        ...new_reg_info.tournamentHistory[tournamentIndex],
+        status: tournamentState.status,
+        comments: tournamentState.comments,
+      };
 
       // Si se encuentra el torneo actual, actualizar el estado
       if (tournamentIndex !== -1) {
-        new_reg_info.tournamentHistory[tournamentIndex].status =
-          currentTournamentStatus;
-        new_reg_info.tournamentHistory[tournamentIndex].comments =
-          currentTournamentComments;
+        new_reg_info.tournamentHistory[tournamentIndex] = tournamentInfo;
       }
 
       const access_token = accessToken || localStorage.getItem("access_token");
@@ -215,100 +227,91 @@ const RegistrationsItem = ({
         return false;
       }
 
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
+      const config = { headers: { Authorization: `Bearer ${access_token}` } };
 
       // Update player data
-      const response = await axios.put(
-        api_v3_update_player_admin(new_reg_info.playerId),
-        new_reg_info,
-        config
-      );
-
-      // Update player-tournament status
-      const response2 = await axios.put(
-        api_v3_update_player_tournament_status_admin(
-          new_reg_info.playerId,
-          tournamentId
+      const [response, response2] = await Promise.all([
+        axios.put(
+          api_v3_update_player_admin(new_reg_info.playerId),
+          new_reg_info,
+          config
         ),
-        tournamentInfo,
-        config
-      );
+        axios.put(
+          api_v3_update_player_tournament_status_admin(
+            new_reg_info.playerId,
+            tournamentId
+          ),
+          tournamentInfo,
+          config
+        ),
+      ]);
 
       if (response.status === 200 && response2.status === 200) {
-        setSaveBtnInProgress(false);
-        setSaveBtnError(false);
-        setSaveBtnDone(true);
+        setSaveState((prev) => ({
+          ...prev,
+          inProgress: false,
+          error: false,
+          done: true,
+        }));
         return true;
-      } else {
-        setSaveBtnInProgress(false);
-        setSaveBtnDone(false);
-        setSaveBtnError(true);
-        console.log(
-          `(${response.status}) response: ${JSON.stringify(response.data)}`
-        );
-        console.log(
-          `(${response2.status}) response: ${JSON.stringify(response2.data)}`
-        );
-        return false;
       }
+
+      console.error(
+        `Save failed: (${response.status}) ${JSON.stringify(response.data)}, ` +
+          `(${response2.status}) ${JSON.stringify(response2.data)}`
+      );
+      setSaveState((prev) => ({
+        ...prev,
+        inProgress: false,
+        error: true,
+        done: false,
+      }));
+      return false;
     } catch (error) {
-      setSaveBtnInProgress(false);
-      setSaveBtnDone(false);
-      setSaveBtnError(true);
+      console.error("Save failed:", error);
+      setSaveState((prev) => ({
+        ...prev,
+        inProgress: false,
+        error: true,
+        done: false,
+      }));
       return false;
     }
   };
 
   const selectClan = (clan_id) => {
     if (!clansError && !clansInProgress && clans) {
-      const clan = clans.find((clan) => clan.clanId === clan_id);
-      if (clan) {
-        setClanId(clan.clanId);
-        setClanName(clan.name);
-        setClanImage(clan.image);
-      } else {
-        const clanNull = clans.find((clan) => clan.name === "<No tengo clan>");
-        if (clanNull) {
-          setClanId(clanNull.clanId);
-          setClanName(clanNull.name);
-          setClanImage(clanNull.image);
-        } else {
-          setClanId(-1);
-          setClanName("<No tengo clan>");
-          setClanImage("");
-        }
-      }
+      const clan =
+        clans.find((c) => c.clanId === clan_id) ||
+        clans.find((c) => c.name === "<No tengo clan>") ||
+        DEFAULT_CLAN;
+
+      setClanState({
+        id: clan.clanId,
+        name: clan.name,
+        image: clan.image,
+      });
     }
 
-    setShowClanSelector(false);
-    setSaveChangesButton(true);
+    setUiState((prev) => ({ ...prev, showClanSelector: false }));
+    setSaveState((prev) => ({ ...prev, showButton: true }));
   };
 
+  // Initialize clan state
   useEffect(() => {
     if (!clansError && !clansInProgress && clans) {
-      const clan = clans.find(
-        (clan) => clan.clanId === editedRegistration.clanId
-      );
-      if (clan) {
-        setClanId(clan.clanId);
-        setClanName(clan.name);
-        setClanImage(clan.image);
-      } else {
-        const clanNull = clans.find((clan) => clan.name === "<No tengo clan>");
-        if (clanNull) {
-          setClanId(clanNull.clanId);
-          setClanName(clanNull.name);
-          setClanImage(clanNull.image);
-        } else {
-          setClanId(-1);
-          setClanName("<No tengo clan>");
-          setClanImage("");
-        }
-      }
+      const clan =
+        clans.find((c) => c.clanId === editedRegistration.clanId) ||
+        clans.find((c) => c.name === "<No tengo clan>") ||
+        DEFAULT_CLAN;
+
+      setClanState({
+        id: clan.clanId,
+        name: clan.name,
+        image: clan.image,
+      });
     }
-  }, []);
+  }, [clans, clansError, clansInProgress, editedRegistration.clanId]);
 
   return (
     <Wrapper>
@@ -440,68 +443,52 @@ const RegistrationsItem = ({
             </div>
           </div>
           <div className="column">
-            {currentTournamentStatus ? (
+            {tournamentState.status ? (
               <div className="reg-conditions">
-                <p className="reg-condition">
-                  <input
-                    type="checkbox"
-                    defaultChecked={cond_50games}
-                    name="cond_50games"
-                    onChange={(event) => handleRegChange(event)}
-                  />{" "}
-                  ¿Ha jugado 50 games?
-                </p>
-                <p className="reg-condition">
-                  <input
-                    type="checkbox"
-                    defaultChecked={cond_10games_lastmonth}
-                    name="cond_10games_lastmonth"
-                    onChange={(event) => handleRegChange(event)}
-                  />{" "}
-                  ¿Ha jugado 10 games en el último mes?
-                </p>
-                <p className="reg-condition">
-                  <input
-                    type="checkbox"
-                    defaultChecked={cond_3months}
-                    name="cond_3months"
-                    onChange={(event) => handleRegChange(event)}
-                  />{" "}
-                  ¿La cuenta tiene más de 3 meses de antigüedad?
-                </p>
+                {CONDITIONS.map((condition) => (
+                  <p className="reg-condition" key={condition.name}>
+                    <input
+                      type="checkbox"
+                      defaultChecked={conditions[condition.name]}
+                      name={condition.name}
+                      onChange={handleRegChange}
+                    />{" "}
+                    {condition.label}
+                  </p>
+                ))}
                 <button
                   className="btn btn-primary btn-small"
-                  onClick={() => setOpenPopup(true)}
+                  onClick={() =>
+                    setUiState((prev) => ({ ...prev, openPopup: true }))
+                  }
                 >
                   Open AoE2 info
                 </button>
-                {openPopup ? (
+                {uiState.openPopup && (
                   <Aoe2InfoPopup
-                    setOpenPopup={setOpenPopup}
+                    setOpenPopup={(open) =>
+                      setUiState((prev) => ({ ...prev, openPopup: open }))
+                    }
                     user={editedRegistration}
                   />
-                ) : (
-                  ""
                 )}
               </div>
-            ) : (
-              ""
-            )}
+            ) : null}
           </div>
 
           <div className="column last-column">
-            {clanImage ? (
+            {clanState.image && (
               <div className="clan-icon">
                 <img
-                  src={clanImage}
-                  alt={clanName}
-                  title={clanName}
-                  onClick={() => setShowClanSelector(true)}
+                  src={clanState.image}
+                  alt={clanState.name}
+                  title={clanState.name}
+                  onClick={() =>
+                    setUiState((prev) => ({ ...prev, showClanSelector: true }))
+                  }
                 />
-                <span>{clanName}</span>
+                <span>{clanState.name}</span>
               </div>
-            ) : (
-              ""
             )}
           </div>
         </div>
@@ -523,12 +510,12 @@ const RegistrationsItem = ({
         <div style={{ width: "100%" }}>
           <h4>Estado registro:</h4>
         </div>
-        {currentTournamentStatus ? (
+        {tournamentState.status ? (
           <textarea
             className="input-text-field-large"
             placeholder="Comentarios"
             name={`comments-${tournamentId}`}
-            value={currentTournamentComments ? currentTournamentComments : ""}
+            value={tournamentState.comments || ""}
             onChange={(e) => handleCommentChange(e)}
           />
         ) : (
@@ -536,66 +523,64 @@ const RegistrationsItem = ({
         )}
         <div className="row">
           <div className="reg-buttons">
-            {saveChangesButton ? (
-              <div className="btn" onClick={() => saveRegister()}>
-                {!saveBtnInProgress && !saveBtnError && !saveBtnDone
+            {saveState.showButton && (
+              <div className="btn" onClick={saveRegister}>
+                {!saveState.inProgress && !saveState.error && !saveState.done
                   ? "Guardar cambios"
-                  : ""}
-                {saveBtnError ? "ERROR! Reintentar" : ""}
-                {saveBtnDone ? "GUARDADOS!!!" : ""}
-                {saveBtnInProgress ? (
-                  <div className="lds-dual-ring-small"></div>
-                ) : (
-                  ""
+                  : saveState.error
+                  ? "ERROR! Reintentar"
+                  : saveState.done
+                  ? "GUARDADOS!!!"
+                  : null}
+                {saveState.inProgress && (
+                  <div className="lds-dual-ring-small" />
                 )}
               </div>
-            ) : (
-              ""
             )}
             <span
               className={`registry not-reg ${
-                !currentTournamentStatus ? "selected" : ""
+                !tournamentState.status ? "selected" : ""
               }`}
             >
               <FaUserSlash title="No registrado esta temporada" />
             </span>
             <span
               className={`registry reg-pend ${
-                currentTournamentStatus === PENDING ? "selected" : ""
-              } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) => handleRegStatusChange(PENDING)}
+                tournamentState.status === PENDING ? "selected" : ""
+              } ${!tournamentState.status ? "disabled" : ""}`}
+              onClick={() => handleRegStatusChange(PENDING)}
             >
               <FaHourglass title="Pendiente revisar" />
             </span>
             <span
               className={`registry reg-prog ${
-                currentTournamentStatus === REV_IN_PROGRESS ? "selected" : ""
-              } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) => handleRegStatusChange(REV_IN_PROGRESS)}
+                tournamentState.status === REV_IN_PROGRESS ? "selected" : ""
+              } ${!tournamentState.status ? "disabled" : ""}`}
+              onClick={() => handleRegStatusChange(REV_IN_PROGRESS)}
             >
               <TbZoomFilled title="Revisión en curso" />
             </span>
             <span
               className={`registry reg-acep ${
-                currentTournamentStatus === APPROBED ? "selected" : ""
-              } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) => handleRegStatusChange(APPROBED)}
+                tournamentState.status === APPROBED ? "selected" : ""
+              } ${!tournamentState.status ? "disabled" : ""}`}
+              onClick={() => handleRegStatusChange(APPROBED)}
             >
               <BsFillHandThumbsUpFill title="Aceptado" />
             </span>
             <span
               className={`registry reg-reje ${
-                currentTournamentStatus === REJECTED ? "selected" : ""
-              } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) => handleRegStatusChange(REJECTED)}
+                tournamentState.status === REJECTED ? "selected" : ""
+              } ${!tournamentState.status ? "disabled" : ""}`}
+              onClick={() => handleRegStatusChange(REJECTED)}
             >
               <BsFillHandThumbsDownFill title="Rechazado" />
             </span>
             <span
               className={`registry reg-bann ${
-                currentTournamentStatus === BANNED ? "selected" : ""
-              } ${!currentTournamentStatus ? "disabled" : ""}`}
-              onClick={(event) => handleRegStatusChange(BANNED)}
+                tournamentState.status === BANNED ? "selected" : ""
+              } ${!tournamentState.status ? "disabled" : ""}`}
+              onClick={() => handleRegStatusChange(BANNED)}
             >
               <BsBanFill title="Baneado" />
             </span>
@@ -603,7 +588,9 @@ const RegistrationsItem = ({
         </div>
         <div
           className={
-            showClanSelector ? "row-clan-selector" : "hide-clan-selector"
+            uiState.showClanSelector
+              ? "row-clan-selector"
+              : "hide-clan-selector"
           }
         >
           {clans.map((clan) => {
