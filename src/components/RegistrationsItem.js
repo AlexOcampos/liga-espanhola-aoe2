@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import PropTypes from "prop-types";
 import styled from "styled-components";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
@@ -21,9 +22,11 @@ import {
 import { TbZoomFilled } from "react-icons/tb";
 import { FaUserSlash, FaHourglass } from "react-icons/fa";
 import { TournamentHistory, Aoe2InfoPopup, Loading } from "../components/";
+import UserFormFields from "./form/UserFormFields";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
+// Constants
 const DEFAULT_CLAN = {
   clanId: -1,
   name: "<No tengo clan>",
@@ -56,7 +59,7 @@ const AOE2_RESOURCES = [
   },
   {
     url: "https://aoe2.gg/profile/",
-    icon: "aoe2.gg.svg",
+    icon: "aoe2_gg.svg",
     alt: "AoE2.gg",
   },
 ];
@@ -72,6 +75,18 @@ const CONDITIONS = [
     label: "¿La cuenta tiene más de 3 meses de antigüedad?",
   },
 ];
+
+// Helper functions
+const getStatusClass = (status) => {
+  const statusClasses = {
+    [PENDING]: "reg-pend",
+    [REV_IN_PROGRESS]: "reg-prog",
+    [APPROBED]: "reg-acep",
+    [REJECTED]: "reg-reje",
+    [BANNED]: "reg-bann",
+  };
+  return statusClasses[status] || "";
+};
 
 const RegistrationsItem = ({
   registration,
@@ -203,7 +218,6 @@ const RegistrationsItem = ({
 
     try {
       const new_reg_info = { ...editedRegistration, clanId: clanState.id };
-
       const tournamentIndex = new_reg_info.tournamentHistory.findIndex(
         (tournament) => tournament.tournamentId === tournamentId
       );
@@ -214,7 +228,6 @@ const RegistrationsItem = ({
         comments: tournamentState.comments,
       };
 
-      // Si se encuentra el torneo actual, actualizar el estado
       if (tournamentIndex !== -1) {
         new_reg_info.tournamentHistory[tournamentIndex] = tournamentInfo;
       }
@@ -228,8 +241,6 @@ const RegistrationsItem = ({
       }
 
       const config = { headers: { Authorization: `Bearer ${access_token}` } };
-
-      // Update player data
       const [response, response2] = await Promise.all([
         axios.put(
           api_v3_update_player_admin(new_reg_info.playerId),
@@ -337,110 +348,11 @@ const RegistrationsItem = ({
             )}
           </div>
           <div className="column">
-            <div className="row-input">
-              <span>Username:</span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="username"
-                name="username"
-                value={
-                  editedRegistration.username ? editedRegistration.username : ""
-                }
-                onChange={handleChangeForm}
-              />
-            </div>
-            <div className="row-input">
-              <span>oldUserId:</span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="oldUserId"
-                name="oldUserId"
-                value={
-                  editedRegistration.oldUserId
-                    ? editedRegistration.oldUserId
-                    : ""
-                }
-                onChange={handleChangeForm}
-              />
-            </div>
-            <div className="row-input">
-              <span>Email:</span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="email"
-                name="email"
-                value={editedRegistration.email ? editedRegistration.email : ""}
-                onChange={handleChangeForm}
-              />
-            </div>
-            <div className="row-input">
-              <span>aoe2ProfileId:</span>
-              <input
-                className="input-text-field"
-                type="text"
-                placeholder="aoe2ProfileId"
-                name="aoe2ProfileId"
-                value={
-                  editedRegistration.aoe2ProfileId
-                    ? editedRegistration.aoe2ProfileId
-                    : ""
-                }
-                onChange={handleChangeForm}
-              />
-            </div>
-            <div className="row-input" style={{ marginTop: "1rem" }}>
-              <a
-                href={`https://aoe2.net/#aoe2de-profile-${editedRegistration.aoe2ProfileId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2net.png"
-                  alt="AoE2 Net"
-                  title="AoE2 Net"
-                />{" "}
-              </a>
-              <a
-                href={`https://smurf.new-chapter.eu/check_player?player_id=${editedRegistration.aoe2ProfileId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/smurf.svg"
-                  alt="Smurf database"
-                  title="Smurf database"
-                />{" "}
-              </a>
-              <a
-                href={`https://www.aoe2insights.com/user/${editedRegistration.aoe2ProfileId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2insights.webp"
-                  alt="AoE2 Insights"
-                  title="AoE2 Insights"
-                />{" "}
-              </a>
-              <a
-                href={`https://aoe2.gg/profile/${editedRegistration.aoe2ProfileId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  className="rss-icon"
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/aoe2_gg.svg"
-                  alt="AoE2.gg"
-                  title="AoE2.gg"
-                />{" "}
-              </a>
-            </div>
+            <UserFormFields
+              editedRegistration={editedRegistration}
+              onInputChange={handleChangeForm}
+              AOE2_RESOURCES={AOE2_RESOURCES}
+            />
           </div>
           <div className="column">
             {tournamentState.status ? (
@@ -544,46 +456,19 @@ const RegistrationsItem = ({
             >
               <FaUserSlash title="No registrado esta temporada" />
             </span>
-            <span
-              className={`registry reg-pend ${
-                tournamentState.status === PENDING ? "selected" : ""
-              } ${!tournamentState.status ? "disabled" : ""}`}
-              onClick={() => handleRegStatusChange(PENDING)}
-            >
-              <FaHourglass title="Pendiente revisar" />
-            </span>
-            <span
-              className={`registry reg-prog ${
-                tournamentState.status === REV_IN_PROGRESS ? "selected" : ""
-              } ${!tournamentState.status ? "disabled" : ""}`}
-              onClick={() => handleRegStatusChange(REV_IN_PROGRESS)}
-            >
-              <TbZoomFilled title="Revisión en curso" />
-            </span>
-            <span
-              className={`registry reg-acep ${
-                tournamentState.status === APPROBED ? "selected" : ""
-              } ${!tournamentState.status ? "disabled" : ""}`}
-              onClick={() => handleRegStatusChange(APPROBED)}
-            >
-              <BsFillHandThumbsUpFill title="Aceptado" />
-            </span>
-            <span
-              className={`registry reg-reje ${
-                tournamentState.status === REJECTED ? "selected" : ""
-              } ${!tournamentState.status ? "disabled" : ""}`}
-              onClick={() => handleRegStatusChange(REJECTED)}
-            >
-              <BsFillHandThumbsDownFill title="Rechazado" />
-            </span>
-            <span
-              className={`registry reg-bann ${
-                tournamentState.status === BANNED ? "selected" : ""
-              } ${!tournamentState.status ? "disabled" : ""}`}
-              onClick={() => handleRegStatusChange(BANNED)}
-            >
-              <BsBanFill title="Baneado" />
-            </span>
+            {Object.entries(REGISTRATION_STATUS_ICONS).map(
+              ([status, { Icon, title }]) => (
+                <span
+                  key={status}
+                  className={`registry ${getStatusClass(status)} ${
+                    tournamentState.status === status ? "selected" : ""
+                  } ${!tournamentState.status ? "disabled" : ""}`}
+                  onClick={() => handleRegStatusChange(status)}
+                >
+                  <Icon title={title} />
+                </span>
+              )
+            )}
           </div>
         </div>
         <div
@@ -593,22 +478,56 @@ const RegistrationsItem = ({
               : "hide-clan-selector"
           }
         >
-          {clans.map((clan) => {
-            return (
-              <div
-                className="clan-icon"
-                key={`${registration.userId}-clan-icon-${clan.clanId}`}
-                onClick={() => selectClan(clan.clanId)}
-              >
-                <img src={clan.image} alt={clan.name} />
-                <span>{clan.name}</span>
-              </div>
-            );
-          })}
+          {clans.map((clan) => (
+            <div
+              className="clan-icon"
+              key={`${registration.userId}-clan-icon-${clan.clanId}`}
+              onClick={() => selectClan(clan.clanId)}
+            >
+              <img src={clan.image} alt={clan.name} />
+              <span>{clan.name}</span>
+            </div>
+          ))}
         </div>
       </div>
     </Wrapper>
   );
+};
+
+RegistrationsItem.propTypes = {
+  registration: PropTypes.shape({
+    playerId: PropTypes.string,
+    username: PropTypes.string,
+    discordUsername: PropTypes.string,
+    discordAvatarURL: PropTypes.string,
+    oldUserId: PropTypes.string,
+    email: PropTypes.string,
+    aoe2ProfileId: PropTypes.string,
+    tournamentHistory: PropTypes.arrayOf(
+      PropTypes.shape({
+        tournamentId: PropTypes.string,
+        status: PropTypes.string,
+        comments: PropTypes.string,
+        registerConditions: PropTypes.arrayOf(
+          PropTypes.shape({
+            name: PropTypes.string,
+            value: PropTypes.bool,
+          })
+        ),
+      })
+    ),
+    clanId: PropTypes.number,
+  }).isRequired,
+  tournamentId: PropTypes.string.isRequired,
+  clans: PropTypes.arrayOf(
+    PropTypes.shape({
+      clanId: PropTypes.number.isRequired,
+      name: PropTypes.string.isRequired,
+      image: PropTypes.string.isRequired,
+    })
+  ).isRequired,
+  clansInProgress: PropTypes.bool.isRequired,
+  clansError: PropTypes.bool.isRequired,
 };
 
 const Wrapper = styled.article`
@@ -648,9 +567,9 @@ const Wrapper = styled.article`
     border-bottom: 1px solid var(--clr-grey-1);
     outline: 0;
     color: var(--clr-grey-1);
-
     transition: border-color 0.2s;
   }
+
   .input-text-field-large {
     background: transparent;
     height: 150px;
@@ -658,7 +577,6 @@ const Wrapper = styled.article`
     padding: 0.2rem;
     outline: 0;
     color: var(--clr-grey-1);
-
     transition: border-color 0.2s;
   }
 
@@ -667,16 +585,14 @@ const Wrapper = styled.article`
     align-items: center;
     margin-bottom: 0.4rem;
   }
+
   .user-details-row-2 {
     display: flex;
     flex-direction: column;
     align-items: left;
     margin-bottom: 0.4rem;
   }
-  .rss-icon {
-    width: 2rem;
-    margin-right: 0.5rem;
-  }
+
   .user-details {
     display: flex;
     align-items: center;
@@ -689,6 +605,7 @@ const Wrapper = styled.article`
       font-size: 1.2rem;
     }
   }
+
   .btn {
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
@@ -726,6 +643,7 @@ const Wrapper = styled.article`
     background-color: var(--clr-light-blue);
     cursor: not-allowed;
   }
+
   .disabled {
     cursor: not-allowed;
   }
@@ -750,7 +668,6 @@ const Wrapper = styled.article`
     background-color: var(--clr-violet);
   }
 
-  /* Selector clanes */
   .hide-clan-selector {
     display: none;
   }
@@ -761,6 +678,7 @@ const Wrapper = styled.article`
     flex-direction: row;
     flex-wrap: wrap;
   }
+
   .clan-icon {
     cursor: pointer;
     width: 6rem;
@@ -772,27 +690,29 @@ const Wrapper = styled.article`
     justify-content: center;
     align-items: center;
     text-align: center;
+
     span {
       margin: 0.5rem;
       height: 3rem;
       font-size: small;
       align-items: center;
-      /* align-content: center; */
       justify-content: center;
       display: flex;
     }
+
     img {
       max-width: 5.5rem;
       max-height: 5.5rem;
     }
   }
+
   .clan-icon:hover {
     background-color: var(--clr-primary-dark-1);
   }
+
   .clan-selected {
     background-color: var(--clr-primary-light-4);
   }
-  /* Selector clanes */
 
   .clan-logo {
     width: 6rem;
@@ -813,12 +733,14 @@ const Wrapper = styled.article`
     width: 100%;
     min-height: 3rem;
   }
+
   .reg-buttons {
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 1rem;
   }
+
   .column-1 {
     width: 10%;
   }
@@ -853,7 +775,6 @@ const Wrapper = styled.article`
   .row-input {
     display: flex;
     align-items: end;
-
     span {
       margin-right: 1rem;
       min-width: 6rem;
@@ -866,6 +787,7 @@ const Wrapper = styled.article`
       flex-direction: column;
       margin-bottom: 2rem;
     }
+
     .reg-buttons {
       display: flex;
       flex-wrap: wrap;
@@ -879,16 +801,20 @@ const Wrapper = styled.article`
         margin-left: 0.5rem;
       }
     }
+
     .registry {
       margin-left: 0.5rem;
       margin-right: 0.5rem;
     }
+
     .column-1 {
       width: 100%;
     }
+
     .column {
       width: 100%;
     }
+
     .last-column {
       margin-top: 2rem;
       justify-content: start;
