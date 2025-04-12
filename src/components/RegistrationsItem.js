@@ -65,14 +65,14 @@ const AOE2_RESOURCES = [
 ];
 
 const CONDITIONS = [
-  { name: "cond_50games", label: "¿Ha jugado 50 games?" },
+  { name: "cond_50games", label: "+50 games" },
   {
     name: "cond_10games_lastmonth",
-    label: "¿Ha jugado 10 games en el último mes?",
+    label: "10 games mes",
   },
   {
     name: "cond_3months",
-    label: "¿La cuenta tiene más de 3 meses de antigüedad?",
+    label: "+3 meses antigüedad",
   },
 ];
 
@@ -124,33 +124,59 @@ const RegistrationsItem = ({
     ...registration,
   });
 
-  const currentTournament = useMemo(
-    () =>
-      registration.tournamentHistory.find(
-        (t) => t.tournamentId === tournamentId
-      ),
-    [registration.tournamentHistory, tournamentId]
-  );
-
   const [tournamentState, setTournamentState] = useState({
-    status: currentTournament?.status || "",
-    comments: currentTournament?.comments || "",
+    status: "",
+    comments: "",
   });
 
-  // Get registration conditions from the tournament history
-  const conditions = useMemo(() => {
-    const currentConditions =
-      registration.tournamentHistory.find(
-        (t) => t.tournamentId === tournamentId
-      )?.registerConditions || [];
+  // Initialize tournament data when component mounts
+  useEffect(() => {
+    const tournament = registration.tournamentHistory.find(
+      (t) => t.tournamentId === tournamentId
+    );
 
-    return CONDITIONS.reduce((acc, condition) => {
-      acc[condition.name] =
-        currentConditions.find((c) => c.name === condition.name)?.value ||
-        false;
+    if (tournament) {
+      setTournamentState({
+        status: tournament.status || "",
+        comments: tournament.comments || "",
+      });
+    }
+
+    // Ensure tournament has registerConditions
+    setEditedRegistration((prev) => {
+      const updated = { ...prev };
+      const tournamentIndex = updated.tournamentHistory.findIndex(
+        (t) => t.tournamentId === tournamentId
+      );
+
+      if (tournamentIndex !== -1) {
+        if (!updated.tournamentHistory[tournamentIndex].registerConditions) {
+          updated.tournamentHistory[tournamentIndex].registerConditions = [];
+        }
+      }
+
+      return updated;
+    });
+  }, [registration.tournamentHistory, tournamentId]);
+
+  // Get registration conditions
+  const conditions = useMemo(() => {
+    const currentTournament = editedRegistration.tournamentHistory.find(
+      (t) => t.tournamentId === tournamentId
+    );
+
+    const currentConditions = currentTournament?.registerConditions || [];
+
+    const conditionsMap = CONDITIONS.reduce((acc, condition) => {
+      const existingCondition = currentConditions.find(
+        (c) => c.name === condition.name
+      );
+      acc[condition.name] = existingCondition ? existingCondition.value : false;
       return acc;
     }, {});
-  }, [registration.tournamentHistory, tournamentId]);
+
+    return conditionsMap;
+  }, [editedRegistration, tournamentId]);
 
   useEffect(() => {
     if (saveState.done) {
@@ -182,34 +208,35 @@ const RegistrationsItem = ({
     setTournamentState((prev) => ({ ...prev, comments: value }));
   };
 
-  const handleRegChange = (event) => {
-    const { name, checked } = event.target;
+  const handleRegChange = (name) => {
     setSaveState((prev) => ({ ...prev, showButton: true }));
 
     setEditedRegistration((prev) => {
-      const updatedRegistration = { ...prev };
-      const currentTournamentIndex =
-        updatedRegistration.tournamentHistory.findIndex(
-          (tournament) => tournament.tournamentId === tournamentId
+      const updated = { ...prev };
+      const tournamentIndex = updated.tournamentHistory.findIndex(
+        (t) => t.tournamentId === tournamentId
+      );
+
+      if (tournamentIndex !== -1) {
+        const tournament = updated.tournamentHistory[tournamentIndex];
+        const conditionIndex = tournament.registerConditions.findIndex(
+          (c) => c.name === name
         );
 
-      if (currentTournamentIndex !== -1) {
-        const currentConditionIndex = updatedRegistration.tournamentHistory[
-          currentTournamentIndex
-        ].registerConditions.findIndex((condition) => condition.name === name);
-
-        if (currentConditionIndex !== -1) {
-          updatedRegistration.tournamentHistory[
-            currentTournamentIndex
-          ].registerConditions[currentConditionIndex].value = checked;
+        if (conditionIndex !== -1) {
+          // Toggle existing condition
+          tournament.registerConditions[conditionIndex].value =
+            !tournament.registerConditions[conditionIndex].value;
         } else {
-          updatedRegistration.tournamentHistory[
-            currentTournamentIndex
-          ].registerConditions.push({ name, value: checked });
+          // Add new condition
+          tournament.registerConditions.push({
+            name,
+            value: true,
+          });
         }
       }
 
-      return updatedRegistration;
+      return updated;
     });
   };
 
@@ -357,17 +384,19 @@ const RegistrationsItem = ({
           <div className="column">
             {tournamentState.status ? (
               <div className="reg-conditions">
-                {CONDITIONS.map((condition) => (
-                  <p className="reg-condition" key={condition.name}>
-                    <input
-                      type="checkbox"
-                      defaultChecked={conditions[condition.name]}
-                      name={condition.name}
-                      onChange={handleRegChange}
-                    />{" "}
-                    {condition.label}
-                  </p>
-                ))}
+                <div className="conditions-buttons">
+                  {CONDITIONS.map((condition) => (
+                    <button
+                      key={condition.name}
+                      className={`condition-btn ${
+                        conditions[condition.name] ? "active" : "outlined"
+                      }`}
+                      onClick={() => handleRegChange(condition.name)}
+                    >
+                      {condition.label}
+                    </button>
+                  ))}
+                </div>
                 <button
                   className="btn btn-primary btn-small"
                   onClick={() =>
@@ -749,14 +778,47 @@ const Wrapper = styled.article`
     width: 30%;
   }
 
-  .reg-condition {
-    font-size: small;
-    margin: 0;
+  .conditions-buttons {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .column + .column {
+    margin-left: 2rem;
+  }
+
+  .condition-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--clr-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    min-width: 160px;
+    height: 48px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .condition-btn.outlined {
+    background: transparent;
+    color: var(--clr-grey-1);
+    border-color: var(--clr-grey-1);
+  }
+
+  .condition-btn.active {
+    background: var(--clr-grey-1);
+    color: var(--clr-black);
+    border-color: var(--clr-grey-1);
   }
 
   .reg-conditions {
-    margin-left: 3rem;
-    margin-top: 2rem;
+    margin-left: 0;
+    margin-top: 1rem;
   }
 
   .reg-elo {
