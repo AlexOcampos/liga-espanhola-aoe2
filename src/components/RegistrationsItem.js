@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
+import { useTournamentData } from "../hooks/useTournamentData";
 import {
   PENDING,
   REV_IN_PROGRESS,
@@ -19,71 +20,9 @@ import {
 } from "react-icons/bs";
 import { TbZoomFilled } from "react-icons/tb";
 import { FaUserSlash, FaHourglass } from "react-icons/fa";
-import { TournamentHistory, Aoe2InfoPopup } from "../components/";
+import { TournamentHistory, Aoe2InfoPopup, Loading } from "../components/";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
-const tournaments = [
-  {
-    tournamentId: "d896f010-9f12-412d-8c52-6caea6cb81fe",
-    image: "",
-    name: "Temporada 8",
-    link: null,
-    type: "LEA",
-    status: "registers",
-    startDate: "2024-03-05T00:00:00Z",
-    endDate: "2024-05-07T00:00:00Z",
-    timeCreated: "2024-02-11T15:44:35Z",
-    timeUpdated: "2024-02-11T15:44:35Z",
-  },
-  {
-    tournamentId: "2bb01780-2a6f-47d5-80ab-ceafb72b3744",
-    image: "",
-    name: "Temporada 7",
-    link: "/season7",
-    type: "LEA",
-    status: "finished",
-    startDate: "2023-05-30T00:00:00Z",
-    endDate: "2023-08-01T00:00:00Z",
-    timeCreated: "2024-02-11T15:45:19Z",
-    timeUpdated: "2024-02-11T15:45:19Z",
-  },
-  {
-    tournamentId: "81bb4008-9774-4a4b-8579-c7d8f237c16d",
-    image: "",
-    name: "Temporada 6",
-    link: null,
-    type: "LEA",
-    status: "finished",
-    startDate: "2023-01-18T00:00:00Z",
-    endDate: "2023-03-22T00:00:00Z",
-    timeCreated: "2024-02-11T15:46:02Z",
-    timeUpdated: "2024-02-11T15:46:02Z",
-  },
-  {
-    tournamentId: "e1ade38c-eb6b-4742-96cc-362f5b484699",
-    image: "",
-    name: "Temporada 5",
-    link: null,
-    type: "LEA",
-    status: "finished",
-    startDate: "2022-08-31T00:00:00Z",
-    endDate: "2022-11-05T00:00:00Z",
-    timeCreated: "2024-02-11T15:48:01Z",
-    timeUpdated: "2024-02-11T15:48:01Z",
-  },
-  {
-    tournamentId: "d6bbae13-e8f8-4cbc-9f9c-08d78d01fdf9",
-    image: "",
-    name: "Temporada 4",
-    link: null,
-    type: "LEA",
-    status: "finished",
-    startDate: "2022-04-25T00:00:00Z",
-    endDate: "2022-06-19T00:00:00Z",
-    timeCreated: "2024-03-15T07:58:07Z",
-    timeUpdated: "2024-03-15T07:58:07Z",
-  },
-]; // TODO: cargar las temporadas en un contexto y recuperarlas
 
 const RegistrationsItem = ({
   registration,
@@ -93,6 +32,11 @@ const RegistrationsItem = ({
   clansError,
 }) => {
   const { accessToken } = useNavContext();
+  const {
+    loading: loadingTournaments,
+    error: errorTournaments,
+    tournaments,
+  } = useTournamentData();
 
   // Buttons state
   const [openPopup, setOpenPopup] = useState(false);
@@ -564,10 +508,16 @@ const RegistrationsItem = ({
 
         <div>
           <h4>Historial de Torneos:</h4>
-          <TournamentHistory
-            tournamentHistory={editedRegistration.tournamentHistory}
-            tournaments={tournaments}
-          />
+          {loadingTournaments ? (
+            <Loading />
+          ) : errorTournaments ? (
+            <p>Error cargando los torneos</p>
+          ) : (
+            <TournamentHistory
+              tournamentHistory={editedRegistration.tournamentHistory}
+              tournaments={tournaments || []}
+            />
+          )}
         </div>
 
         <div style={{ width: "100%" }}>
