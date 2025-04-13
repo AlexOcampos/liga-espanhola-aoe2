@@ -1,7 +1,38 @@
 import React, { useState, useEffect, useMemo } from "react";
 import PropTypes from "prop-types";
-import styled from "styled-components";
 import axios from "axios";
+import styled from "styled-components";
+import {
+  BsFillHandThumbsUpFill,
+  BsFillHandThumbsDownFill,
+  BsBanFill,
+} from "react-icons/bs";
+import { TbZoomFilled } from "react-icons/tb";
+import { FaUserSlash, FaHourglass } from "react-icons/fa";
+import {
+  Card,
+  Row,
+  Col,
+  Button,
+  Input,
+  Space,
+  Typography,
+  Badge,
+  Avatar,
+  Tooltip,
+  Modal,
+  Spin,
+  message,
+} from "antd";
+import {
+  CheckCircleOutlined,
+  CloseCircleOutlined,
+  StopOutlined,
+  SearchOutlined,
+  UserDeleteOutlined,
+  LoadingOutlined,
+  SaveOutlined,
+} from "@ant-design/icons";
 import { useNavContext } from "../context/nav_context";
 import { useTournamentData } from "../hooks/useTournamentData";
 import {
@@ -13,18 +44,54 @@ import {
   api_v3_update_player_admin,
   api_v3_update_player_tournament_status_admin,
 } from "../utils/constants";
-
-import {
-  BsFillHandThumbsUpFill,
-  BsFillHandThumbsDownFill,
-  BsBanFill,
-} from "react-icons/bs";
-import { TbZoomFilled } from "react-icons/tb";
-import { FaUserSlash, FaHourglass } from "react-icons/fa";
 import { TournamentHistory, Aoe2InfoPopup, Loading } from "../components/";
 import UserFormFields from "./form/UserFormFields";
 
+const StyledCard = styled(Card)`
+  &.ant-card {
+    background-color: #1f1f1f;
+    border-color: #434343;
+    margin-bottom: 16px;
+
+    &:hover {
+      border-color: #177ddc;
+      background-color: #262626;
+    }
+  }
+`;
+
+const { TextArea } = Input;
+const { Title, Text } = Typography;
+
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
+
+// Ant Design Status Badge Colors
+const getStatusBadgeProps = (status) => {
+  const statusProps = {
+    [PENDING]: {
+      status: "warning",
+      text: "Pendiente revisar",
+      icon: <LoadingOutlined />,
+    },
+    [REV_IN_PROGRESS]: {
+      status: "processing",
+      text: "Revisión en curso",
+      icon: <SearchOutlined />,
+    },
+    [APPROBED]: {
+      status: "success",
+      text: "Aceptado",
+      icon: <CheckCircleOutlined />,
+    },
+    [REJECTED]: {
+      status: "error",
+      text: "Rechazado",
+      icon: <CloseCircleOutlined />,
+    },
+    [BANNED]: { status: "error", text: "Baneado", icon: <StopOutlined /> },
+  };
+  return statusProps[status] || {};
+};
 
 // Constants
 const DEFAULT_CLAN = {
@@ -352,120 +419,190 @@ const RegistrationsItem = ({
   }, [clans, clansError, clansInProgress, editedRegistration.clanId]);
 
   return (
-    <Wrapper>
-      <div className="register">
-        <div className="row">
-          <div className="column">Id: {editedRegistration.playerId}</div>
-          <div className="column">
+    <Card
+      style={{
+        margin: "0.5rem",
+        padding: "1rem",
+        borderRadius: "8px",
+        background: "#141414",
+        border: "1px solid #303030",
+      }}
+    >
+      <Row gutter={[16, 16]}>
+        <Col span={12}>
+          <Text style={{ color: "#fff" }}>
+            Id: {editedRegistration.playerId}
+          </Text>
+        </Col>
+        <Col span={12}>
+          <Text style={{ color: "#fff" }}>
             Discord: {editedRegistration.discordUsername}
-          </div>
-        </div>
+          </Text>
+        </Col>
+      </Row>
 
-        <div className="row">
-          <div className="column-1">
+      <Row gutter={[16, 16]} style={{ marginTop: "16px" }}>
+        <Col xs={24} sm={6}>
+          <Space direction="vertical" align="center" style={{ width: "100%" }}>
             {editedRegistration.discordAvatarURL ? (
-              <img
-                className="clan-logo"
+              <Avatar
+                size={100}
                 src={editedRegistration.discordAvatarURL}
                 alt={editedRegistration.discordUsername}
-                title={editedRegistration.discordUsername}
+                style={{ cursor: "pointer" }}
               />
             ) : (
-              <p>Sin avatar de discord</p>
+              <Avatar size={100} icon={<UserDeleteOutlined />} />
             )}
-          </div>
-          <div className="column">
-            <UserFormFields
-              editedRegistration={editedRegistration}
-              onInputChange={handleChangeForm}
-              AOE2_RESOURCES={AOE2_RESOURCES}
-            />
-          </div>
-          <div className="column">
-            {tournamentState.status ? (
-              <div className="reg-conditions">
-                <div className="conditions-buttons">
-                  {CONDITIONS.map((condition) => (
-                    <button
-                      key={condition.name}
-                      className={`condition-btn ${
-                        conditions[condition.name] ? "active" : "outlined"
-                      }`}
-                      onClick={() => handleRegChange(condition.name)}
-                    >
-                      {condition.label}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  className="btn btn-primary btn-small"
-                  onClick={() =>
-                    setUiState((prev) => ({ ...prev, openPopup: true }))
-                  }
-                >
-                  Open AoE2 info
-                </button>
-                {uiState.openPopup && (
-                  <Aoe2InfoPopup
-                    setOpenPopup={(open) =>
-                      setUiState((prev) => ({ ...prev, openPopup: open }))
-                    }
-                    user={editedRegistration}
-                  />
-                )}
-              </div>
-            ) : null}
-          </div>
-
-          <div className="column last-column">
             {clanState.image && (
-              <div className="clan-icon">
-                <img
+              <Tooltip title="Click para cambiar clan">
+                <Avatar
+                  size={80}
                   src={clanState.image}
                   alt={clanState.name}
-                  title={clanState.name}
                   onClick={() =>
                     setUiState((prev) => ({ ...prev, showClanSelector: true }))
                   }
+                  style={{ cursor: "pointer" }}
                 />
-                <span>{clanState.name}</span>
-              </div>
+              </Tooltip>
             )}
-          </div>
-        </div>
+          </Space>
+        </Col>
+        <Col xs={24} sm={12}>
+          <UserFormFields
+            editedRegistration={editedRegistration}
+            onInputChange={handleChangeForm}
+            AOE2_RESOURCES={AOE2_RESOURCES}
+          />
+        </Col>
+        <Col xs={24} sm={6}>
+          {tournamentState.status && (
+            <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+              <Space wrap>
+                {CONDITIONS.map((condition) => (
+                  <Button
+                    key={condition.name}
+                    type={conditions[condition.name] ? "primary" : "default"}
+                    onClick={() => handleRegChange(condition.name)}
+                  >
+                    {condition.label}
+                  </Button>
+                ))}
+              </Space>
+              <Button
+                onClick={() =>
+                  setUiState((prev) => ({ ...prev, openPopup: true }))
+                }
+                style={{
+                  background: "#722ed1",
+                  borderColor: "#722ed1",
+                  color: "#fff",
+                }}
+                icon={<SearchOutlined />}
+              >
+                Ver info AoE2
+              </Button>
+            </Space>
+          )}
+          <Modal
+            className="dark-theme-modal"
+            style={{
+              top: 20,
+              maxWidth: "90vw",
+              width: "90vw",
+            }}
+            centered
+            width="90vw"
+            styles={{
+              body: {
+                background: "#141414",
+                padding: "24px",
+              },
+              mask: {
+                backgroundColor: "rgba(0, 0, 0, 0.85)",
+              },
+              content: {
+                background: "#141414",
+                borderRadius: "8px",
+              },
+            }}
+            popupClassName="dark-theme-modal"
+            wrapClassName="dark-modal-wrapper"
+            mask={true}
+            closeIcon={<CloseCircleOutlined style={{ color: "#fff" }} />}
+            open={uiState.openPopup}
+            onCancel={() =>
+              setUiState((prev) => ({ ...prev, openPopup: false }))
+            }
+            footer={null}
+          >
+            <Aoe2InfoPopup
+              setOpenPopup={(open) =>
+                setUiState((prev) => ({ ...prev, openPopup: open }))
+              }
+              user={editedRegistration}
+            />
+          </Modal>
+        </Col>
+      </Row>
 
-        <div>
-          <h4>Historial de Torneos:</h4>
+      <Row style={{ marginTop: "24px" }}>
+        <Col span={24}>
+          <Title level={4} style={{ color: "#fff" }}>
+            Historial de Torneos:
+          </Title>
           {loadingTournaments ? (
-            <Loading />
+            <Spin />
           ) : errorTournaments ? (
-            <p>Error cargando los torneos</p>
+            <Text type="danger" style={{ color: "#ff4d4f" }}>
+              Error cargando los torneos
+            </Text>
           ) : (
             <TournamentHistory
               tournamentHistory={editedRegistration.tournamentHistory}
               tournaments={tournaments || []}
             />
           )}
-        </div>
+        </Col>
+      </Row>
 
-        <div style={{ width: "100%" }}>
-          <h4>Estado registro:</h4>
-        </div>
-        {tournamentState.status ? (
-          <textarea
-            className="input-text-field-large"
-            placeholder="Comentarios"
-            name={`comments-${tournamentId}`}
-            value={tournamentState.comments || ""}
-            onChange={(e) => handleCommentChange(e)}
-          />
-        ) : (
-          <div>El jugador no está registrado el el torneo</div>
-        )}
-        <div className="row">
-          <div className="reg-buttons">
+      <Row style={{ marginTop: "24px" }}>
+        <Col span={24}>
+          <Title level={4} style={{ color: "#fff" }}>
+            Estado registro:
+          </Title>
+          {tournamentState.status ? (
+            <TextArea
+              placeholder="Comentarios"
+              value={tournamentState.comments || ""}
+              onChange={(e) => handleCommentChange(e)}
+              style={{
+                height: 150,
+                marginTop: "16px",
+                backgroundColor: "#1f1f1f",
+                borderColor: "#434343",
+                color: "#fff",
+              }}
+            />
+          ) : (
+            <Text style={{ color: "#fff" }}>
+              El jugador no está registrado en el torneo
+            </Text>
+          )}
+        </Col>
+      </Row>
+
+      <Row style={{ marginTop: "24px" }} justify="center">
+        <Col>
+          <Space size="large" align="center">
             {saveState.showButton && (
-              <div className="btn" onClick={saveRegister}>
+              <Button
+                type="primary"
+                onClick={saveRegister}
+                loading={saveState.inProgress}
+                danger={saveState.error}
+              >
                 {!saveState.inProgress && !saveState.error && !saveState.done
                   ? "Guardar cambios"
                   : saveState.error
@@ -473,53 +610,127 @@ const RegistrationsItem = ({
                   : saveState.done
                   ? "GUARDADOS!!!"
                   : null}
-                {saveState.inProgress && (
-                  <div className="lds-dual-ring-small" />
-                )}
-              </div>
+              </Button>
             )}
-            <span
-              className={`registry not-reg ${
-                !tournamentState.status ? "selected" : ""
-              }`}
+            <Badge
+              count={<UserDeleteOutlined style={{ color: "#f5222d" }} />}
+              offset={[0, 0]}
+              style={{
+                backgroundColor: !tournamentState.status
+                  ? "#1890ff"
+                  : "transparent",
+              }}
             >
-              <FaUserSlash title="No registrado esta temporada" />
-            </span>
+              <Avatar
+                style={{ backgroundColor: "#f5222d" }}
+                icon={<UserDeleteOutlined />}
+              />
+            </Badge>
             {Object.entries(REGISTRATION_STATUS_ICONS).map(
-              ([status, { Icon, title }]) => (
-                <span
-                  key={status}
-                  className={`registry ${getStatusClass(status)} ${
-                    tournamentState.status === status ? "selected" : ""
-                  } ${!tournamentState.status ? "disabled" : ""}`}
-                  onClick={() => handleRegStatusChange(status)}
-                >
-                  <Icon title={title} />
-                </span>
-              )
+              ([status, { Icon, title }]) => {
+                const badgeProps = getStatusBadgeProps(status);
+                return (
+                  <Badge
+                    key={status}
+                    count={badgeProps.icon}
+                    offset={[0, 0]}
+                    style={{
+                      backgroundColor:
+                        tournamentState.status === status
+                          ? "#1890ff"
+                          : "transparent",
+                    }}
+                  >
+                    <Button
+                      type={
+                        tournamentState.status === status
+                          ? "primary"
+                          : "default"
+                      }
+                      onClick={() => handleRegStatusChange(status)}
+                      disabled={!tournamentState.status}
+                      icon={<Icon />}
+                    />
+                  </Badge>
+                );
+              }
             )}
-          </div>
-        </div>
-        <div
-          className={
-            uiState.showClanSelector
-              ? "row-clan-selector"
-              : "hide-clan-selector"
-          }
-        >
+          </Space>
+        </Col>
+      </Row>
+
+      <Modal
+        className="dark-theme-modal"
+        style={{
+          top: 20,
+          maxWidth: "90vw",
+          width: "90vw",
+        }}
+        centered
+        width="90vw"
+        styles={{
+          body: {
+            background: "#141414",
+            padding: "24px",
+          },
+          mask: {
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+          },
+          content: {
+            background: "#141414",
+            borderRadius: "8px",
+          },
+        }}
+        popupClassName="dark-theme-modal"
+        wrapClassName="dark-modal-wrapper"
+        mask={true}
+        closeIcon={<CloseCircleOutlined style={{ color: "#fff" }} />}
+        open={uiState.showClanSelector}
+        onCancel={() =>
+          setUiState((prev) => ({ ...prev, showClanSelector: false }))
+        }
+        footer={null}
+      >
+        <Row gutter={[16, 16]}>
           {clans.map((clan) => (
-            <div
-              className="clan-icon"
-              key={`${registration.userId}-clan-icon-${clan.clanId}`}
-              onClick={() => selectClan(clan.clanId)}
-            >
-              <img src={clan.image} alt={clan.name} />
-              <span>{clan.name}</span>
-            </div>
+            <Col key={clan.clanId} xs={12} sm={8} md={4} lg={3}>
+              <StyledCard
+                hoverable
+                onClick={() => selectClan(clan.clanId)}
+                cover={
+                  <img
+                    alt={clan.name}
+                    src={clan.image}
+                    style={{
+                      height: "120px",
+                      objectFit: "contain",
+                      padding: "8px",
+                    }}
+                  />
+                }
+              >
+                <Card.Meta
+                  title={
+                    <Typography.Text
+                      style={{
+                        color: "#fff",
+                        fontSize: "14px",
+                        display: "block",
+                        textAlign: "center",
+                        width: "100%",
+                      }}
+                    >
+                      {clan.name}
+                    </Typography.Text>
+                  }
+                  style={{ textAlign: "center" }}
+                />
+              </StyledCard>
+            </Col>
           ))}
-        </div>
-      </div>
-    </Wrapper>
+        </Row>
+      </Modal>
+    </Card>
   );
 };
 
@@ -558,334 +769,5 @@ RegistrationsItem.propTypes = {
   clansInProgress: PropTypes.bool.isRequired,
   clansError: PropTypes.bool.isRequired,
 };
-
-const Wrapper = styled.article`
-  h4 {
-    margin-top: 1rem;
-  }
-  .lds-dual-ring-small {
-    display: inline-block;
-    width: 36px;
-    height: 36px;
-  }
-  .lds-dual-ring-small:after {
-    content: " ";
-    display: block;
-    width: 32px;
-    height: 32px;
-    margin: 0px;
-    border-radius: 50%;
-    border: 6px solid var(--clr-primary);
-    border-color: var(--clr-primary) transparent var(--clr-primary) transparent;
-    animation: lds-dual-ring 1.2s linear infinite;
-  }
-  @keyframes lds-dual-ring-small {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-
-  .input-text-field {
-    background: transparent;
-    height: 2rem;
-    width: 80%;
-    border: 0;
-    border-bottom: 1px solid var(--clr-grey-1);
-    outline: 0;
-    color: var(--clr-grey-1);
-    transition: border-color 0.2s;
-  }
-
-  .input-text-field-large {
-    background: transparent;
-    height: 150px;
-    border: 1px solid var(--clr-grey-1);
-    padding: 0.2rem;
-    outline: 0;
-    color: var(--clr-grey-1);
-    transition: border-color 0.2s;
-  }
-
-  .user-details-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 0.4rem;
-  }
-
-  .user-details-row-2 {
-    display: flex;
-    flex-direction: column;
-    align-items: left;
-    margin-bottom: 0.4rem;
-  }
-
-  .user-details {
-    display: flex;
-    align-items: center;
-    margin-bottom: 0.8rem;
-    img {
-      margin-left: 0.3rem;
-    }
-    span {
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-  }
-
-  .btn {
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
-    margin-right: 3rem;
-    height: 50px;
-  }
-
-  .registry {
-    border-radius: 16px;
-    padding: 0.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    margin-top: 0.5rem;
-    filter: grayscale(100%);
-    transition: filter 0.3s ease-in-out;
-    cursor: pointer;
-    background-color: var(--clr-black);
-    .rss-icon {
-      margin: 0;
-    }
-  }
-
-  .registry:hover {
-    filter: grayscale(40%);
-  }
-
-  .selected {
-    filter: grayscale(0%);
-  }
-
-  .not-reg {
-    background-color: var(--clr-light-blue);
-    cursor: not-allowed;
-  }
-
-  .disabled {
-    cursor: not-allowed;
-  }
-
-  .reg-pend {
-    background-color: var(--clr-red-light);
-  }
-
-  .reg-acep {
-    background-color: var(--clr-green-dark);
-  }
-
-  .reg-reje {
-    background-color: var(--clr-primary-dark-2);
-  }
-
-  .reg-prog {
-    background-color: var(--clr-orange-dark);
-  }
-
-  .reg-bann {
-    background-color: var(--clr-violet);
-  }
-
-  .hide-clan-selector {
-    display: none;
-  }
-
-  .row-clan-selector {
-    margin-top: 2rem;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .clan-icon {
-    cursor: pointer;
-    width: 6rem;
-    padding: 0.2rem;
-    margin: 0.2rem;
-    border: 1px solid #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-
-    span {
-      margin: 0.5rem;
-      height: 3rem;
-      font-size: small;
-      align-items: center;
-      justify-content: center;
-      display: flex;
-    }
-
-    img {
-      max-width: 5.5rem;
-      max-height: 5.5rem;
-    }
-  }
-
-  .clan-icon:hover {
-    background-color: var(--clr-primary-dark-1);
-  }
-
-  .clan-selected {
-    background-color: var(--clr-primary-light-4);
-  }
-
-  .clan-logo {
-    width: 6rem;
-    cursor: pointer;
-  }
-
-  .register {
-    margin: 0.5rem;
-    padding: 1rem;
-    border: 1px solid #fff;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .row {
-    display: flex;
-    width: 100%;
-    min-height: 3rem;
-  }
-
-  .reg-buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 1rem;
-  }
-
-  .column-1 {
-    width: 10%;
-  }
-
-  .column {
-    width: 30%;
-  }
-
-  .conditions-buttons {
-    display: flex;
-    gap: 0.8rem;
-    margin-bottom: 1rem;
-  }
-
-  .column + .column {
-    margin-left: 2rem;
-  }
-
-  .condition-btn {
-    padding: 0.75rem 1.5rem;
-    border: 2px solid var(--clr-primary);
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 500;
-    font-size: 0.9rem;
-    min-width: 160px;
-    height: 48px;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-  }
-
-  .condition-btn.outlined {
-    background: transparent;
-    color: var(--clr-grey-1);
-    border-color: var(--clr-grey-1);
-  }
-
-  .condition-btn.active {
-    background: var(--clr-grey-1);
-    color: var(--clr-black);
-    border-color: var(--clr-grey-1);
-  }
-
-  .reg-conditions {
-    margin-left: 0;
-    margin-top: 1rem;
-  }
-
-  .reg-elo {
-    margin-top: 1rem;
-  }
-
-  a:hover {
-    color: var(--clr-primary);
-  }
-
-  .last-column {
-    display: flex;
-    justify-content: end;
-  }
-
-  .row-input {
-    display: flex;
-    align-items: end;
-    span {
-      margin-right: 1rem;
-      min-width: 6rem;
-    }
-  }
-
-  @media (max-width: 992px) {
-    .row {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 2rem;
-    }
-
-    .reg-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-
-      .btn {
-        width: 100%;
-        text-align: center;
-        margin-right: 0.5rem;
-        margin-left: 0.5rem;
-      }
-    }
-
-    .registry {
-      margin-left: 0.5rem;
-      margin-right: 0.5rem;
-    }
-
-    .column-1 {
-      width: 100%;
-    }
-
-    .column {
-      width: 100%;
-    }
-
-    .last-column {
-      margin-top: 2rem;
-      justify-content: start;
-    }
-
-    .input-text-field-large {
-      width: 90%;
-    }
-  }
-`;
 
 export default RegistrationsItem;
