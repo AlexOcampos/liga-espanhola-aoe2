@@ -38,57 +38,8 @@ import {
 import { TournamentHistory, Aoe2InfoPopup, Loading } from "../components/";
 import UserFormFields from "./form/UserFormFields";
 
-const StyledStatusButton = styled(Button)`
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
-  background-color: ${(props) =>
-    props.$isActive ? props.$buttonColor : "transparent"};
-  border-color: ${(props) => props.$buttonColor};
-  color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
-
-  &:hover {
-    background-color: ${(props) =>
-      props.$isActive ? props.$buttonColor : "rgba(255,255,255,0.1)"};
-    border-color: ${(props) => props.$buttonColor};
-    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
-  }
-
-  &:focus {
-    background-color: ${(props) =>
-      props.$isActive ? props.$buttonColor : "transparent"};
-    border-color: ${(props) => props.$buttonColor};
-    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
-  }
-`;
-
-const StyledCard = styled(Card)`
-  &.ant-card {
-    background-color: #1f1f1f;
-    border-color: #434343;
-    margin-bottom: 16px;
-
-    &:hover {
-      border-color: #177ddc;
-      background-color: #262626;
-    }
-  }
-`;
-
 const { TextArea } = Input;
-const { Title, Text } = Typography;
-
-axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
-
-// Constants
-const DEFAULT_CLAN = {
-  clanId: -1,
-  name: "<No tengo clan>",
-  image: "",
-};
+const { Text, Title } = Typography;
 
 const REGISTRATION_STATUS_ICONS = {
   [PENDING]: { Icon: FaHourglass, title: "Pendiente revisar" },
@@ -121,17 +72,45 @@ const AOE2_RESOURCES = [
   },
 ];
 
-// Helper functions
-const getStatusClass = (status) => {
-  const statusClasses = {
-    [PENDING]: "reg-pend",
-    [REV_IN_PROGRESS]: "reg-prog",
-    [APPROBED]: "reg-acep",
-    [REJECTED]: "reg-reje",
-    [BANNED]: "reg-bann",
-  };
-  return statusClasses[status] || "";
-};
+const StyledCard = styled(Card)`
+  &.ant-card {
+    background-color: #1f1f1f;
+    border-color: #434343;
+    margin-bottom: 16px;
+
+    &:hover {
+      border-color: #177ddc;
+      background-color: #262626;
+    }
+  }
+`;
+
+const StyledStatusButton = styled(Button)`
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  background-color: ${(props) =>
+    props.$isActive ? props.$buttonColor : "transparent"};
+  border-color: ${(props) => props.$buttonColor};
+  color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
+
+  &:hover {
+    background-color: ${(props) =>
+      props.$isActive ? props.$buttonColor : "rgba(255,255,255,0.1)"};
+    border-color: ${(props) => props.$buttonColor};
+    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
+  }
+
+  &:focus {
+    background-color: ${(props) =>
+      props.$isActive ? props.$buttonColor : "transparent"};
+    border-color: ${(props) => props.$buttonColor};
+    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
+  }
+`;
 
 const RegistrationsItem = ({
   registration,
@@ -175,7 +154,6 @@ const RegistrationsItem = ({
     comments: "",
   });
 
-  // Initialize tournament data when component mounts
   useEffect(() => {
     const tournament = registration.tournamentHistory.find(
       (t) => t.tournamentId === tournamentId
@@ -187,31 +165,7 @@ const RegistrationsItem = ({
         comments: tournament.comments || "",
       });
     }
-
-    // Ensure tournament has registerConditions
-    setEditedRegistration((prev) => {
-      const updated = { ...prev };
-      const tournamentIndex = updated.tournamentHistory.findIndex(
-        (t) => t.tournamentId === tournamentId
-      );
-
-      if (tournamentIndex !== -1) {
-        if (!updated.tournamentHistory[tournamentIndex].registerConditions) {
-          updated.tournamentHistory[tournamentIndex].registerConditions = [];
-        }
-      }
-
-      return updated;
-    });
   }, [registration.tournamentHistory, tournamentId]);
-
-  useEffect(() => {
-    if (saveState.done) {
-      setTimeout(() => {
-        setSaveState((prev) => ({ ...prev, done: false, showButton: false }));
-      }, 3000);
-    }
-  }, [saveState.done]);
 
   const handleChangeForm = (e) => {
     const { name, value } = e.target;
@@ -233,38 +187,6 @@ const RegistrationsItem = ({
     const { value } = e.target;
     setSaveState((prev) => ({ ...prev, showButton: true }));
     setTournamentState((prev) => ({ ...prev, comments: value }));
-  };
-
-  const handleRegChange = (name) => {
-    setSaveState((prev) => ({ ...prev, showButton: true }));
-
-    setEditedRegistration((prev) => {
-      const updated = { ...prev };
-      const tournamentIndex = updated.tournamentHistory.findIndex(
-        (t) => t.tournamentId === tournamentId
-      );
-
-      if (tournamentIndex !== -1) {
-        const tournament = updated.tournamentHistory[tournamentIndex];
-        const conditionIndex = tournament.registerConditions.findIndex(
-          (c) => c.name === name
-        );
-
-        if (conditionIndex !== -1) {
-          // Toggle existing condition
-          tournament.registerConditions[conditionIndex].value =
-            !tournament.registerConditions[conditionIndex].value;
-        } else {
-          // Add new condition
-          tournament.registerConditions.push({
-            name,
-            value: true,
-          });
-        }
-      }
-
-      return updated;
-    });
   };
 
   const saveRegister = async () => {
@@ -344,40 +266,6 @@ const RegistrationsItem = ({
     }
   };
 
-  const selectClan = (clan_id) => {
-    if (!clansError && !clansInProgress && clans) {
-      const clan =
-        clans.find((c) => c.clanId === clan_id) ||
-        clans.find((c) => c.name === "<No tengo clan>") ||
-        DEFAULT_CLAN;
-
-      setClanState({
-        id: clan.clanId,
-        name: clan.name,
-        image: clan.image,
-      });
-    }
-
-    setUiState((prev) => ({ ...prev, showClanSelector: false }));
-    setSaveState((prev) => ({ ...prev, showButton: true }));
-  };
-
-  // Initialize clan state
-  useEffect(() => {
-    if (!clansError && !clansInProgress && clans) {
-      const clan =
-        clans.find((c) => c.clanId === editedRegistration.clanId) ||
-        clans.find((c) => c.name === "<No tengo clan>") ||
-        DEFAULT_CLAN;
-
-      setClanState({
-        id: clan.clanId,
-        name: clan.name,
-        image: clan.image,
-      });
-    }
-  }, [clans, clansError, clansInProgress, editedRegistration.clanId]);
-
   return (
     <Card
       style={{
@@ -398,19 +286,31 @@ const RegistrationsItem = ({
             <Tooltip title="Click para editar avatar">
               {editedRegistration.discordAvatarURL ? (
                 <Avatar
-                  size={{ xs: 120, sm: 160 }}
+                  size={{ xs: "100%", sm: "100%" }}
+                  style={{
+                    cursor: "pointer",
+                    width: "100%",
+                    height: "auto",
+                    maxWidth: "200px",
+                    aspectRatio: "1",
+                  }}
                   src={editedRegistration.discordAvatarURL}
                   alt={editedRegistration.discordUsername}
-                  style={{ cursor: "pointer" }}
                   onClick={() =>
                     setUiState((prev) => ({ ...prev, showAvatarEdit: true }))
                   }
                 />
               ) : (
                 <Avatar
-                  size={{ xs: 120, sm: 160 }}
+                  size={{ xs: "100%", sm: "100%" }}
                   icon={<UserDeleteOutlined style={{ fontSize: "64px" }} />}
-                  style={{ cursor: "pointer" }}
+                  style={{
+                    cursor: "pointer",
+                    width: "100%",
+                    height: "auto",
+                    maxWidth: "200px",
+                    aspectRatio: "1",
+                  }}
                   onClick={() =>
                     setUiState((prev) => ({ ...prev, showAvatarEdit: true }))
                   }
@@ -420,33 +320,58 @@ const RegistrationsItem = ({
             {clanState.image && (
               <Tooltip title="Click para cambiar clan">
                 <Avatar
-                  size={100}
+                  size={{ xs: "100%", sm: "100%" }}
                   src={clanState.image}
                   alt={clanState.name}
                   onClick={() =>
                     setUiState((prev) => ({ ...prev, showClanSelector: true }))
                   }
-                  style={{ cursor: "pointer", marginTop: "16px" }}
+                  style={{
+                    cursor: "pointer",
+                    marginTop: "16px",
+                    width: "100%",
+                    height: "auto",
+                    maxWidth: "160px",
+                    aspectRatio: "1",
+                  }}
                 />
               </Tooltip>
             )}
             <Space
               direction="vertical"
-              style={{ marginTop: "16px", width: "100%" }}
+              size="middle"
+              style={{
+                marginTop: "16px",
+                width: "100%",
+                display: "flex",
+                flexDirection: "column",
+              }}
             >
               <Button
                 type="default"
-                style={{ width: "100%" }}
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  whiteSpace: "normal",
+                  textAlign: "left",
+                  padding: "8px 12px",
+                }}
                 onClick={() => {
                   navigator.clipboard.writeText(editedRegistration.playerId);
                   message.success("ID copiado al portapapeles");
                 }}
               >
-                ID: {editedRegistration.playerId}
+                Copy user ID
               </Button>
               <Button
                 type="default"
-                style={{ width: "100%" }}
+                style={{
+                  width: "100%",
+                  height: "auto",
+                  whiteSpace: "normal",
+                  textAlign: "left",
+                  padding: "8px 12px",
+                }}
                 onClick={() => {
                   navigator.clipboard.writeText(
                     editedRegistration.discordUsername
@@ -475,6 +400,7 @@ const RegistrationsItem = ({
           />
         </Col>
       </Row>
+
       <Modal
         className="dark-theme-modal"
         style={{
@@ -621,136 +547,6 @@ const RegistrationsItem = ({
           </Space>
         </Col>
       </Row>
-
-      <Modal
-        className="dark-theme-modal"
-        style={{
-          top: 20,
-          maxWidth: "90vw",
-          width: "90vw",
-        }}
-        centered
-        width="90vw"
-        styles={{
-          body: {
-            background: "#141414",
-            padding: "24px",
-            color: "#fff",
-          },
-          header: {
-            background: "#141414",
-            borderBottom: "1px solid #303030",
-          },
-          mask: {
-            backgroundColor: "rgba(0, 0, 0, 0.85)",
-          },
-          content: {
-            background: "#141414",
-            borderRadius: "8px",
-            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
-          },
-          wrapper: {
-            background: "#141414",
-          },
-        }}
-        title={null}
-        open={uiState.showClanSelector}
-        onCancel={() =>
-          setUiState((prev) => ({ ...prev, showClanSelector: false }))
-        }
-        footer={null}
-      >
-        <Row gutter={[16, 16]}>
-          {clans.map((clan) => (
-            <Col key={clan.clanId} xs={12} sm={8} md={4} lg={3}>
-              <StyledCard
-                hoverable
-                onClick={() => selectClan(clan.clanId)}
-                cover={
-                  <img
-                    alt={clan.name}
-                    src={clan.image}
-                    style={{
-                      height: "120px",
-                      objectFit: "contain",
-                      padding: "8px",
-                    }}
-                  />
-                }
-              >
-                <Card.Meta
-                  title={
-                    <Typography.Text
-                      style={{
-                        color: "#fff",
-                        fontSize: "14px",
-                        display: "block",
-                        textAlign: "center",
-                        width: "100%",
-                      }}
-                    >
-                      {clan.name}
-                    </Typography.Text>
-                  }
-                  style={{ textAlign: "center" }}
-                />
-              </StyledCard>
-            </Col>
-          ))}
-        </Row>
-      </Modal>
-
-      <Modal
-        title="Editar Avatar URL"
-        open={uiState.showAvatarEdit}
-        onCancel={() =>
-          setUiState((prev) => ({ ...prev, showAvatarEdit: false }))
-        }
-        onOk={() => {
-          handleChangeForm({
-            target: {
-              name: "discordAvatarURL",
-              value: editedRegistration.discordAvatarURL,
-            },
-          });
-          setUiState((prev) => ({ ...prev, showAvatarEdit: false }));
-        }}
-        okText="Guardar"
-        cancelText="Cancelar"
-        className="dark-theme-modal"
-        styles={{
-          body: {
-            background: "#141414",
-            padding: "24px",
-            color: "#fff",
-          },
-          header: {
-            background: "#141414",
-            borderBottom: "1px solid #303030",
-          },
-          content: {
-            background: "#141414",
-            borderRadius: "8px",
-            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
-          },
-        }}
-      >
-        <Input
-          value={editedRegistration.discordAvatarURL || ""}
-          onChange={(e) =>
-            setEditedRegistration((prev) => ({
-              ...prev,
-              discordAvatarURL: e.target.value,
-            }))
-          }
-          placeholder="URL del avatar de Discord"
-          style={{
-            backgroundColor: "#1f1f1f",
-            borderColor: "#434343",
-            color: "#fff",
-          }}
-        />
-      </Modal>
     </Card>
   );
 };

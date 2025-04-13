@@ -106,18 +106,6 @@ const UserFormFields = ({
         />
       </StyledFormItem>
       <Space direction="vertical" size="middle" style={{ width: "100%" }}>
-        <Button
-          onClick={() => setOpenPopup(true)}
-          style={{
-            background: "#722ed1",
-            borderColor: "#722ed1",
-            color: "#fff",
-            width: "100%",
-          }}
-          icon={<SearchOutlined />}
-        >
-          Ver info AoE2
-        </Button>
         <Space
           size="middle"
           wrap
@@ -138,6 +126,18 @@ const UserFormFields = ({
               }
             />
           ))}
+          <Button
+            onClick={() => setOpenPopup(true)}
+            style={{
+              background: "#722ed1",
+              borderColor: "#722ed1",
+              color: "#fff",
+              width: "100%",
+            }}
+            icon={<SearchOutlined />}
+          >
+            Ver info AoE2
+          </Button>
         </Space>
       </Space>
     </Form>
