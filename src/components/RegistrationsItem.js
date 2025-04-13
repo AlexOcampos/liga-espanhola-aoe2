@@ -8,7 +8,7 @@ import {
   BsBanFill,
 } from "react-icons/bs";
 import { TbZoomFilled } from "react-icons/tb";
-import { FaUserSlash, FaHourglass } from "react-icons/fa";
+import { FaHourglass } from "react-icons/fa";
 import {
   Card,
   Row,
@@ -17,22 +17,13 @@ import {
   Input,
   Space,
   Typography,
-  Badge,
   Avatar,
   Tooltip,
   Modal,
   Spin,
   message,
 } from "antd";
-import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  StopOutlined,
-  SearchOutlined,
-  UserDeleteOutlined,
-  LoadingOutlined,
-  SaveOutlined,
-} from "@ant-design/icons";
+import { UserDeleteOutlined } from "@ant-design/icons";
 import { useNavContext } from "../context/nav_context";
 import { useTournamentData } from "../hooks/useTournamentData";
 import {
@@ -46,6 +37,33 @@ import {
 } from "../utils/constants";
 import { TournamentHistory, Aoe2InfoPopup, Loading } from "../components/";
 import UserFormFields from "./form/UserFormFields";
+
+const StyledStatusButton = styled(Button)`
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  background-color: ${(props) =>
+    props.$isActive ? props.$buttonColor : "transparent"};
+  border-color: ${(props) => props.$buttonColor};
+  color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
+
+  &:hover {
+    background-color: ${(props) =>
+      props.$isActive ? props.$buttonColor : "rgba(255,255,255,0.1)"};
+    border-color: ${(props) => props.$buttonColor};
+    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
+  }
+
+  &:focus {
+    background-color: ${(props) =>
+      props.$isActive ? props.$buttonColor : "transparent"};
+    border-color: ${(props) => props.$buttonColor};
+    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
+  }
+`;
 
 const StyledCard = styled(Card)`
   &.ant-card {
@@ -64,34 +82,6 @@ const { TextArea } = Input;
 const { Title, Text } = Typography;
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
-
-// Ant Design Status Badge Colors
-const getStatusBadgeProps = (status) => {
-  const statusProps = {
-    [PENDING]: {
-      status: "warning",
-      text: "Pendiente revisar",
-      icon: <LoadingOutlined />,
-    },
-    [REV_IN_PROGRESS]: {
-      status: "processing",
-      text: "Revisión en curso",
-      icon: <SearchOutlined />,
-    },
-    [APPROBED]: {
-      status: "success",
-      text: "Aceptado",
-      icon: <CheckCircleOutlined />,
-    },
-    [REJECTED]: {
-      status: "error",
-      text: "Rechazado",
-      icon: <CloseCircleOutlined />,
-    },
-    [BANNED]: { status: "error", text: "Baneado", icon: <StopOutlined /> },
-  };
-  return statusProps[status] || {};
-};
 
 // Constants
 const DEFAULT_CLAN = {
@@ -131,18 +121,6 @@ const AOE2_RESOURCES = [
   },
 ];
 
-const CONDITIONS = [
-  { name: "cond_50games", label: "+50 games" },
-  {
-    name: "cond_10games_lastmonth",
-    label: "10 games mes",
-  },
-  {
-    name: "cond_3months",
-    label: "+3 meses antigüedad",
-  },
-];
-
 // Helper functions
 const getStatusClass = (status) => {
   const statusClasses = {
@@ -172,6 +150,7 @@ const RegistrationsItem = ({
   const [uiState, setUiState] = useState({
     openPopup: false,
     showClanSelector: false,
+    showAvatarEdit: false,
   });
 
   const [saveState, setSaveState] = useState({
@@ -225,25 +204,6 @@ const RegistrationsItem = ({
       return updated;
     });
   }, [registration.tournamentHistory, tournamentId]);
-
-  // Get registration conditions
-  const conditions = useMemo(() => {
-    const currentTournament = editedRegistration.tournamentHistory.find(
-      (t) => t.tournamentId === tournamentId
-    );
-
-    const currentConditions = currentTournament?.registerConditions || [];
-
-    const conditionsMap = CONDITIONS.reduce((acc, condition) => {
-      const existingCondition = currentConditions.find(
-        (c) => c.name === condition.name
-      );
-      acc[condition.name] = existingCondition ? existingCondition.value : false;
-      return acc;
-    }, {});
-
-    return conditionsMap;
-  }, [editedRegistration, tournamentId]);
 
   useEffect(() => {
     if (saveState.done) {
@@ -428,124 +388,136 @@ const RegistrationsItem = ({
         border: "1px solid #303030",
       }}
     >
-      <Row gutter={[16, 16]}>
-        <Col span={12}>
-          <Text style={{ color: "#fff" }}>
-            Id: {editedRegistration.playerId}
-          </Text>
-        </Col>
-        <Col span={12}>
-          <Text style={{ color: "#fff" }}>
-            Discord: {editedRegistration.discordUsername}
-          </Text>
-        </Col>
-      </Row>
+      <Title level={3} style={{ color: "#fff", marginBottom: "24px" }}>
+        {editedRegistration.username}
+      </Title>
 
-      <Row gutter={[16, 16]} style={{ marginTop: "16px" }}>
-        <Col xs={24} sm={6}>
+      <Row gutter={[16, 16]}>
+        <Col xs={24} sm={8}>
           <Space direction="vertical" align="center" style={{ width: "100%" }}>
-            {editedRegistration.discordAvatarURL ? (
-              <Avatar
-                size={100}
-                src={editedRegistration.discordAvatarURL}
-                alt={editedRegistration.discordUsername}
-                style={{ cursor: "pointer" }}
-              />
-            ) : (
-              <Avatar size={100} icon={<UserDeleteOutlined />} />
-            )}
+            <Tooltip title="Click para editar avatar">
+              {editedRegistration.discordAvatarURL ? (
+                <Avatar
+                  size={{ xs: 120, sm: 160 }}
+                  src={editedRegistration.discordAvatarURL}
+                  alt={editedRegistration.discordUsername}
+                  style={{ cursor: "pointer" }}
+                  onClick={() =>
+                    setUiState((prev) => ({ ...prev, showAvatarEdit: true }))
+                  }
+                />
+              ) : (
+                <Avatar
+                  size={{ xs: 120, sm: 160 }}
+                  icon={<UserDeleteOutlined style={{ fontSize: "64px" }} />}
+                  style={{ cursor: "pointer" }}
+                  onClick={() =>
+                    setUiState((prev) => ({ ...prev, showAvatarEdit: true }))
+                  }
+                />
+              )}
+            </Tooltip>
             {clanState.image && (
               <Tooltip title="Click para cambiar clan">
                 <Avatar
-                  size={80}
+                  size={100}
                   src={clanState.image}
                   alt={clanState.name}
                   onClick={() =>
                     setUiState((prev) => ({ ...prev, showClanSelector: true }))
                   }
-                  style={{ cursor: "pointer" }}
+                  style={{ cursor: "pointer", marginTop: "16px" }}
                 />
               </Tooltip>
             )}
+            <Space
+              direction="vertical"
+              style={{ marginTop: "16px", width: "100%" }}
+            >
+              <Button
+                type="default"
+                style={{ width: "100%" }}
+                onClick={() => {
+                  navigator.clipboard.writeText(editedRegistration.playerId);
+                  message.success("ID copiado al portapapeles");
+                }}
+              >
+                ID: {editedRegistration.playerId}
+              </Button>
+              <Button
+                type="default"
+                style={{ width: "100%" }}
+                onClick={() => {
+                  navigator.clipboard.writeText(
+                    editedRegistration.discordUsername
+                  );
+                  message.success("Discord copiado al portapapeles");
+                }}
+              >
+                Discord: {editedRegistration.discordUsername}
+              </Button>
+            </Space>
           </Space>
         </Col>
-        <Col xs={24} sm={12}>
+        <Col
+          xs={24}
+          sm={16}
+          style={{ display: "flex", alignItems: "flex-start" }}
+        >
           <UserFormFields
+            style={{ width: "100%" }}
             editedRegistration={editedRegistration}
             onInputChange={handleChangeForm}
             AOE2_RESOURCES={AOE2_RESOURCES}
+            setOpenPopup={(open) =>
+              setUiState((prev) => ({ ...prev, openPopup: open }))
+            }
           />
         </Col>
-        <Col xs={24} sm={6}>
-          {tournamentState.status && (
-            <Space direction="vertical" size="middle" style={{ width: "100%" }}>
-              <Space wrap>
-                {CONDITIONS.map((condition) => (
-                  <Button
-                    key={condition.name}
-                    type={conditions[condition.name] ? "primary" : "default"}
-                    onClick={() => handleRegChange(condition.name)}
-                  >
-                    {condition.label}
-                  </Button>
-                ))}
-              </Space>
-              <Button
-                onClick={() =>
-                  setUiState((prev) => ({ ...prev, openPopup: true }))
-                }
-                style={{
-                  background: "#722ed1",
-                  borderColor: "#722ed1",
-                  color: "#fff",
-                }}
-                icon={<SearchOutlined />}
-              >
-                Ver info AoE2
-              </Button>
-            </Space>
-          )}
-          <Modal
-            className="dark-theme-modal"
-            style={{
-              top: 20,
-              maxWidth: "90vw",
-              width: "90vw",
-            }}
-            centered
-            width="90vw"
-            styles={{
-              body: {
-                background: "#141414",
-                padding: "24px",
-              },
-              mask: {
-                backgroundColor: "rgba(0, 0, 0, 0.85)",
-              },
-              content: {
-                background: "#141414",
-                borderRadius: "8px",
-              },
-            }}
-            popupClassName="dark-theme-modal"
-            wrapClassName="dark-modal-wrapper"
-            mask={true}
-            closeIcon={<CloseCircleOutlined style={{ color: "#fff" }} />}
-            open={uiState.openPopup}
-            onCancel={() =>
-              setUiState((prev) => ({ ...prev, openPopup: false }))
-            }
-            footer={null}
-          >
-            <Aoe2InfoPopup
-              setOpenPopup={(open) =>
-                setUiState((prev) => ({ ...prev, openPopup: open }))
-              }
-              user={editedRegistration}
-            />
-          </Modal>
-        </Col>
       </Row>
+      <Modal
+        className="dark-theme-modal"
+        style={{
+          top: 20,
+          maxWidth: "90vw",
+          width: "90vw",
+        }}
+        centered
+        width="90vw"
+        styles={{
+          body: {
+            background: "#141414",
+            padding: "24px",
+            color: "#fff",
+          },
+          header: {
+            background: "#141414",
+            borderBottom: "1px solid #303030",
+          },
+          mask: {
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+          },
+          content: {
+            background: "#141414",
+            borderRadius: "8px",
+            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
+          },
+          wrapper: {
+            background: "#141414",
+          },
+        }}
+        title={null}
+        open={uiState.openPopup}
+        onCancel={() => setUiState((prev) => ({ ...prev, openPopup: false }))}
+        footer={null}
+      >
+        <Aoe2InfoPopup
+          setOpenPopup={(open) =>
+            setUiState((prev) => ({ ...prev, openPopup: open }))
+          }
+          user={editedRegistration}
+        />
+      </Modal>
 
       <Row style={{ marginTop: "24px" }}>
         <Col span={24}>
@@ -612,46 +584,37 @@ const RegistrationsItem = ({
                   : null}
               </Button>
             )}
-            <Badge
-              count={<UserDeleteOutlined style={{ color: "#f5222d" }} />}
-              offset={[0, 0]}
-              style={{
-                backgroundColor: !tournamentState.status
-                  ? "#1890ff"
-                  : "transparent",
-              }}
-            >
-              <Avatar
-                style={{ backgroundColor: "#f5222d" }}
-                icon={<UserDeleteOutlined />}
-              />
-            </Badge>
             {Object.entries(REGISTRATION_STATUS_ICONS).map(
               ([status, { Icon, title }]) => {
-                const badgeProps = getStatusBadgeProps(status);
+                const isActive = tournamentState.status === status;
+                const getButtonColor = () => {
+                  switch (status) {
+                    case PENDING:
+                      return "#faad14"; // Warning yellow
+                    case REV_IN_PROGRESS:
+                      return "#1890ff"; // Processing blue
+                    case APPROBED:
+                      return "#52c41a"; // Success green
+                    case REJECTED:
+                      return "#ff4d4f"; // Error red
+                    case BANNED:
+                      return "#cf1322"; // Dark red
+                    default:
+                      return "#d9d9d9"; // Default gray
+                  }
+                };
+
                 return (
-                  <Badge
-                    key={status}
-                    count={badgeProps.icon}
-                    offset={[0, 0]}
-                    style={{
-                      backgroundColor:
-                        tournamentState.status === status
-                          ? "#1890ff"
-                          : "transparent",
-                    }}
-                  >
-                    <Button
-                      type={
-                        tournamentState.status === status
-                          ? "primary"
-                          : "default"
-                      }
+                  <Tooltip key={status} title={title}>
+                    <StyledStatusButton
+                      $isActive={isActive}
+                      $buttonColor={getButtonColor()}
+                      type={isActive ? "primary" : "default"}
                       onClick={() => handleRegStatusChange(status)}
                       disabled={!tournamentState.status}
-                      icon={<Icon />}
+                      icon={<Icon size={20} />}
                     />
-                  </Badge>
+                  </Tooltip>
                 );
               }
             )}
@@ -672,6 +635,11 @@ const RegistrationsItem = ({
           body: {
             background: "#141414",
             padding: "24px",
+            color: "#fff",
+          },
+          header: {
+            background: "#141414",
+            borderBottom: "1px solid #303030",
           },
           mask: {
             backgroundColor: "rgba(0, 0, 0, 0.85)",
@@ -679,12 +647,13 @@ const RegistrationsItem = ({
           content: {
             background: "#141414",
             borderRadius: "8px",
+            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
+          },
+          wrapper: {
+            background: "#141414",
           },
         }}
-        popupClassName="dark-theme-modal"
-        wrapClassName="dark-modal-wrapper"
-        mask={true}
-        closeIcon={<CloseCircleOutlined style={{ color: "#fff" }} />}
+        title={null}
         open={uiState.showClanSelector}
         onCancel={() =>
           setUiState((prev) => ({ ...prev, showClanSelector: false }))
@@ -729,6 +698,58 @@ const RegistrationsItem = ({
             </Col>
           ))}
         </Row>
+      </Modal>
+
+      <Modal
+        title="Editar Avatar URL"
+        open={uiState.showAvatarEdit}
+        onCancel={() =>
+          setUiState((prev) => ({ ...prev, showAvatarEdit: false }))
+        }
+        onOk={() => {
+          handleChangeForm({
+            target: {
+              name: "discordAvatarURL",
+              value: editedRegistration.discordAvatarURL,
+            },
+          });
+          setUiState((prev) => ({ ...prev, showAvatarEdit: false }));
+        }}
+        okText="Guardar"
+        cancelText="Cancelar"
+        className="dark-theme-modal"
+        styles={{
+          body: {
+            background: "#141414",
+            padding: "24px",
+            color: "#fff",
+          },
+          header: {
+            background: "#141414",
+            borderBottom: "1px solid #303030",
+          },
+          content: {
+            background: "#141414",
+            borderRadius: "8px",
+            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
+          },
+        }}
+      >
+        <Input
+          value={editedRegistration.discordAvatarURL || ""}
+          onChange={(e) =>
+            setEditedRegistration((prev) => ({
+              ...prev,
+              discordAvatarURL: e.target.value,
+            }))
+          }
+          placeholder="URL del avatar de Discord"
+          style={{
+            backgroundColor: "#1f1f1f",
+            borderColor: "#434343",
+            color: "#fff",
+          }}
+        />
       </Modal>
     </Card>
   );

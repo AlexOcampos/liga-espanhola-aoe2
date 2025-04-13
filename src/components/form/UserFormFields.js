@@ -2,6 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { Form, Input, Space, Button, Typography } from "antd";
 import styled from "styled-components";
+import { SearchOutlined } from "@ant-design/icons";
 
 const StyledFormItem = styled(Form.Item)`
   .ant-form-item-label > label {
@@ -61,6 +62,7 @@ const UserFormFields = ({
   editedRegistration,
   onInputChange,
   AOE2_RESOURCES,
+  setOpenPopup,
 }) => {
   return (
     <Form
@@ -103,26 +105,40 @@ const UserFormFields = ({
           placeholder="Ingrese AoE2 profile ID"
         />
       </StyledFormItem>
-      <Space
-        size="middle"
-        wrap
-        style={{ marginTop: "16px", justifyContent: "center" }}
-      >
-        {AOE2_RESOURCES.map((resource) => (
-          <StyledButton
-            key={resource.url}
-            type="text"
-            href={`${resource.url}${editedRegistration.aoe2ProfileId}`}
-            target="_blank"
-            icon={
-              <img
-                src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/${resource.icon}`}
-                alt={resource.alt}
-                title={resource.alt}
-              />
-            }
-          />
-        ))}
+      <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+        <Button
+          onClick={() => setOpenPopup(true)}
+          style={{
+            background: "#722ed1",
+            borderColor: "#722ed1",
+            color: "#fff",
+            width: "100%",
+          }}
+          icon={<SearchOutlined />}
+        >
+          Ver info AoE2
+        </Button>
+        <Space
+          size="middle"
+          wrap
+          style={{ marginTop: "16px", justifyContent: "center" }}
+        >
+          {AOE2_RESOURCES.map((resource) => (
+            <StyledButton
+              key={resource.url}
+              type="text"
+              href={`${resource.url}${editedRegistration.aoe2ProfileId}`}
+              target="_blank"
+              icon={
+                <img
+                  src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/${resource.icon}`}
+                  alt={resource.alt}
+                  title={resource.alt}
+                />
+              }
+            />
+          ))}
+        </Space>
       </Space>
     </Form>
   );
@@ -137,6 +153,7 @@ UserFormFields.propTypes = {
   }).isRequired,
   onInputChange: PropTypes.func.isRequired,
   AOE2_RESOURCES: PropTypes.arrayOf(AOE2_RESOURCES_SHAPE).isRequired,
+  setOpenPopup: PropTypes.func.isRequired,
 };
 
 export default UserFormFields;
