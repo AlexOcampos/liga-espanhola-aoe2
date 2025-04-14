@@ -558,6 +558,56 @@ const RegistrationsItem = ({
         />
       </Modal>
 
+      <Modal
+        title="Editar URL del avatar"
+        open={uiState.showAvatarEdit}
+        onOk={() => {
+          if (editedRegistration.discordAvatarURL) {
+            setUiState((prev) => ({ ...prev, showAvatarEdit: false }));
+            setSaveState((prev) => ({ ...prev, showButton: true }));
+          }
+        }}
+        onCancel={() =>
+          setUiState((prev) => ({ ...prev, showAvatarEdit: false }))
+        }
+        okButtonProps={{ disabled: !editedRegistration.discordAvatarURL }}
+        styles={{
+          body: {
+            background: "#141414",
+            padding: "24px",
+            color: "#fff",
+          },
+          header: {
+            background: "#141414",
+            borderBottom: "1px solid #303030",
+          },
+          mask: {
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+          },
+          content: {
+            background: "#141414",
+            borderRadius: "8px",
+            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
+          },
+        }}
+      >
+        <Input
+          placeholder="URL del avatar"
+          value={editedRegistration.discordAvatarURL}
+          onChange={(e) => {
+            setEditedRegistration((prev) => ({
+              ...prev,
+              discordAvatarURL: e.target.value,
+            }));
+          }}
+          style={{
+            backgroundColor: "#1f1f1f",
+            borderColor: "#434343",
+            color: "#fff",
+          }}
+        />
+      </Modal>
+
       <Row style={{ marginTop: "24px" }}>
         <Col span={24}>
           <Title level={4} style={{ color: "#fff" }}>
