@@ -273,12 +273,23 @@ const RegistrationsItem = ({
       ]);
 
       if (response.status === 200 && response2.status === 200) {
+        // Show success state temporarily
         setSaveState((prev) => ({
           ...prev,
           inProgress: false,
           error: false,
           done: true,
         }));
+
+        // Reset state after 2 seconds
+        setTimeout(() => {
+          setSaveState({
+            showButton: false,
+            inProgress: false,
+            done: false,
+            error: false,
+          });
+        }, 2000);
         setCommentState((prev) => ({
           ...prev,
           pendingComment: null,
