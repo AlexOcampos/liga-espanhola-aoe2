@@ -273,6 +273,21 @@ const RegistrationsItem = ({
       ]);
 
       if (response.status === 200 && response2.status === 200) {
+        // Update editedRegistration with the new tournament info
+        setEditedRegistration((prev) => {
+          const updatedHistory = [...prev.tournamentHistory];
+          const tournamentIndex = updatedHistory.findIndex(
+            (t) => t.tournamentId === tournamentId
+          );
+          if (tournamentIndex !== -1) {
+            updatedHistory[tournamentIndex] = tournamentInfo;
+          }
+          return {
+            ...prev,
+            tournamentHistory: updatedHistory,
+          };
+        });
+
         // Show success state temporarily
         setSaveState((prev) => ({
           ...prev,
@@ -290,10 +305,13 @@ const RegistrationsItem = ({
             error: false,
           });
         }, 2000);
+
+        // Clear pending comment
         setCommentState((prev) => ({
           ...prev,
           pendingComment: null,
         }));
+
         return true;
       }
 
