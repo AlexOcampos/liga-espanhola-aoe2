@@ -35,7 +35,12 @@ import {
   api_v3_update_player_admin,
   api_v3_update_player_tournament_status_admin,
 } from "../utils/constants";
-import { TournamentHistory, Aoe2InfoPopup, Loading } from "../components/";
+import {
+  TournamentHistory,
+  Aoe2InfoPopup,
+  Loading,
+  ClanSelector,
+} from "../components/";
 import UserFormFields from "./form/UserFormFields";
 
 const { TextArea } = Input;
@@ -139,11 +144,35 @@ const RegistrationsItem = ({
     error: false,
   });
 
-  const [clanState, setClanState] = useState({
-    id: -1,
-    name: "",
-    image: "",
-  });
+  // Simple clan state management
+  const [selectedClanId, setSelectedClanId] = useState(
+    registration.clanId || -1
+  );
+
+  // Keep selectedClan info for display
+  const selectedClan = useMemo(() => {
+    if (!clans || !Array.isArray(clans) || selectedClanId === -1) {
+      return { name: "Ninguno", image: "" };
+    }
+    const clan = clans.find((c) => c.clanId === selectedClanId);
+    return clan
+      ? {
+          name: clan.name || "Sin nombre",
+          image: clan.image || "",
+        }
+      : { name: "Ninguno", image: "" };
+  }, [clans, selectedClanId]);
+
+  // Update edited registration when clan changes
+  useEffect(() => {
+    if (selectedClanId !== (registration.clanId || -1)) {
+      setEditedRegistration((prev) => ({
+        ...prev,
+        clanId: selectedClanId,
+      }));
+      setSaveState((prev) => ({ ...prev, showButton: true }));
+    }
+  }, [selectedClanId, registration.clanId]);
 
   const [editedRegistration, setEditedRegistration] = useState({
     ...registration,
@@ -152,6 +181,11 @@ const RegistrationsItem = ({
   const [tournamentState, setTournamentState] = useState({
     status: "",
     comments: "",
+  });
+
+  const [commentState, setCommentState] = useState({
+    newComment: "",
+    pendingComment: null,
   });
 
   useEffect(() => {
@@ -193,15 +227,20 @@ const RegistrationsItem = ({
     setSaveState((prev) => ({ ...prev, inProgress: true, error: false }));
 
     try {
-      const new_reg_info = { ...editedRegistration, clanId: clanState.id };
+      const new_reg_info = { ...editedRegistration, clanId: selectedClanId };
       const tournamentIndex = new_reg_info.tournamentHistory.findIndex(
         (tournament) => tournament.tournamentId === tournamentId
       );
 
+      const currentTournament = new_reg_info.tournamentHistory[tournamentIndex];
       const tournamentInfo = {
-        ...new_reg_info.tournamentHistory[tournamentIndex],
+        ...currentTournament,
         status: tournamentState.status,
         comments: tournamentState.comments,
+        forumComments: [
+          ...(currentTournament.forumComments || []),
+          ...(commentState.pendingComment ? [commentState.pendingComment] : []),
+        ],
       };
 
       if (tournamentIndex !== -1) {
@@ -239,6 +278,10 @@ const RegistrationsItem = ({
           inProgress: false,
           error: false,
           done: true,
+        }));
+        setCommentState((prev) => ({
+          ...prev,
+          pendingComment: null,
         }));
         return true;
       }
@@ -317,26 +360,37 @@ const RegistrationsItem = ({
                 />
               )}
             </Tooltip>
-            {clanState.image && (
-              <Tooltip title="Click para cambiar clan">
-                <Avatar
-                  size={{ xs: "100%", sm: "100%" }}
-                  src={clanState.image}
-                  alt={clanState.name}
-                  onClick={() =>
-                    setUiState((prev) => ({ ...prev, showClanSelector: true }))
-                  }
-                  style={{
-                    cursor: "pointer",
-                    marginTop: "16px",
-                    width: "100%",
-                    height: "auto",
-                    maxWidth: "160px",
-                    aspectRatio: "1",
-                  }}
-                />
-              </Tooltip>
-            )}
+            <Tooltip
+              title={
+                selectedClanId !== -1
+                  ? "Click para cambiar clan"
+                  : "Click para seleccionar clan"
+              }
+            >
+              <Avatar
+                size={{ xs: "100%", sm: "100%" }}
+                src={selectedClan.image}
+                icon={
+                  !selectedClan.image && (
+                    <UserDeleteOutlined style={{ fontSize: "48px" }} />
+                  )
+                }
+                alt={selectedClan.name}
+                onClick={() =>
+                  setUiState((prev) => ({ ...prev, showClanSelector: true }))
+                }
+                style={{
+                  cursor: "pointer",
+                  marginTop: "16px",
+                  width: "100%",
+                  height: "auto",
+                  maxWidth: "160px",
+                  aspectRatio: "1",
+                  backgroundColor: !selectedClan.image ? "#1f1f1f" : undefined,
+                  border: "1px solid #434343",
+                }}
+              />
+            </Tooltip>
             <Space
               direction="vertical"
               size="middle"
@@ -445,6 +499,54 @@ const RegistrationsItem = ({
         />
       </Modal>
 
+      <Modal
+        title={`Seleccionar clan ${
+          clans ? `(${clans.length} clanes disponibles)` : ""
+        }`}
+        open={uiState.showClanSelector}
+        onCancel={() => {
+          setUiState((prev) => ({ ...prev, showClanSelector: false }));
+        }}
+        footer={null}
+        width={800}
+        style={{ top: 20 }}
+        styles={{
+          body: {
+            background: "#141414",
+            padding: "24px",
+            color: "#fff",
+          },
+          header: {
+            background: "#141414",
+            borderBottom: "1px solid #303030",
+          },
+          mask: {
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+          },
+          content: {
+            background: "#141414",
+            borderRadius: "8px",
+            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
+          },
+        }}
+      >
+        <ClanSelector
+          isOpen={true}
+          onClose={() =>
+            setUiState((prev) => ({ ...prev, showClanSelector: false }))
+          }
+          clans={clans}
+          selectedClanId={selectedClanId}
+          onSelectClan={setSelectedClanId}
+          onSave={() => {
+            setUiState((prev) => ({ ...prev, showClanSelector: false }));
+            setSaveState((prev) => ({ ...prev, showButton: true }));
+          }}
+          loading={clansInProgress}
+          error={clansError}
+        />
+      </Modal>
+
       <Row style={{ marginTop: "24px" }}>
         <Col span={24}>
           <Title level={4} style={{ color: "#fff" }}>
@@ -471,18 +573,122 @@ const RegistrationsItem = ({
             Estado registro:
           </Title>
           {tournamentState.status ? (
-            <TextArea
-              placeholder="Comentarios"
-              value={tournamentState.comments || ""}
-              onChange={(e) => handleCommentChange(e)}
-              style={{
-                height: 150,
-                marginTop: "16px",
-                backgroundColor: "#1f1f1f",
-                borderColor: "#434343",
-                color: "#fff",
-              }}
-            />
+            <div>
+              <div
+                style={{
+                  maxHeight: "300px",
+                  overflowY: "auto",
+                  marginBottom: "16px",
+                  backgroundColor: "#1f1f1f",
+                  borderRadius: "8px",
+                  padding: "16px",
+                }}
+              >
+                {[
+                  ...(registration.tournamentHistory.find(
+                    (t) => t.tournamentId === tournamentId
+                  )?.forumComments || []),
+                  ...(commentState.pendingComment
+                    ? [{ ...commentState.pendingComment, isPending: true }]
+                    : []),
+                ].map((comment, index) => (
+                  <div
+                    key={index}
+                    style={{
+                      marginBottom: "12px",
+                      padding: "8px",
+                      backgroundColor: comment.isPending
+                        ? "#1a365d"
+                        : "#141414",
+                      borderRadius: "6px",
+                      border: comment.isPending ? "1px solid #4299e1" : "none",
+                    }}
+                  >
+                    <div
+                      style={{
+                        marginBottom: "4px",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <div>
+                        <Text strong style={{ color: "#1890ff" }}>
+                          {comment.userName}
+                        </Text>
+                        {comment.isPending && (
+                          <Text
+                            style={{
+                              color: "#4299e1",
+                              marginLeft: "8px",
+                              fontSize: "12px",
+                            }}
+                          >
+                            (Pendiente de guardar)
+                          </Text>
+                        )}
+                      </div>
+                      <Text style={{ color: "#8c8c8c", fontSize: "12px" }}>
+                        {new Date(comment.date).toLocaleString()}
+                      </Text>
+                    </div>
+                    <Text style={{ color: "#fff" }}>{comment.text}</Text>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <div style={{ marginBottom: "16px" }}>
+                  <TextArea
+                    placeholder="Escribe un comentario..."
+                    value={commentState.newComment}
+                    onChange={(e) =>
+                      setCommentState((prev) => ({
+                        ...prev,
+                        newComment: e.target.value,
+                      }))
+                    }
+                    style={{
+                      backgroundColor: "#1f1f1f",
+                      borderColor: "#434343",
+                      color: "#fff",
+                      marginBottom: "8px",
+                    }}
+                    rows={2}
+                  />
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      if (commentState.newComment.trim()) {
+                        setSaveState((prev) => ({ ...prev, showButton: true }));
+                        setCommentState((prev) => ({
+                          newComment: "",
+                          pendingComment: {
+                            userId: registration.oldUserId,
+                            userName: registration.username,
+                            date: new Date().toISOString(),
+                            text: prev.newComment.trim(),
+                          },
+                        }));
+                      }
+                    }}
+                    disabled={!commentState.newComment.trim()}
+                  >
+                    Preparar comentario
+                  </Button>
+                </div>
+                <TextArea
+                  placeholder="Comentarios del administrador"
+                  value={tournamentState.comments || ""}
+                  onChange={(e) => handleCommentChange(e)}
+                  style={{
+                    height: 100,
+                    backgroundColor: "#1f1f1f",
+                    borderColor: "#434343",
+                    color: "#fff",
+                  }}
+                />
+              </div>
+            </div>
           ) : (
             <Text style={{ color: "#fff" }}>
               El jugador no está registrado en el torneo
