@@ -23,7 +23,7 @@ import {
   Spin,
   message,
 } from "antd";
-import { UserDeleteOutlined } from "@ant-design/icons";
+import { UserDeleteOutlined, DeleteOutlined } from "@ant-design/icons";
 import { useNavContext } from "../context/nav_context";
 import { useTournamentData } from "../hooks/useTournamentData";
 import {
@@ -660,6 +660,43 @@ const RegistrationsItem = ({
                           : "none",
                       }}
                     >
+                      <Button
+                        type="link"
+                        danger
+                        size="small"
+                        icon={<DeleteOutlined />}
+                        style={{ float: "right" }}
+                        onClick={() => {
+                          // Get current tournament history
+                          const currentHistory = [
+                            ...editedRegistration.tournamentHistory,
+                          ];
+                          const tournamentIndex = currentHistory.findIndex(
+                            (t) => t.tournamentId === tournamentId
+                          );
+
+                          if (tournamentIndex === -1) return;
+
+                          // Ensure forumComments exists and filter
+                          const currentTournament =
+                            currentHistory[tournamentIndex];
+                          currentTournament.forumComments = (
+                            currentTournament.forumComments || []
+                          ).filter((_, i) => i !== index);
+
+                          setEditedRegistration((prev) => ({
+                            ...prev,
+                            tournamentHistory: currentHistory,
+                          }));
+                          setSaveState((prev) => ({
+                            ...prev,
+                            showButton: true,
+                          }));
+                          message.success("Comentario eliminado");
+                        }}
+                      >
+                        Eliminar
+                      </Button>
                       <div
                         style={{
                           marginBottom: "4px",
