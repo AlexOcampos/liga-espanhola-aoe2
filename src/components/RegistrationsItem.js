@@ -631,7 +631,7 @@ const RegistrationsItem = ({
       <Row style={{ marginTop: "24px" }}>
         <Col span={24}>
           <Title level={4} style={{ color: "#fff" }}>
-            Estado registro:
+            Comentarios:
           </Title>
           {tournamentState.status ? (
             <div>
@@ -672,8 +672,12 @@ const RegistrationsItem = ({
                       }
                     }}
                     disabled={!commentState.newComment.trim()}
+                    style={{
+                      opacity: !commentState.newComment.trim() ? 0.65 : 1,
+                      color: "#fff",
+                    }}
                   >
-                    Preparar comentario
+                    Comentar
                   </Button>
                 </div>
 
