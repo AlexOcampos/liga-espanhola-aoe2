@@ -585,69 +585,8 @@ const RegistrationsItem = ({
           </Title>
           {tournamentState.status ? (
             <div>
-              <div
-                style={{
-                  maxHeight: "300px",
-                  overflowY: "auto",
-                  marginBottom: "16px",
-                  backgroundColor: "#1f1f1f",
-                  borderRadius: "8px",
-                  padding: "16px",
-                }}
-              >
-                {[
-                  ...(registration.tournamentHistory.find(
-                    (t) => t.tournamentId === tournamentId
-                  )?.forumComments || []),
-                  ...(commentState.pendingComment
-                    ? [{ ...commentState.pendingComment, isPending: true }]
-                    : []),
-                ].map((comment, index) => (
-                  <div
-                    key={index}
-                    style={{
-                      marginBottom: "12px",
-                      padding: "8px",
-                      backgroundColor: comment.isPending
-                        ? "#1a365d"
-                        : "#141414",
-                      borderRadius: "6px",
-                      border: comment.isPending ? "1px solid #4299e1" : "none",
-                    }}
-                  >
-                    <div
-                      style={{
-                        marginBottom: "4px",
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                      }}
-                    >
-                      <div>
-                        <Text strong style={{ color: "#1890ff" }}>
-                          {comment.userName}
-                        </Text>
-                        {comment.isPending && (
-                          <Text
-                            style={{
-                              color: "#4299e1",
-                              marginLeft: "8px",
-                              fontSize: "12px",
-                            }}
-                          >
-                            (Pendiente de guardar)
-                          </Text>
-                        )}
-                      </div>
-                      <Text style={{ color: "#8c8c8c", fontSize: "12px" }}>
-                        {new Date(comment.date).toLocaleString()}
-                      </Text>
-                    </div>
-                    <Text style={{ color: "#fff" }}>{comment.text}</Text>
-                  </div>
-                ))}
-              </div>
               <div>
+                {/* Forum Comments Section - Always visible */}
                 <div style={{ marginBottom: "16px" }}>
                   <TextArea
                     placeholder="Escribe un comentario..."
@@ -687,17 +626,87 @@ const RegistrationsItem = ({
                     Preparar comentario
                   </Button>
                 </div>
-                <TextArea
-                  placeholder="Comentarios del administrador"
-                  value={tournamentState.comments || ""}
-                  onChange={(e) => handleCommentChange(e)}
+
+                {/* Previous Comments Display */}
+                <div
                   style={{
-                    height: 100,
+                    maxHeight: "300px",
+                    overflowY: "auto",
+                    marginBottom: "16px",
                     backgroundColor: "#1f1f1f",
-                    borderColor: "#434343",
-                    color: "#fff",
+                    borderRadius: "8px",
+                    padding: "16px",
                   }}
-                />
+                >
+                  {[
+                    ...(registration.tournamentHistory.find(
+                      (t) => t.tournamentId === tournamentId
+                    )?.forumComments || []),
+                    ...(commentState.pendingComment
+                      ? [{ ...commentState.pendingComment, isPending: true }]
+                      : []),
+                  ].map((comment, index) => (
+                    <div
+                      key={index}
+                      style={{
+                        marginBottom: "12px",
+                        padding: "8px",
+                        backgroundColor: comment.isPending
+                          ? "#1a365d"
+                          : "#141414",
+                        borderRadius: "6px",
+                        border: comment.isPending
+                          ? "1px solid #4299e1"
+                          : "none",
+                      }}
+                    >
+                      <div
+                        style={{
+                          marginBottom: "4px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                        }}
+                      >
+                        <div>
+                          <Text strong style={{ color: "#1890ff" }}>
+                            {comment.userName}
+                          </Text>
+                          {comment.isPending && (
+                            <Text
+                              style={{
+                                color: "#4299e1",
+                                marginLeft: "8px",
+                                fontSize: "12px",
+                              }}
+                            >
+                              (Pendiente de guardar)
+                            </Text>
+                          )}
+                        </div>
+                        <Text style={{ color: "#8c8c8c", fontSize: "12px" }}>
+                          {new Date(comment.date).toLocaleString()}
+                        </Text>
+                      </div>
+                      <Text style={{ color: "#fff" }}>{comment.text}</Text>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Admin Comments - Only visible when they exist */}
+                {tournamentState.comments && (
+                  <TextArea
+                    placeholder="Comentarios del administrador"
+                    value={tournamentState.comments}
+                    onChange={(e) => handleCommentChange(e)}
+                    style={{
+                      height: 100,
+                      backgroundColor: "#1f1f1f",
+                      borderColor: "#434343",
+                      color: "#fff",
+                    }}
+                  />
+                )}
               </div>
             </div>
           ) : (
