@@ -25,7 +25,6 @@ import {
 } from "antd";
 import { UserDeleteOutlined, DeleteOutlined } from "@ant-design/icons";
 import { useNavContext } from "../context/nav_context";
-import { useTournamentData } from "../hooks/useTournamentData";
 import {
   PENDING,
   REV_IN_PROGRESS,
@@ -123,13 +122,11 @@ const RegistrationsItem = ({
   clans,
   clansInProgress,
   clansError,
+  tournaments,
+  loadingTournaments,
+  errorTournaments,
 }) => {
   const { accessToken, user } = useNavContext();
-  const {
-    loading: loadingTournaments,
-    error: errorTournaments,
-    tournaments,
-  } = useTournamentData();
 
   const [uiState, setUiState] = useState({
     openPopup: false,
@@ -939,6 +936,9 @@ RegistrationsItem.propTypes = {
   ).isRequired,
   clansInProgress: PropTypes.bool.isRequired,
   clansError: PropTypes.bool.isRequired,
+  tournaments: PropTypes.array.isRequired,
+  loadingTournaments: PropTypes.bool.isRequired,
+  errorTournaments: PropTypes.bool.isRequired,
 };
 
 export default RegistrationsItem;

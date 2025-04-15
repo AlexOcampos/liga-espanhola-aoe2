@@ -12,6 +12,7 @@ import {
   api_v3_list_of_clans,
 } from "../utils/constants";
 import { useRegistrationsContext } from "../context/registrations_context";
+import { useTournamentData } from "../hooks/useTournamentData";
 
 import RegistrationsItem from "./RegistrationsItem";
 
@@ -30,6 +31,11 @@ const RegistrationsList = ({ tournamentId }) => {
   const [clans, setClans] = useState([]);
   const [clansInProgress, setClansInProgress] = useState(false);
   const [clansError, setClansError] = useState(false);
+  const {
+    loading: loadingTournaments,
+    error: errorTournaments,
+    tournaments,
+  } = useTournamentData();
 
   const loadClans = async () => {
     try {
@@ -215,6 +221,9 @@ const RegistrationsList = ({ tournamentId }) => {
                 clans={clans}
                 clansInProgress={clansInProgress}
                 clansError={clansError}
+                tournaments={tournaments}
+                loadingTournaments={loadingTournaments}
+                errorTournaments={errorTournaments}
               />
             );
           })}
