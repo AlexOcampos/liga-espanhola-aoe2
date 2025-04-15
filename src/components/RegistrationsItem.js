@@ -124,7 +124,7 @@ const RegistrationsItem = ({
   clansInProgress,
   clansError,
 }) => {
-  const { accessToken } = useNavContext();
+  const { accessToken, user } = useNavContext();
   const {
     loading: loadingTournaments,
     error: errorTournaments,
@@ -233,13 +233,22 @@ const RegistrationsItem = ({
       );
 
       const currentTournament = new_reg_info.tournamentHistory[tournamentIndex];
+      const existingComments = currentTournament.forumComments || [];
+      const isDuplicateComment =
+        commentState.pendingComment &&
+        existingComments.some(
+          (comment) => comment.date === commentState.pendingComment.date
+        );
+
       const tournamentInfo = {
         ...currentTournament,
         status: tournamentState.status,
         comments: tournamentState.comments,
         forumComments: [
-          ...(currentTournament.forumComments || []),
-          ...(commentState.pendingComment ? [commentState.pendingComment] : []),
+          ...existingComments,
+          ...(commentState.pendingComment && !isDuplicateComment
+            ? [commentState.pendingComment]
+            : []),
         ],
       };
 
@@ -676,13 +685,23 @@ const RegistrationsItem = ({
                   <Button
                     type="primary"
                     onClick={() => {
+                      if (!user) {
+                        message.error("Debes iniciar sesión para comentar");
+                        return;
+                      }
+                      if (!user?.oldUserId) {
+                        message.error(
+                          "Error al obtener información del usuario"
+                        );
+                        return;
+                      }
                       if (commentState.newComment.trim()) {
                         setSaveState((prev) => ({ ...prev, showButton: true }));
                         setCommentState((prev) => ({
                           newComment: "",
                           pendingComment: {
-                            userId: registration.oldUserId,
-                            userName: registration.username,
+                            userId: user.oldUserId,
+                            userName: user.username || user.discordUsername,
                             date: new Date().toISOString(),
                             text: prev.newComment.trim(),
                           },
@@ -711,7 +730,7 @@ const RegistrationsItem = ({
                   }}
                 >
                   {[
-                    ...(registration.tournamentHistory.find(
+                    ...(editedRegistration.tournamentHistory.find(
                       (t) => t.tournamentId === tournamentId
                     )?.forumComments || []),
                     ...(commentState.pendingComment
