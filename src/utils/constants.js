@@ -3185,7 +3185,7 @@ export const api_list_of_players = (seasonId) =>
   `${backend_server}/leabe/1/season/${seasonId}/players`;
 
 // Constants
-export const discordUrl = "https://discord.gg/9pyN3xWTFz";
+export const discordUrl = "https://discord.gg/bPan7XSWf8";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
 
 export const AW_PLAYER_A = 0;
