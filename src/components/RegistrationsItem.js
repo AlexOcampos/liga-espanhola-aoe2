@@ -686,18 +686,12 @@ const RegistrationsItem = ({
                         message.error("Debes iniciar sesión para comentar");
                         return;
                       }
-                      if (!user?.oldUserId) {
-                        message.error(
-                          "Error al obtener información del usuario"
-                        );
-                        return;
-                      }
                       if (commentState.newComment.trim()) {
                         setSaveState((prev) => ({ ...prev, showButton: true }));
                         setCommentState((prev) => ({
                           newComment: "",
                           pendingComment: {
-                            userId: user.oldUserId,
+                            userId: user.playerId,
                             userName: user.username || user.discordUsername,
                             date: new Date().toISOString(),
                             text: prev.newComment.trim(),
