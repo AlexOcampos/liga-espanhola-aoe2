@@ -8,6 +8,7 @@ import {
   api_v3_get_tournament_by_id,
   api_v3_update_division_by_id,
   api_v3_publish_matches_by_league_day,
+  api_v3_create_division,
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 import { Loading } from "../components";
@@ -19,6 +20,7 @@ const AdminDivisions = () => {
   const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisions, setDivisions] = useState([]);
+  const [isCreatingDivisions, setIsCreatingDivisions] = useState(false);
 
   const [publishLeagueDayBtnInProgress, setPublishLeagueDayBtnInProgress] =
     useState(false);
@@ -65,6 +67,105 @@ const AdminDivisions = () => {
     }
   }, [publishLeagueDayBtnDone]);
 
+  const createDivisions = async (tournamentId) => {
+    setIsCreatingDivisions(true);
+    const divisions = [
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/paladines.png",
+        name: "Paladines",
+        sequence: 1,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/campeones.png",
+        name: "Campeones",
+        sequence: 2,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/mandobles.png",
+        name: "Mandobles",
+        sequence: 3,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/espadas-largas.png",
+        name: "Espadas Largas",
+        sequence: 4,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/hombres-de-armas.png",
+        name: "Hombre de Armas",
+        sequence: 5,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png",
+        name: "Alabarderos",
+        sequence: 6,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/milicias.png",
+        name: "Milicias",
+        sequence: 7,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/piqueros.png",
+        name: "Piqueros",
+        sequence: 8,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+      {
+        tournamentId: tournamentId,
+        image:
+          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/lanceros.png",
+        name: "Lanceros",
+        sequence: 9,
+        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+      },
+    ];
+
+    try {
+      for (const division of divisions) {
+        const response = await axios.post(api_v3_create_division(), division);
+        console.log(`Created division ${division.name}:`, response.data);
+      }
+
+      // Reload divisions
+      const url = api_v3_get_tournament_by_id(tournamentId);
+      const response = await axios.get(url);
+      if (response.status === 200) {
+        const divs = response.data.divisions.sort((a, b) =>
+          a.sequence > b.sequence ? 1 : -1
+        );
+        setDivisions(divs);
+      }
+    } catch (error) {
+      console.error("Error creating divisions:", error);
+    } finally {
+      setIsCreatingDivisions(false);
+    }
+  };
+
   if (!user) {
     console.log(user);
     return (
@@ -97,6 +198,33 @@ const AdminDivisions = () => {
       <Wrapper>
         <div className="error">
           Ha ocurrido un error cargando las divisiones
+        </div>
+      </Wrapper>
+    );
+  }
+
+  if (!divisions || divisions.length === 0) {
+    return (
+      <Wrapper>
+        <div className="title">
+          <h2>Admin divisions</h2>
+          <div className="underline"></div>
+        </div>
+        <div className="no-divisions">
+          <h3>¿No hay divisiones aún?</h3>
+          {isCreatingDivisions ? (
+            <div className="loading">
+              <Loading />
+              <p>Creando divisiones...</p>
+            </div>
+          ) : (
+            <button
+              className="btn"
+              onClick={() => createDivisions(tournamentId)}
+            >
+              Crear divisiones
+            </button>
+          )}
         </div>
       </Wrapper>
     );
@@ -368,6 +496,31 @@ const Wrapper = styled.section`
 
   .other-options {
     margin-bottom: 4rem;
+  }
+
+  .no-divisions {
+    text-align: center;
+    padding: 2rem;
+
+    h3 {
+      margin-bottom: 1.5rem;
+    }
+
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+
+      p {
+        color: var(--clr-primary-5);
+      }
+    }
+
+    button {
+      padding: 0.75rem 2rem;
+      font-size: 1.1rem;
+    }
   }
 `;
 const Division = styled.div`

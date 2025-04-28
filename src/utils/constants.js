@@ -3337,6 +3337,8 @@ export const api_v3_create_tournament_by_id = () =>
   `${backend_server_v3}/api/v1/tournament`;
 
 // Division APIs
+export const api_v3_create_division = () =>
+  `${backend_server_v3}/api/v1/divisions`;
 export const api_v3_get_division_by_id = (divisionId) =>
   `${backend_server_v3}/api/v1/divisions/${divisionId}`;
 export const api_v3_update_division_by_id = (divisionId) =>
