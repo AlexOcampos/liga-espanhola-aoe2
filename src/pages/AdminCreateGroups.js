@@ -12,7 +12,32 @@ import {
   api_v3_get_aoe2_player_info,
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
-import { Loading } from "../components"; // Importamos el componente Loading
+import { Loading, Aoe2InfoPopup } from "../components";
+import { Modal, Space, Button } from "antd";
+import { InfoCircleOutlined } from "@ant-design/icons";
+
+const AOE2_RESOURCES = [
+  {
+    url: "https://aoe2.net/#aoe2de-profile-",
+    icon: "aoe2net.png",
+    alt: "AoE2 Net",
+  },
+  {
+    url: "https://smurf.new-chapter.eu/check_player?player_id=",
+    icon: "smurf.svg",
+    alt: "Smurf database",
+  },
+  {
+    url: "https://www.aoe2insights.com/user/",
+    icon: "aoe2insights.webp",
+    alt: "AoE2 Insights",
+  },
+  {
+    url: "https://aoe2.gg/profile/",
+    icon: "aoe2_gg.svg",
+    alt: "AoE2.gg",
+  },
+];
 
 const AdminCreateGroups = () => {
   const { tournamentId } = useParams();
@@ -27,26 +52,21 @@ const AdminCreateGroups = () => {
   const [playerEloMap, setPlayerEloMap] = useState({});
   const [loadingElo, setLoadingElo] = useState({});
 
-  // Función para exportar la lista de jugadores a Excel
   const exportPlayersToExcel = (playersList) => {
     if (!playersList || playersList.length === 0) {
       alert("No hay jugadores para exportar");
       return;
     }
 
-    // Preparamos los datos para el Excel
     const worksheetData = playersList.map((player) => {
-      // Obtenemos la división del jugador
       const divisionId = playerDivisionMap[player.playerId];
       const division = tournamentInfo?.divisions.find(
         (div) => div.divisionId === divisionId
       );
 
-      // Verificamos si el jugador está en promoción o relegación
       const isInPromotion = promotionsNames.includes(player.username);
       const isInRelegation = relegationNames.includes(player.username);
 
-      // Creamos el objeto con los datos del jugador
       return {
         ID: player.playerId,
         Username: player.username,
@@ -58,38 +78,33 @@ const AdminCreateGroups = () => {
       };
     });
 
-    // Creamos el libro de Excel
     const worksheet = XLSX.utils.json_to_sheet(worksheetData);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Jugadores");
 
-    // Ajustamos el ancho de las columnas
     const columnWidths = [
-      { wch: 40 }, // ID
-      { wch: 20 }, // Username
-      { wch: 20 }, // Discord ID
-      { wch: 15 }, // Division
-      { wch: 10 }, // ELO
-      { wch: 10 }, // Promoción
-      { wch: 10 }, // Relegación
+      { wch: 40 },
+      { wch: 20 },
+      { wch: 20 },
+      { wch: 15 },
+      { wch: 10 },
+      { wch: 10 },
+      { wch: 10 },
     ];
     worksheet["!cols"] = columnWidths;
 
-    // Generamos el nombre del archivo con la fecha actual
     const date = new Date();
     const dateStr = `${date.getFullYear()}-${String(
       date.getMonth() + 1
     ).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
     const fileName = `jugadores_${dateStr}.xlsx`;
 
-    // Descargamos el archivo
     XLSX.writeFile(workbook, fileName);
   };
 
   const promotionsNames = [];
   const relegationNames = [];
 
-  // Listados de IDs de jugadores en promoción y relegación
   const promotions = [
     "6fc11755-19ea-44cd-8512-13305c9e9ab5",
     "7bf5531c-e75b-4b73-9c42-f29df3a896d5",
@@ -128,7 +143,6 @@ const AdminCreateGroups = () => {
     "9b8c942d-9cfe-4991-b47e-b94aaba522dd",
   ];
 
-  // Función para obtener la información del torneo seleccionado
   const fetchTournamentInfo = async (tournamentId) => {
     if (!tournamentId) return;
     setLoadingTournament(true);
@@ -148,14 +162,11 @@ const AdminCreateGroups = () => {
     setLoadingTournament(false);
   };
 
-  // Función para obtener todas las clasificaciones de todos los grupos
   const fetchAllClassifications = async (divisions) => {
     setLoadingClassifications(true);
     const playerDivisionInfo = {};
 
-    // Iteramos sobre las divisiones
     for (const division of divisions) {
-      // Iteramos sobre los grupos de la división
       for (const group of division.groups) {
         try {
           const response = await axios.get(
@@ -170,7 +181,6 @@ const AdminCreateGroups = () => {
           const classification = response.data;
           const playersData = classification.players;
 
-          // Guardamos la información de los players en relación con su división
           playersData.forEach((player) => {
             playerDivisionInfo[player.playerId] = division.divisionId;
           });
@@ -183,14 +193,12 @@ const AdminCreateGroups = () => {
       }
     }
 
-    // Actualizamos el mapa de playerId -> divisionId
     setPlayerDivisionMap(playerDivisionInfo);
     setLoadingClassifications(false);
   };
 
-  // Función para obtener el avgElo de cada jugador
   const fetchPlayerElo = async (playerId) => {
-    setLoadingElo((prev) => ({ ...prev, [playerId]: true })); // Activamos el loading para el jugador
+    setLoadingElo((prev) => ({ ...prev, [playerId]: true }));
 
     try {
       const response = await axios.get(api_v3_get_aoe2_player_info(playerId), {
@@ -203,16 +211,15 @@ const AdminCreateGroups = () => {
 
       setPlayerEloMap((prev) => ({
         ...prev,
-        [playerId]: avgElo, // Guardamos el avgElo del jugador
+        [playerId]: avgElo,
       }));
     } catch (error) {
       console.error(`Error fetching elo for player ${playerId}:`, error);
     }
 
-    setLoadingElo((prev) => ({ ...prev, [playerId]: false })); // Desactivamos el loading para el jugador
+    setLoadingElo((prev) => ({ ...prev, [playerId]: false }));
   };
 
-  // Función para obtener la lista de jugadores, solo si el torneo ha sido seleccionado
   const fetchPlayers = async (tournamentId) => {
     setLoadingPlayers(true);
     try {
@@ -225,7 +232,6 @@ const AdminCreateGroups = () => {
         }
       );
 
-      // Filtramos solo los jugadores con el estado "APPROBED" en el torneo seleccionado
       const approvedPlayers = response.data.filter((player) =>
         player.tournamentHistory.some(
           (history) =>
@@ -236,7 +242,6 @@ const AdminCreateGroups = () => {
 
       setPlayers(approvedPlayers);
 
-      // Obtenemos el ELO de cada jugador
       approvedPlayers.forEach((player) => {
         if (!playerEloMap[player.playerId]) {
           fetchPlayerElo(player.playerId);
@@ -255,21 +260,18 @@ const AdminCreateGroups = () => {
     }));
   };
 
-  // Efecto para cargar la información del torneo cuando se monta el componente
   useEffect(() => {
     if (tournamentId) {
       fetchTournamentInfo(tournamentId);
     }
   }, [tournamentId]);
 
-  // Efecto para cargar los jugadores cuando cambia el torneo
   useEffect(() => {
     if (tournamentId) {
       fetchPlayers(tournamentId);
     }
   }, [tournamentId]);
 
-  // Efecto para obtener las clasificaciones cuando ya tenemos la info del torneo
   useEffect(() => {
     if (tournamentInfo) {
       fetchAllClassifications(tournamentInfo.divisions);
@@ -293,7 +295,7 @@ const AdminCreateGroups = () => {
           tournamentInfo={tournamentInfo}
           loadingTournament={loadingTournament}
           loadingClassifications={loadingClassifications}
-          playerDivisionSelection={playerDivisionSelection} // Pasamos el estado de selección de divisiones
+          playerDivisionSelection={playerDivisionSelection}
         />
         <PlayerList
           players={players}
@@ -313,7 +315,6 @@ const AdminCreateGroups = () => {
   );
 };
 
-// Componente para listar las divisiones con imagen y un contador de jugadores seleccionados
 const DivisionList = ({
   tournamentInfo,
   loadingTournament,
@@ -328,7 +329,6 @@ const DivisionList = ({
     return <p>Loading tournament information...</p>;
   }
 
-  // Contador de jugadores por división
   const divisionCounts = tournamentInfo.divisions.reduce((acc, division) => {
     acc[division.divisionId] = Object.values(playerDivisionSelection).filter(
       (selectedDivisionId) => selectedDivisionId === division.divisionId
@@ -352,7 +352,6 @@ const DivisionList = ({
   );
 };
 
-// Componente para listar los jugadores
 const PlayerList = ({
   players,
   playerDivisionMap,
@@ -366,6 +365,9 @@ const PlayerList = ({
   promotions,
   relegations,
 }) => {
+  const [selectedPlayer, setSelectedPlayer] = useState(null);
+  const [showInfoPopup, setShowInfoPopup] = useState(false);
+
   const getAvgElo = (playerId) => {
     const defaultElos = {};
 
@@ -374,9 +376,9 @@ const PlayerList = ({
   };
 
   const sortedPlayers = [...players].sort((a, b) => {
-    const eloA = getAvgElo(a.playerId); // Si no tiene elo, le damos 0 temporalmente
-    const eloB = getAvgElo(b.playerId); // Si no tiene elo, le damos 0 temporalmente
-    return eloB - eloA; // Ordenamos de mayor a menor
+    const eloA = getAvgElo(a.playerId);
+    const eloB = getAvgElo(b.playerId);
+    return eloB - eloA;
   });
 
   if (loadingPlayers) {
@@ -397,19 +399,7 @@ const PlayerList = ({
       </div>
       <ul>
         {sortedPlayers.map((player) => {
-          // Obtenemos la división de este jugador o '?' si no tiene división en este torneo
-          const divisionId = playerDivisionMap[player.playerId];
-          const divisionImage =
-            tournamentInfo?.divisions.find(
-              (division) => division.divisionId === divisionId
-            )?.image || null; // Obtenemos la imagen de la división
-
-          const avgElo = playerEloMap[player.playerId];
           const isLoadingElo = loadingElo[player.playerId];
-
-          // Verificamos si el jugador está en promotions o relegations
-          const isInPromotion = promotions.includes(player.playerId);
-          const isInRelegation = relegations.includes(player.playerId);
 
           return (
             <li key={player.playerId}>
@@ -418,39 +408,34 @@ const PlayerList = ({
                 alt={player.username}
                 width="50"
               />
-              <span>{player.username}</span>
-              {divisionImage ? (
-                <img
-                  src={divisionImage}
-                  alt="division"
-                  width="50"
-                  style={{ marginLeft: "10px" }}
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "8px" }}
+              >
+                <span>{player.username}</span>
+                <InfoCircleOutlined
+                  style={{ color: "#1890ff", cursor: "pointer" }}
+                  onClick={() => {
+                    setSelectedPlayer(player);
+                    setShowInfoPopup(true);
+                  }}
                 />
-              ) : (
-                <span style={{ marginLeft: "10px" }}>?</span>
-              )}
-
-              {/* Si está en promotions, pintamos el ícono de promoción */}
-              {isInPromotion && (
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/promotion.png"
-                  alt="promotion"
-                  width="50"
-                  style={{ marginLeft: "10px" }}
-                />
-              )}
-
-              {/* Si está en relegations, pintamos el ícono de relegación */}
-              {isInRelegation && (
-                <img
-                  src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/relegation.png"
-                  alt="relegation"
-                  width="50"
-                  style={{ marginLeft: "10px" }}
-                />
-              )}
-
-              {/* Dropdown para seleccionar una división */}
+              </div>
+              <div className="status-icons">
+                {promotions.includes(player.playerId) && (
+                  <img
+                    src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/promotion.png"
+                    alt="promotion"
+                    width="25"
+                  />
+                )}
+                {relegations.includes(player.playerId) && (
+                  <img
+                    src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/relegation.png"
+                    alt="relegation"
+                    width="25"
+                  />
+                )}
+              </div>
               <select
                 value={playerDivisionMap[player.playerId] || ""}
                 onChange={(e) =>
@@ -464,76 +449,285 @@ const PlayerList = ({
                   </option>
                 ))}
               </select>
-
-              {/* Mostramos el avgElo o un indicador de carga */}
-              <span style={{ marginLeft: "10px" }}>
+              <span>
                 {isLoadingElo ? <Loading /> : getAvgElo(player.playerId)}
               </span>
             </li>
           );
         })}
       </ul>
+
+      <Modal
+        className="dark-theme-modal"
+        style={{
+          top: 20,
+          maxWidth: "90vw",
+          width: "90vw",
+        }}
+        centered
+        width="90vw"
+        styles={{
+          body: {
+            background: "#141414",
+            padding: "24px",
+            color: "#fff",
+          },
+          header: {
+            background: "#141414",
+            borderBottom: "1px solid #303030",
+          },
+          mask: {
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+          },
+          content: {
+            background: "#141414",
+            borderRadius: "8px",
+            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
+          },
+        }}
+        title={null}
+        open={showInfoPopup}
+        onCancel={() => {
+          setSelectedPlayer(null);
+          setShowInfoPopup(false);
+        }}
+        footer={null}
+      >
+        {selectedPlayer && (
+          <Aoe2InfoPopup
+            setOpenPopup={setShowInfoPopup}
+            user={selectedPlayer}
+            resources={AOE2_RESOURCES}
+          />
+        )}
+      </Modal>
     </PlayerListWrapper>
   );
 };
 
 const Wrapper = styled.section`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #1a1a1a;
+  min-height: 100vh;
+
+  .title {
+    margin-bottom: 2rem;
+
+    h2 {
+      color: var(--clr-primary-5);
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    .underline {
+      width: 100px;
+      height: 4px;
+      background: var(--clr-primary-5);
+      margin-top: 0.5rem;
+    }
+  }
+
   .other-options {
     display: flex;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.25rem;
+      background: #2d3748;
+      color: #fff;
+      border: 1px solid #4a5568;
+      transition: all 0.3s;
+
+      &:hover {
+        background: #4a5568;
+        transform: translateY(-2px);
+      }
+    }
   }
 `;
 
 const DivisionListWrapper = styled.div`
+  background: #2d3748;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
   margin: 2rem 0;
+
+  h3 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
 
   ul {
     list-style-type: none;
     padding: 0;
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
 
     li {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 1rem;
-    }
+      padding: 1rem;
+      background: #1a202c;
+      border-radius: 0.5rem;
+      border: 1px solid #4a5568;
+      transition: transform 0.3s ease;
 
-    img {
-      border-radius: 8px;
-      box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2);
+      &:hover {
+        transform: translateY(-5px);
+        border-color: var(--clr-primary-5);
+      }
+
+      img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        margin-bottom: 1rem;
+      }
+
+      span {
+        text-align: center;
+        color: #e2e8f0;
+        font-weight: 500;
+      }
     }
   }
 `;
 
 const PlayerListWrapper = styled.div`
+  background: #2d3748;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
   margin: 2rem 0;
 
   .player-list-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
+
+    h3 {
+      color: #fff;
+      font-size: 1.5rem;
+    }
 
     button {
-      margin-left: 1rem;
+      background: #4a5568;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0.25rem;
+      border: 1px solid #4a5568;
+      transition: all 0.3s;
+
+      &:hover {
+        background: #2d3748;
+        transform: translateY(-2px);
+      }
+
+      &:disabled {
+        background: #1a202c;
+        border-color: #2d3748;
+        cursor: not-allowed;
+        transform: none;
+      }
     }
   }
 
   ul {
     list-style-type: none;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 
     li {
-      display: flex;
+      display: grid;
+      grid-template-columns: 50px minmax(120px, 200px) 30px 150px 100px;
       align-items: center;
-      margin-bottom: 1rem;
+      gap: 1rem;
+      padding: 1rem;
+      background: #1a202c;
+      border-radius: 0.5rem;
+      border: 1px solid #4a5568;
+      transition: all 0.3s;
+
+      &:hover {
+        transform: translateX(5px);
+        border-color: var(--clr-primary-5);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
 
       img {
-        margin-right: 1rem;
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
         border-radius: 50%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      span {
+        color: #e2e8f0;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        &:last-child {
+          justify-self: end;
+          color: var(--clr-primary-5);
+        }
+      }
+
+      select {
+        padding: 0.5rem;
+        border-radius: 0.25rem;
+        border: 1px solid #4a5568;
+        background: #2d3748;
+        color: #e2e8f0;
+        cursor: pointer;
+        width: 100%;
+
+        &:hover {
+          border-color: var(--clr-primary-5);
+        }
+
+        &:focus {
+          outline: none;
+          border-color: var(--clr-primary-5);
+          box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.3);
+        }
+
+        option {
+          background: #1a202c;
+          color: #e2e8f0;
+        }
+      }
+    }
+
+    .status-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      img {
+        width: 20px;
+        height: 20px;
+        border-radius: 0;
+        box-shadow: none;
+        margin: 0;
       }
     }
   }

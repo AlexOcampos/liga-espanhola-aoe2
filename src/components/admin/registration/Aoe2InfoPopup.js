@@ -3,9 +3,10 @@ import styled from "styled-components";
 import { TfiClose } from "react-icons/tfi";
 import axios from "axios";
 import ReactECharts from "echarts-for-react";
+import { Space, Button } from "antd";
 import { api_v3_user_aoe2_info } from "../../../utils/constants";
 
-const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
+const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
   const [playerInfo, setPlayerInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -34,6 +35,49 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
     return <div>{error}</div>;
   }
 
+  // Manejo cuando aoe2Info es null
+  if (!playerInfo.aoe2Info) {
+    return (
+      <Wrapper>
+        <div className="selector-container">
+          <div className="close-icon" onClick={() => setOpenPopup(false)}>
+            <TfiClose />
+          </div>
+          <h3>Aoe2 Info</h3>
+          <p className="error">
+            No hay información del perfil de AoE2 disponible
+          </p>
+          <Space
+            size="middle"
+            wrap
+            style={{
+              marginBottom: "16px",
+              justifyContent: "center",
+              width: "100%",
+            }}
+          >
+            {resources?.map((resource) => (
+              <Button
+                key={resource.url}
+                type="text"
+                href={`${resource.url}${user.aoe2ProfileId}`}
+                target="_blank"
+                icon={
+                  <img
+                    src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/${resource.icon}`}
+                    alt={resource.alt}
+                    title={resource.alt}
+                    style={{ width: "24px", height: "24px" }}
+                  />
+                }
+              />
+            ))}
+          </Space>
+        </div>
+      </Wrapper>
+    );
+  }
+
   // Datos del jugador desde la respuesta
   const {
     avgElo,
@@ -46,7 +90,7 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
   } = playerInfo.aoe2Info;
 
   // Datos para el gráfico
-  const ratings = playerInfo.aoe2Info.ratings
+  const ratings = (playerInfo.aoe2Info.ratings || [])
     .map((rating) => ({
       elo: rating.elo,
       date: new Date(rating.date), // Convertimos a objeto Date para poder ordenar
@@ -111,6 +155,33 @@ const Aoe2InfoPopup = ({ setOpenPopup, user }) => {
         ) : (
           ""
         )}
+
+        <Space
+          size="middle"
+          wrap
+          style={{
+            marginBottom: "16px",
+            justifyContent: "center",
+            width: "100%",
+          }}
+        >
+          {resources?.map((resource) => (
+            <Button
+              key={resource.url}
+              type="text"
+              href={`${resource.url}${user.aoe2ProfileId}`}
+              target="_blank"
+              icon={
+                <img
+                  src={`https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/${resource.icon}`}
+                  alt={resource.alt}
+                  title={resource.alt}
+                  style={{ width: "24px", height: "24px" }}
+                />
+              }
+            />
+          ))}
+        </Space>
 
         <div className="info-container">
           <p>
