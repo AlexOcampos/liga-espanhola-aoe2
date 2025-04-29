@@ -45,7 +45,8 @@ const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
           </div>
           <h3>Aoe2 Info</h3>
           <p className="error">
-            No hay información del perfil de AoE2 disponible
+            No hay información del perfil de AoE2 disponible (ha jugado al menos
+            10 partidas recientemente?)
           </p>
           <Space
             size="middle"
