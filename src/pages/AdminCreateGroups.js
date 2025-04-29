@@ -7,9 +7,8 @@ import { useNavContext } from "../context/nav_context";
 import * as XLSX from "xlsx";
 import {
   api_v3_get_tournament_by_id,
-  api_v3_list_of_tournaments,
-  api_v3_list_of_players_admin, // Importamos el método para obtener la lista de jugadores
-  api_v3_get_classification, // Importamos el método para obtener la clasificación
+  api_v3_list_of_players_admin,
+  api_v3_get_classification,
   api_v3_get_aoe2_player_info,
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
@@ -18,16 +17,15 @@ import { Loading } from "../components"; // Importamos el componente Loading
 const AdminCreateGroups = () => {
   const { tournamentId } = useParams();
   const { user, accessToken } = useNavContext();
-  const [selectedTournamentId, setSelectedTournamentId] = useState(null); // No cargamos por defecto
   const [tournamentInfo, setTournamentInfo] = useState(null);
   const [players, setPlayers] = useState([]);
   const [playerDivisionMap, setPlayerDivisionMap] = useState({});
-  const [playerDivisionSelection, setPlayerDivisionSelection] = useState({}); // Estado para la selección de divisiones
+  const [playerDivisionSelection, setPlayerDivisionSelection] = useState({});
   const [loadingTournament, setLoadingTournament] = useState(false);
   const [loadingClassifications, setLoadingClassifications] = useState(false);
   const [loadingPlayers, setLoadingPlayers] = useState(false);
-  const [playerEloMap, setPlayerEloMap] = useState({}); // Estado para almacenar el avgElo de cada jugador
-  const [loadingElo, setLoadingElo] = useState({}); // Estado para el loading de cada jugador
+  const [playerEloMap, setPlayerEloMap] = useState({});
+  const [loadingElo, setLoadingElo] = useState({});
 
   // Función para exportar la lista de jugadores a Excel
   const exportPlayersToExcel = (playersList) => {
@@ -88,41 +86,46 @@ const AdminCreateGroups = () => {
     XLSX.writeFile(workbook, fileName);
   };
 
-  const promotionsNames = [
-    "DM The Death",
-    "pume",
-    "reyo",
-    "carlos_xx",
-    "mataku_",
-    "exmerior",
-    "rioukay",
-    "xavi_rosendo",
-    "raulafan",
-    "trukos",
-    "selava",
-    "lucelar",
-    "tatanka",
-    "chaosreigns",
-    "gunlok",
-    "mircan",
+  const promotionsNames = [];
+  const relegationNames = [];
+
+  // Listados de IDs de jugadores en promoción y relegación
+  const promotions = [
+    "6fc11755-19ea-44cd-8512-13305c9e9ab5",
+    "7bf5531c-e75b-4b73-9c42-f29df3a896d5",
+    "6bf37ede-ba49-4f78-abbf-27c4585b3ef7",
+    "f58bb91e-49be-4b67-bfc5-374f0f41d440",
+    "f82cf1fa-392e-4f28-8a8b-81326bfdea32",
+    "219117a7-8bc6-45f1-8dfe-aa1281d742d2",
+    "b9569933-37c6-46ed-9937-51f2b358339b",
+    "9c584422-7bff-4000-9a8d-65875c3ff0d5",
+    "0ccce141-cbab-4ea3-9ac2-052bd940d870",
+    "fd961956-86a2-4f37-91b0-3277abb82eed",
+    "ee179367-08bc-4921-8641-50971a868211",
+    "f6d60f05-2813-4efb-87ef-c270c8d99cda",
+    "6ba681bd-51dc-4793-bddd-0a387f0d1a44",
+    "6bc8613d-e630-4190-bcd3-4a0442105fcf",
+    "1f37d56c-eea4-4f38-81e8-d80ea88d6e9d",
+    "8422382d-1e04-44d8-af5c-34ec2e96bb1b",
+    "1a9c7283-00fe-4958-b062-766ea336756e",
   ];
 
-  const relegationNames = [
-    ".eramo",
-    "holland89",
-    "godrick23",
-    "maciro",
-    "murturul",
-    "frozito.",
-    "drunkaoe",
-    "_legionario_",
-    "sakrafina",
-    "piluvatar",
-    "bombonasesino",
-    "siep_s",
-    "hocicofregao",
-    "curro610",
-    "ggraells",
+  const relegations = [
+    "573bfecb-30a6-4c55-9fbc-cc5f8b645fb9",
+    "86f90d6e-4649-4d1a-b58f-3b7308fa0eeb",
+    "69154b48-6413-4599-b3be-a9ceabe1dbc9",
+    "671b04f4-ac65-4ebf-9e9f-c793d3610dee",
+    "b724b324-ad2b-48b1-aa40-db768d90e9da",
+    "203e3683-e42b-4e62-a07d-9b25a75760d0",
+    "29389d81-91dd-44db-be9f-cc860181de59",
+    "93e29ec2-aa60-4bcb-9d70-a7281824e593",
+    "42be3ff5-70e5-42c1-835b-bf02892a3778",
+    "14564eaa-d5e0-4f7d-9c14-e525e51d7651",
+    "efcbfc02-366d-43b1-ba3d-b0a9f5704c60",
+    "af91158d-5f22-4d7b-a714-1d5f57572908",
+    "a0f30ace-193e-483c-a695-0c9612c33379",
+    "7fd389d9-0846-4e1b-8f40-694c8a140d68",
+    "9b8c942d-9cfe-4991-b47e-b94aaba522dd",
   ];
 
   // Función para obtener la información del torneo seleccionado
@@ -252,18 +255,24 @@ const AdminCreateGroups = () => {
     }));
   };
 
-  // Efecto para obtener la info del torneo cuando se selecciona uno
+  // Efecto para cargar la información del torneo cuando se monta el componente
   useEffect(() => {
-    if (selectedTournamentId) {
-      fetchTournamentInfo(selectedTournamentId);
+    if (tournamentId) {
+      fetchTournamentInfo(tournamentId);
     }
-  }, [selectedTournamentId]);
+  }, [tournamentId]);
+
+  // Efecto para cargar los jugadores cuando cambia el torneo
+  useEffect(() => {
+    if (tournamentId) {
+      fetchPlayers(tournamentId);
+    }
+  }, [tournamentId]);
 
   // Efecto para obtener las clasificaciones cuando ya tenemos la info del torneo
   useEffect(() => {
     if (tournamentInfo) {
       fetchAllClassifications(tournamentInfo.divisions);
-      fetchPlayers(tournamentId); // Obtenemos los jugadores después de seleccionar el torneo
     }
   }, [tournamentInfo]);
 
@@ -280,10 +289,6 @@ const AdminCreateGroups = () => {
             Admin Home
           </Link>
         </div>
-        <TournamentSelector
-          accessToken={accessToken}
-          setSelectedTournamentId={setSelectedTournamentId}
-        />
         <DivisionList
           tournamentInfo={tournamentInfo}
           loadingTournament={loadingTournament}
@@ -296,69 +301,15 @@ const AdminCreateGroups = () => {
           tournamentInfo={tournamentInfo}
           loadingPlayers={loadingPlayers}
           accessToken={accessToken}
-          handleDivisionChange={handleDivisionChange} // Pasamos la función de manejo de selección de división
+          handleDivisionChange={handleDivisionChange}
           playerEloMap={playerEloMap}
           loadingElo={loadingElo}
           exportPlayersToExcel={exportPlayersToExcel}
+          promotions={promotions}
+          relegations={relegations}
         />
       </article>
     </Wrapper>
-  );
-};
-
-// Componente para el dropdown de torneos
-const TournamentSelector = ({ accessToken, setSelectedTournamentId }) => {
-  const [tournaments, setTournaments] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedTournament, setSelectedTournament] = useState("");
-
-  // Función para obtener los torneos
-  const fetchTournaments = async () => {
-    setLoading(true);
-    try {
-      const response = await axios.get(api_v3_list_of_tournaments(), {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      });
-      setTournaments(response.data);
-      setLoading(false);
-    } catch (error) {
-      console.error("Error fetching tournaments:", error);
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchTournaments();
-  }, []);
-
-  const handleTournamentChange = (e) => {
-    const tournamentId = e.target.value;
-    setSelectedTournament(tournamentId);
-    setSelectedTournamentId(tournamentId); // Notificamos al componente padre del torneo seleccionado
-  };
-
-  if (loading) {
-    return <Loading />;
-  }
-
-  return (
-    <TournamentSelectorWrapper>
-      <label htmlFor="tournament">Select Tournament:</label>
-      <select
-        id="tournament"
-        value={selectedTournament}
-        onChange={handleTournamentChange}
-      >
-        <option value="">Select a tournament</option>
-        {tournaments.map((tournament) => (
-          <option key={tournament.tournamentId} value={tournament.tournamentId}>
-            {tournament.name}
-          </option>
-        ))}
-      </select>
-    </TournamentSelectorWrapper>
   );
 };
 
@@ -374,7 +325,7 @@ const DivisionList = ({
   }
 
   if (!tournamentInfo) {
-    return <p>Select a tournament to view divisions.</p>;
+    return <p>Loading tournament information...</p>;
   }
 
   // Contador de jugadores por división
@@ -412,67 +363,14 @@ const PlayerList = ({
   playerEloMap,
   loadingElo,
   exportPlayersToExcel,
+  promotions,
+  relegations,
 }) => {
-  const promotions = [
-    "6fc11755-19ea-44cd-8512-13305c9e9ab5",
-    "7bf5531c-e75b-4b73-9c42-f29df3a896d5",
-    "6bf37ede-ba49-4f78-abbf-27c4585b3ef7",
-    "f58bb91e-49be-4b67-bfc5-374f0f41d440",
-    "f82cf1fa-392e-4f28-8a8b-81326bfdea32",
-    "219117a7-8bc6-45f1-8dfe-aa1281d742d2",
-    "b9569933-37c6-46ed-9937-51f2b358339b",
-    "9c584422-7bff-4000-9a8d-65875c3ff0d5",
-    "0ccce141-cbab-4ea3-9ac2-052bd940d870",
-    "fd961956-86a2-4f37-91b0-3277abb82eed",
-    "ee179367-08bc-4921-8641-50971a868211",
-    "f6d60f05-2813-4efb-87ef-c270c8d99cda",
-    "6ba681bd-51dc-4793-bddd-0a387f0d1a44",
-    "6bc8613d-e630-4190-bcd3-4a0442105fcf",
-    "1f37d56c-eea4-4f38-81e8-d80ea88d6e9d",
-    "8422382d-1e04-44d8-af5c-34ec2e96bb1b",
-    "1a9c7283-00fe-4958-b062-766ea336756e",
-  ];
-  const relegations = [
-    "573bfecb-30a6-4c55-9fbc-cc5f8b645fb9",
-    "86f90d6e-4649-4d1a-b58f-3b7308fa0eeb",
-    "69154b48-6413-4599-b3be-a9ceabe1dbc9",
-    "671b04f4-ac65-4ebf-9e9f-c793d3610dee",
-    "b724b324-ad2b-48b1-aa40-db768d90e9da",
-    "203e3683-e42b-4e62-a07d-9b25a75760d0",
-    "29389d81-91dd-44db-be9f-cc860181de59",
-    "93e29ec2-aa60-4bcb-9d70-a7281824e593",
-    "42be3ff5-70e5-42c1-835b-bf02892a3778",
-    "14564eaa-d5e0-4f7d-9c14-e525e51d7651",
-    "efcbfc02-366d-43b1-ba3d-b0a9f5704c60",
-    "af91158d-5f22-4d7b-a714-1d5f57572908",
-    "a0f30ace-193e-483c-a695-0c9612c33379",
-    "7fd389d9-0846-4e1b-8f40-694c8a140d68",
-    "9b8c942d-9cfe-4991-b47e-b94aaba522dd",
-  ];
-
   const getAvgElo = (playerId) => {
-    let avg_elo = playerEloMap[playerId];
-    if (playerId === "93df9f71-ab73-4a72-a61c-60027e29b4d3") {
-      console.log(`playerId: ${playerId}, avg_elo: ${avg_elo}`);
-    }
-    if (avg_elo && avg_elo > 0) {
-      return avg_elo;
-    } else {
-      if (playerId === "31bd36aa-2eb3-4a9d-ad75-1ae77052275f") {
-        return 1250;
-      } else if (playerId === "d97e59c8-46dc-4a64-8273-c42bd5048a85") {
-        return 750;
-      } else if (playerId === "417a9b10-b9ca-495d-b2ca-2b7501989bc9") {
-        return 1000;
-      } else if (playerId === "93df9f71-ab73-4a72-a61c-60027e29b4d3") {
-        return 1000;
-      } else if (playerId === "fd961956-86a2-4f37-91b0-3277abb82eed") {
-        return 1540;
-      } else if (playerId === "8422382d-1e04-44d8-af5c-34ec2e96bb1b") {
-        return 1305;
-      }
-      return playerEloMap[playerId];
-    }
+    const defaultElos = {};
+
+    const avg_elo = playerEloMap[playerId];
+    return avg_elo && avg_elo > 0 ? avg_elo : defaultElos[playerId] || 0;
   };
 
   const sortedPlayers = [...players].sort((a, b) => {
@@ -569,13 +467,7 @@ const PlayerList = ({
 
               {/* Mostramos el avgElo o un indicador de carga */}
               <span style={{ marginLeft: "10px" }}>
-                {isLoadingElo ? (
-                  <Loading />
-                ) : avgElo ? (
-                  getAvgElo(player.playerId)
-                ) : (
-                  getAvgElo(player.playerId)
-                )}
+                {isLoadingElo ? <Loading /> : getAvgElo(player.playerId)}
               </span>
             </li>
           );
@@ -590,20 +482,6 @@ const Wrapper = styled.section`
     display: flex;
     gap: 1rem;
     margin-bottom: 1rem;
-  }
-`;
-
-const TournamentSelectorWrapper = styled.div`
-  margin: 1rem 0;
-
-  label {
-    margin-right: 1rem;
-    font-weight: bold;
-  }
-
-  select {
-    padding: 0.5rem;
-    font-size: 1rem;
   }
 `;
 
