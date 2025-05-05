@@ -158,7 +158,7 @@ const DivisionPage = () => {
       <article>
         <p className="breadcrumb">
           {/* TODO: cargar nombre torneo */}
-          <span>Temporada 9</span>
+          <span>Temporada 10</span>
           <span className="separator">&gt;</span>
           <span
             onClick={() => setShowDivisions(!showDivisions)}
