@@ -14,6 +14,7 @@ import {
   AW_BOTH_PLAYERS,
   AW_REMOVE,
   draftT9,
+  draftT10,
   BO1T8Map,
 } from "../utils/constants";
 
@@ -994,8 +995,8 @@ const MatchPage = () => {
                     target="_black"
                     href={
                       match.gamesFormat === "PA3"
-                        ? draftT9.draft_PA3.mapLink
-                        : draftT9.draft_BO5.mapLink
+                        ? draftT10.draft_PA3.mapLink
+                        : draftT10.draft_BO5.mapLink
                     }
                   >
                     <img
@@ -1022,8 +1023,8 @@ const MatchPage = () => {
                     target="_black"
                     href={
                       match.gamesFormat === "PA3"
-                        ? draftT9.draft_PA3.civLink
-                        : draftT9.draft_BO5.civLink
+                        ? draftT10.draft_PA3.civLink
+                        : draftT10.draft_BO5.civLink
                     }
                   >
                     <img
