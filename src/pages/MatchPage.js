@@ -8,13 +8,10 @@ import {
   static_server,
   civs,
   maps,
-  mapsT9,
   AW_PLAYER_A,
   AW_PLAYER_B,
   AW_BOTH_PLAYERS,
   AW_REMOVE,
-  draftT9,
-  draftT10,
   BO1T8Map,
 } from "../utils/constants";
 
@@ -51,6 +48,8 @@ import {
   randomAvatar,
   api_v3_get_division_by_id,
   api_v3_update_match_by_admin,
+  current_tournament,
+  api_v3_get_tournament_details
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 
@@ -70,6 +69,12 @@ const MatchPage = () => {
   const [divisionError, setDivisionError] = useState(false);
   const [playerA, setPlayerA] = useState("");
   const [playerB, setPlayerB] = useState("");
+
+  // Tournament info
+  const [tournament, setTournament] = useState({});
+  const [tournamentDetails, setTournamentDetails] = useState(null);
+  const [tournamentDetailsLoading, setTournamentDetailsLoading] = useState(true);
+  const [tournamentDetailsError, setTournamentDetailsError] = useState(false);
 
   // Match info updatable
   const [matchDate, setMatchDate] = useState();
@@ -345,6 +350,37 @@ const MatchPage = () => {
     // o si updatedMatchOk cambia antes de que pasen los 3 segundos.
     return () => clearTimeout(timer);
   }, [updatedMatchOk]);
+
+  useEffect(() => {
+    const loadTournamentDetails = async () => {
+      try {
+        setTournamentDetailsLoading(true);
+        const url = api_v3_get_tournament_details(
+          tournamentId || current_tournament
+        );
+        const response = await axios.get(url);
+
+        if (response.status === 200) {
+          setTournamentDetails(response.data);
+          setTournamentDetailsLoading(false);
+          setTournamentDetailsError(false);
+          return true;
+        } else {
+          console.log(`(${response.status}) response: ${response.data}`);
+          setTournamentDetailsLoading(false);
+          setTournamentDetailsError(true);
+          return false;
+        }
+      } catch (error) {
+        console.error("Error loading tournament details:", error);
+        setTournamentDetailsLoading(false);
+        setTournamentDetailsError(true);
+        return false;
+      }
+    };
+
+    loadTournamentDetails();
+  }, [tournamentId]);
 
   const updateMatch = async (matchDetail, isAdminOption) => {
     const url = isAdminOption
@@ -680,7 +716,7 @@ const MatchPage = () => {
         ""
       )}
 
-      {!isPublic && showMapSelector ? (
+      {!isPublic && showMapSelector && !tournamentDetailsLoading  ? (
         <MapSelector>
           <div className="selector-container">
             <div
@@ -691,14 +727,14 @@ const MatchPage = () => {
             </div>
             <h3>Selecciona el mapa</h3>
             <div className="map-list">
-              {mapsT9.map((map) => (
+              {tournamentDetails.maps.map((map) => (
                 <div
                   className="map-item"
-                  onClick={() => selectMap(map.name)}
+                  onClick={() => selectMap(map.mapName)}
                   key={`mapselector-mapId-${map.id}`}
                 >
-                  <img src={map.image} alt={map.name} />
-                  <span>{map.name}</span>
+                  <img src={map.mapImage} alt={map.mapName} />
+                  <span>{map.mapName}</span>
                 </div>
               ))}
             </div>
@@ -985,7 +1021,7 @@ const MatchPage = () => {
             )}
           </Column>
         </Row>
-        {!isPublic ? (
+        {!isPublic && !tournamentDetailsLoading ? (
           <Row>
             <Column>
               <h2>Antes de empezar</h2>
@@ -995,8 +1031,8 @@ const MatchPage = () => {
                     target="_black"
                     href={
                       match.gamesFormat === "PA3"
-                        ? draftT10.draft_PA3.mapLink
-                        : draftT10.draft_BO5.mapLink
+                        ? tournamentDetails.drafts.draft_PA3.mapLink
+                        : tournamentDetails.drafts.draft_BO5.mapLink
                     }
                   >
                     <img
@@ -1023,8 +1059,8 @@ const MatchPage = () => {
                     target="_black"
                     href={
                       match.gamesFormat === "PA3"
-                        ? draftT10.draft_PA3.civLink
-                        : draftT10.draft_BO5.civLink
+                        ? tournamentDetails.drafts.draft_PA3.civLink
+                        : tournamentDetails.drafts.draft_BO5.civLink
                     }
                   >
                     <img
