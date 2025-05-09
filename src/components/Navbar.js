@@ -404,6 +404,7 @@ const Nav = () => {
                 <span className="usernameHeader">
                   {userInfo.username}
                   {userInfo.isAdmin ? " (admin)" : ""}
+                  {!userInfo.isAdmin && userInfo.isModerator ? " (mod)" : ""}
                 </span>
               </Link>
             </UserLogged>

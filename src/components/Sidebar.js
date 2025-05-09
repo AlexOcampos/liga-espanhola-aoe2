@@ -51,7 +51,7 @@ const Sidebar = () => {
               </li>
             );
           })}
-          {userInfo && userInfo.isAdmin ? (
+          {userInfo && (userInfo.isAdmin || userInfo.isModerator) ? (
             <li>
               <Link to="/admin" onClick={closeSidebar}>
                 Admin
