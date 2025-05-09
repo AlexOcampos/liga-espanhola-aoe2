@@ -35,6 +35,7 @@ import TournamentInfo from "./TournamentInfo";
 import AdminTournaments from "./AdminTournaments";
 import AdminTournamentDetails from "./AdminTournamentDetails";
 import T7DivisionListPage from "./T7DivisionListPage";
+import ModManagementPage from "./ModManagementPage";
 
 export {
   About,
@@ -49,6 +50,7 @@ export {
   AdminTournaments,
   AdminTournamentMatches,
   AdminTournamentDetails,
+  ModManagementPage,
   BigAnnouncement,
   DivisionPage,
   Donations,

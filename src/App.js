@@ -6,6 +6,7 @@ import { Navbar, Sidebar } from "./components";
 import {
   About,
   AdminCreateGroups,
+  ModManagementPage,
   AdminDivisions,
   AdminGroupPlayers,
   AdminHome,
@@ -165,6 +166,7 @@ function App() {
               path="/admin/tournament/:tournamentId/division/:divisionId/group/:groupId"
               element={<AdminGroupPlayers />}
             />
+            <Route exact path="/admin/mods" element={<ModManagementPage />} />
             {/*< Route exact path="/admin/groups">
           <AdminGroups />
         </Route>

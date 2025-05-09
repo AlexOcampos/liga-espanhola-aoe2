@@ -191,6 +191,12 @@ const ActionButtons = ({ currentTournament }) => {
         link={`/admin/tournament/${currentTournament.id}/details`}
         description="Editar detalles del torneo (mapas, imagen, descripciones, etc.)"
       />
+      <ActionItem
+        icon={<TfiUser />}
+        text="Gestionar mods"
+        link="/admin/mods"
+        description="Gestionar moderadores de la plataforma"
+      />
     </Content>
   );
 };

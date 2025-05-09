@@ -2870,7 +2870,7 @@ export const civs = [
   {
     id: 106,
     name: "Khitans",
-  }
+  },
 ];
 
 export const eventsT7 = [
@@ -3311,8 +3311,10 @@ export const PLAYERDESCANSA = {
 
 // Players APIs
 export const api_v3_list_of_players_admin = (tournamentId, filterNoGroup) =>
-  `${backend_server_v3}/api/v1/player/admin?tournamentId=${tournamentId}${
-    filterNoGroup ? "&noGroup=True" : ""
+  `${backend_server_v3}/api/v1/player/admin${
+    tournamentId
+      ? `?tournamentId=${tournamentId}${filterNoGroup ? "&noGroup=True" : ""}`
+      : ""
   }`;
 export const api_v3_list_of_players_by_playerIds = (playerIds) =>
   `${backend_server_v3}/api/v1/player/?playerIds=${playerIds}`;
@@ -3322,6 +3324,10 @@ export const api_v3_list_of_players_by_tournamentId = (tournamentId) =>
   `${backend_server_v3}/api/v1/tournament/${tournamentId}/players`;
 export const api_v3_update_player_admin = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}`;
+export const api_v3_get_moderators = () =>
+  `${backend_server_v3}/api/v1/player/admin?isModerator=true`;
+export const api_v3_update_player_roles = (playerId) =>
+  `${backend_server_v3}/api/v1/player/${playerId}/set-admin`;
 export const api_v3_update_player_tournament_status_admin = (
   playerId,
   tournamentId
