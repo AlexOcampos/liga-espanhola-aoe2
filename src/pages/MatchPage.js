@@ -49,7 +49,7 @@ import {
   api_v3_get_division_by_id,
   api_v3_update_match_by_admin,
   current_tournament,
-  api_v3_get_tournament_details
+  api_v3_get_tournament_details,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 
@@ -73,7 +73,8 @@ const MatchPage = () => {
   // Tournament info
   const [tournament, setTournament] = useState({});
   const [tournamentDetails, setTournamentDetails] = useState(null);
-  const [tournamentDetailsLoading, setTournamentDetailsLoading] = useState(true);
+  const [tournamentDetailsLoading, setTournamentDetailsLoading] =
+    useState(true);
   const [tournamentDetailsError, setTournamentDetailsError] = useState(false);
 
   // Match info updatable
@@ -113,12 +114,13 @@ const MatchPage = () => {
       if (
         playerAid === user.playerId ||
         playerBid === user.playerId ||
-        user.isAdmin
+        user.isAdmin ||
+        user.isModerator
       ) {
         setIsPublic(false);
       }
 
-      if (user.isAdmin) {
+      if (user.isAdmin || user.isModerator) {
         setIsAdmin(true);
       }
     }
@@ -716,7 +718,7 @@ const MatchPage = () => {
         ""
       )}
 
-      {!isPublic && showMapSelector && !tournamentDetailsLoading  ? (
+      {!isPublic && showMapSelector && !tournamentDetailsLoading ? (
         <MapSelector>
           <div className="selector-container">
             <div

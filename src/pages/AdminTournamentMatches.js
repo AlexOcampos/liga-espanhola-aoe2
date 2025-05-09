@@ -217,7 +217,7 @@ const AdminTournamentMatches = () => {
     );
   }
 
-  if (!user.isAdmin) {
+  if (!user.isAdmin && !user.isModerator) {
     return (
       <Wrapper className="page section section-center">
         Lo siento majete pero estás intentando acceder a donde no debes.

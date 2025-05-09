@@ -59,7 +59,7 @@ const AdminHome = () => {
     );
   }
 
-  if (!user.isAdmin) {
+  if (!user.isAdmin && !user.isModerator) {
     return (
       <Unauthorized message="Lo siento, pero estás intentando acceder a donde no debes." />
     );
@@ -128,52 +128,72 @@ const TournamentList = ({
   />
 );
 
-const ActionButtons = ({ currentTournament }) => (
-  <Content>
-    <ActionItem
-      icon={<TfiUser />}
-      text={`Inscripciones ${currentTournament.name.replace(
-        "Temporada ",
-        "T"
-      )}`}
-      link={`/admin/registrations/${currentTournament.id}`}
-      description="Gestionar las inscripciones de jugadores"
-    />
-    <ActionItem
-      icon={<TfiViewListAlt />}
-      text={`Admin ${currentTournament.name.replace("Temporada ", "T")}`}
-      link={`/admin/tournament/${currentTournament.id}`}
-      description="Gestionar divisiones y grupos"
-    />
-    <ActionItem
-      icon={<TfiViewListAlt />}
-      text={`Admin ${currentTournament.name.replace("Temporada ", "T")} Groups`}
-      link={`/admin/tournament/${currentTournament.id}/groups-management`}
-      description="Gestionar divisiones y grupos"
-    />
-    <ActionItem
-      icon={<TfiLayoutListThumbAlt />}
-      text={`Partidos ${currentTournament.name.replace("Temporada ", "T")}`}
-      link={`/admin/tournament/${currentTournament.id}/matches`}
-      description="Revisar partidos"
-    />
-    <ActionItem
-      icon={<TfiLayoutColumn2 />}
-      text={`Crear partidos ${currentTournament.name.replace(
-        "Temporada ",
-        "T"
-      )}`}
-      link={`/admin/tournament/${currentTournament.id}/matches/create`}
-      description="Crear partidos manualmente"
-    />
-    <ActionItem
-      icon={<FiSettings />}
-      text={`Detalles ${currentTournament.name.replace("Temporada ", "T")}`}
-      link={`/admin/tournament/${currentTournament.id}/details`}
-      description="Editar detalles del torneo (mapas, imagen, descripciones, etc.)"
-    />
-  </Content>
-);
+const ActionButtons = ({ currentTournament }) => {
+  const { user } = useNavContext();
+
+  if (user.isModerator && !user.isAdmin) {
+    return (
+      <Content>
+        <ActionItem
+          icon={<TfiLayoutListThumbAlt />}
+          text={`Partidos ${currentTournament.name.replace("Temporada ", "T")}`}
+          link={`/admin/tournament/${currentTournament.id}/matches`}
+          description="Revisar partidos"
+        />
+      </Content>
+    );
+  }
+
+  return (
+    <Content>
+      <ActionItem
+        icon={<TfiUser />}
+        text={`Inscripciones ${currentTournament.name.replace(
+          "Temporada ",
+          "T"
+        )}`}
+        link={`/admin/registrations/${currentTournament.id}`}
+        description="Gestionar las inscripciones de jugadores"
+      />
+      <ActionItem
+        icon={<TfiViewListAlt />}
+        text={`Admin ${currentTournament.name.replace("Temporada ", "T")}`}
+        link={`/admin/tournament/${currentTournament.id}`}
+        description="Gestionar divisiones y grupos"
+      />
+      <ActionItem
+        icon={<TfiViewListAlt />}
+        text={`Admin ${currentTournament.name.replace(
+          "Temporada ",
+          "T"
+        )} Groups`}
+        link={`/admin/tournament/${currentTournament.id}/groups-management`}
+        description="Gestionar divisiones y grupos"
+      />
+      <ActionItem
+        icon={<TfiLayoutListThumbAlt />}
+        text={`Partidos ${currentTournament.name.replace("Temporada ", "T")}`}
+        link={`/admin/tournament/${currentTournament.id}/matches`}
+        description="Revisar partidos"
+      />
+      <ActionItem
+        icon={<TfiLayoutColumn2 />}
+        text={`Crear partidos ${currentTournament.name.replace(
+          "Temporada ",
+          "T"
+        )}`}
+        link={`/admin/tournament/${currentTournament.id}/matches/create`}
+        description="Crear partidos manualmente"
+      />
+      <ActionItem
+        icon={<FiSettings />}
+        text={`Detalles ${currentTournament.name.replace("Temporada ", "T")}`}
+        link={`/admin/tournament/${currentTournament.id}/details`}
+        description="Editar detalles del torneo (mapas, imagen, descripciones, etc.)"
+      />
+    </Content>
+  );
+};
 
 const ActionItem = ({ icon, text, link, description }) => (
   <div className="options">
