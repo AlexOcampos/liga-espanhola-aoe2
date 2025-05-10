@@ -6,63 +6,6 @@
 [ ] refactor popup selectors in Match GameManagement
 [ ] refactor popup selectors in AdminMatches
 
-# T8 - Registro
-
-[x] Admin registrations: tras guardado botón se queda en "GUARDADOS!!!"
-[x] Admin registrations: añadir gestión de comentarios
-[x] Admin registrations: ver comentarios temporada anterior
-[x] Admin registrations: añadir reg conditions
-[x] Admin registrations: añadir gestión de clan
-[x] Registro en nueva temporada (incluir parámetro temporada) (Usuario guest)
-[x] Registro en nueva temporada (incluir parámetro temporada) (Usuario logueado)
-[x] Tras registro. Solicitar aoe2ProfileId si no lo tiene
-[x] Mi perfil: histórico partidos por temporada 7
-[ ] Mi perfil: registro temporada
-[x] Actualizar logo
-[x] Calendario en móvil
-[x] Página de donaciones
-[x] Página info Temporada 8
-[x] Página Hall of Fame
-[x] Mi perfil: actualizar info
-[x] Listado de inscritos
-[x] Menú que se oculta
-[x] Actualizar favicon
-[x] Admin registrations: usar parámetro en url para gestionar distintos torneos
-[x] Registro: exigir aoe2ProfileId
-[x] Registro: Seleccionar clan
-
-# T8 - Inicio liga
-
-[x] Admin groups -> gestionar jugadores por grupo
-[x] Página división-grupo (mostrar clasificación)
-[x] Admin tournament: generar partidos, ...
-[x] Página división-grupo (mostrar histórico partidos) -> revisar iconos si funcionan bien
-[x] Admin tournament: publish_matches_by_league_day
-[x] Página partido
-[x] Mejoras pag partido: link grupo, estado FINISHED
-[x] Revisar clasificación se actualiza bien al terminar partidos
-[x] Admin players grupo
-[x] Calendario de partidos Home
-[x] Mejoras pag partido (admin): gestión AW
-[x] Mi perfil: histórico partidos por temporada 8
-[x] Cargar partidos en Calendario Home (configuración)
-[x] Admin: Crear grupos de cada división con un click
-[x] Admin: Publicar partidos por jornada
-[x] Aviso subir recs al canal de discord
-
-# T8 - Otros
-
-[x] Admin: Publicar jornada general tournament
-[x] Buscador de players
-[x] Mostrar clan en PlayerProfileCard
-[x] Restyling Perfil de usuario
-[x] Cargar usuarios T7, T6, T5, T4
-[x] Bug mostrar lan en PlayerProfileCard para matches
-[x] Bug clasificación criterio #05 duelos directos
-[x] Bug sesión expirada
-[ ] Streamers
-[ ] Quiniela
-
 # T8 - Playoffs
 
 [x] Generar matches manualmente
