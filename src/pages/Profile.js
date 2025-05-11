@@ -9,6 +9,7 @@ import {
 } from "../utils/constants";
 import axios from "axios";
 import { Loading, TournamentHistory, ClanSelector } from "../components";
+import { Modal, Input } from "antd";
 import { PlayerProfileCard } from "../components/match";
 
 import { usePlayerData } from "../hooks/usePlayerData";
@@ -30,6 +31,7 @@ const Profile = () => {
   const [editUsername, setEditUsername] = useState(false);
   const [username, setUsername] = useState("");
   const [showClanSelector, setShowClanSelector] = useState(false);
+  const [showAvatarEdit, setShowAvatarEdit] = useState(false);
   const [selectedClanId, setSelectedClanId] = useState(-1);
 
   const {
@@ -123,6 +125,29 @@ const Profile = () => {
     }
   };
 
+  const saveAvatar = async () => {
+    if (!access_token) {
+      console.error("Es necesario iniciar sesión para guardar el avatar");
+      return;
+    }
+    const config = { headers: { Authorization: `Bearer ${access_token}` } };
+    const data = { ...playerData };
+
+    try {
+      const response = await axios.post(
+        api_v3_user_detail_update(),
+        data,
+        config
+      );
+      if (response.status === 200) {
+        await refreshUser();
+        setShowAvatarEdit(false);
+      }
+    } catch (error) {
+      console.error("Error al guardar el avatar:", error);
+    }
+  };
+
   const saveClan = async () => {
     if (!access_token) {
       console.error("Es necesario iniciar sesión para guardar el clan");
@@ -188,19 +213,71 @@ const Profile = () => {
         />
       )}
 
+      <Modal
+        title="Editar URL del avatar"
+        open={showAvatarEdit}
+        onOk={saveAvatar}
+        onCancel={() => setShowAvatarEdit(false)}
+        okButtonProps={{ disabled: !playerData?.discordAvatarURL }}
+        styles={{
+          body: {
+            background: "#141414",
+            padding: "24px",
+            color: "#fff",
+          },
+          header: {
+            background: "#141414",
+            borderBottom: "1px solid #303030",
+          },
+          mask: {
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+          },
+          content: {
+            background: "#141414",
+            borderRadius: "8px",
+            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
+          },
+        }}
+      >
+        <Input
+          placeholder="URL del avatar"
+          value={playerData?.discordAvatarURL || ""}
+          onChange={(e) => {
+            setPlayerData((prev) => ({
+              ...prev,
+              discordAvatarURL: e.target.value,
+            }));
+          }}
+          style={{
+            backgroundColor: "#1f1f1f",
+            borderColor: "#434343",
+            color: "#fff",
+          }}
+        />
+      </Modal>
+
       <Column>
         <div className="profile-card">
-          <PlayerProfileCard
-            playerId={playerData.playerId}
-            tournamentId={current_tournament}
-            player={{
-              ...playerData,
-              username,
-              clanId: isPublicProfile ? playerData.clanId : selectedClanId,
+          <div
+            style={{ cursor: !isPublicProfile ? "pointer" : "default" }}
+            onClick={() => {
+              if (!isPublicProfile) {
+                setShowAvatarEdit(true);
+              }
             }}
-            loadingPlayer={false}
-            errorPlayer={false}
-          />
+          >
+            <PlayerProfileCard
+              playerId={playerData.playerId}
+              tournamentId={current_tournament}
+              player={{
+                ...playerData,
+                username,
+                clanId: isPublicProfile ? playerData.clanId : selectedClanId,
+              }}
+              loadingPlayer={false}
+              errorPlayer={false}
+            />
+          </div>
         </div>
 
         {!isPublicProfile && (
