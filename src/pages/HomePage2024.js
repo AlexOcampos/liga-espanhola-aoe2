@@ -12,12 +12,14 @@ import {
   PlayoffMatches,
   Streamings,
 } from "../components";
+import { useNavContext } from "../context/nav_context";
 
 import {
   discordUrl,
   api_v1_get_current_tournament,
   api_v3_get_tournament_by_id,
   api_v3_get_playoff_matches_by_tournament,
+  api_v3_list_of_tournaments,
 } from "../utils/constants";
 
 const HomePage2024 = () => {
@@ -34,14 +36,86 @@ const HomePage2024 = () => {
   const [playoffInProgress, setPlayoffInProgress] = useState(false);
   const [playoffError, setPlayoffError] = useState(false);
 
+  // Hooks must be at the top level
+  const { user } = useNavContext();
+  const [isPrivateAdminView, setIsPrivateAdminView] = useState(false);
+
   // Obtener el ID del torneo actual desde la API
   useEffect(() => {
     const fetchCurrentTournament = async () => {
       try {
         setIsLoadingCurrentTournament(true);
-        const response = await axios.get(api_v1_get_current_tournament());
-        if (response.status === 200 && response.data.tournamentId) {
-          setCurrentTournamentId(response.data.tournamentId);
+        // 1. Get the configured "current" tournament
+        const currentResponse = await axios.get(
+          api_v1_get_current_tournament()
+        );
+        let targetTournamentId = "";
+
+        if (currentResponse.status === 200 && currentResponse.data.tournamentId) {
+          targetTournamentId = currentResponse.data.tournamentId;
+        }
+
+        if (targetTournamentId) {
+          // 2. Check its status
+          try {
+            const detailsResponse = await axios.get(api_v3_get_tournament_by_id(targetTournamentId));
+            if (detailsResponse.status === 200) {
+              const tournamentData = detailsResponse.data;
+
+              if (tournamentData.status === 'private') {
+                if (user && user.isAdmin) {
+                  // Admin: Show private tournament with warning
+                  setCurrentTournamentId(targetTournamentId);
+                  setIsPrivateAdminView(true);
+                  setIsLoadingCurrentTournament(false);
+                  return;
+                } else {
+                  // Not Admin: Fallback to finding the latest public tournament
+                  // Pass through to the search logic below
+                }
+              } else {
+                // Public: Show normally
+                setCurrentTournamentId(targetTournamentId);
+                setIsPrivateAdminView(false);
+                setIsLoadingCurrentTournament(false);
+                return;
+              }
+            }
+          } catch (err) {
+            console.error("Error checking tournament status", err);
+            // On error, try to fall back or just continue to search
+          }
+        }
+
+        // 3. Fallback: Search for the latest public tournament
+        const response = await axios.get(api_v3_list_of_tournaments());
+        if (response.status === 200 && response.data) {
+          const tournaments = response.data;
+          const filteredTournaments = tournaments.filter(
+            (t) => t.status !== "private"
+          );
+
+          filteredTournaments.sort((a, b) => {
+            const endDateA = a.endDate ? new Date(a.endDate).getTime() : 0;
+            const endDateB = b.endDate ? new Date(b.endDate).getTime() : 0;
+
+            if (endDateB !== endDateA) {
+              return endDateB - endDateA;
+            }
+
+            const startDateA = a.startDate
+              ? new Date(a.startDate).getTime()
+              : 0;
+            const startDateB = b.startDate
+              ? new Date(b.startDate).getTime()
+              : 0;
+            return startDateB - startDateA;
+          });
+
+          if (filteredTournaments.length > 0) {
+            setCurrentTournamentId(filteredTournaments[0].tournamentId);
+            setIsPrivateAdminView(false);
+          }
         } else {
           console.error("Error al obtener el torneo actual:", response);
         }
@@ -53,7 +127,7 @@ const HomePage2024 = () => {
     };
 
     fetchCurrentTournament();
-  }, []);
+  }, [user]);
 
   // Cargar las divisiones una vez que tengamos el ID del torneo actual
   useEffect(() => {
@@ -160,7 +234,10 @@ const HomePage2024 = () => {
       {/* <Notifications>Empiezan los playoff!</Notifications> */}
       <Row>
         <Column8Left>
-          <Column1>
+          <Column1 isPrivateView={isPrivateAdminView}>
+            {isPrivateAdminView && (
+              <h4 style={{ color: "yellow" }}>visible solo para admins</h4>
+            )}
             <Label>
               {tournament.startDate ? tournament.startDate.slice(0, 4) : ""}
             </Label>
@@ -230,9 +307,9 @@ const HomePage2024 = () => {
         </Column2Right>
       </Row>
       {tournament.status &&
-      tournament.status !== "private" &&
-      tournament.status !== "registers" &&
-      tournament.status !== "registers-closed" ? (
+        tournament.status !== "private" &&
+        tournament.status !== "registers" &&
+        tournament.status !== "registers-closed" ? (
         <Row>
           <Column12>
             <Label>{tournament.name}</Label>
@@ -250,10 +327,10 @@ const HomePage2024 = () => {
         ""
       )}
       {tournament.status &&
-      tournament.status !== "private" &&
-      tournament.status !== "registers" &&
-      tournament.status !== "registers-closed" &&
-      tournament.status !== "on going" ? (
+        tournament.status !== "private" &&
+        tournament.status !== "registers" &&
+        tournament.status !== "registers-closed" &&
+        tournament.status !== "on going" ? (
         <Row>
           <Column12>
             <Label>{tournament.name}</Label>
@@ -279,12 +356,12 @@ const HomePage2024 = () => {
       )}
       <Row>
         {tournament &&
-        tournament.startDate &&
-        tournament.endDate &&
-        tournament.milestones &&
-        tournament.periods &&
-        !divisionsError &&
-        !divisionsInProgress ? (
+          tournament.startDate &&
+          tournament.endDate &&
+          tournament.milestones &&
+          tournament.periods &&
+          !divisionsError &&
+          !divisionsInProgress ? (
           <CalendarHome
             startDate={tournament.startDate}
             endDate={tournament.endDate}
@@ -363,7 +440,7 @@ const Notifications = styled.section`
 `;
 
 const Column1 = styled.div`
-  border: 1px solid var(--clr-grey-9);
+  border: 1px solid ${(props) => (props.isPrivateView ? "yellow" : "var(--clr-grey-9)")};
   border-radius: 0.75rem;
   padding: 1rem;
   min-height: 54vh;
