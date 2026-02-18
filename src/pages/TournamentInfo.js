@@ -19,7 +19,7 @@ import {
   eventsT8,
   api_v3_get_tournament_by_id,
   api_v3_get_tournament_details,
-  match_list,
+
   current_background_video,
 } from "../utils/constants";
 import { transformDate } from "../utils/time";
@@ -44,10 +44,7 @@ const TournamentInfo = () => {
     useState(true);
   const [tournamentDetailsError, setTournamentDetailsError] = useState(false);
 
-  const [matchesInProgress, setMatchesInProgress] = useState(true);
-  const [matchesError, setMatchesError] = useState(false);
-  const [matchesCompleted, setMatchesCompleted] = useState(false);
-  const [matches, setMatches] = useState([]);
+
 
   const [registersClosed, setRegistersClosed] = useState(true);
 
@@ -90,51 +87,7 @@ const TournamentInfo = () => {
     loadDivisions();
   }, [tournamentId]);
 
-  const loadMatches = async () => {
-    // Obtener la fecha actual
-    var currentDate = new Date();
 
-    // Establecer la hora a las 00:00
-    currentDate.setHours(0, 0, 0, 0);
-    currentDate.setDate(currentDate.getDate() - 1);
-
-    // Obtener la fecha actual + 3 días
-    var endDate = new Date(currentDate);
-    endDate.setDate(currentDate.getDate() + 3);
-
-    // Formatear las fechas en formato ISO 8601
-    var currentDateISO = currentDate.toISOString();
-    var endDateISO = endDate.toISOString();
-
-    const url = `${match_list}?startDate=${currentDateISO}&endDate=${endDateISO}`;
-
-    try {
-      setMatchesInProgress(true);
-      const response = await axios.get(url);
-      if (response.status === 200) {
-        const matches_list = response.data.sort((a, b) =>
-          a.matchDate.toLowerCase() > b.matchDate.toLowerCase() ? 1 : -1
-        );
-        setMatches(matches_list);
-        setMatchesInProgress(false);
-        setMatchesCompleted(true);
-        return true;
-      } else {
-        console.log(`(${response.status}) response: ${response.data}`);
-        setMatchesInProgress(false);
-        setMatchesError(true);
-        return false;
-      }
-    } catch (error) {
-      setMatchesInProgress(false);
-      setMatchesError(true);
-      return false;
-    }
-  };
-
-  useEffect(() => {
-    loadMatches();
-  }, []);
 
   useEffect(() => {
     const loadTournamentDetails = async () => {
