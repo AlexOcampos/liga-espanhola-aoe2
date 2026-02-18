@@ -13,6 +13,7 @@ const CalendarHome = ({
   milestones,
   tournamentId,
   divisions,
+  isPrivate,
 }) => {
   const [selectedMilestones, setSelectedMilestones] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
@@ -73,7 +74,7 @@ const CalendarHome = ({
         return (
           rawSelectedDay &&
           formatDateForComparison(matchDate) ===
-            formatDateForComparison(rawSelectedDay)
+          formatDateForComparison(rawSelectedDay)
         );
       });
       setFilteredMatches(filterMatches);
@@ -275,7 +276,7 @@ const CalendarHome = ({
   }
 
   return (
-    <Wrapper>
+    <Wrapper isPrivate={isPrivate}>
       <Column>
         <h4>Calendario</h4>
         {errorMatches ? (
@@ -294,7 +295,7 @@ const CalendarHome = ({
               const isSelected =
                 day &&
                 formatDateForComparison(day) ===
-                  formatDateForComparison(rawSelectedDay);
+                formatDateForComparison(rawSelectedDay);
               return (
                 <DayContainer
                   key={dayIndex}
@@ -309,15 +310,14 @@ const CalendarHome = ({
                     style={{
                       backgroundColor: day
                         ? getColorForDate(
-                            day,
-                            getMilestonesForDate(day).length > 0,
-                            getMatchesForDate(day).length > 0
-                          )
+                          day,
+                          getMilestonesForDate(day).length > 0,
+                          getMatchesForDate(day).length > 0
+                        )
                         : "transparent",
                     }}
-                    className={`${isCurrentDate(day) ? "current-day" : ""} ${
-                      isSelected ? "selected-day" : ""
-                    }`}
+                    className={`${isCurrentDate(day) ? "current-day" : ""} ${isSelected ? "selected-day" : ""
+                      }`}
                   >
                     {day ? day.getDate() : ""}
                     {getMilestonesForDate(day).length > 0 && (
@@ -499,7 +499,7 @@ const Wrapper = styled.section`
   display: flex;
   width: 100%;
 
-  border: 1px solid var(--clr-grey-9);
+  border: 1px solid ${(props) => (props.isPrivate ? "yellow" : "var(--clr-grey-9)")};
   border-radius: 0.75rem;
   padding: 1rem;
   //margin: 1vh;

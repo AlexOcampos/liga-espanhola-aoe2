@@ -209,6 +209,10 @@ const HomePage2024 = () => {
 
   return (
     <Wrapper>
+      {isPrivateAdminView && (
+        <AdminBanner>visible solo para admins</AdminBanner>
+      )}
+
       {tournament.status === "registers" ? (
         <Notifications>
           Inscripciones para la nueva temporada abiertas hasta el 27 de Abril a
@@ -235,9 +239,6 @@ const HomePage2024 = () => {
       <Row>
         <Column8Left>
           <Column1 isPrivateView={isPrivateAdminView}>
-            {isPrivateAdminView && (
-              <h4 style={{ color: "yellow" }}>visible solo para admins</h4>
-            )}
             <Label>
               {tournament.startDate ? tournament.startDate.slice(0, 4) : ""}
             </Label>
@@ -311,7 +312,7 @@ const HomePage2024 = () => {
         tournament.status !== "registers" &&
         tournament.status !== "registers-closed" ? (
         <Row>
-          <Column12>
+          <Column12 isPrivateView={isPrivateAdminView}>
             <Label>{tournament.name}</Label>
             <h4>Divisiones</h4>
             {divisionsInProgress ? <Loading /> : ""}
@@ -369,6 +370,7 @@ const HomePage2024 = () => {
             milestones={tournament.milestones}
             tournamentId={tournament.tournamentId || currentTournamentId}
             divisions={divisions}
+            isPrivate={isPrivateAdminView}
           />
         ) : (
           ""
@@ -500,7 +502,7 @@ const Column2Right = styled.div`
 
 const Column12 = styled.div`
   width: 100%;
-  border: 1px solid var(--clr-grey-9);
+  border: 1px solid ${(props) => (props.isPrivateView ? "yellow" : "var(--clr-grey-9)")};
   border-radius: 0.75rem;
   padding: 1rem;
   min-height: 26vh;
@@ -524,6 +526,19 @@ const Wrapper = styled.main`
   @media (max-width: 1000px) {
     margin: 0rem;
   }
+`;
+
+const AdminBanner = styled.div`
+  width: 100%;
+  background-color: rgba(255, 255, 0, 0.2);
+  border: 1px solid yellow;
+  color: yellow;
+  text-align: center;
+  padding: 0.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  text-transform: uppercase;
 `;
 
 export default HomePage2024;
