@@ -53,7 +53,9 @@ const TournamentInfo = () => {
 
   useEffect(() => {
     const loadDivisions = async () => {
-      const url = api_v3_get_tournament_by_id(current_tournament);
+      const url = api_v3_get_tournament_by_id(
+        tournamentId || current_tournament
+      );
 
       try {
         setDivisionsInProgress(true);
@@ -86,7 +88,7 @@ const TournamentInfo = () => {
     };
 
     loadDivisions();
-  }, []);
+  }, [tournamentId]);
 
   const loadMatches = async () => {
     // Obtener la fecha actual
