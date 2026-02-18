@@ -240,7 +240,7 @@ const TournamentInfo = () => {
             </div>
           )}
           <div className="registers">
-            <Link to={`/registers/${current_tournament}`}>Ver inscritos</Link>
+            <Link to={`/registers/${tournamentId || current_tournament}`}>Ver inscritos</Link>
           </div>
           <MoreNews>
             <div className="bounce">
@@ -451,17 +451,17 @@ const TournamentInfo = () => {
           <h1 className="dark-special-title">Premios</h1>
           {tournamentDetails && tournamentDetails.tournamentDescriptions
             ? tournamentDetails.tournamentDescriptions.map((description) => {
-                if (description.title === "Premios") {
-                  return (
-                    <Prizes key={description.id}>
-                      <div
-                        dangerouslySetInnerHTML={{ __html: description.text }}
-                      />
-                    </Prizes>
-                  );
-                }
-                return null;
-              })
+              if (description.title === "Premios") {
+                return (
+                  <Prizes key={description.id}>
+                    <div
+                      dangerouslySetInnerHTML={{ __html: description.text }}
+                    />
+                  </Prizes>
+                );
+              }
+              return null;
+            })
             : ""}
         </ParallaxLayer>
       </Parallax>
