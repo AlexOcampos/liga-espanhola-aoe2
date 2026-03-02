@@ -202,6 +202,25 @@ const HomePage2024 = () => {
     }
   }, [tournament, currentTournamentId]);
 
+  const getInscripcionesDateStr = () => {
+    try {
+      if (!tournament || !tournament.periods) return "27 de Abril a las 20:00";
+      const inscripcionesPeriod = tournament.periods.find((p) => p.name === "Inscripciones");
+      if (!inscripcionesPeriod || !inscripcionesPeriod.endDate) return "27 de Abril a las 20:00";
+
+      const date = new Date(inscripcionesPeriod.endDate);
+      const day = date.getDate();
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      const month = months[date.getMonth()];
+      const hours = date.getHours().toString().padStart(2, "0");
+      const minutes = date.getMinutes().toString().padStart(2, "0");
+
+      return `${day} de ${month} a las ${hours}:${minutes}`;
+    } catch (e) {
+      return "27 de Abril a las 20:00";
+    }
+  };
+
   // Si estamos cargando el torneo actual, mostramos un indicador de carga
   if (isLoadingCurrentTournament) {
     return <Loading />;
@@ -215,8 +234,7 @@ const HomePage2024 = () => {
 
       {tournament.status === "registers" ? (
         <Notifications>
-          Inscripciones para la nueva temporada abiertas hasta el 27 de Abril a
-          las 20:00!
+          Inscripciones para la nueva temporada abiertas hasta el {getInscripcionesDateStr()}!
           <Link to={`/register/tournament/${currentTournamentId}`}>
             INSCRÍBETE AQUÍ
           </Link>
