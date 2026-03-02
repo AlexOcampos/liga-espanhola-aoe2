@@ -8,7 +8,6 @@ import {
   api_v3_user_register_tournament,
   season_id,
   current_background_video,
-  current_tournament,
   api_v3_get_tournament_by_id,
   api_v3_player_register_streamer,
 } from "../utils/constants";
@@ -46,7 +45,7 @@ const RegisterStreamerTournamentPage = () => {
 
   useEffect(() => {
     const loadDivisions = async () => {
-      const url = api_v3_get_tournament_by_id(current_tournament);
+      const url = api_v3_get_tournament_by_id(tournamentId);
 
       try {
         const response = await axios.get(url);
