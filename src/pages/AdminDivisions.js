@@ -12,6 +12,7 @@ import {
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 import { Loading } from "../components";
+import PlayoffGenerationModal from "../components/admin/PlayoffGenerationModal";
 
 const AdminDivisions = () => {
   const { tournamentId } = useParams();
@@ -21,6 +22,8 @@ const AdminDivisions = () => {
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisions, setDivisions] = useState([]);
   const [isCreatingDivisions, setIsCreatingDivisions] = useState(false);
+  const [selectedDivisionForPlayoffs, setSelectedDivisionForPlayoffs] =
+    useState(null);
 
   const [publishLeagueDayBtnInProgress, setPublishLeagueDayBtnInProgress] =
     useState(false);
@@ -472,11 +475,28 @@ const AdminDivisions = () => {
                   >
                     -
                   </button>
+                  <button
+                    className="btn"
+                    onClick={() => setSelectedDivisionForPlayoffs(division)}
+                    style={{ marginLeft: "0.5rem" }}
+                  >
+                    Playoffs
+                  </button>
                 </div>
               </Division>
             );
           })}
         </div>
+        {selectedDivisionForPlayoffs && (
+          <PlayoffGenerationModal
+            division={selectedDivisionForPlayoffs}
+            onClose={() => setSelectedDivisionForPlayoffs(null)}
+            onGenerate={() => {
+              // Optionally reload divisions or show notification
+              // loadDivisions(); // If we had access to loadDivisions here easily, or just rely on the modal success
+            }}
+          />
+        )}
       </article>
     </Wrapper>
   );

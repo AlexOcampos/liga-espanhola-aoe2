@@ -90,18 +90,29 @@ const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
     numberOfGames,
   } = playerInfo.aoe2Info;
 
-  // Datos para el gráfico
-  const ratings = (playerInfo.aoe2Info.ratings || [])
+  // Datos para el gráfico - combinar ratings si están bajo "accounts"
+  let rawRatings = playerInfo.aoe2Info.ratings || [];
+  if (rawRatings.length === 0 && playerInfo.aoe2Info.accounts) {
+    playerInfo.aoe2Info.accounts.forEach(acc => {
+      if (acc.ratings) {
+        rawRatings = rawRatings.concat(acc.ratings);
+      }
+    });
+  }
+
+  const ratings = rawRatings
     .map((rating) => ({
       elo: rating.elo,
       date: new Date(rating.date), // Convertimos a objeto Date para poder ordenar
     }))
+    .filter(r => r.elo && !isNaN(r.date.getTime())) // Filtrar datos corruptos
     .sort((a, b) => a.date - b.date); // Ordenamos de la fecha más antigua a la más reciente
 
   // Opciones para el gráfico de área a gran escala con dataZoom
   const chartOptions = {
     title: {
       text: "Historial de Elo",
+      textStyle: { color: "#fff" },
     },
     tooltip: {
       trigger: "axis",
@@ -111,17 +122,22 @@ const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
       data: ratings.map((r) => r.date.toLocaleDateString()), // Pasamos las fechas en el orden correcto
       name: "Fecha",
       boundaryGap: false,
+      axisLabel: { color: "rgba(255,255,255,0.65)" },
+      nameTextStyle: { color: "rgba(255,255,255,0.65)" },
     },
     yAxis: {
       type: "value",
       name: "Elo",
+      axisLabel: { color: "rgba(255,255,255,0.65)" },
+      nameTextStyle: { color: "rgba(255,255,255,0.65)" },
+      splitLine: { lineStyle: { color: "#303030" } },
     },
     series: [
       {
         name: "Elo",
         data: ratings.map((r) => r.elo),
         type: "line",
-        areaStyle: {}, // Estilo de área para crear el gráfico de área
+        areaStyle: { color: "rgba(84, 112, 198, 0.4)" }, // Estilo de área para crear el gráfico de área
         smooth: true, // Suavizar la línea
         color: "#5470c6",
         large: true, // Habilitar procesamiento a gran escala
@@ -133,6 +149,9 @@ const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
         start: 0, // Empieza desde el 0% (todo el rango de tiempo visible)
         end: 100, // Hasta el 100% del rango visible
         xAxisIndex: 0,
+        textStyle: { color: "#fff" },
+        borderColor: "#303030",
+        fillerColor: "rgba(84, 112, 198, 0.2)",
       },
       {
         type: "inside", // Permite hacer zoom desplazando con el ratón
@@ -212,61 +231,35 @@ const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
 };
 
 const Wrapper = styled.div`
-  position: fixed; /* Sit on top of the page content */
-  width: 100%; /* Full width (cover the whole page) */
-  height: 100%; /* Full height (cover the whole page) */
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
-  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: black;
+  color: #fff;
 
   .close-icon {
-    width: 100%;
-    z-index: 10;
-    color: var(--clr-black);
-    display: flex;
-    justify-content: flex-end;
-    cursor: pointer;
-
-    *:hover {
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
-      }
-
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
-      }
-
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-      }
-    }
+    display: none; /* Let Ant Design handle the close button */
   }
 
   .selector-container {
-    width: 80%;
-    height: 80%;
-    background-color: var(--clr-grey-1);
-    z-index: 5;
-    color: black;
-    padding: 2rem;
+    width: 100%; 
+    height: auto;
+    background: transparent;
+    color: #fff;
+    padding: 1rem;
     overflow: auto;
 
+    h3 {
+      color: #fff;
+    }
+
     p {
-      color: black;
+      color: #e6edf3;
+    }
+    
+    strong {
+      color: #d4af37;
     }
   }
 
@@ -275,7 +268,7 @@ const Wrapper = styled.div`
   }
 
   .error {
-    color: red !important;
+    color: #ff4d4f !important;
   }
 `;
 

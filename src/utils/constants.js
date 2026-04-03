@@ -1,9 +1,9 @@
-// export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+export const frontend_server = "http://localhost:3000";
+// export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 // export const frontend_server = "https://glowing-space-spoon-6q67564jjfx6qw-3000.app.github.dev";
 
-export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-// export const backend_server_v3 = "http://127.0.0.1:8000";
+// export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+export const backend_server_v3 = "http://127.0.0.1:8000";
 //export const backend_server_v3 = "https://leabe3.azurewebsites.net";
 // export const backend_server_v3 = "https://ubiquitous-trout-x76qp6v6v2697g-8000.app.github.dev";
 
@@ -3210,7 +3210,7 @@ export const api_list_of_players = (seasonId) =>
   `${backend_server}/leabe/1/season/${seasonId}/players`;
 
 // Constants
-export const discordUrl = "https://discord.gg/bPan7XSWf8";
+export const discordUrl = "https://discord.gg/mnJvxJBz2w";
 export const twitterUrl = "https://twitter.com/Aoe2ESP";
 
 export const AW_PLAYER_A = 0;
@@ -3250,9 +3250,8 @@ export const getMatchStatusName = (status) => {
 };
 
 export const randomAvatar = () => {
-  return `https://alexocampos.github.io/liga-espanhola-aoe2-static/avatars/avatar_${
-    Math.floor(Math.random() * 9) + 1
-  }.webp`;
+  return `https://alexocampos.github.io/liga-espanhola-aoe2-static/avatars/avatar_${Math.floor(Math.random() * 9) + 1
+    }.webp`;
 };
 
 // Player Status
@@ -3311,10 +3310,9 @@ export const PLAYERDESCANSA = {
 
 // Players APIs
 export const api_v3_list_of_players_admin = (tournamentId, filterNoGroup) =>
-  `${backend_server_v3}/api/v1/player/admin${
-    tournamentId
-      ? `?tournamentId=${tournamentId}${filterNoGroup ? "&noGroup=True" : ""}`
-      : ""
+  `${backend_server_v3}/api/v1/player/admin${tournamentId
+    ? `?tournamentId=${tournamentId}${filterNoGroup ? "&noGroup=True" : ""}`
+    : ""
   }`;
 export const api_v3_list_of_players_by_playerIds = (playerIds) =>
   `${backend_server_v3}/api/v1/player/?playerIds=${playerIds}`;
@@ -3387,8 +3385,7 @@ export const api_v3_get_matches_by_player_and_tournament = (
   tournamentId,
   excludePlayoffs
 ) =>
-  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&playerId=${playerId}${
-    excludePlayoffs ? "&excludedLeagueDays=0" : ""
+  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&playerId=${playerId}${excludePlayoffs ? "&excludedLeagueDays=0" : ""
   }`;
 export const api_v3_get_matches_by_tournament_division_group = (
   tournamentId,
@@ -3396,8 +3393,7 @@ export const api_v3_get_matches_by_tournament_division_group = (
   groupId,
   excludePlayoffs
 ) =>
-  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&divisionId=${divisionId}&groupId=${groupId}${
-    excludePlayoffs ? "&excludedLeagueDays=0" : ""
+  `${backend_server_v3}/api/v1/matches/?tournamentId=${tournamentId}&divisionId=${divisionId}&groupId=${groupId}${excludePlayoffs ? "&excludedLeagueDays=0" : ""
   }`;
 export const api_v3_update_match_by_players = (matchId) =>
   `${backend_server_v3}/api/v1/matches/${matchId}`;
@@ -3461,3 +3457,6 @@ export const api_v1_get_current_tournament = () =>
 
 export const api_v1_update_current_tournament = () =>
   `${backend_server_v3}/api/v1/tournament/current`;
+
+export const api_v3_generate_playoffs = (divisionId) =>
+  `${backend_server_v3}/api/v1/division/${divisionId}/generate-playoffs`;
