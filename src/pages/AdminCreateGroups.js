@@ -68,6 +68,11 @@ const AdminCreateGroups = () => {
   // Unassigned search
   const [searchTerm, setSearchTerm] = useState("");
 
+  // Groups View State
+  const [viewMode, setViewMode] = useState("divisions"); // 'divisions' | 'groups'
+  const [groupCounts, setGroupCounts] = useState({});
+  const [groupColumns, setGroupColumns] = useState({});
+
   // Modals
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [showInfoPopup, setShowInfoPopup] = useState(false);
@@ -294,13 +299,27 @@ const AdminCreateGroups = () => {
           if (playerMap[pid]) cols.unassigned.push(playerMap[pid]);
         });
         
+        const newGroupCounts = {};
+        const newGroupColumns = {};
         draftData.divisions.forEach(divDraft => {
           if (cols[divDraft.divisionId]) {
              divDraft.playerIds.forEach(pid => {
                if (playerMap[pid]) cols[divDraft.divisionId].push(playerMap[pid]);
              });
+
+             if (divDraft.groups && divDraft.groups.length > 0) {
+               newGroupCounts[divDraft.divisionId] = divDraft.groups.length;
+               divDraft.groups.forEach(g => {
+                 const gId = `${divDraft.divisionId}-g${g.sequence}`;
+                 newGroupColumns[gId] = g.playerIds
+                   .map(pid => playerMap[pid])
+                   .filter(p => !!p);
+               });
+             }
           }
         });
+        setGroupCounts(newGroupCounts);
+        setGroupColumns(newGroupColumns);
         
         // Catch any player that was approved but not in draft
         approvedPlayers.forEach(p => {
@@ -345,20 +364,37 @@ const AdminCreateGroups = () => {
     if (!destination) return;
     if (source.droppableId === destination.droppableId && source.index === destination.index) return;
 
-    const sourceCol = [...columns[source.droppableId]];
-    const destCol = source.droppableId === destination.droppableId ? sourceCol : [...columns[destination.droppableId]];
+    if (viewMode === "divisions") {
+      const sourceCol = [...columns[source.droppableId]];
+      const destCol = source.droppableId === destination.droppableId ? sourceCol : [...columns[destination.droppableId]];
 
-    const sourceIndexInRaw = sourceCol.findIndex((p) => String(p.playerId) === String(draggableId));
-    if (sourceIndexInRaw === -1) return;
+      const sourceIndexInRaw = sourceCol.findIndex((p) => String(p.playerId) === String(draggableId));
+      if (sourceIndexInRaw === -1) return;
 
-    const [removed] = sourceCol.splice(sourceIndexInRaw, 1);
-    destCol.splice(destination.index, 0, removed);
+      const [removed] = sourceCol.splice(sourceIndexInRaw, 1);
+      destCol.splice(destination.index, 0, removed);
 
-    setColumns((prev) => ({
-      ...prev,
-      [source.droppableId]: sourceCol,
-      [destination.droppableId]: destCol,
-    }));
+      setColumns((prev) => ({
+        ...prev,
+        [source.droppableId]: sourceCol,
+        [destination.droppableId]: destCol,
+      }));
+    } else {
+      const sourceCol = [...(groupColumns[source.droppableId] || [])];
+      const destCol = source.droppableId === destination.droppableId ? sourceCol : [...(groupColumns[destination.droppableId] || [])];
+
+      const sourceIndexInRaw = sourceCol.findIndex((p) => String(p.playerId) === String(draggableId));
+      if (sourceIndexInRaw === -1) return;
+
+      const [removed] = sourceCol.splice(sourceIndexInRaw, 1);
+      destCol.splice(destination.index, 0, removed);
+
+      setGroupColumns((prev) => ({
+        ...prev,
+        [source.droppableId]: sourceCol,
+        [destination.droppableId]: destCol,
+      }));
+    }
   };
 
   const getAvgElo = (playerId) => {
@@ -444,6 +480,90 @@ const AdminCreateGroups = () => {
     setColumns(newCols);
   };
 
+  const handleGroupsDraft = () => {
+    setViewMode("groups");
+  };
+
+  const handleAutoFillGroups = () => {
+    if (!tournamentInfo || !tournamentInfo.divisions) return;
+    
+    const newGroupCounts = { ...groupCounts };
+    const newGroupColumns = {};
+
+    tournamentInfo.divisions.forEach(div => {
+      const divPlayers = [...(columns[div.divisionId] || [])];
+      if (divPlayers.length === 0) return;
+
+      let gCount = newGroupCounts[div.divisionId];
+      if (!gCount || gCount < 1) {
+        gCount = Math.max(1, Math.ceil(divPlayers.length / 8));
+        newGroupCounts[div.divisionId] = gCount;
+      }
+
+      const groupsArray = Array.from({ length: gCount }, () => []);
+      let dir = 1;
+      let index = 0;
+
+      divPlayers.forEach(p => {
+        groupsArray[index].push(p);
+        index += dir;
+        if (index === gCount) {
+          dir = -1;
+          index = gCount - 1;
+        } else if (index === -1) {
+          dir = 1;
+          index = 0;
+        }
+      });
+
+      groupsArray.forEach((gData, i) => {
+        newGroupColumns[`${div.divisionId}-g${i + 1}`] = gData;
+      });
+    });
+
+    setGroupCounts(newGroupCounts);
+    setGroupColumns(newGroupColumns);
+  };
+
+  const handleAdjustGroupCount = (divId, delta) => {
+    const minGroups = 1;
+    const current = groupCounts[divId] || 1;
+    const nextCount = Math.max(minGroups, current + delta);
+    
+    if (nextCount !== current) {
+      const newGroupCounts = { ...groupCounts, [divId]: nextCount };
+      setGroupCounts(newGroupCounts);
+      
+      const divPlayers = [...(columns[divId] || [])];
+
+      const groupsArray = Array.from({ length: nextCount }, () => []);
+      let dir = 1;
+      let index = 0;
+      divPlayers.forEach(p => {
+        groupsArray[index].push(p);
+        index += dir;
+        if (index === nextCount) {
+          dir = -1;
+          index = nextCount - 1;
+        } else if (index === -1) {
+          dir = 1;
+          index = 0;
+        }
+      });
+
+      const updatedColumns = { ...groupColumns };
+      Object.keys(updatedColumns).forEach(k => {
+        if (k.startsWith(`${divId}-g`)) {
+          delete updatedColumns[k];
+        }
+      });
+      groupsArray.forEach((gData, i) => {
+        updatedColumns[`${divId}-g${i + 1}`] = gData;
+      });
+      setGroupColumns(updatedColumns);
+    }
+  };
+
   const handleResetDivision = (divisionId) => {
     setColumns((prev) => {
       const divPlayers = prev[divisionId] || [];
@@ -463,10 +583,25 @@ const AdminCreateGroups = () => {
         unassignedPlayers: columns.unassigned.map(p => p.playerId),
         divisions: Object.keys(columns)
           .filter(k => k !== "unassigned")
-          .map(divId => ({
-            divisionId: divId,
-            playerIds: columns[divId].map(p => p.playerId)
-          }))
+          .map(divId => {
+            const gCount = groupCounts[divId] || 0;
+            const groupsDraft = [];
+            if (gCount > 0) {
+              for (let i = 1; i <= gCount; i++) {
+                const gId = `${divId}-g${i}`;
+                groupsDraft.push({
+                  sequence: i,
+                  name: `Grupo ${i}`,
+                  playerIds: (groupColumns[gId] || []).map(p => p.playerId)
+                });
+              }
+            }
+            return {
+              divisionId: divId,
+              playerIds: columns[divId].map(p => p.playerId),
+              groups: groupsDraft.length > 0 ? groupsDraft : null
+            };
+          })
       };
       await axios.put(api_v3_save_groups_draft(tournamentId), payload, {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -516,19 +651,34 @@ const AdminCreateGroups = () => {
           {loadingPrevious && <span style={{ color: "#177ddc", fontSize: "13px" }}>Calculando...</span>}
         </div>
         <div className="actions">
-          <Link to="/admin/" className="btn-back">
-            <TfiAngleLeft />
-            Admin Home
-          </Link>
-          <button className="btn-action bg-yellow" onClick={handleAutoFill}>AUTO-FILL</button>
-          <button className="btn-action bg-yellow" onClick={handleSave}>GUARDAR</button>
+          {viewMode === "divisions" ? (
+            <>
+              <Link to="/admin/" className="btn-back">
+                <TfiAngleLeft />
+                Admin Home
+              </Link>
+              <button className="btn-action bg-cyan" onClick={handleGroupsDraft}>GROUPS DRAFT</button>
+              <button className="btn-action bg-yellow" onClick={handleAutoFill}>AUTO-FILL</button>
+              <button className="btn-action bg-yellow" onClick={handleSave}>GUARDAR</button>
+            </>
+          ) : (
+            <>
+              <button className="btn-action bg-gray" onClick={() => setViewMode("divisions")}>
+                <TfiAngleLeft /> VOLVER A DIVISIÓN
+              </button>
+              <button className="btn-action bg-cyan" onClick={handleAutoFillGroups}>AUTO-FILL</button>
+              <button className="btn-action bg-yellow" onClick={handleSave}>GUARDAR GROUPS</button>
+            </>
+          )}
         </div>
       </HeaderSection>
 
       <DragDropContext onDragEnd={onDragEnd}>
         <BoardContainer>
-          {/* LEFT SIDEBAR: UNASSIGNED PLAYERS */}
-          <Sidebar>
+          {viewMode === "divisions" ? (
+            <>
+              {/* LEFT SIDEBAR: UNASSIGNED PLAYERS */}
+              <Sidebar>
             <div className="sidebar-header">
               <h3>PLAYER ({unassignedFiltered.length})</h3>
               <input 
@@ -644,6 +794,78 @@ const AdminCreateGroups = () => {
               );
             })}
           </DivisionsGrid>
+            </>
+          ) : (
+            <GroupsGrid>
+              {tournamentInfo?.divisions.map((division) => {
+                const divPlayers = columns[division.divisionId] || [];
+                if (divPlayers.length === 0) return null;
+                const gCount = groupCounts[division.divisionId] || 1;
+                
+                return (
+                  <DivisionColumn key={division.divisionId} style={{minWidth: '300px', width: '300px', marginBottom: '0', display: 'flex', flexDirection: 'column', maxHeight: '100%'}}>
+                    <div className="div-header" style={{display: 'flex', justifyContent: 'space-between', flexShrink: 0}}>
+                      <span>{division.name} ({divPlayers.length})</span>
+                      <div style={{display: 'flex', gap: '4px', alignItems: 'center'}}>
+                        <button className="btn-reset" onClick={() => handleAdjustGroupCount(division.divisionId, -1)} disabled={gCount <= 1} style={{padding: '2px 6px'}}>-</button>
+                        <span style={{fontSize: '11px'}}>{gCount} G</span>
+                        <button className="btn-reset" onClick={() => handleAdjustGroupCount(division.divisionId, 1)} style={{padding: '2px 6px'}}>+</button>
+                      </div>
+                    </div>
+                    <div style={{display: 'flex', flexDirection: 'column', gap: '16px', padding: '12px', overflowY: 'auto', flex: 1}}>
+                      {Array.from({ length: gCount }).map((_, i) => {
+                        const groupId = `${division.divisionId}-g${i + 1}`;
+                        const gPlayers = groupColumns[groupId] || [];
+                        return (
+                          <div key={groupId} style={{background: '#1f1f1f', border: '1px solid #303030', borderRadius: '8px'}}>
+                            <div style={{padding: '6px 8px', background: '#262626', borderBottom: '1px solid #303030', fontSize: '12px', fontWeight: '500', color: '#fff'}}>Grupo {i + 1} ({gPlayers.length})</div>
+                            <Droppable droppableId={groupId}>
+                              {(provided, snapshot) => (
+                                <DivisionBody
+                                  ref={provided.innerRef}
+                                  {...provided.droppableProps}
+                                  $isDraggingOver={snapshot.isDraggingOver}
+                                  style={{padding: '8px', minHeight: '60px', gridTemplateColumns: '1fr'}}
+                                >
+                                  {gPlayers.map((player, index) => (
+                                    <Draggable key={player.playerId} draggableId={player.playerId} index={index}>
+                                      {(provided, snapshot) => (
+                                        <PlayerCard
+                                          ref={provided.innerRef}
+                                          {...provided.draggableProps}
+                                          {...provided.dragHandleProps}
+                                          $isDragging={snapshot.isDragging}
+                                        >
+                                          <span className="player-name">{player.username}</span>
+                                          <span className="player-elo">
+                                            {loadingElo[player.playerId] ? "..." : getAvgElo(player.playerId)}
+                                          </span>
+                                          <div className="icons">
+                                            <InfoCircleOutlined
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                setSelectedPlayer(player);
+                                                setShowInfoPopup(true);
+                                              }}
+                                            />
+                                          </div>
+                                        </PlayerCard>
+                                      )}
+                                    </Draggable>
+                                  ))}
+                                  {provided.placeholder}
+                                </DivisionBody>
+                              )}
+                            </Droppable>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </DivisionColumn>
+                );
+              })}
+            </GroupsGrid>
+          )}
         </BoardContainer>
       </DragDropContext>
 
@@ -787,6 +1009,18 @@ const HeaderSection = styled.div`
         border: 1px solid #177ddc;
       }
 
+      &.bg-cyan {
+        background: #13c2c2;
+        color: #fff;
+        border: 1px solid #13c2c2;
+      }
+
+      &.bg-gray {
+        background: #434343;
+        color: #fff;
+        border: 1px solid #434343;
+      }
+
       &:hover {
         background: #40a9ff;
         border-color: #40a9ff;
@@ -803,6 +1037,26 @@ const BoardContainer = styled.div`
   @media (max-width: 900px) {
     flex-direction: column;
     height: auto;
+  }
+`;
+
+const GroupsGrid = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  padding-bottom: 8px;
+  
+  &::-webkit-scrollbar {
+    height: 8px;
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #434343;
+    border-radius: 4px;
   }
 `;
 
