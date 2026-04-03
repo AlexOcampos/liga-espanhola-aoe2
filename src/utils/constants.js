@@ -3358,6 +3358,12 @@ export const api_v3_list_of_tournaments = () =>
 export const api_v3_get_tournament_by_id = (tournamentId) =>
   `${backend_server_v3}/api/v1/tournament/${tournamentId}`;
 
+export const api_v3_get_groups_draft = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}/groups-draft`;
+
+export const api_v3_save_groups_draft = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}/groups-draft`;
+
 export const api_v3_update_tournament_by_id = (tournamentId) =>
   `${backend_server_v3}/api/v1/tournament/${tournamentId}`;
 

@@ -11,6 +11,8 @@ import {
   api_v3_get_classification,
   api_v3_get_aoe2_player_info,
   api_v3_list_of_tournaments,
+  api_v3_save_groups_draft,
+  api_v3_get_groups_draft,
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 import { Loading, Aoe2InfoPopup } from "../components";
@@ -109,6 +111,21 @@ const AdminCreateGroups = () => {
   };
 
   const fetchPlayerElo = async (playerId) => {
+    const cacheKey = `aoe2info_${playerId}`;
+    const cachedData = localStorage.getItem(cacheKey);
+    if (cachedData) {
+      try {
+        const { avgElo, timestamp } = JSON.parse(cachedData);
+        // 30 minutes = 30 * 60 * 1000 = 1800000 ms
+        if (Date.now() - timestamp < 1800000) {
+          setPlayerEloMap((prev) => ({ ...prev, [playerId]: avgElo }));
+          return;
+        }
+      } catch (e) {
+        // Ignorar el error y volver a cargar
+      }
+    }
+
     setLoadingElo((prev) => ({ ...prev, [playerId]: true }));
     try {
       const response = await axios.get(api_v3_get_aoe2_player_info(playerId), {
@@ -116,6 +133,8 @@ const AdminCreateGroups = () => {
       });
       const avgElo = response.data.aoe2Info?.avgElo || 0;
       setPlayerEloMap((prev) => ({ ...prev, [playerId]: avgElo }));
+      
+      localStorage.setItem(cacheKey, JSON.stringify({ avgElo, timestamp: Date.now() }));
     } catch (error) {
       console.error(`Error fetching elo for player ${playerId}:`, error);
     }
@@ -248,6 +267,17 @@ const AdminCreateGroups = () => {
       setPlayers(approvedPlayers);
       approvedPlayers.forEach((p) => fetchPlayerElo(p.playerId));
 
+      // fetch draft
+      let draftData = null;
+      try {
+        const draftRes = await axios.get(api_v3_get_groups_draft(tournamentId), {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        draftData = draftRes.data;
+      } catch (err) {
+        // En caso de que no exista el draft (404) o error
+      }
+
       // Construct Initial DnD Columns
       const cols = { unassigned: [] };
       if (tInfo && tInfo.divisions) {
@@ -256,14 +286,42 @@ const AdminCreateGroups = () => {
         });
       }
 
-      approvedPlayers.forEach((p) => {
-        const divId = pDivMap[p.playerId];
-        if (divId && cols[divId]) {
-          cols[divId].push(p);
-        } else {
-          cols.unassigned.push(p);
-        }
-      });
+      if (draftData && draftData.unassignedPlayers) {
+        const playerMap = {};
+        approvedPlayers.forEach(p => { playerMap[p.playerId] = p; });
+        
+        draftData.unassignedPlayers.forEach(pid => {
+          if (playerMap[pid]) cols.unassigned.push(playerMap[pid]);
+        });
+        
+        draftData.divisions.forEach(divDraft => {
+          if (cols[divDraft.divisionId]) {
+             divDraft.playerIds.forEach(pid => {
+               if (playerMap[pid]) cols[divDraft.divisionId].push(playerMap[pid]);
+             });
+          }
+        });
+        
+        // Catch any player that was approved but not in draft
+        approvedPlayers.forEach(p => {
+          let found = draftData.unassignedPlayers.includes(p.playerId);
+          if (!found) {
+             draftData.divisions.forEach(d => {
+                if (d.playerIds.includes(p.playerId)) found = true;
+             });
+          }
+          if (!found) cols.unassigned.push(p);
+        });
+      } else {
+        approvedPlayers.forEach((p) => {
+          const divId = pDivMap[p.playerId];
+          if (divId && cols[divId]) {
+            cols[divId].push(p);
+          } else {
+            cols.unassigned.push(p);
+          }
+        });
+      }
 
       // Sort unassigned by default (elo or name won't have elo yet, but that's fine)
       setColumns(cols);
@@ -395,10 +453,26 @@ const AdminCreateGroups = () => {
     });
   };
 
-  const handleSave = () => {
-    // Collect the configuration from the columns and save
-    console.log("Saving new group config", columns);
-    alert("Guadado exitoso! (Mocked)");
+  const handleSave = async () => {
+    try {
+      const payload = {
+        tournamentId: tournamentId,
+        unassignedPlayers: columns.unassigned.map(p => p.playerId),
+        divisions: Object.keys(columns)
+          .filter(k => k !== "unassigned")
+          .map(divId => ({
+            divisionId: divId,
+            playerIds: columns[divId].map(p => p.playerId)
+          }))
+      };
+      await axios.put(api_v3_save_groups_draft(tournamentId), payload, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      alert("Draft guardado exitosamente!");
+    } catch (err) {
+      console.error("Error saving draft:", err);
+      alert("Error al guardar el draft.");
+    }
   };
 
   if (loadingTournament || loadingPlayers || loadingClassifications) {
