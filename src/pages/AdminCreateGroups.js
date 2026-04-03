@@ -422,12 +422,11 @@ const AdminCreateGroups = () => {
           <h2>Admin Groups Management</h2>
           <div className="underline"></div>
         </div>
-        <div className="previous-selector" style={{ display: "flex", alignItems: "center", gap: "8px", flex: 1, paddingLeft: "24px" }}>
-          <span style={{ color: "#fff", fontSize: "14px", fontWeight: "600" }}>Torneo Anterior:</span>
+        <div className="previous-selector">
+          <span>Torneo Anterior:</span>
           <select 
             value={previousTournamentId} 
             onChange={(e) => setPreviousTournamentId(e.target.value)}
-            style={{ padding: "6px 10px", borderRadius: "6px", background: "#1f1f1f", color: "#fff", border: "1px solid #434343", fontSize: "14px", minWidth: "200px" }}
             disabled={loadingPrevious}
           >
             <option value="">-- Ninguno --</option>
@@ -615,6 +614,13 @@ const HeaderSection = styled.div`
   margin-bottom: 24px;
   border-bottom: 1px solid #303030;
   padding-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
   .title {
     h2 {
@@ -628,9 +634,48 @@ const HeaderSection = styled.div`
     }
   }
 
+  .previous-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    padding-left: 24px;
+    
+    span {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #1f1f1f;
+      color: #fff;
+      border: 1px solid #434343;
+      font-size: 14px;
+      min-width: 200px;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      padding-left: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+  }
+
   .actions {
     display: flex;
     gap: 16px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    @media (max-width: 900px) {
+      width: 100%;
+    }
 
     .btn-back {
       display: flex;
@@ -677,6 +722,11 @@ const BoardContainer = styled.div`
   display: flex;
   gap: 24px;
   height: calc(100vh - 200px);
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    height: auto;
+  }
 `;
 
 const Sidebar = styled.div`
@@ -687,6 +737,11 @@ const Sidebar = styled.div`
   border: 1px solid #303030;
   border-radius: 8px;
   padding: 16px;
+
+  @media (max-width: 900px) {
+    width: 100%;
+    max-height: 400px;
+  }
 
   .sidebar-header {
     display: flex;
@@ -751,6 +806,14 @@ const DivisionsGrid = styled.div`
   overflow-y: auto;
   padding-right: 8px;
   padding-bottom: 16px;
+  
+  @media (max-width: 900px) {
+    column-width: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: visible;
+  }
   
   &::-webkit-scrollbar {
     width: 6px;
