@@ -340,7 +340,7 @@ const AdminCreateGroups = () => {
   }, [tournamentId]);
 
   const onDragEnd = (result) => {
-    const { source, destination } = result;
+    const { source, destination, draggableId } = result;
 
     if (!destination) return;
     if (source.droppableId === destination.droppableId && source.index === destination.index) return;
@@ -348,7 +348,10 @@ const AdminCreateGroups = () => {
     const sourceCol = [...columns[source.droppableId]];
     const destCol = source.droppableId === destination.droppableId ? sourceCol : [...columns[destination.droppableId]];
 
-    const [removed] = sourceCol.splice(source.index, 1);
+    const sourceIndexInRaw = sourceCol.findIndex((p) => String(p.playerId) === String(draggableId));
+    if (sourceIndexInRaw === -1) return;
+
+    const [removed] = sourceCol.splice(sourceIndexInRaw, 1);
     destCol.splice(destination.index, 0, removed);
 
     setColumns((prev) => ({
