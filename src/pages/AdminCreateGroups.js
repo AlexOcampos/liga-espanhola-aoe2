@@ -468,9 +468,11 @@ const AdminCreateGroups = () => {
     const divAvgElo = {};
     currentDivs.forEach(div => {
       const divPlayers = newCols[div.divisionId];
-      if (divPlayers.length > 0) {
-        const sumElo = divPlayers.reduce((sum, p) => sum + getAvgElo(p.playerId), 0);
-        divAvgElo[div.divisionId] = sumElo / divPlayers.length;
+      const validPlayers = divPlayers.filter(p => getAvgElo(p.playerId) > 0);
+      
+      if (validPlayers.length > 0) {
+        const sumElo = validPlayers.reduce((sum, p) => sum + getAvgElo(p.playerId), 0);
+        divAvgElo[div.divisionId] = sumElo / validPlayers.length;
       } else {
         divAvgElo[div.divisionId] = 0;
       }
