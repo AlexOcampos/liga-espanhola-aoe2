@@ -725,6 +725,11 @@ const AdminCreateGroups = () => {
                             {...provided.dragHandleProps}
                             $isDragging={snapshot.isDragging}
                           >
+                            {prevPlayerDivisions[player.playerId] !== undefined && (
+                              <Tooltip title="Participó en el torneo anterior">
+                                <ParticipationDot />
+                              </Tooltip>
+                            )}
                             <span className="player-name">{player.username}</span>
                             <span className="player-elo">
                                {loadingElo[player.playerId] ? "..." : getAvgElo(player.playerId)}
@@ -781,6 +786,11 @@ const AdminCreateGroups = () => {
                                   {...provided.dragHandleProps}
                                   $isDragging={snapshot.isDragging}
                                 >
+                                  {prevPlayerDivisions[player.playerId] !== undefined && (
+                                    <Tooltip title="Participó en el torneo anterior">
+                                      <ParticipationDot />
+                                    </Tooltip>
+                                  )}
                                   <span className="player-name">{player.username}</span>
                                   <span className="player-elo">
                                     {loadingElo[player.playerId] ? "..." : getAvgElo(player.playerId)}
@@ -854,6 +864,11 @@ const AdminCreateGroups = () => {
                                           {...provided.dragHandleProps}
                                           $isDragging={snapshot.isDragging}
                                         >
+                                          {prevPlayerDivisions[player.playerId] !== undefined && (
+                                            <Tooltip title="Participó en el torneo anterior">
+                                              <ParticipationDot />
+                                            </Tooltip>
+                                          )}
                                           <span className="player-name">{player.username}</span>
                                           <span className="player-elo">
                                             {loadingElo[player.playerId] ? "..." : getAvgElo(player.playerId)}
@@ -1272,4 +1287,15 @@ const PlayerCard = styled.div`
       color: #40a9ff;
     }
   }
+`;
+
+const ParticipationDot = styled.span`
+  width: 8px;
+  height: 8px;
+  background-color: #52c41a;
+  border-radius: 50%;
+  margin-right: 8px;
+  display: inline-block;
+  flex-shrink: 0;
+  cursor: help;
 `;
