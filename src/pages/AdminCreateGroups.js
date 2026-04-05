@@ -13,6 +13,7 @@ import {
   api_v3_list_of_tournaments,
   api_v3_save_groups_draft,
   api_v3_get_groups_draft,
+  api_v1_get_hall_of_fame,
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 import { Loading, Aoe2InfoPopup } from "../components";
@@ -166,6 +167,26 @@ const AdminCreateGroups = () => {
       const newRelegations = [];
       const newPrevPlayerDivs = {};
 
+      // 1) Fetch Hall of Fame to get promotions & relegations directly
+      try {
+        const hofRes = await axios.get(api_v1_get_hall_of_fame(prevTId), {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        if (hofRes.data && hofRes.data.divisions) {
+          hofRes.data.divisions.forEach(div => {
+            if (div.promotions) {
+              div.promotions.forEach(p => newPromotions.push(p.playerId));
+            }
+            if (div.relegations) {
+              div.relegations.forEach(p => newRelegations.push(p.playerId));
+            }
+          });
+        }
+      } catch (err) {
+        console.error("Error fetching Hall of Fame for previous tournament:", err);
+      }
+
+      // 2) Keep fetching classifications to map ALL players to their previous division sequence
       if (prevTInfo && prevTInfo.divisions) {
         for (const division of prevTInfo.divisions) {
           if (!division.groups) continue;
@@ -182,18 +203,6 @@ const AdminCreateGroups = () => {
                 playersData.forEach(p => {
                   newPrevPlayerDivs[p.playerId] = division.sequence;
                 });
-
-                const sortedPlayers = [...playersData].sort((a, b) => {
-                  if (a.position === null) return 1;
-                  if (b.position === null) return -1;
-                  return a.position - b.position;
-                });
-
-                const validPlayers = sortedPlayers.filter(p => p.position !== null);
-                if (validPlayers.length > 0) {
-                  newPromotions.push(validPlayers[0].playerId);
-                  newRelegations.push(validPlayers[validPlayers.length - 1].playerId);
-                }
               }
             } catch (err) {
               console.error(`Error fetching classification div ${division.divisionId} group ${group.groupId}:`, err);
@@ -489,6 +498,11 @@ const AdminCreateGroups = () => {
       }
     });
 
+    // FASE 4: Sort players inside each division by average ELO (highest to lowest)
+    Object.keys(newCols).forEach(key => {
+      newCols[key].sort((a, b) => getAvgElo(b.playerId) - getAvgElo(a.playerId));
+    });
+
     setColumns(newCols);
   };
 
@@ -503,7 +517,11 @@ const AdminCreateGroups = () => {
     const newGroupColumns = {};
 
     tournamentInfo.divisions.forEach(div => {
-      const divPlayers = [...(columns[div.divisionId] || [])];
+      const divPlayers = [...(columns[div.divisionId] || [])].sort((a, b) => {
+        const eloA = playerEloMap[a.playerId] || 0;
+        const eloB = playerEloMap[b.playerId] || 0;
+        return eloB - eloA;
+      });
       if (divPlayers.length === 0) return;
 
       let gCount = newGroupCounts[div.divisionId];
@@ -546,7 +564,11 @@ const AdminCreateGroups = () => {
       const newGroupCounts = { ...groupCounts, [divId]: nextCount };
       setGroupCounts(newGroupCounts);
       
-      const divPlayers = [...(columns[divId] || [])];
+      const divPlayers = [...(columns[divId] || [])].sort((a, b) => {
+        const eloA = playerEloMap[a.playerId] || 0;
+        const eloB = playerEloMap[b.playerId] || 0;
+        return eloB - eloA;
+      });
 
       const groupsArray = Array.from({ length: nextCount }, () => []);
       let dir = 1;
@@ -874,6 +896,12 @@ const AdminCreateGroups = () => {
                                             {loadingElo[player.playerId] ? "..." : getAvgElo(player.playerId)}
                                           </span>
                                           <div className="icons">
+                                            {dynamicPromotions.includes(player.playerId) && (
+                                              <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/promotion.png" alt="promotion" width="16"/>
+                                            )}
+                                            {dynamicRelegations.includes(player.playerId) && (
+                                              <img src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/relegation.png" alt="relegation" width="16"/>
+                                            )}
                                             <InfoCircleOutlined
                                               onClick={(e) => {
                                                 e.stopPropagation();

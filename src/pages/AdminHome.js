@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { ButtonModern, Loading, TournamentSelector } from "../components";
 import { ImageWithFallback } from "../components/match";
 import { useNavContext } from "../context/nav_context";
-import { FiSettings } from "react-icons/fi";
+import { FiSettings, FiAward } from "react-icons/fi";
 import {
   TfiUser,
   TfiViewListAlt,
@@ -192,10 +192,16 @@ const ActionButtons = ({ currentTournament }) => {
         description="Editar detalles del torneo (mapas, imagen, descripciones, etc.)"
       />
       <ActionItem
-        icon={<TfiUser />}
+        icon={<FiAward />}
         text="Gestionar mods"
         link="/admin/mods"
         description="Gestionar moderadores de la plataforma"
+      />
+      <ActionItem
+        icon={<FiAward />}
+        text={`Hall of Fame ${currentTournament.name.replace("Temporada ", "T")}`}
+        link={`/admin/tournament/${currentTournament.id}/hall-of-fame`}
+        description="Gestionar el Hall of Fame de la temporada"
       />
     </Content>
   );

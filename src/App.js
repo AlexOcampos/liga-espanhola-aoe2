@@ -9,6 +9,7 @@ import {
   ModManagementPage,
   AdminDivisions,
   AdminGroupPlayers,
+  AdminHallOfFame,
   AdminHome,
   AdminMatches,
   AdminRegistrations,
@@ -167,6 +168,11 @@ function App() {
               element={<AdminGroupPlayers />}
             />
             <Route exact path="/admin/mods" element={<ModManagementPage />} />
+            <Route
+              exact
+              path="/admin/tournament/:tournamentId/hall-of-fame"
+              element={<AdminHallOfFame />}
+            />
             {/*< Route exact path="/admin/groups">
           <AdminGroups />
         </Route>
