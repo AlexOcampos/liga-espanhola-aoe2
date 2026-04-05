@@ -16,7 +16,7 @@ import {
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 import { Loading, Aoe2InfoPopup } from "../components";
-import { Modal } from "antd";
+import { Modal, Tooltip } from "antd";
 import { InfoCircleOutlined } from "@ant-design/icons";
 
 const AOE2_RESOURCES = [
@@ -358,6 +358,18 @@ const AdminCreateGroups = () => {
     loadAllData();
   }, [tournamentId]);
 
+  const handleReloadElos = () => {
+    Object.keys(localStorage).forEach((key) => {
+      if (key.startsWith("aoe2info_")) {
+        localStorage.removeItem(key);
+      }
+    });
+
+    players.forEach((p) => {
+      fetchPlayerElo(p.playerId);
+    });
+  };
+
   const onDragEnd = (result) => {
     const { source, destination, draggableId } = result;
 
@@ -658,6 +670,12 @@ const AdminCreateGroups = () => {
                 Admin Home
               </Link>
               <button className="btn-action bg-cyan" onClick={handleGroupsDraft}>GROUPS DRAFT</button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '8px' }}>
+                <button className="btn-action bg-gray" onClick={handleReloadElos}>RELOAD ELOS</button>
+                <Tooltip title="La info de elo se cachea durante 30 minutos">
+                  <InfoCircleOutlined style={{ color: "#a6a6a6", cursor: "pointer", fontSize: '16px' }} />
+                </Tooltip>
+              </div>
               <button className="btn-action bg-yellow" onClick={handleAutoFill}>AUTO-FILL</button>
               <button className="btn-action bg-yellow" onClick={handleSave}>GUARDAR</button>
             </>
