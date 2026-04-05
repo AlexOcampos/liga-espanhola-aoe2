@@ -807,8 +807,8 @@ const MatchPage = () => {
       )}
 
       <ColumnLeft>
-        <WidgetHeader>
-          <Row>
+        <WidgetHeader className="glass-card" style={{ background: "transparent", borderColor: "rgba(255,255,255,0.1)" }}>
+          <Row style={{ border: "none" }}>
             <div className={`status ${matchStatus.toLowerCase()}`}>
               {getMatchStatusName(matchStatus)}
             </div>
@@ -817,16 +817,16 @@ const MatchPage = () => {
             <div className="info-match">
               <div className="summary-column-left">
                 {match.phase === "PLAYOFF" ? (
-                  <h2>Playoff {match.playoffType}</h2>
+                  <h2 className="gradient-text">Playoff {match.playoffType}</h2>
                 ) : (
                   ""
                 )}
                 {match.phase === "REGULAR_LEAGUE" ? (
-                  <h2>Jornada {match.leagueDay}</h2>
+                  <h2 className="gradient-text">Jornada {match.leagueDay}</h2>
                 ) : (
                   ""
                 )}
-                <span>
+                <span className="gradient-text" style={{ fontSize: "1.2rem" }}>
                   <b>{playerA.username}</b> vs <b>{playerB.username}</b>
                 </span>
               </div>
@@ -849,9 +849,9 @@ const MatchPage = () => {
               </div>
             </div>
           </Row>
-          <Row>
+          <Row style={{ border: "none" }}>
             <div className="result-info">
-              <PlayerIcon key={playerA.playerId}>
+              <PlayerIcon className="glass-card" key={playerA.playerId} style={{ border: "none", background: "rgba(0,0,0,0.3)" }}>
                 <ImageWithFallback
                   src={playerA.discordAvatarURL || randomAvatar()}
                   alt={playerA.username}
@@ -863,7 +863,7 @@ const MatchPage = () => {
                 {matchResultA} : {matchResultB}{" "}
                 <span style={{ fontSize: "0.8rem" }}>{matchResultAWB}</span>
               </div>
-              <PlayerIcon key={playerB.playerId}>
+              <PlayerIcon className="glass-card" key={playerB.playerId} style={{ border: "none", background: "rgba(0,0,0,0.3)" }}>
                 <ImageWithFallback
                   src={playerB.discordAvatarURL || randomAvatar()}
                   alt={playerB.username}
@@ -890,20 +890,20 @@ const MatchPage = () => {
           errorPlayer={errorPlayer}
         />
       </ColumnLeft>
-      <ColumnRight>
+      <ColumnRight className="glass-card" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
         <StreamerMenu
           matchId={matchId}
           tournamentId={tournamentId}
           isAdmin={isAdmin}
         />
         {isAdmin ? (
-          <AdminOptions>
-            <h4>Opciones de Admin</h4>
+          <AdminOptions className="glass-card" style={{ padding: "1.5rem", marginBottom: "2rem" }}>
+            <h4 className="gradient-text">Opciones de Admin</h4>
             <div className="match-status">
               <h5>Estado de la partida</h5>
               <p>Actual: {matchStatus}</p>
               <button
-                className="btn"
+                className="btn-premium"
                 onClick={() =>
                   updateMatch({
                     ...match,
@@ -969,9 +969,9 @@ const MatchPage = () => {
         ) : (
           ""
         )}
-        <Row>
+        <Row style={{ border: "none" }}>
           <Column>
-            <h2>Fecha</h2>
+            <h2 className="gradient-text">Fecha</h2>
             {!showDateTimePicker ? (
               <div className="date-selector">
                 <TfiCalendar />
@@ -1024,9 +1024,9 @@ const MatchPage = () => {
           </Column>
         </Row>
         {!isPublic && !tournamentDetailsLoading ? (
-          <Row>
+          <Row style={{ border: "none" }}>
             <Column>
-              <h2>Antes de empezar</h2>
+              <h2 className="gradient-text">Antes de empezar</h2>
               {match.gamesFormat !== "BO1" ? (
                 <div className="draft-form">
                   <a
@@ -1614,10 +1614,11 @@ const ResultsForm = styled.div`
   margin-bottom: 4rem;
 
   .games-form {
-    background-color: var(--clr-grey-c);
-    border: 2px solid var(--clr-grey-d);
-    border-radius: 10px;
-    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
   }
 
   .game-selector {
@@ -1705,8 +1706,9 @@ const ResultsForm = styled.div`
     align-items: center;
     padding-left: 2rem;
     padding-right: 2rem;
-    background-color: var(--clr-grey-d);
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
   }
   .winner-item {
     width: 40%;

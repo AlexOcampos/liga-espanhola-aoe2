@@ -276,9 +276,9 @@ const CalendarHome = ({
   }
 
   return (
-    <Wrapper isPrivate={isPrivate}>
+    <Wrapper className="glass-card" isPrivate={isPrivate}>
       <Column>
-        <h4>Calendario</h4>
+        <h4 className="gradient-text">Calendario</h4>
         {errorMatches ? (
           <p>
             <i>
@@ -306,19 +306,19 @@ const CalendarHome = ({
                       <MonthLabel>{getMonthAbbreviation(day)}</MonthLabel>
                     </MonthBar>
                   )}
-                  <DayBox
-                    style={{
-                      backgroundColor: day
-                        ? getColorForDate(
-                          day,
-                          getMilestonesForDate(day).length > 0,
-                          getMatchesForDate(day).length > 0
-                        )
-                        : "transparent",
-                    }}
-                    className={`${isCurrentDate(day) ? "current-day" : ""} ${isSelected ? "selected-day" : ""
-                      }`}
-                  >
+                    <DayBox
+                      style={{
+                        backgroundColor: day
+                          ? getColorForDate(
+                            day,
+                            getMilestonesForDate(day).length > 0,
+                            getMatchesForDate(day).length > 0
+                          )
+                          : "transparent",
+                      }}
+                      className={`day-box ${isCurrentDate(day) ? "current-day" : ""} ${isSelected ? "selected-day" : ""
+                        }`}
+                    >
                     {day ? day.getDate() : ""}
                     {getMilestonesForDate(day).length > 0 && (
                       <MilestoneIndicator />
@@ -332,7 +332,7 @@ const CalendarHome = ({
       </Column>
       <Column>
         <Content>
-          <h3>{selectedDate}</h3>{" "}
+          <h3 className="gradient-text">{selectedDate}</h3>{" "}
           {/* Asegúrate de formatear selectedDate para mostrarlo */}
           {selectedMilestones.length > 0 && (
             <div style={{ marginTop: "1rem" }}>
@@ -499,7 +499,7 @@ const Wrapper = styled.section`
   display: flex;
   width: 100%;
 
-  border: 1px solid ${(props) => (props.isPrivate ? "yellow" : "var(--clr-grey-9)")};
+  border: 1px solid ${(props) => (props.isPrivate ? "yellow" : "transparent")};
   border-radius: 0.75rem;
   padding: 1rem;
   //margin: 1vh;
@@ -548,6 +548,14 @@ const DayBox = styled.div`
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
 
   @media (max-width: 1000px) {
     margin: 0.2rem;

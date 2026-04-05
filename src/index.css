@@ -483,3 +483,88 @@ h2.dark-special-title {
   font-size: 16px;
 }
 
+/* Premium Redesign Utilities */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 0.75rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--clr-violet) 0%, var(--clr-primary-light-1) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.btn-premium {
+  padding: 0.8rem 1.2rem;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.8rem;
+  color: var(--clr-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  backdrop-filter: blur(5px);
+  text-decoration: none;
+}
+
+.btn-premium:hover {
+  background: var(--clr-white);
+  color: var(--clr-black);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btn-premium > * {
+  margin: 0;
+}
+
+.btn-premium a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gradient-banner {
+  background: linear-gradient(90deg, #1e0036 0%, #30001a 50%, #440000 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.gradient-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(123, 97, 255, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: relative;
+  background: radial-gradient(circle at top right, rgba(123, 97, 255, 0.15), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(230, 62, 62, 0.1), transparent 40%);
+}
+

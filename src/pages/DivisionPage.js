@@ -162,7 +162,8 @@ const DivisionPage = () => {
           <span className="separator">&gt;</span>
           <span
             onClick={() => setShowDivisions(!showDivisions)}
-            className="div-name"
+            className="div-name gradient-text"
+            style={{ fontWeight: "bold", fontSize: "1.2rem" }}
           >
             {division.name}
           </span>
@@ -298,20 +299,32 @@ const GroupInfo = styled.div`
   }
 
   .group-sel {
-    border: 1px solid var(--clr-grey-1);
+    border: 1px solid rgba(255,255,255,0.1);
     padding: 0.7rem;
     border-radius: 8px;
     cursor: pointer;
     display: flex;
     align-items: center;
-    display: flex;
-    align-items: center;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
   }
+
+  .group-sel:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-2px);
+  }
+
   .selected {
-    background-color: var(--clr-grey-1);
-    color: var(--clr-black);
+    background: linear-gradient(135deg, var(--clr-violet) 0%, var(--clr-primary-light-4) 100%);
+    color: var(--clr-white);
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(123, 97, 255, 0.4);
     a {
-      color: var(--clr-black);
+      color: var(--clr-white);
+      font-weight: bold;
     }
   }
 

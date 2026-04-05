@@ -435,11 +435,21 @@ const Nav = () => {
 const NavBar = styled.header`
   padding-left: 4rem;
   padding-right: 4rem;
-  margin-top: 0.5rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(10, 5, 20, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+
   .nav-header {
     display: flex;
     align-items: center;
@@ -449,6 +459,10 @@ const NavBar = styled.header`
       width: 80px;
       margin: 0;
       cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    img:hover {
+      transform: scale(1.05);
     }
   }
 
@@ -461,12 +475,14 @@ const NavBar = styled.header`
       list-style: none;
     }
     a {
-      color: var(--clr-grey-2);
-      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
       text-transform: uppercase;
       letter-spacing: var(--spacing);
       padding: 0.5rem;
+      transition: color 0.2s ease;
       &:hover {
+        color: var(--clr-white);
         border-bottom: 2px solid var(--clr-primary);
       }
     }
@@ -476,21 +492,26 @@ const NavBar = styled.header`
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
+    align-items: center;
     width: 30%;
+    gap: 0.5rem;
   }
 
   .nav-toggle {
-    display: none; // Hide on big screens
-    background: transparent;
-    border: transparent;
-    color: var(--clr-primary-dark-1);
+    display: none;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    color: var(--clr-white);
     cursor: pointer;
+    padding: 0.3rem 0.5rem;
     svg {
-      font-size: 2rem;
+      font-size: 1.6rem;
     }
   }
 
   .active {
+    color: var(--clr-white) !important;
     border-bottom: 2px solid var(--clr-primary);
     padding-bottom: 0.5rem;
     font-weight: bold;
@@ -515,12 +536,19 @@ const Search = styled.div`
   display: flex;
   align-items: center;
   color: var(--clr-white);
-  background-color: var(--clr-grey-c);
-  border: 1px solid var(--clr-grey-e);
-  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
   padding-left: 1rem;
-  height: 3rem;
+  height: 2.6rem;
   width: 30%;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:focus-within {
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.2);
+  }
 
   input,
   svg {
@@ -529,16 +557,20 @@ const Search = styled.div`
   }
 
   svg {
-    background-color: var(--clr-grey-c);
+    background: transparent;
+    opacity: 0.7;
   }
 
   input {
     margin-left: 0.5rem;
-    background-color: var(--clr-grey-c);
+    background: transparent;
     color: var(--clr-white);
     border: none;
     height: 100%;
     width: 100%;
+    &::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
     &:focus {
       outline: none;
     }
@@ -554,9 +586,11 @@ const Search = styled.div`
 
 const SearchBox = styled.div`
   color: var(--clr-white);
-  background-color: var(--clr-grey-c);
-  border: 1px solid var(--clr-grey-e);
-  border-radius: 10px;
+  background: rgba(12, 6, 28, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
   overflow: auto;
   z-index: 101;
 
@@ -700,37 +734,54 @@ const Social = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 0.4rem;
+
   .log-in-btn {
     font-family: "Raleway";
     cursor: pointer;
-    height: 1.8rem;
-    padding-left: 0.4rem;
-    padding-right: 0.4rem;
+    height: 2.2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
     padding-top: 0;
     padding-bottom: 0;
-
+    border-radius: 999px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--clr-grey-1);
-    border: 1px solid var(--clr-discord);
-    color: var(--clr-discord);
+    gap: 0.4rem;
+    background: linear-gradient(135deg, #5865f2 0%, #404eed 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4);
 
     img {
       margin: 0;
-      height: 1.5rem;
-      width: 1.5rem;
+      height: 1.2rem;
+      width: 1.2rem;
     }
   }
 
   .log-in-btn:hover {
-    background-color: var(--clr-discord-hover-light);
+    opacity: 0.85;
+    transform: translateY(-1px);
   }
+
   .rrss {
     width: 2rem;
     height: 2rem;
     cursor: pointer;
-    margin: 0.5rem;
+    margin: 0.3rem;
+    border-radius: 8px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.8;
+  }
+
+  .rrss:hover {
+    transform: translateY(-2px);
+    opacity: 1;
   }
 
   @media (max-width: 992px) {
@@ -744,34 +795,42 @@ const UserLogged = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid var(--clr-discord);
-  border-radius: 1rem;
-  padding: 0.1rem;
-  transition: 0.5s;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem 0.25rem 0.25rem;
+  transition: background 0.25s ease, transform 0.2s ease;
   cursor: pointer;
 
   a {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 0.5rem;
   }
 
   img {
-    width: 2.5rem;
-    border-radius: 1rem;
-    margin-right: 0.3rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.2);
   }
+
   span {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
     margin-right: 0.2rem;
   }
 
-  :hover {
-    background-color: var(--clr-discord-hover-light);
-    border-radius: 1rem;
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
   }
+
   a:hover {
-    color: var(--clr-black);
+    color: var(--clr-white);
   }
 
   @media (max-width: 800px) {

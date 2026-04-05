@@ -35,7 +35,7 @@ const PlayerProfileCard = ({
     return <Wrapper>Error cargando la info del jugador</Wrapper>;
 
   return (
-    <Wrapper>
+    <Wrapper className="glass-card" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
       <PlayerInfo
         player={player}
         clanInfo={clanInfo}
@@ -53,9 +53,7 @@ const PlayerProfileCard = ({
 };
 
 const Wrapper = styled.section`
-  border: 1px solid var(--clr-violet);
-  border-radius: 20px;
-  padding: 1rem;
+  padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 `;

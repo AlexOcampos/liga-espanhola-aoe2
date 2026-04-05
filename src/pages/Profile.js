@@ -288,8 +288,8 @@ const Profile = () => {
           />
         )}
 
-        <div className="history-section">
-          <h4>Histórico participaciones LEA</h4>
+        <div className="history-section glass-card" style={{ padding: "1.5rem", marginTop: "2rem" }}>
+          <h4 className="gradient-text">Histórico participaciones LEA</h4>
           <TournamentHistory
             tournamentHistory={playerData.tournamentHistory}
             tournaments={tournaments}
@@ -298,7 +298,7 @@ const Profile = () => {
       </Column>
 
       <Column>
-        <div className="row-statistics">
+        <div className="row-statistics glass-card" style={{ padding: "1.5rem" }}>
           <TournamentSelect
             tournaments={tournaments}
             selectedId={selectedTournamentId}
@@ -308,13 +308,13 @@ const Profile = () => {
           {selectedTournamentId && matchesByTournament[selectedTournamentId] ? (
             <>
               <MatchList
-                title="Playoffs"
+                title={<span className="gradient-text">Playoffs</span>}
                 matches={matchesByTournament[selectedTournamentId].filter(
                   (match) => match.phase === "PLAYOFF"
                 )}
               />
               <MatchList
-                title="Liga"
+                title={<span className="gradient-text">Liga</span>}
                 matches={matchesByTournament[selectedTournamentId].filter(
                   (match) => match.phase === "REGULAR_LEAGUE"
                 )}
@@ -341,10 +341,6 @@ const Column = styled.div`
   flex: 1;
   min-width: 300px;
   margin: 1rem;
-
-  .history-section {
-    margin-top: 2rem;
-  }
 `;
 
 export default Profile;

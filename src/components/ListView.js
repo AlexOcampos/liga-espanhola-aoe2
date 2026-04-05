@@ -10,7 +10,7 @@ const ListView = ({ classification }) => {
   const lastPosition = classification.players.length;
 
   return (
-    <Wrapper>
+    <Wrapper className="glass-card" style={{ padding: "1.5rem", marginTop: "1rem" }}>
       {/* {group.groupId === "3dbc1815-2302-4388-b2e9-ab37856fc845" ||
       group.groupId === "e4b7ace1-fa91-4389-acba-ecab3844c65a" ? (
         <div className="infoBox">
@@ -23,7 +23,7 @@ const ListView = ({ classification }) => {
       ) : (
         ""
       )} */}
-      <div className="row header">
+      <div className="row header gradient-text" style={{ fontSize: "1.1rem" }}>
         <div className="x1">#</div>
         <div className="x3">Jugador</div>
         <div className="x2">Puntos</div>
@@ -39,7 +39,7 @@ const ListView = ({ classification }) => {
         </div>
         <div className="x3 matches-history">Partidas</div>
       </div>
-      <hr />
+      <hr style={{ borderColor: "rgba(255,255,255,0.1)", marginBottom: "1rem" }} />
       {classification.players
         .sort((a, b) => {
           if (a.position === null) return 1;

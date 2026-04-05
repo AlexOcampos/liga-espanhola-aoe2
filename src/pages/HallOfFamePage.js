@@ -52,24 +52,24 @@ const HallOfFamePage = () => {
 
   return (
     <Wrapper>
-      <h2>Hall of Fame</h2>
-      <p>En breve añadiremos el resto de temporadas antiguas.</p>
+      <h2 className="gradient-text" style={{ fontSize: "3rem", marginTop: "2rem", marginBottom: "1rem" }}>Hall of Fame</h2>
+      <p style={{ opacity: 0.8, marginBottom: "2rem" }}>En breve añadiremos el resto de temporadas antiguas.</p>
       <div className="tournaments">
         {Object.keys(tournamentGroups).map((year) => (
-          <div key={year}>
-            <h2>{year}</h2>
+          <div key={year} style={{ width: "100%" }}>
+            <h2 className="gradient-text" style={{ paddingBottom: "0.5rem", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>{year}</h2>
 
-            <ul>
+            <ul style={{ display: "flex", flexWrap: "wrap", padding: 0, gap: "2rem" }}>
               {tournamentGroups[year].map((tournament) => (
-                <TournamentContainer key={tournament.tournamentId}>
+                <TournamentContainer className="glass-card" key={tournament.tournamentId}>
                   <h4>{tournament.name}</h4>
-                  <p>
+                  <p style={{ opacity: 0.8 }}>
                     {getMonthName(tournament.startDate)} -{" "}
                     {getMonthName(tournament.endDate)}
                   </p>
                   {tournament.link ? (
                     <Link to={tournament.link}>
-                      <button className="btn2">
+                      <button className="btn-premium">
                         <SlArrowRightCircle />
                         Ver más
                       </button>
@@ -119,17 +119,15 @@ const Wrapper = styled.main`
   }
 `;
 
-const TournamentContainer = styled.div`
+const TournamentContainer = styled.li`
   padding: 2rem;
-  margin: 2rem;
-  width: 20rem;
-  height: 20rem;
-  border-radius: 1rem;
-  border: solid 1px var(--clr-violet);
+  width: 22rem;
+  height: 18rem;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
   align-items: flex-start;
+  text-align: left;
 `;
 
 export default HallOfFamePage;

@@ -233,10 +233,10 @@ const HomePage2024 = () => {
       )}
 
       {tournament.status === "registers" ? (
-        <Notifications>
-          Inscripciones para la nueva temporada abiertas hasta el {getInscripcionesDateStr()}!
+        <Notifications className="gradient-banner">
+          <span>Inscripciones para la nueva temporada abiertas hasta el <strong>{getInscripcionesDateStr()}</strong>!</span>
           <Link to={`/register/tournament/${currentTournamentId}`}>
-            INSCRÍBETE AQUÍ
+            <button className="btn-premium" style={{ border: "1px solid var(--clr-primary)" }}>INSCRÍBETE AQUÍ</button>
           </Link>
         </Notifications>
       ) : (
@@ -256,12 +256,12 @@ const HomePage2024 = () => {
       {/* <Notifications>Empiezan los playoff!</Notifications> */}
       <Row>
         <Column8Left>
-          <Column1 isPrivateView={isPrivateAdminView}>
+          <Column1 className="hero-overlay glass-card" isPrivateView={isPrivateAdminView}>
             <Label>
               {tournament.startDate ? tournament.startDate.slice(0, 4) : ""}
             </Label>
-            <h4>{tournament.name}</h4>
-            <p>
+            <h4 className="gradient-text" style={{ fontSize: "3rem", marginBottom: "1.5rem" }}>{tournament.name}</h4>
+            <p style={{ fontSize: "1.1rem", opacity: 0.9 }}>
               Ya está aquí la nueva temporada, como siempre cargada de
               novedades. Preparad vuestros teclados y ratones porque la
               competencia será feroz.
@@ -272,14 +272,14 @@ const HomePage2024 = () => {
             <br />
             <div className="buttons-container">
               <Link to={`/tournament/${currentTournamentId}`}>
-                <button className="btn2">
+                <button className="btn-premium">
                   <SlArrowRightCircle />
                   Leer más
                 </button>
               </Link>
               {tournament.status === "registers" ? (
                 <Link to={`/register/tournament/${currentTournamentId}`}>
-                  <button className="btn2">
+                  <button className="btn-premium">
                     <SlArrowRightCircle />
                     Inscríbete ya
                   </button>
@@ -288,7 +288,7 @@ const HomePage2024 = () => {
                 ""
               )}
               <Link to={`/register/${currentTournamentId}/streamer`}>
-                <button className="btn2">
+                <button className="btn-premium">
                   <SlArrowRightCircle />
                   Registrate como streamer
                 </button>
@@ -298,25 +298,25 @@ const HomePage2024 = () => {
         </Column8Left>
         <Column2Right>
           <RowVertical>
-            <Column1Mini style={{ backgroundColor: "var(--clr-violet)" }}>
-              <h4>Ayúdanos</h4>
+            <Column1Mini className="glass-card" style={{ borderColor: "var(--clr-violet)" }}>
+              <h4 className="gradient-text">Ayúdanos</h4>
               <p>
                 Tanto para la web como para los premios, necesitamos tu apoyo.
               </p>
               <Link to={`/donations`}>
-                <button className="btn2">
+                <button className="btn-premium">
                   <SlPaypal /> Donar
                 </button>
               </Link>
             </Column1Mini>
-            <Column1Mini style={{ borderColor: "var(--clr-violet)" }}>
-              <h4>Únete a la comunidad</h4>
+            <Column1Mini className="glass-card" style={{ borderColor: "var(--clr-discord)" }}>
+              <h4 className="gradient-text">Únete a la comunidad</h4>
               <p>
                 Únete a nuestro servidor de discord para estar al tanto de todas
                 las novedades y torneos.
               </p>
               <button
-                className="btn2"
+                className="btn-premium"
                 onClick={() => window.open(discordUrl, "_blank")}
               >
                 <LiaDiscord /> Discord
@@ -437,11 +437,10 @@ const Row = styled.section`
 const Notifications = styled.section`
   display: flex;
   width: 100%;
-  display: flex;
   padding: 1rem;
   flex-wrap: wrap;
-  background-color: var(--clr-primary);
-  //background-color: var(--clr-dark-violet);
+  /* background-color: var(--clr-primary); fallback if gradient fails */
+  color: white;
 
   display: flex;
   justify-content: center;
@@ -460,7 +459,7 @@ const Notifications = styled.section`
 `;
 
 const Column1 = styled.div`
-  border: 1px solid ${(props) => (props.isPrivateView ? "yellow" : "var(--clr-grey-9)")};
+  border: 1px solid ${(props) => (props.isPrivateView ? "yellow" : "transparent")};
   border-radius: 0.75rem;
   padding: 1rem;
   min-height: 54vh;
@@ -475,7 +474,7 @@ const Column1 = styled.div`
 `;
 
 const Column1Mini = styled.div`
-  border: 1px solid #2c2c2c;
+  border: 1px solid transparent;
   border-radius: 0.75rem;
   padding: 1rem;
   height: 26vh;

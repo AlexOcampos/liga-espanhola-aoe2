@@ -82,11 +82,20 @@ const Wrapper = styled.div`
 
 const TournamentItem = styled.div`
   background-color: gray;
-  border-radius: 10px;
-  padding: 5px;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
   margin: 5px;
   display: inline-block;
   cursor: help;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
 `;
 
 export default TournamentHistory;
