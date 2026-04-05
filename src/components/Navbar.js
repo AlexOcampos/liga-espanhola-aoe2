@@ -299,14 +299,16 @@ const Nav = () => {
           )}
           {!loadPlayersInProgress && !loadPlayersError ? (
             <div className="results">
-              {!filteredPlayers && <p>Búsquedas recientes</p>}
-              {!filteredPlayers && <p>TODO</p>}
               {(!filteredPlayers || filteredPlayers.length === 0) && (
                 <p>Empieza a escribir para buscar jugadores</p>
               )}
-              {filteredPlayers.length > 0 && <p>Resultados</p>}
+              {filteredPlayers.length > 0 && (
+                <p style={{ background: "linear-gradient(90deg, var(--clr-violet), var(--clr-primary))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", fontWeight: 700, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.5rem" }}>
+                  Jugadores encontrados
+                </p>
+              )}
               {filteredPlayers && (
-                <ul className="results-list">
+                <ul className="results-list" style={{ listStyle: "none", margin: 0, padding: 0 }}>
                   {filteredPlayers.map((player) => (
                     <ItemSearch key={`players-${player.playerId}`}>
                       <Link
@@ -586,135 +588,138 @@ const Search = styled.div`
 
 const SearchBox = styled.div`
   color: var(--clr-white);
-  background: rgba(12, 6, 28, 0.9);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  overflow: auto;
-  z-index: 101;
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 200;
 
   position: fixed;
-  top: 6rem;
+  top: 5rem;
   left: 50%;
   transform: translateX(-50%);
-  width: 95%;
-  height: 80%;
+  width: 80vw;
+  max-height: 75vh;
+  overflow-y: auto;
 
-  display: flex;
+  background: rgba(12, 6, 28, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(123, 97, 255, 0.15);
+
+  display: none;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding: 2rem;
-  display: none;
+  padding: 1.5rem 2rem 2rem;
+
+  &.show-background {
+    display: flex;
+    animation: searchReveal 0.25s ease forwards;
+  }
+
+  @keyframes searchReveal {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+  }
+
+  p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    margin: 1rem 0;
+  }
 
   .results {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
     width: 100%;
   }
 
   .results-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     width: 100%;
+    gap: 0.25rem;
   }
 
   .close-icon {
     width: 100%;
     z-index: 10;
-    color: var(--clr-white);
+    color: rgba(255,255,255,0.5);
     display: flex;
     justify-content: flex-end;
     cursor: pointer;
+    margin-bottom: 0.5rem;
 
-    *:hover {
-      animation: pulse 1s infinite;
+    svg {
+      font-size: 1.2rem;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    @keyframes pulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.5);
-      }
+    svg:hover {
+      color: var(--clr-white);
+      transform: rotate(90deg);
+    }
+  }
 
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 10px 10px rgba(255, 255, 255, 0.2);
-      }
-
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.5);
-      }
+  @media (max-width: 900px) {
+    width: 92vw;
+    .results-list {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 `;
 
 const ItemSearch = styled.div`
-  width: 25%;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  margin-bottom: 2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(255,255,255,0.06);
+  }
 
   > * {
     width: 100%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: row;
     align-items: center;
-  }
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    text-decoration: none;
+    color: var(--clr-white);
 
-  @media (max-width: 800px) {
-    width: 30%;
-  }
-
-  @media (max-width: 630px) {
-    width: 50%;
-  }
-
-  @media (max-width: 380px) {
-    width: 100%;
+    span:first-of-type {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
   }
 `;
 
 const PlayerIcon = styled.div`
   border-radius: 50%;
-  border: 1px solid var(--clr-violet);
-  padding: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--clr-black);
-  width: 7rem;
-  height: 7rem;
+  flex-shrink: 0;
+  width: 2.8rem;
+  height: 2.8rem;
+  overflow: hidden;
 
   img {
     border-radius: 50%;
-    width: 6rem;
-    height: 6rem;
-  }
-
-  @media (max-width: 400px) {
-    img {
-      width: 4rem;
-      height: 4rem;
-    }
-  }
-
-  @media (max-width: 800px) {
-    width: 4rem;
-    height: 4rem;
-    img {
-      width: 3rem;
-      height: 3rem;
-    }
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 `;
 
@@ -726,7 +731,7 @@ const SearchBackground = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 100;
+  z-index: 199;
   display: none;
 `;
 
