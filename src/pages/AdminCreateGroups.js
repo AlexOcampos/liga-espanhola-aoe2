@@ -14,6 +14,11 @@ import {
   api_v3_save_groups_draft,
   api_v3_get_groups_draft,
   api_v1_get_hall_of_fame,
+  api_v3_update_division_by_id,
+  api_v3_update_players_to_group,
+  api_v3_delete_matches_by_group,
+  api_v3_generate_matches_round_robin,
+  PLAYERDESCANSA,
 } from "../utils/constants";
 import { TfiAngleLeft } from "react-icons/tfi";
 import { Loading, Aoe2InfoPopup } from "../components";
@@ -77,6 +82,13 @@ const AdminCreateGroups = () => {
   // Modals
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [showInfoPopup, setShowInfoPopup] = useState(false);
+
+  // Publish
+  const [showPublishConfirm, setShowPublishConfirm] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishTasks, setPublishTasks] = useState([]);
+  const [publishDone, setPublishDone] = useState(false);
+  const [publishError, setPublishError] = useState(null);
 
   // Initialize columns when data changes
   useEffect(() => {
@@ -612,6 +624,155 @@ const AdminCreateGroups = () => {
     });
   };
 
+  // ─── PUBLISH ───────────────────────────────────────────────────────────────
+
+  const buildPublishTasks = () => {
+    if (!tournamentInfo) return [];
+    const tasks = [];
+    tournamentInfo.divisions.forEach((div) => {
+      const gCount = groupCounts[div.divisionId] || 0;
+      if (gCount === 0) return;
+      // PASO 0: borrar partidos de grupos existentes
+      (div.groups || []).forEach((g) => {
+        tasks.push({ label: `[Paso 0] Borrando partidos: ${div.name} – ${g.name}`, groupId: g.groupId, status: "pending" });
+      });
+      // PASO 1: recrear grupos
+      tasks.push({ label: `[Paso 1] Recreando grupos: ${div.name}`, divisionId: div.divisionId, status: "pending" });
+      // PASO 2 + 3: jugadores y partidos (se añaden dinámicamente tras conocer los groupIds)
+      for (let i = 1; i <= gCount; i++) {
+        tasks.push({ label: `[Paso 2] Asignando jugadores: ${div.name} – Grupo ${i}`, divisionId: div.divisionId, groupSeq: i, status: "pending" });
+        tasks.push({ label: `[Paso 3] Generando partidos: ${div.name} – Grupo ${i}`, divisionId: div.divisionId, groupSeq: i, status: "pending" });
+      }
+    });
+    return tasks;
+  };
+
+  const updateTask = (idx, status, setTasks) => {
+    setTasks((prev) => {
+      const next = [...prev];
+      next[idx] = { ...next[idx], status };
+      return next;
+    });
+  };
+
+  const handlePublish = async () => {
+    setIsPublishing(true);
+    setPublishDone(false);
+    setPublishError(null);
+
+    const tasks = buildPublishTasks();
+    setPublishTasks(tasks);
+
+    let taskIdx = 0;
+    const headers = { Authorization: `Bearer ${accessToken}` };
+
+    // Helper: actualiza el estado de una tarea capturando idx por valor
+    const markTask = (idx, status) => {
+      setPublishTasks((prev) => {
+        const n = [...prev];
+        n[idx] = { ...n[idx], status };
+        return n;
+      });
+    };
+
+    try {
+      const divisionsToProcess = (tournamentInfo?.divisions || []).filter(
+        (div) => (groupCounts[div.divisionId] || 0) > 0
+      );
+
+      for (const div of divisionsToProcess) {
+        const gCount = groupCounts[div.divisionId];
+
+        // ── PASO 0: borrar partidos de grupos existentes ──────────────────────
+        const existingGroups = div.groups || [];
+        for (const g of existingGroups) {
+          const idx0 = taskIdx;
+          markTask(idx0, "running");
+          try {
+            await axios.delete(api_v3_delete_matches_by_group(g.groupId), { headers });
+          } catch (e) {
+            // 404 es OK (no hay partidos), tratamos como éxito
+          }
+          markTask(idx0, "done");
+          taskIdx++;
+        }
+
+        // ── PASO 1: recrear grupos en la división ─────────────────────────────
+        const idx1 = taskIdx;
+        markTask(idx1, "running");
+        const newGroups = Array.from({ length: gCount }, (_, i) => ({
+          name: gCount === 1 ? "Grupo único" : `Grupo ${String.fromCharCode(65 + i)}`,
+          type: "REGULAR_LEAGUE",
+        }));
+        const updatedDiv = { ...div, groups: newGroups };
+        await axios.put(api_v3_update_division_by_id(div.divisionId), updatedDiv, { headers });
+        markTask(idx1, "done");
+        taskIdx++;
+
+        // Recargar torneo para obtener groupIds reales
+        const reloaded = await axios.get(api_v3_get_tournament_by_id(tournamentId), { headers });
+        const freshDiv = reloaded.data.divisions.find((d) => d.divisionId === div.divisionId);
+        const freshGroups = (freshDiv?.groups || []).sort((a, b) => a.name.localeCompare(b.name));
+
+        // ── PASO 2 + 3: jugadores y partidos por grupo ────────────────────────
+        for (let i = 1; i <= gCount; i++) {
+          const groupKey = `${div.divisionId}-g${i}`;
+          const playersInGroup = groupColumns[groupKey] || [];
+          const freshGroup = freshGroups[i - 1];
+          if (!freshGroup) continue;
+          const freshGroupId = freshGroup.groupId;
+
+          // PASO 2: asignar jugadores
+          const idx2 = taskIdx;
+          markTask(idx2, "running");
+          let playerIds = playersInGroup.map((p) => p.playerId);
+          if (playerIds.length % 2 !== 0) playerIds.push(PLAYERDESCANSA.playerId);
+          await axios.put(api_v3_update_players_to_group(div.divisionId, freshGroupId), playerIds, { headers });
+          markTask(idx2, "done");
+          taskIdx++;
+
+          // PASO 3: generar partidos round robin
+          const idx3 = taskIdx;
+          markTask(idx3, "running");
+          await axios.put(api_v3_generate_matches_round_robin(tournamentId, div.divisionId, freshGroupId), {}, { headers });
+          markTask(idx3, "done");
+          taskIdx++;
+        }
+      }
+
+      setPublishDone(true);
+    } catch (err) {
+      console.error("Error during publish:", err);
+      setPublishError(err?.response?.data?.detail || err.message || "Error desconocido");
+      const errIdx = taskIdx;
+      setPublishTasks((prev) => {
+        const n = [...prev];
+        if (errIdx < n.length) n[errIdx] = { ...n[errIdx], status: "error" };
+        return n;
+      });
+    } finally {
+      setIsPublishing(false);
+    }
+  };
+
+  const publishSummary = () => {
+    if (!tournamentInfo) return { divCount: 0, groupCount: 0, playerCount: 0 };
+    let divCount = 0, groupCount = 0, playerCount = 0;
+    tournamentInfo.divisions.forEach((div) => {
+      const gCount = groupCounts[div.divisionId] || 0;
+      if (gCount === 0) return;
+      divCount++;
+      groupCount += gCount;
+      for (let i = 1; i <= gCount; i++) {
+        const gPlayers = groupColumns[`${div.divisionId}-g${i}`] || [];
+        playerCount += gPlayers.length;
+      }
+    });
+    return { divCount, groupCount, playerCount };
+  };
+
+  // ─── SAVE ───────────────────────────────────────────────────────────────────
+
   const handleSave = async () => {
     try {
       const payload = {
@@ -710,6 +871,7 @@ const AdminCreateGroups = () => {
               </button>
               <button className="btn-action bg-cyan" onClick={handleAutoFillGroups}>AUTO-FILL</button>
               <button className="btn-action bg-yellow" onClick={handleSave}>GUARDAR GROUPS</button>
+              <button className="btn-action bg-red" onClick={() => setShowPublishConfirm(true)}>🚀 PUBLISH</button>
             </>
           )}
         </div>
@@ -932,6 +1094,7 @@ const AdminCreateGroups = () => {
         </BoardContainer>
       </DragDropContext>
 
+      {/* INFO POPUP MODAL */}
       <Modal
         className="dark-theme-modal"
         style={{ top: 20, maxWidth: "90vw", width: "90vw" }}
@@ -953,6 +1116,95 @@ const AdminCreateGroups = () => {
       >
         {selectedPlayer && (
           <Aoe2InfoPopup setOpenPopup={setShowInfoPopup} user={selectedPlayer} resources={AOE2_RESOURCES} />
+        )}
+      </Modal>
+
+      {/* PUBLISH CONFIRMATION MODAL */}
+      <Modal
+        className="dark-theme-modal"
+        centered
+        width={560}
+        styles={{
+          body: { background: "#141414", padding: "28px", color: "#fff" },
+          header: { background: "#141414", borderBottom: "1px solid #303030" },
+          mask: { backgroundColor: "rgba(0, 0, 0, 0.88)" },
+          content: { background: "#141414", borderRadius: "12px", boxShadow: "0 8px 32px rgba(0,0,0,0.6)" },
+        }}
+        title={<span style={{ color: "#fff", fontSize: "16px", fontWeight: 600 }}>🚀 Publicar grupos del torneo</span>}
+        open={showPublishConfirm}
+        onCancel={() => { if (!isPublishing) { setShowPublishConfirm(false); setPublishTasks([]); setPublishDone(false); setPublishError(null); } }}
+        footer={null}
+        closable={!isPublishing}
+        maskClosable={!isPublishing}
+      >
+        {!isPublishing && !publishDone && !publishError && publishTasks.length === 0 && (() => {
+          const { divCount, groupCount, playerCount } = publishSummary();
+          return (
+            <PublishConfirmContent>
+              <div className="warning-banner">
+                ⚠️ Esta acción <strong>borrará todos los grupos y partidos existentes</strong> y los recreará desde el draft actual.
+              </div>
+              <div className="summary">
+                <div className="summary-item">
+                  <span className="label">Divisiones a procesar</span>
+                  <span className="value">{divCount}</span>
+                </div>
+                <div className="summary-item">
+                  <span className="label">Grupos totales</span>
+                  <span className="value">{groupCount}</span>
+                </div>
+                <div className="summary-item">
+                  <span className="label">Jugadores asignados</span>
+                  <span className="value">{playerCount}</span>
+                </div>
+              </div>
+              <p className="note">Los grupos con número impar de jugadores recibirán automáticamente el jugador <strong>DESCANSA</strong>.</p>
+              <div className="actions">
+                <button className="btn-cancel" onClick={() => setShowPublishConfirm(false)}>Cancelar</button>
+                <button className="btn-confirm" onClick={() => { handlePublish(); }}>Confirmar y Publicar</button>
+              </div>
+            </PublishConfirmContent>
+          );
+        })()}
+
+        {(isPublishing || publishDone || publishError || publishTasks.length > 0) && (
+          <PublishProgressContent>
+            {(() => {
+              const done = publishTasks.filter(t => t.status === "done").length;
+              const total = publishTasks.length;
+              const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+              return (
+                <>
+                  <div className="progress-header">
+                    <span>{publishDone ? "✅ Proceso completado" : publishError ? "❌ Error durante el proceso" : "⏳ Publicando..."}</span>
+                    <span className="pct">{pct}%</span>
+                  </div>
+                  <div className="progress-bar-track">
+                    <div className="progress-bar-fill" style={{ width: `${pct}%`, background: publishError ? "#cf1322" : publishDone ? "#52c41a" : "#177ddc" }} />
+                  </div>
+                  <div className="task-list">
+                    {publishTasks.map((t, i) => (
+                      <div key={i} className={`task-item task-${t.status}`}>
+                        <span className="task-icon">
+                          {t.status === "done" && "✅"}
+                          {t.status === "running" && "⏳"}
+                          {t.status === "error" && "❌"}
+                          {t.status === "pending" && "○"}
+                        </span>
+                        <span className="task-label">{t.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {publishError && <div className="error-msg">Error: {publishError}</div>}
+                  {(publishDone || publishError) && (
+                    <div className="close-row">
+                      <button className="btn-cancel" onClick={() => { setShowPublishConfirm(false); setPublishTasks([]); setPublishDone(false); setPublishError(null); }}>Cerrar</button>
+                    </div>
+                  )}
+                </>
+              );
+            })()}
+          </PublishProgressContent>
         )}
       </Modal>
     </Wrapper>
@@ -1082,6 +1334,19 @@ const HeaderSection = styled.div`
         background: #434343;
         color: #fff;
         border: 1px solid #434343;
+      }
+
+      &.bg-red {
+        background: #cf1322;
+        color: #fff;
+        border: 1px solid #cf1322;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+
+        &:hover {
+          background: #ff4d4f !important;
+          border-color: #ff4d4f !important;
+        }
       }
 
       &:hover {
@@ -1329,3 +1594,182 @@ const ParticipationDot = styled.span`
   flex-shrink: 0;
   cursor: help;
 `;
+
+const PublishConfirmContent = styled.div`
+  .warning-banner {
+    background: rgba(207, 19, 34, 0.15);
+    border: 1px solid #cf1322;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #ff7875;
+    margin-bottom: 20px;
+    line-height: 1.5;
+
+    strong {
+      color: #ff4d4f;
+    }
+  }
+
+  .summary {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .summary-item {
+    flex: 1;
+    background: #1f1f1f;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    .label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+    }
+
+    .value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+  }
+
+  .note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+    line-height: 1.6;
+
+    strong { color: rgba(255,255,255,0.65); }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .btn-cancel {
+    padding: 6px 18px;
+    background: transparent;
+    border: 1px solid #434343;
+    border-radius: 6px;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    &:hover { border-color: #fff; color: #fff; }
+  }
+
+  .btn-confirm {
+    padding: 6px 18px;
+    background: #cf1322;
+    border: 1px solid #cf1322;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    &:hover { background: #ff4d4f; border-color: #ff4d4f; }
+  }
+`;
+
+const PublishProgressContent = styled.div`
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+
+    .pct {
+      font-size: 20px;
+      font-weight: 700;
+      color: #177ddc;
+    }
+  }
+
+  .progress-bar-track {
+    height: 8px;
+    background: #1f1f1f;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid #303030;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease, background 0.4s ease;
+  }
+
+  .task-list {
+    max-height: 340px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding-right: 4px;
+
+    &::-webkit-scrollbar { width: 5px; }
+    &::-webkit-scrollbar-thumb { background: #434343; border-radius: 3px; }
+  }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    transition: background 0.2s;
+
+    &.task-pending { color: rgba(255,255,255,0.3); background: transparent; }
+    &.task-running { color: #fff; background: rgba(23,125,220,0.1); }
+    &.task-done    { color: rgba(255,255,255,0.55); background: transparent; }
+    &.task-error   { color: #ff4d4f; background: rgba(207,19,34,0.1); }
+
+    .task-icon { font-size: 13px; flex-shrink: 0; }
+    .task-label { flex: 1; }
+  }
+
+  .error-msg {
+    background: rgba(207,19,34,0.15);
+    border: 1px solid #cf1322;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #ff7875;
+    margin-bottom: 14px;
+  }
+
+  .close-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .btn-cancel {
+    padding: 6px 18px;
+    background: transparent;
+    border: 1px solid #434343;
+    border-radius: 6px;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    &:hover { border-color: #fff; color: #fff; }
+  }
+`;
+
