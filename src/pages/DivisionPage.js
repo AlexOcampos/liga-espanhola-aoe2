@@ -21,6 +21,7 @@ const DivisionPage = () => {
   const [division, setDivision] = useState([]);
   const [groupInfo, setGroupInfo] = useState([]);
   const [tournamentId, setTournamentId] = useState();
+  const [tournamentName, setTournamentName] = useState("");
 
   const [classificationInProgress, setClassificationInProgress] =
     useState(false);
@@ -42,6 +43,7 @@ const DivisionPage = () => {
             a.sequence > b.sequence ? 1 : -1
           );
           setDivisions(divs);
+          if (response.data.name) setTournamentName(response.data.name);
           setDivisionsInProgress(false);
           setDivisionsError(false);
           setDivisionsCompleted(true);
@@ -157,8 +159,7 @@ const DivisionPage = () => {
     <Wrapper>
       <article>
         <p className="breadcrumb">
-          {/* TODO: cargar nombre torneo */}
-          <span>Temporada 10</span>
+          <span>{tournamentName || "Cargando..."}</span>
           <span className="separator">&gt;</span>
           <span
             onClick={() => setShowDivisions(!showDivisions)}
