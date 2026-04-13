@@ -384,28 +384,28 @@ const AdminDivisions = () => {
   return (
     <Wrapper>
       <article>
-        <div className="title">
-          <h2>Admin divisions</h2>
-          <div className="underline"></div>
-        </div>
-        <div className="other-options">
-          <Link to="/admin/" className="btn">
+        <div className="page-header">
+          <div>
+            <h2 className="gradient-text">Admin Divisiones</h2>
+            <p style={{ opacity: 0.6, marginTop: "0.3rem" }}>Gestiona las divisiones y grupos del torneo</p>
+          </div>
+          <Link to="/admin/" className="btn-premium" style={{ display: "flex", alignItems: "center", gap: "0.4rem", textDecoration: "none" }}>
             <TfiAngleLeft />
             Admin Home
           </Link>
         </div>
-        <AdminActions>
-          <h4>Publicar jornada</h4>
+        <AdminActions className="glass-card">
+          <h4 className="gradient-text" style={{ marginBottom: "0.5rem" }}>Publicar jornada</h4>
           {publishLeagueDayBtnInProgress ? <Loading /> : ""}
           {publishLeagueDayBtnError ? (
-            <div style={{ backgroundColor: "var(--clr-red)" }}>
+            <div style={{ background: "rgba(220,50,50,0.2)", border: "1px solid rgba(220,50,50,0.4)", borderRadius: "8px", padding: "0.75rem", marginBottom: "0.5rem" }}>
               Ha ocurrido un error publicando la jornada
             </div>
           ) : (
             ""
           )}
           {publishLeagueDayBtnDone ? (
-            <div style={{ backgroundColor: "var(--clr-green-dark)" }}>
+            <div style={{ background: "rgba(50,200,100,0.2)", border: "1px solid rgba(50,200,100,0.4)", borderRadius: "8px", padding: "0.75rem", marginBottom: "0.5rem" }}>
               Se ha publicado la jornada correctamente
             </div>
           ) : (
@@ -413,7 +413,7 @@ const AdminDivisions = () => {
           )}
           <div style={{ margin: 0 }}>
             {!publishLeagueDayBtnInProgress ? (
-              <p>
+              <p style={{ opacity: 0.6, fontSize: "0.85rem", marginBottom: "1rem" }}>
                 Publica una jornada en todas las divisiones y grupos. CUIDADO!
                 no tiene marcha atrás.
               </p>
@@ -424,13 +424,13 @@ const AdminDivisions = () => {
               <div className="buttonsPublishLeagueDay">
                 {[1, 2, 3, 4, 5, 6, 7].map((key) => {
                   return (
-                    <div
-                      className="btn"
+                    <button
+                      className="btn-premium-sm"
                       key={`publishLeagueDay-${key}`}
                       onClick={() => publishLeagueDay(key)}
                     >
-                      Publicar jornada {key}
-                    </div>
+                      Jornada {key}
+                    </button>
                   );
                 })}
               </div>
@@ -439,46 +439,45 @@ const AdminDivisions = () => {
             )}
           </div>
         </AdminActions>
-        <div>
+        <div className="divisions-list">
           {divisions.map((division) => {
             return (
-              <Division key={division.divisionId}>
+              <Division key={division.divisionId} className="glass-card">
                 <img src={division.image} alt={division.name} />
                 <div className="div-name">
-                  <span>{division.name}</span>
+                  <span className="gradient-text">{division.name}</span>
                 </div>
                 <div className="group-list">
                   {division.groups.map((group) => {
                     return (
-                      <span
+                      <Link
                         key={`${division.divisionId}-${group.groupId}-${group.name}`}
+                        className="group-pill"
+                        to={`/admin/tournament/${tournamentId}/division/${division.divisionId}/group/${group.groupId}`}
                       >
-                        <Link
-                          to={`/admin/tournament/${tournamentId}/division/${division.divisionId}/group/${group.groupId}`}
-                        >
-                          {group.name}
-                        </Link>
-                      </span>
+                        {group.name}
+                      </Link>
                     );
                   })}
                 </div>
                 <div className="options">
                   <button
-                    className="btn"
+                    className="icon-btn"
+                    title="Añadir grupo"
                     onClick={() => addGroupToDivision(division.divisionId)}
                   >
                     +
                   </button>
                   <button
-                    className="btn"
+                    className="icon-btn"
+                    title="Eliminar grupo"
                     onClick={() => removeGroupFromDivision(division.divisionId)}
                   >
-                    -
+                    −
                   </button>
                   <button
-                    className="btn"
+                    className="btn-premium-sm"
                     onClick={() => setSelectedDivisionForPlayoffs(division)}
-                    style={{ marginLeft: "0.5rem" }}
                   >
                     Playoffs
                   </button>
@@ -503,19 +502,31 @@ const AdminDivisions = () => {
 };
 
 const Wrapper = styled.section`
-  .title {
-    margin-bottom: 4rem;
+  padding: 2rem 3rem;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+
+    h2 {
+      font-size: 2rem;
+    }
   }
+
+  .divisions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
   .error {
     width: 100%;
     height: 60vh;
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-
-  .other-options {
-    margin-bottom: 4rem;
   }
 
   .no-divisions {
@@ -546,47 +557,111 @@ const Wrapper = styled.section`
 const Division = styled.div`
   display: flex;
   align-items: center;
-  border: 1px solid var(--clr-grey-1);
-  border-radius: 8px;
-  padding: 1rem;
-  img {
-    width: 4rem;
-    height: 4rem;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateX(4px);
   }
-  span {
-    margin: 1.5rem;
-    display: flex;
-    align-items: center;
+
+  img {
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   .div-name {
     min-width: 10rem;
-    width: 10%;
-    height: 100%;
+    width: 12%;
+    span {
+      font-weight: 700;
+      font-size: 1rem;
+    }
   }
 
   .group-list {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    width: 70%;
-    height: 100%;
-    span {
-      margin-top: 0.3rem;
-      margin-bottom: 0.3rem;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .group-pill {
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--clr-white);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgba(123, 97, 255, 0.3);
+      border-color: var(--clr-violet);
+      transform: translateY(-2px);
+    }
+  }
+
+  .options {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: var(--clr-white);
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgba(255,255,255,0.15);
+      transform: scale(1.1);
     }
   }
 `;
 const AdminActions = styled.div`
-  background-color: var(--clr-dark-violet);
-  padding: 1rem;
+  padding: 1.5rem;
   margin-bottom: 2rem;
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
 
-  div {
-    margin: 1rem;
-    text-align: center;
+  .buttonsPublishLeagueDay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .btn-premium-sm {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--clr-violet) 0%, var(--clr-primary) 100%);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(123, 97, 255, 0.3);
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
   }
 `;
 export default AdminDivisions;
