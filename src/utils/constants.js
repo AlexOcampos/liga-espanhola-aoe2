@@ -2871,6 +2871,18 @@ export const civs = [
     id: 106,
     name: "Khitans",
   },
+  {
+    id: 107,
+    name: "Tupis",
+  },
+  {
+    id: 108,
+    name: "Muiscas",
+  },
+  {
+    id: 109,
+    name: "Mapuches",
+  },
 ];
 
 export const eventsT7 = [
