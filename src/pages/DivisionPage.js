@@ -7,7 +7,7 @@ import {
   api_v3_get_classification,
   api_v3_get_tournament_by_id,
 } from "../utils/constants";
-import { ListView, PlayoffsView, DivisionsList } from "../components";
+import { ListView, DivisionsList } from "../components";
 import { Link } from "react-router-dom";
 
 // URL: /division/:divisionId/group/:groupId

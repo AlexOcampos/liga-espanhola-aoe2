@@ -1,23 +1,16 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { useNavContext } from "../../context/nav_context";
 import {
-  register_ok_title,
-  register_ok_description_part_01,
-  register_ok_description_part_02,
-} from "../../utils/texts";
-import {
   api_v3_user_detail_update,
-  api_v3_list_of_clans,
-  discordUrl,
   current_background_video,
 } from "../../utils/constants";
 
 const RegisterStreamerTournamentOk = ({ tournamentId }) => {
   const { user, accessToken, refreshUser } = useNavContext();
-  const [userInfo, setUserInfo] = useState(user);
+  const [userInfo] = useState(user);
   const [dataComplete, setDataComplete] = useState(false);
 
   // Inicializamos los campos twitchUrl y youtubeUrl basados en la info de socialMedia
@@ -346,13 +339,6 @@ const Content = styled.div`
       width: 100%;
     }
   }
-`;
-
-const Warning = styled.div`
-  background-color: crimson;
-  color: white;
-  padding: 1rem;
-  margin-top: 1rem;
 `;
 
 export default RegisterStreamerTournamentOk;

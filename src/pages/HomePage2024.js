@@ -10,7 +10,6 @@ import {
   DivisionsList,
   Loading,
   PlayoffMatches,
-  Streamings,
 } from "../components";
 import { useNavContext } from "../context/nav_context";
 

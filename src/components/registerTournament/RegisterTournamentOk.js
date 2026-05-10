@@ -74,6 +74,7 @@ const RegisterTournamentOk = ({ tournamentId }) => {
       }
     };
     loadClans();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

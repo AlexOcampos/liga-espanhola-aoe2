@@ -11,7 +11,6 @@ import {
   api_v3_list_of_players_admin,
   api_v1_get_hall_of_fame,
   api_v1_save_hall_of_fame,
-  api_v3_list_of_tournaments,
   api_v3_get_classification,
 } from "../utils/constants";
 

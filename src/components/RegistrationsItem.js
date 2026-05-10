@@ -37,7 +37,6 @@ import {
 import {
   TournamentHistory,
   Aoe2InfoPopup,
-  Loading,
   ClanSelector,
 } from "../components/";
 import UserFormFields from "./form/UserFormFields";
@@ -75,19 +74,6 @@ const AOE2_RESOURCES = [
     alt: "AoE2.gg",
   },
 ];
-
-const StyledCard = styled(Card)`
-  &.ant-card {
-    background-color: #1f1f1f;
-    border-color: #434343;
-    margin-bottom: 16px;
-
-    &:hover {
-      border-color: #177ddc;
-      background-color: #262626;
-    }
-  }
-`;
 
 const StyledStatusButton = styled(Button)`
   width: 48px;

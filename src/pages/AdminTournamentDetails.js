@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useParams, Link } from "react-router-dom";
 import { TfiAngleLeft } from "react-icons/tfi";
-import { FiPlus, FiTrash2, FiEdit } from "react-icons/fi";
+import { FiPlus, FiTrash2 } from "react-icons/fi";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
 import { Loading } from "../components";

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import axios from "axios";
 import {
@@ -7,11 +6,6 @@ import {
   api_v3_user_register_tournament,
   current_background_video,
 } from "../utils/constants";
-import {
-  register_ok_title,
-  register_ok_description_part_01,
-  register_ok_description_part_02,
-} from "../utils/texts";
 import { useLocation, Link } from "react-router-dom";
 import { Loading, RegisterTournamentOk } from "../components";
 
@@ -35,6 +29,7 @@ const RegisterTournamentOkPage = () => {
       setError("¿Has iniciado sesión correctamente en Discord?");
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -97,6 +92,7 @@ const RegisterTournamentOkPage = () => {
     };
 
     registerUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
 
   if (!loading && !error) {

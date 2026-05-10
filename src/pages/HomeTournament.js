@@ -59,6 +59,7 @@ const HomeTournament = () => {
     };
 
     loadDivisions();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -87,6 +88,7 @@ const HomeTournament = () => {
       }
     };
     loadPlayoffs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

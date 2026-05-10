@@ -17,7 +17,7 @@ import { Loading, MatchSummary } from "../components";
 
 const AdminTournamentMatches = () => {
   const { tournamentId } = useParams();
-  const { user, accessToken } = useNavContext();
+  const { user } = useNavContext();
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsError, setDivisionsError] = useState(false);

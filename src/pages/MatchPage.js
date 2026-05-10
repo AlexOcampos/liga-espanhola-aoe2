@@ -71,11 +71,10 @@ const MatchPage = () => {
   const [playerB, setPlayerB] = useState("");
 
   // Tournament info
-  const [tournament, setTournament] = useState({});
   const [tournamentDetails, setTournamentDetails] = useState(null);
   const [tournamentDetailsLoading, setTournamentDetailsLoading] =
     useState(true);
-  const [tournamentDetailsError, setTournamentDetailsError] = useState(false);
+  const [, setTournamentDetailsError] = useState(false);
 
   // Match info updatable
   const [matchDate, setMatchDate] = useState();
@@ -186,6 +185,7 @@ const MatchPage = () => {
     };
 
     loadMatch();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
 
   useEffect(() => {

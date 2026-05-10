@@ -124,6 +124,7 @@ const Group = () => {
       loadDivisionDetails();
       loadPlayoffMatches();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groupIdentifier]);
 
   if (

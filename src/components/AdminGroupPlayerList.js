@@ -43,7 +43,7 @@ const AdminGroupPlayerList = ({ context }) => {
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsError, setDivisionsError] = useState(false);
-  const [divisions, setDivisions] = useState([]);
+  const [, setDivisions] = useState([]);
 
   const [matchesInProgress, setMatchesInProgress] = useState(true);
   const [matchesError, setMatchesError] = useState(false);

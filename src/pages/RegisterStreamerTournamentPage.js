@@ -2,17 +2,13 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import axios from "axios";
-import { FaArrowAltCircleRight } from "react-icons/fa";
 import {
   register_ok_redirect_uri,
-  api_v3_user_register_tournament,
-  season_id,
   current_background_video,
   api_v3_get_tournament_by_id,
   api_v3_player_register_streamer,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
-import { Link } from "react-router-dom";
 import { Loading, RegisterStreamerTournamentOk } from "../components";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
@@ -20,15 +16,13 @@ axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 const RegisterStreamerTournamentPage = () => {
   const { tournamentId } = useParams();
   const { user } = useNavContext();
-  const [step, setStep] = useState(1);
-  const [discordUrl, setDiscordUrl] = useState("");
+  const [, setDiscordUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [registerCompleted, setRegisterCompleted] = useState(false);
   const [error, setError] = useState();
   const { accessToken } = useNavContext();
   const [tournament, setTournament] = useState({});
   const [registersClosed, setRegistersClosed] = useState(false); // TODO: hacerlo en función del estado del torneo
-  const [registerAsStreamer, setRegisterAsStreamer] = useState(false); // Nuevo estado para registro como streamer
 
   useEffect(() => {
     var url = new URL(
@@ -41,6 +35,7 @@ const RegisterStreamerTournamentPage = () => {
     var new_url = url.toString();
     setDiscordUrl(new_url);
     console.log(new_url);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -65,6 +60,7 @@ const RegisterStreamerTournamentPage = () => {
     };
 
     loadDivisions();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Nueva función para registro como streamer

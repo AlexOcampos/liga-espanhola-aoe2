@@ -1,7 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 import styled from "styled-components";
-import { Link, useNavigate } from "react-router-dom";
-import { SlArrowRightCircle } from "react-icons/sl";
 import { MatchSummary } from "../../components";
 
 const PlayoffMatches = ({ matches }) => {

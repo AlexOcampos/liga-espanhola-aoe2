@@ -118,6 +118,7 @@ const MatchDetailManage = ({ isAdmin }) => {
       /* console.log(">>> actualizados drafts"); */
       updateMatch({ ...match, mapDraft: mapDraft, civDraft: civDraft });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [civDraft, mapDraft]);
 
   if (loading) {

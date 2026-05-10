@@ -43,8 +43,6 @@ const Profile = () => {
   } = usePlayerData();
 
   const {
-    loading: loadingTournaments,
-    error: errorTournaments,
     tournaments,
     selectedTournamentId,
     setSelectedTournamentId,
@@ -53,7 +51,6 @@ const Profile = () => {
   const { loading: loadingClans, error: errorClans, clans } = useClansData();
 
   const {
-    loading: loadingMatches,
     error: errorMatches,
     matchesByTournament,
     fetchMatchesByTournament,

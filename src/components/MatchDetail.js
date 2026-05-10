@@ -10,16 +10,17 @@ const MatchDetail = ({ matchId }) => {
   const [seasonName, setSeasonName] = useState();
   const [divisionName, setDivisionName] = useState();
   const { fetchMatch, loading, error, match } = useMatchContext();
-  let search = window.location.search;
   const [isPlayer, setIsPlayer] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     fetchMatch(matchId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     fetchMatch(matchId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId]);
 
   useEffect(() => {

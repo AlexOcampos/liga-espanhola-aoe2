@@ -12,11 +12,9 @@ import {
 } from "react-icons/tfi";
 import axios from "axios";
 import {
-  current_tournament,
   api_v3_list_of_tournaments,
   randomAvatar,
 } from "../utils/constants";
-import { Link } from "react-router-dom";
 
 const AdminHome = () => {
   const { user } = useNavContext();

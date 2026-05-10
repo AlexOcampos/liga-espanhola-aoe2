@@ -22,7 +22,6 @@ const PlayerProfileCard = ({
   const {
     clanInfo,
     loading: loadingClan,
-    error: errorClan,
   } = useClanInfo(player);
 
   if (loadingPlayer)

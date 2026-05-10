@@ -139,6 +139,7 @@ const GameResultsManagement = () => {
       setMap(temp[gameStep].map ? temp[gameStep].map : `cm_generic`);
       setWinner(temp[gameStep].gameWinner);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -152,6 +153,7 @@ const GameResultsManagement = () => {
       setMap(games[gameStep].map ? games[gameStep].map : `cm_generic`);
       setWinner(games[gameStep].gameWinner);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gameStep]);
 
   useEffect(() => {
@@ -181,6 +183,7 @@ const GameResultsManagement = () => {
         updateMatch({ ...match, games: [...tempGames] });
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [civA, civB, map, winner]);
 
   const selectMap = (mapName) => {

@@ -5,7 +5,7 @@ import {
     api_v3_update_division_by_id,
     api_v3_generate_playoffs,
 } from "../../utils/constants";
-import { Loading } from "..";
+
 import { useNavContext } from "../../context/nav_context";
 
 const PlayoffGenerationModal = ({ division, onClose, onGenerate }) => {

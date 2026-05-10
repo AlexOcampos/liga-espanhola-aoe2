@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
 
 const ErrorPage = () => {
-  const { closeNotification, closeNavbar } = useNavContext();
+  const { closeNotification } = useNavContext();
 
   useEffect(() => {
     closeNotification();

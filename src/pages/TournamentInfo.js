@@ -8,31 +8,21 @@ import styled from "styled-components";
 import {
   ButtonModern,
   Calendar,
-  NotificationHome,
-  MatchSummary,
   DivisionsList,
   TournamentMaps,
 } from "../components";
 import { useNavContext } from "../context/nav_context";
 import {
   current_tournament,
-  eventsT8,
   api_v3_get_tournament_by_id,
   api_v3_get_tournament_details,
-
   current_background_video,
 } from "../utils/constants";
-import { transformDate } from "../utils/time";
 
 const TournamentInfo = () => {
   const { tournamentId } = useParams();
 
-  const location = useLocation();
-  const [code, setCode] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState();
-  const [closed, setClosed] = useState(true);
-  const { accessToken, setAuthTokens } = useNavContext();
+
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(true);
   const [divisionsError, setDivisionsError] = useState(false);
@@ -40,9 +30,8 @@ const TournamentInfo = () => {
   const [divisions, setDivisions] = useState([]);
   const [tournament, setTournament] = useState({});
   const [tournamentDetails, setTournamentDetails] = useState(null);
-  const [tournamentDetailsLoading, setTournamentDetailsLoading] =
-    useState(true);
-  const [tournamentDetailsError, setTournamentDetailsError] = useState(false);
+  const [, setTournamentDetailsLoading] = useState(true);
+  const [, setTournamentDetailsError] = useState(false);
 
 
 
@@ -85,6 +74,7 @@ const TournamentInfo = () => {
     };
 
     loadDivisions();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tournamentId]);
 
 
@@ -118,6 +108,7 @@ const TournamentInfo = () => {
     };
 
     loadTournamentDetails();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tournamentId]);
 
   return (
@@ -524,84 +515,6 @@ const MoreNews = styled.div`
 const MoreNews2 = styled.div`
   position: relative;
   bottom: -6rem;
-`;
-
-const Divisions = styled.div`
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  img {
-    width: 6rem;
-    margin: 0.5rem;
-    border-radius: 16px;
-  }
-`;
-
-const Division = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  padding: 1rem;
-
-  img {
-    width: 4rem;
-    height: 4rem;
-  }
-  span {
-    width: 100%;
-    margin: 1.5rem;
-    display: flex;
-    align-items: center;
-  }
-
-  .div-name {
-    min-width: 10rem;
-  }
-
-  .group-list {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-wrap: wrap;
-    span {
-      margin-top: 0.3rem;
-      margin-bottom: 0.3rem;
-    }
-  }
-
-  @media (max-width: 992px) {
-    width: 30vw;
-  }
-`;
-
-const DivisionList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-
-  @media (max-width: 992px) {
-    justify-content: space-between;
-  }
-`;
-
-const MatchCalendar = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-
-  .matches-list {
-    height: 10rem;
-    width: 100%;
-    overflow: auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
 `;
 
 export default TournamentInfo;

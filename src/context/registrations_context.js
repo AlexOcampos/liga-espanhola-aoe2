@@ -2,10 +2,7 @@ import axios from "axios";
 import React, { useContext, useEffect, useReducer } from "react";
 import reducer from "../reducers/registrations_reducer";
 import {
-  list_of_players_admin,
-  season_id,
   api_v3_list_of_players_admin,
-  current_tournament,
 } from "../utils/constants";
 import {
   REG_LOADING_IN_PROGRESS,

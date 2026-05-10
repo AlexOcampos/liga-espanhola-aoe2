@@ -4,9 +4,6 @@ import styled from "styled-components";
 import { Link, useParams } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
 import {
-  season_id,
-  group_detail_url,
-  match_creation_url,
   MATCH_PHASE_TYPE_REGULAR_LEAGUE,
   MATCH_PHASE_TYPE_PLAYOFF,
   MATCH_PHASE_TYPE_PLAYIN,
@@ -26,7 +23,7 @@ const AdminMatches = () => {
 
   const [divisionsInProgress, setDivisionsInProgress] = useState(true);
   const [divisionsError, setDivisionsError] = useState(false);
-  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
+  const [, setDivisionsCompleted] = useState(false);
 
   const [playersInProgress, setPlayersInProgress] = useState(false);
   const [playersError, setPlayersError] = useState(false);

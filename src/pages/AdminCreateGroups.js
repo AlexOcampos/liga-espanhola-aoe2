@@ -3,7 +3,6 @@ import axios from "axios";
 import { useParams, Link } from "react-router-dom";
 import styled from "styled-components";
 import { useNavContext } from "../context/nav_context";
-import * as XLSX from "xlsx";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import {
   api_v3_get_tournament_by_id,
@@ -103,13 +102,13 @@ const AdminCreateGroups = () => {
     });
 
     // Populate columns
-    const unassignedDefault = [];
     players.forEach((p) => {
       // we need to place them. Usually we'd map via fetchAllClassifications
       // since that's asynchronous and sets a map, we can rely on that map here
     });
 
     // To prevent wiping on every tick, we'll do setup inside fetchAllClassifications completion
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tournamentInfo, players]);
 
 
@@ -377,6 +376,7 @@ const AdminCreateGroups = () => {
 
   useEffect(() => {
     loadAllData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tournamentId]);
 
   const handleReloadElos = () => {
@@ -647,6 +647,7 @@ const AdminCreateGroups = () => {
     return tasks;
   };
 
+  // eslint-disable-next-line no-unused-vars
   const updateTask = (idx, status, setTasks) => {
     setTasks((prev) => {
       const next = [...prev];

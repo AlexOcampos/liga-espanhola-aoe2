@@ -106,6 +106,7 @@ const GameIdManagement = () => {
       }
       setGames([...temp]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -118,12 +119,14 @@ const GameIdManagement = () => {
       }
       setGames([...temp]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gameIds, loading, error, match]);
 
   useEffect(() => {
     if (games.length > 0 && !compareGameIds(games, gameIds) && !errorLock) {
       updateMatchGameIds([...games]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [games]);
 
   const onChangeValue = (value, game) => {

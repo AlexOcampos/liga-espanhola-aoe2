@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { Form, Input, Space, Button, Typography } from "antd";
+import { Form, Input, Space, Button } from "antd";
 import styled from "styled-components";
 import { SearchOutlined } from "@ant-design/icons";
 

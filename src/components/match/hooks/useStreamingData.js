@@ -116,7 +116,7 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
           }
         );
         if (!response.ok) throw new Error("Error updating streaming");
-        const data = await response.json();
+        await response.json();
         setIsUrlSaved(true);
       } else {
         const response = await fetch(api_v3_create_streaming_by_match(), {

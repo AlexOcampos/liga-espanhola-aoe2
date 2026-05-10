@@ -11,7 +11,6 @@ import {
   api_v3_get_tournament_by_id,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
-import { Link } from "react-router-dom";
 import { Loading, RegisterTournamentOk } from "../components";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
@@ -25,7 +24,7 @@ const RegisterTournamentPage = () => {
   const [registerCompleted, setRegisterCompleted] = useState(false);
   const [error, setError] = useState();
   const { accessToken } = useNavContext();
-  const [tournament, setTournament] = useState({});
+  const [, setTournament] = useState({});
   const [registersClosed, setRegistersClosed] = useState(true); // TODO: hacerlo en función del estado del torneo
 
   useEffect(() => {
@@ -39,6 +38,7 @@ const RegisterTournamentPage = () => {
     var new_url = url.toString();
     setDiscordUrl(new_url);
     console.log(new_url);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -64,6 +64,7 @@ const RegisterTournamentPage = () => {
     };
 
     loadDivisions();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const registerInTournament = async () => {
