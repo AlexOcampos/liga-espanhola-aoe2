@@ -143,7 +143,7 @@ const HomeCalendar = ({ startDate, endDate, periods, milestones, tournamentId, d
                         ...(isSelected ? { borderColor: "var(--v-mint)", color: "var(--v-mint)" } : {}),
                       }}
                       onClick={() => handleDayClick(day)}
-                      hasContent={hasMatches || hasMilestones}
+                      $hasContent={hasMatches || hasMilestones}
                     >
                       {day.getDate()}
                       {hasMilestones && <MilestoneDot />}
@@ -355,7 +355,7 @@ const DayPill = styled.div`
   justify-content: center;
   font-family: var(--v-font-ui);
   font-size: 13px;
-  font-weight: ${(p) => p.hasContent ? "700" : "400"};
+  font-weight: ${(p) => p.$hasContent ? "700" : "400"};
   color: var(--v-white);
   cursor: pointer;
   border: 1px solid transparent;

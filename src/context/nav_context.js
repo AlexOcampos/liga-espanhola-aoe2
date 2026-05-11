@@ -96,6 +96,8 @@ export const NavProvider = ({ children }) => {
       localStorage.setItem("user", JSON.stringify(user));
       //console.log(`refreshUser :: user updated in localStorage`);
 
+      window.clarity?.('identify', String(user.playerId));
+
       dispatch({ type: REFRESH_USER, payload: user });
     } catch (error) {
       console.error(`Error getting user detail: ${error}`);
@@ -109,6 +111,7 @@ export const NavProvider = ({ children }) => {
           localStorage.removeItem("access_token");
           localStorage.removeItem("refresh_token");
           localStorage.removeItem("user");
+          window.clarity?.('identify');
           dispatch({ type: REFRESH_USER, payload: null });
         }
         if (!error.response) {
@@ -123,6 +126,7 @@ export const NavProvider = ({ children }) => {
             localStorage.removeItem("access_token");
             localStorage.removeItem("refresh_token");
             localStorage.removeItem("user");
+            window.clarity?.('identify');
             dispatch({ type: REFRESH_USER, payload: null });
           }
           console.error(error.response.status);

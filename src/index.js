@@ -4,7 +4,6 @@ import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import { NavProvider } from "./context/nav_context";
-
 const root = createRoot(document.getElementById("root"));
 root.render(
   <NavProvider>
