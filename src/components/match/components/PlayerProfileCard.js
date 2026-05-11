@@ -19,10 +19,7 @@ const PlayerProfileCard = ({
     loading: loadingMatches,
     error: errorMatches,
   } = useMatches(playerId, tournamentId);
-  const {
-    clanInfo,
-    loading: loadingClan,
-  } = useClanInfo(player);
+  const { clanInfo, loading: loadingClan } = useClanInfo(player);
 
   if (loadingPlayer)
     return (
@@ -31,10 +28,10 @@ const PlayerProfileCard = ({
       </LoadingWrapper>
     );
   if (errorPlayer || !player)
-    return <Wrapper>Error cargando la info del jugador</Wrapper>;
+    return <ErrorCard>Error cargando la info del jugador</ErrorCard>;
 
   return (
-    <Wrapper className="glass-card" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
+    <Card>
       <PlayerInfo
         player={player}
         clanInfo={clanInfo}
@@ -47,14 +44,16 @@ const PlayerProfileCard = ({
         playerId={playerId}
       />
       <Aoe2Links player={player} />
-    </Wrapper>
+    </Card>
   );
 };
 
-const Wrapper = styled.section`
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+const Card = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
 `;
 
 const LoadingWrapper = styled.div`
@@ -62,6 +61,18 @@ const LoadingWrapper = styled.div`
   justify-content: center;
   align-items: center;
   height: 100px;
+`;
+
+const ErrorCard = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg-muted);
+  text-align: center;
 `;
 
 export default PlayerProfileCard;

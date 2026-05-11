@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
-
 import { TfiClose } from "react-icons/tfi";
-
 import { links } from "../utils/constants";
 import styled from "styled-components";
 
@@ -16,191 +14,169 @@ const Sidebar = () => {
   useEffect(() => {
     if (user) {
       let userDetails = user;
-
       if (typeof userDetails === "string") {
-        userDetails = JSON.parse(user);
+        userDetails = JSON.parse(userDetails);
       }
-
-      /* console.log(`Navbar :: user updated`);
-      console.log(user); */
       setUserInfo(userDetails);
     }
   }, [user]);
 
   return (
-    <SidebarContainer>
-      <aside
-        className={`${isSidebarOpen ? "sidebar show-sidebar" : "sidebar"}`}
-      >
-        <div className="sidebar-header">
-          <img
+    <Container>
+      <Panel className={isSidebarOpen ? "visible" : ""}>
+        <Header>
+          <LogoImg
             src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
             alt="Liga Española"
           />
-          <div className="close-icon" onClick={closeSidebar}>
+          <CloseIcon onClick={closeSidebar}>
             <TfiClose />
-          </div>
-        </div>
-        <ul className="links">
-          {links.map(({ id, text, url }) => {
-            return (
-              <li key={id}>
-                <Link to={url} onClick={closeSidebar}>
-                  {text}
-                </Link>
-              </li>
-            );
-          })}
+          </CloseIcon>
+        </Header>
+        <NavLinks>
+          {links.map(({ id, text, url }) => (
+            <li key={id}>
+              <NavItem to={url} onClick={closeSidebar}>
+                {text}
+              </NavItem>
+            </li>
+          ))}
           {userInfo && (userInfo.isAdmin || userInfo.isModerator) ? (
             <li>
-              <Link to="/admin" onClick={closeSidebar}>
+              <NavItem to="/admin" onClick={closeSidebar}>
                 Admin
-              </Link>
+              </NavItem>
             </li>
-          ) : (
-            ""
-          )}
-        </ul>
-        <div className="social">
-          <img
+          ) : null}
+        </NavLinks>
+        <SocialRow>
+          <SocialImg
             src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/twitter.jpg"
             alt="twitter"
             onClick={() => window.open(twitterUrl, "_blank")}
           />
-          <img
+          <SocialImg
             src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord_color.jpg"
             alt="discord"
             onClick={() => window.open(discordUrl, "_blank")}
           />
-        </div>
-      </aside>
-      <div
-        className={`${
-          isSidebarOpen ? "background" : "background hide-background"
-        }`}
-        onClick={closeSidebar}
-      ></div>
-    </SidebarContainer>
+        </SocialRow>
+      </Panel>
+      {isSidebarOpen && <Backdrop onClick={closeSidebar} />}
+    </Container>
   );
 };
 
-const SidebarContainer = styled.div`
-  text-align: center;
-  width: 100%;
+const Container = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+`;
+
+const Panel = styled.aside`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
   height: 100%;
+  background: var(--v-surface);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 
-  .background {
-    background-color: var(--black-transparency);
-    position: fixed;
-    top: 0;
-    left: 0;
+  &.visible {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  @media (max-width: 768px) {
     width: 100%;
-    height: 100%;
   }
+`;
 
-  .hide-background {
-    display: none;
-  }
+const Backdrop = styled.div`
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 200;
+  pointer-events: auto;
+`;
 
-  .sidebar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 1.5rem;
-    img {
-      width: 175px;
-      margin-left: -15px;
-    }
-  }
-  .close-icon {
-    width: 100%;
-    z-index: 10;
-    color: var(--clr-black);
-    display: flex;
-    justify-content: flex-end;
-    cursor: pointer;
+const Header = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+`;
 
-    *:hover {
-      animation: pulse 2s infinite;
-    }
+const LogoImg = styled.img`
+  width: 100px;
+  object-fit: contain;
+`;
 
-    @keyframes pulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
-      }
+const CloseIcon = styled.div`
+  color: var(--v-fg-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  transition: color var(--v-transition);
 
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
-      }
+  &:hover {
+    color: var(--v-fg);
+  }
+`;
 
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-      }
-    }
-  }
+const NavLinks = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+`;
 
-  .logo {
-    justify-self: center;
-    height: 45px;
-  }
-  .links {
-    margin-bottom: 2rem;
-  }
-  .links a {
-    display: block;
-    text-align: left;
-    font-size: 2rem;
-    text-transform: capitalize;
-    padding: 1.5rem 1.5rem;
-    color: var(--clr-black);
-    transition: var(--transition);
-    letter-spacing: 0.2rem;
-  }
+const NavItem = styled(Link)`
+  display: block;
+  padding: 0.85rem 1.25rem;
+  font-family: var(--v-font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--v-fg);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background var(--v-transition), color var(--v-transition);
 
-  .links a:hover {
-    padding: 1rem 1.5rem;
-    padding-left: 2rem;
-    background: var(--clr-grey-10);
-    color: var(--clr-grey-2);
+  &:hover {
+    background: rgba(60, 255, 208, 0.04);
+    color: var(--v-mint);
   }
+`;
 
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 50%;
-    height: 100%;
-    background: var(--clr-white);
-    transition: var(--transition);
-    transform: translate(-100%);
-    z-index: -1;
-  }
-  @media (max-width: 992px) {
-    .sidebar {
-      width: 100%;
-    }
-  }
+const SocialRow = styled.div`
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+`;
 
-  .show-sidebar {
-    transform: translate(0);
-    z-index: 999;
-  }
-  .cart-btn-wrapper {
-    margin: 2rem auto;
-  }
-  /* @media screen and (min-width: 992px) {
-    .sidebar {
-      display: none;
-    }
-  } */
+const SocialImg = styled.img`
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--v-transition);
 
-  .social img {
-    width: 2rem;
-    cursor: pointer;
-    margin: 0.5rem;
+  &:hover {
+    opacity: 1;
   }
 `;
 

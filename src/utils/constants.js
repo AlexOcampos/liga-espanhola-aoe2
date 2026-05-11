@@ -1,4 +1,4 @@
-// export const frontend_server = "http://localhost:3000";
+//  export const frontend_server = "http://localhost:3000";
 export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 // export const frontend_server = "https://glowing-space-spoon-6q67564jjfx6qw-3000.app.github.dev";
 
@@ -3387,6 +3387,9 @@ export const api_v3_update_tournament_by_id = (tournamentId) =>
 
 export const api_v3_create_tournament_by_id = () =>
   `${backend_server_v3}/api/v1/tournament`;
+
+export const api_v3_delete_tournament_by_id = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}`;
 
 // Division APIs
 export const api_v3_create_division = () =>

@@ -11,45 +11,50 @@ const TournamentSelect = ({ tournaments, selectedId, onChange }) => (
         </option>
       ))}
     </Select>
-    <FaCaretDown />
+    <Caret>
+      <FaCaretDown />
+    </Caret>
   </SelectContainer>
 );
 
 const SelectContainer = styled.div`
   position: relative;
   width: 100%;
+`;
 
-  svg {
-    position: absolute;
-    top: 50%;
-    right: 1rem;
-    transform: translateY(-50%);
-    pointer-events: none;
-    color: #ffffff;
-  }
+const Caret = styled.div`
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--v-fg-muted);
+  font-size: 12px;
 `;
 
 const Select = styled.select`
-  padding: 0.75rem 1rem;
-  background-color: #2c2c2c;
-  color: #ffffff;
-  border: 1px solid #444444;
-  border-radius: 4px;
-  font-size: 1rem;
-  margin-bottom: 1rem;
   width: 100%;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--v-fg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  font-family: var(--v-font-body);
+  font-size: 13px;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
 
   &:focus {
-    outline: none;
-    border-color: #888888;
+    border-color: var(--v-mint);
   }
 
   option {
-    background-color: #2c2c2c;
-    color: #ffffff;
+    background: #1a1a1a;
+    color: var(--v-fg);
   }
 `;
 

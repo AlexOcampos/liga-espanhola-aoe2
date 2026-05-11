@@ -1,84 +1,47 @@
 import React from "react";
 import styled from "styled-components";
-import { Link } from "react-router-dom";
-import { FiSettings } from "react-icons/fi";
 
 const TournamentSelector = ({
   tournaments,
   currentTournament,
   setCurrentTournament,
-  showSettings = true,
 }) => {
   return (
-    <TournamentItems>
+    <PillRow>
       {tournaments.map((tournament) => (
-        <div
+        <Pill
           key={tournament.tournamentId}
-          className={`tournament-item ${
-            currentTournament === tournament.tournamentId
-              ? "tournament-item-selected"
-              : ""
-          }`}
+          $active={currentTournament === tournament.tournamentId}
           onClick={() => setCurrentTournament(tournament.tournamentId)}
         >
           {tournament.name.replace("Temporada ", "T")}
-        </div>
+        </Pill>
       ))}
-      {showSettings && (
-        <Link to="/admin/tournament/admin" className="tournament-item-settings">
-          <FiSettings />
-        </Link>
-      )}
-    </TournamentItems>
+    </PillRow>
   );
 };
 
-const TournamentItems = styled.div`
+const PillRow = styled.div`
   display: flex;
-  width: 100%;
-  flex-direction: row;
-  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 6px;
   align-items: center;
-  padding-left: 2rem;
-  padding-right: 2rem;
-  background-color: var(--clr-grey-d);
-  border-radius: 10px;
-  margin-bottom: 2rem;
+`;
 
-  .tournament-item-settings {
-    width: 4rem;
-    margin-left: 2rem;
-    padding: 0.5rem;
+const Pill = styled.div`
+  padding: 0.4rem 0.85rem;
+  border: 1px solid ${({ $active }) => ($active ? "var(--v-mint)" : "rgba(255, 255, 255, 0.08)")};
+  background: ${({ $active }) => ($active ? "rgba(60, 255, 208, 0.08)" : "transparent")};
+  color: ${({ $active }) => ($active ? "var(--v-mint)" : "var(--v-fg)")};
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
 
-    :hover {
-      cursor: pointer;
-      background-color: var(--clr-black);
-    }
-  }
-
-  .tournament-item {
-    width: 40%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 0.3rem;
-    padding-top: 0.3rem;
-    margin-bottom: 0.3rem;
-    margin-top: 0.3rem;
-    cursor: pointer;
-    border: 1px solid var(--clr-grey-d);
-  }
-
-  .tournament-item:hover {
-    background-color: var(--clr-black);
-    border-radius: 20px;
-    border: 1px solid var(--clr-violet);
-  }
-
-  .tournament-item-selected {
-    background-color: var(--clr-black);
-    border-radius: 20px;
-    border: 1px solid var(--clr-violet);
+  &:hover {
+    border-color: var(--v-mint);
   }
 `;
 

@@ -1,141 +1,133 @@
 import React from "react";
 import styled from "styled-components";
-import { TfiClose } from "react-icons/tfi";
-import { InputFieldText } from "../";
 
 const UsernameEditModal = ({ isOpen, onClose, username, onChange, onSave }) => {
   React.useEffect(() => {
     const handleEsc = (event) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
+      if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleEsc);
-    return () => {
-      window.removeEventListener("keydown", handleEsc);
-    };
+    return () => window.removeEventListener("keydown", handleEsc);
   }, [onClose]);
 
   if (!isOpen) return null;
 
   const handleOverlayClick = (event) => {
-    if (event.target === event.currentTarget) {
-      onClose();
-    }
+    if (event.target === event.currentTarget) onClose();
   };
 
   return (
-    <Modal onClick={handleOverlayClick}>
-      <div className="modal-content">
-        <div className="close-icon" onClick={onClose}>
-          <TfiClose />
-        </div>
-        <h3>Edita tu usuario</h3>
-        <div className="input-group">
-          <InputFieldText
-            title="Usuario"
-            id="username"
-            name="username"
-            value={username}
-            onChange={onChange}
-          />
-        </div>
-        <div className="save-btn" onClick={onSave}>
-          Guardar cambios
-        </div>
-      </div>
-    </Modal>
+    <Overlay onClick={handleOverlayClick}>
+      <ModalBody>
+        <CloseBtn onClick={onClose}>✕</CloseBtn>
+        <Title>EDITAR USUARIO</Title>
+        <Input
+          placeholder="Nombre de usuario"
+          value={username}
+          onChange={onChange}
+          autoFocus
+        />
+        <SaveBtn onClick={onSave}>GUARDAR</SaveBtn>
+      </ModalBody>
+    </Overlay>
   );
 };
 
-const Modal = styled.div`
+const Overlay = styled.div`
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 1000;
+  justify-content: center;
+  z-index: 2000;
   padding: 1rem;
+`;
 
-  .modal-content {
-    background: var(--clr-grey-1);
-    padding: 2rem;
-    position: relative;
-    width: 100%;
-    max-width: 500px;
-    border-radius: 12px;
-    color: black;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+const ModalBody = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+`;
+
+const CloseBtn = styled.button`
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--v-fg-muted);
+  font-size: 16px;
+  cursor: pointer;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+`;
+
+const Title = styled.h3`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--v-fg-muted);
+  margin: 0 0 1.5rem;
+  text-align: center;
+`;
+
+const Input = styled.input`
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: var(--v-mint);
   }
 
-  .close-icon {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    cursor: pointer;
-    font-size: 1.5rem;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: all 0.2s ease;
-
-    &:hover {
-      color: var(--clr-red-light);
-      background-color: rgba(255, 0, 0, 0.1);
-      transform: rotate(90deg);
-    }
+  &::placeholder {
+    color: var(--v-fg-muted);
+    opacity: 0.4;
   }
+`;
 
-  h3 {
-    margin-bottom: 2rem;
-    font-size: 1.5rem;
-    text-align: center;
-  }
+const SaveBtn = styled.button`
+  display: block;
+  margin: 1.25rem auto 0;
+  background: var(--v-mint);
+  border: none;
+  color: #000;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.6rem 2rem;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
 
-  .input-group {
-    margin: 1.5rem 0 2rem;
-  }
-
-  .save-btn {
-    margin: 0 auto;
-    display: block;
-    padding: 0.8rem 2rem;
-    font-size: 1.1rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    background: var(--clr-primary);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    width: auto;
-    min-width: 200px;
-    text-align: center;
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-  }
-
-  @media (max-width: 768px) {
-    .modal-content {
-      padding: 1.5rem;
-      margin: 1rem;
-    }
+  &:hover {
+    opacity: 0.85;
   }
 `;
 

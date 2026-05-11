@@ -8,189 +8,67 @@ import {
   BsBanFill,
 } from "react-icons/bs";
 import { TbZoomFilled } from "react-icons/tb";
-import { FaHourglass } from "react-icons/fa";
-import {
-  Card,
-  Row,
-  Col,
-  Button,
-  Input,
-  Space,
-  Typography,
-  Avatar,
-  Tooltip,
-  Modal,
-  Spin,
-  message,
-} from "antd";
-import { UserDeleteOutlined, DeleteOutlined } from "@ant-design/icons";
+import { FaHourglass, FaUserSlash } from "react-icons/fa";
+import { Input, Modal, Tooltip, message } from "antd";
+import { DeleteOutlined } from "@ant-design/icons";
 import { useNavContext } from "../context/nav_context";
 import {
-  PENDING,
-  REV_IN_PROGRESS,
-  APPROBED,
-  REJECTED,
-  BANNED,
-  api_v3_update_player_admin,
-  api_v3_update_player_tournament_status_admin,
+  PENDING, REV_IN_PROGRESS, APPROBED, REJECTED, BANNED,
+  api_v3_update_player_admin, api_v3_update_player_tournament_status_admin,
 } from "../utils/constants";
-import {
-  TournamentHistory,
-  Aoe2InfoPopup,
-  ClanSelector,
-} from "../components/";
+import { TournamentHistory, Aoe2InfoPopup, ClanSelector } from "./";
 import UserFormFields from "./form/UserFormFields";
 
-const { TextArea } = Input;
-const { Text, Title } = Typography;
-
-const REGISTRATION_STATUS_ICONS = {
-  [PENDING]: { Icon: FaHourglass, title: "Pendiente revisar" },
-  [REV_IN_PROGRESS]: { Icon: TbZoomFilled, title: "Revisión en curso" },
-  [APPROBED]: { Icon: BsFillHandThumbsUpFill, title: "Aceptado" },
-  [REJECTED]: { Icon: BsFillHandThumbsDownFill, title: "Rechazado" },
-  [BANNED]: { Icon: BsBanFill, title: "Baneado" },
+const STATUS_CONFIG = {
+  [PENDING]: { Icon: FaHourglass, title: "Pendiente revisar", color: "#ff9f43" },
+  [REV_IN_PROGRESS]: { Icon: TbZoomFilled, title: "Revisión en curso", color: "#3860be" },
+  [APPROBED]: { Icon: BsFillHandThumbsUpFill, title: "Aceptado", color: "var(--v-mint)" },
+  [REJECTED]: { Icon: BsFillHandThumbsDownFill, title: "Rechazado", color: "var(--v-uv)" },
+  [BANNED]: { Icon: BsBanFill, title: "Baneado", color: "#c9a04e" },
 };
 
 const AOE2_RESOURCES = [
-  {
-    url: "https://aoe2.net/#aoe2de-profile-",
-    icon: "aoe2net.png",
-    alt: "AoE2 Net",
-  },
-  {
-    url: "https://smurf.new-chapter.eu/check_player?player_id=",
-    icon: "smurf.svg",
-    alt: "Smurf database",
-  },
-  {
-    url: "https://www.aoe2insights.com/user/",
-    icon: "aoe2insights.webp",
-    alt: "AoE2 Insights",
-  },
-  {
-    url: "https://aoe2.gg/profile/",
-    icon: "aoe2_gg.svg",
-    alt: "AoE2.gg",
-  },
+  { url: "https://aoe2.net/#aoe2de-profile-", icon: "aoe2net.png", alt: "AoE2 Net" },
+  { url: "https://smurf.new-chapter.eu/check_player?player_id=", icon: "smurf.svg", alt: "Smurf database" },
+  { url: "https://www.aoe2insights.com/user/", icon: "aoe2insights.webp", alt: "AoE2 Insights" },
+  { url: "https://aoe2.gg/profile/", icon: "aoe2_gg.svg", alt: "AoE2.gg" },
 ];
 
-const StyledStatusButton = styled(Button)`
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
-  background-color: ${(props) =>
-    props.$isActive ? props.$buttonColor : "transparent"};
-  border-color: ${(props) => props.$buttonColor};
-  color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
-
-  &:hover {
-    background-color: ${(props) =>
-      props.$isActive ? props.$buttonColor : "rgba(255,255,255,0.1)"};
-    border-color: ${(props) => props.$buttonColor};
-    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
-  }
-
-  &:focus {
-    background-color: ${(props) =>
-      props.$isActive ? props.$buttonColor : "transparent"};
-    border-color: ${(props) => props.$buttonColor};
-    color: ${(props) => (props.$isActive ? "#fff" : props.$buttonColor)};
-  }
-`;
-
 const RegistrationsItem = ({
-  registration,
-  tournamentId,
-  clans,
-  clansInProgress,
-  clansError,
-  tournaments,
-  loadingTournaments,
-  errorTournaments,
+  registration, tournamentId, clans, clansInProgress, clansError,
+  tournaments, loadingTournaments, errorTournaments,
 }) => {
   const { accessToken, user } = useNavContext();
+  const [uiState, setUiState] = useState({ openPopup: false, showClanSelector: false, showAvatarEdit: false });
+  const [saveState, setSaveState] = useState({ showButton: false, inProgress: false, done: false, error: false });
+  const [selectedClanId, setSelectedClanId] = useState(registration.clanId || -1);
 
-  const [uiState, setUiState] = useState({
-    openPopup: false,
-    showClanSelector: false,
-    showAvatarEdit: false,
-  });
-
-  const [saveState, setSaveState] = useState({
-    showButton: false,
-    inProgress: false,
-    done: false,
-    error: false,
-  });
-
-  // Simple clan state management
-  const [selectedClanId, setSelectedClanId] = useState(
-    registration.clanId || -1
-  );
-
-  // Keep selectedClan info for display
   const selectedClan = useMemo(() => {
-    if (!clans || !Array.isArray(clans) || selectedClanId === -1) {
-      return { name: "Ninguno", image: "" };
-    }
+    if (!clans || !Array.isArray(clans) || selectedClanId === -1) return { name: "Ninguno", image: "" };
     const clan = clans.find((c) => c.clanId === selectedClanId);
-    return clan
-      ? {
-          name: clan.name || "Sin nombre",
-          image: clan.image || "",
-        }
-      : { name: "Ninguno", image: "" };
+    return clan ? { name: clan.name || "Sin nombre", image: clan.image || "" } : { name: "Ninguno", image: "" };
   }, [clans, selectedClanId]);
 
-  // Update edited registration when clan changes
+  const [editedRegistration, setEditedRegistration] = useState({ ...registration });
+  const [tournamentState, setTournamentState] = useState({ status: "", comments: "" });
+  const [commentState, setCommentState] = useState({ newComment: "", pendingComment: null });
+
   useEffect(() => {
     if (selectedClanId !== (registration.clanId || -1)) {
-      setEditedRegistration((prev) => ({
-        ...prev,
-        clanId: selectedClanId,
-      }));
+      setEditedRegistration((prev) => ({ ...prev, clanId: selectedClanId }));
       setSaveState((prev) => ({ ...prev, showButton: true }));
     }
   }, [selectedClanId, registration.clanId]);
 
-  const [editedRegistration, setEditedRegistration] = useState({
-    ...registration,
-  });
-
-  const [tournamentState, setTournamentState] = useState({
-    status: "",
-    comments: "",
-  });
-
-  const [commentState, setCommentState] = useState({
-    newComment: "",
-    pendingComment: null,
-  });
-
   useEffect(() => {
-    const tournament = registration.tournamentHistory.find(
-      (t) => t.tournamentId === tournamentId
-    );
-
-    if (tournament) {
-      setTournamentState({
-        status: tournament.status || "",
-        comments: tournament.comments || "",
-      });
-    }
+    const tournament = registration.tournamentHistory.find((t) => t.tournamentId === tournamentId);
+    if (tournament) setTournamentState({ status: tournament.status || "", comments: tournament.comments || "" });
   }, [registration.tournamentHistory, tournamentId]);
 
   const handleChangeForm = (e) => {
     const { name, value } = e.target;
     setSaveState((prev) => ({ ...prev, showButton: true }));
-    setEditedRegistration((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setEditedRegistration((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleRegStatusChange = (status) => {
@@ -208,679 +86,606 @@ const RegistrationsItem = ({
 
   const saveRegister = async () => {
     setSaveState((prev) => ({ ...prev, inProgress: true, error: false }));
-
     try {
       const new_reg_info = { ...editedRegistration, clanId: selectedClanId };
-      const tournamentIndex = new_reg_info.tournamentHistory.findIndex(
-        (tournament) => tournament.tournamentId === tournamentId
-      );
-
+      const tournamentIndex = new_reg_info.tournamentHistory.findIndex((t) => t.tournamentId === tournamentId);
       const currentTournament = new_reg_info.tournamentHistory[tournamentIndex];
       const existingComments = currentTournament.forumComments || [];
-      const isDuplicateComment =
-        commentState.pendingComment &&
-        existingComments.some(
-          (comment) => comment.date === commentState.pendingComment.date
-        );
-
+      const isDuplicateComment = commentState.pendingComment && existingComments.some((c) => c.date === commentState.pendingComment.date);
       const tournamentInfo = {
         ...currentTournament,
         status: tournamentState.status,
         comments: tournamentState.comments,
-        forumComments: [
-          ...existingComments,
-          ...(commentState.pendingComment && !isDuplicateComment
-            ? [commentState.pendingComment]
-            : []),
-        ],
+        forumComments: [...existingComments, ...(commentState.pendingComment && !isDuplicateComment ? [commentState.pendingComment] : [])],
       };
-
-      if (tournamentIndex !== -1) {
-        new_reg_info.tournamentHistory[tournamentIndex] = tournamentInfo;
-      }
-
+      if (tournamentIndex !== -1) new_reg_info.tournamentHistory[tournamentIndex] = tournamentInfo;
       const access_token = accessToken || localStorage.getItem("access_token");
-      if (!access_token) {
-        console.error(
-          "RegistrationsContext :: fetchRegistrations -> it's necessary to be logged in"
-        );
-        return false;
-      }
-
+      if (!access_token) return false;
       const config = { headers: { Authorization: `Bearer ${access_token}` } };
       const [response, response2] = await Promise.all([
-        axios.put(
-          api_v3_update_player_admin(new_reg_info.playerId),
-          new_reg_info,
-          config
-        ),
-        axios.put(
-          api_v3_update_player_tournament_status_admin(
-            new_reg_info.playerId,
-            tournamentId
-          ),
-          tournamentInfo,
-          config
-        ),
+        axios.put(api_v3_update_player_admin(new_reg_info.playerId), new_reg_info, config),
+        axios.put(api_v3_update_player_tournament_status_admin(new_reg_info.playerId, tournamentId), tournamentInfo, config),
       ]);
-
       if (response.status === 200 && response2.status === 200) {
-        // Update editedRegistration with the new tournament info
         setEditedRegistration((prev) => {
           const updatedHistory = [...prev.tournamentHistory];
-          const tournamentIndex = updatedHistory.findIndex(
-            (t) => t.tournamentId === tournamentId
-          );
-          if (tournamentIndex !== -1) {
-            updatedHistory[tournamentIndex] = tournamentInfo;
-          }
-          return {
-            ...prev,
-            tournamentHistory: updatedHistory,
-          };
+          const idx = updatedHistory.findIndex((t) => t.tournamentId === tournamentId);
+          if (idx !== -1) updatedHistory[idx] = tournamentInfo;
+          return { ...prev, tournamentHistory: updatedHistory };
         });
-
-        // Show success state temporarily
-        setSaveState((prev) => ({
-          ...prev,
-          inProgress: false,
-          error: false,
-          done: true,
-        }));
-
-        // Reset state after 2 seconds
-        setTimeout(() => {
-          setSaveState({
-            showButton: false,
-            inProgress: false,
-            done: false,
-            error: false,
-          });
-        }, 2000);
-
-        // Clear pending comment
-        setCommentState((prev) => ({
-          ...prev,
-          pendingComment: null,
-        }));
-
+        setSaveState({ showButton: false, inProgress: false, done: true, error: false });
+        setCommentState((prev) => ({ ...prev, pendingComment: null }));
+        setTimeout(() => setSaveState({ showButton: false, inProgress: false, done: false, error: false }), 2000);
         return true;
       }
-
-      console.error(
-        `Save failed: (${response.status}) ${JSON.stringify(response.data)}, ` +
-          `(${response2.status}) ${JSON.stringify(response2.data)}`
-      );
-      setSaveState((prev) => ({
-        ...prev,
-        inProgress: false,
-        error: true,
-        done: false,
-      }));
+      setSaveState((prev) => ({ ...prev, inProgress: false, error: true }));
       return false;
     } catch (error) {
       console.error("Save failed:", error);
-      setSaveState((prev) => ({
-        ...prev,
-        inProgress: false,
-        error: true,
-        done: false,
-      }));
+      setSaveState((prev) => ({ ...prev, inProgress: false, error: true }));
       return false;
     }
   };
 
   return (
-    <Card
-      style={{
-        margin: "0.5rem",
-        padding: "1rem",
-        borderRadius: "8px",
-        background: "#141414",
-        border: "1px solid #303030",
-      }}
-    >
-      <Title level={3} style={{ color: "#fff", marginBottom: "24px" }}>
-        {editedRegistration.username}
-      </Title>
+    <Card>
+      <CardHeader>
+        <AvatarWrap onClick={() => setUiState((prev) => ({ ...prev, showAvatarEdit: true }))}>
+          {editedRegistration.discordAvatarURL ? (
+            <AvatarImg src={editedRegistration.discordAvatarURL} alt={editedRegistration.discordUsername} />
+          ) : (
+            <AvatarPlaceholder><FaUserSlash /></AvatarPlaceholder>
+          )}
+        </AvatarWrap>
+        <CardTitle>
+          <PlayerName>{editedRegistration.username}</PlayerName>
+          <PlayerId>ID: {editedRegistration.playerId}</PlayerId>
+        </CardTitle>
+        <ClanWrap onClick={() => setUiState((prev) => ({ ...prev, showClanSelector: true }))}>
+          {selectedClan.image ? (
+            <ClanImg src={selectedClan.image} alt={selectedClan.name} />
+          ) : (
+            <ClanPlaceholder>?</ClanPlaceholder>
+          )}
+          <ClanName>{selectedClan.name}</ClanName>
+        </ClanWrap>
+      </CardHeader>
 
-      <Row gutter={[16, 16]}>
-        <Col xs={24} sm={8}>
-          <Space direction="vertical" align="center" style={{ width: "100%" }}>
-            <Tooltip title="Click para editar avatar">
-              {editedRegistration.discordAvatarURL ? (
-                <Avatar
-                  size={{ xs: "100%", sm: "100%" }}
-                  style={{
-                    cursor: "pointer",
-                    width: "100%",
-                    height: "auto",
-                    maxWidth: "200px",
-                    aspectRatio: "1",
-                  }}
-                  src={editedRegistration.discordAvatarURL}
-                  alt={editedRegistration.discordUsername}
-                  onClick={() =>
-                    setUiState((prev) => ({ ...prev, showAvatarEdit: true }))
-                  }
-                />
-              ) : (
-                <Avatar
-                  size={{ xs: "100%", sm: "100%" }}
-                  icon={<UserDeleteOutlined style={{ fontSize: "64px" }} />}
-                  style={{
-                    cursor: "pointer",
-                    width: "100%",
-                    height: "auto",
-                    maxWidth: "200px",
-                    aspectRatio: "1",
-                  }}
-                  onClick={() =>
-                    setUiState((prev) => ({ ...prev, showAvatarEdit: true }))
-                  }
-                />
-              )}
-            </Tooltip>
-            <Tooltip
-              title={
-                selectedClanId !== -1
-                  ? "Click para cambiar clan"
-                  : "Click para seleccionar clan"
-              }
-            >
-              <Avatar
-                size={{ xs: "100%", sm: "100%" }}
-                src={selectedClan.image}
-                icon={
-                  !selectedClan.image && (
-                    <UserDeleteOutlined style={{ fontSize: "48px" }} />
-                  )
-                }
-                alt={selectedClan.name}
-                onClick={() =>
-                  setUiState((prev) => ({ ...prev, showClanSelector: true }))
-                }
-                style={{
-                  cursor: "pointer",
-                  marginTop: "16px",
-                  width: "100%",
-                  height: "auto",
-                  maxWidth: "160px",
-                  aspectRatio: "1",
-                  backgroundColor: !selectedClan.image ? "#1f1f1f" : undefined,
-                  border: "1px solid #434343",
-                }}
-              />
-            </Tooltip>
-            <Space
-              direction="vertical"
-              size="middle"
-              style={{
-                marginTop: "16px",
-                width: "100%",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <Button
-                type="default"
-                style={{
-                  width: "100%",
-                  height: "auto",
-                  whiteSpace: "normal",
-                  textAlign: "left",
-                  padding: "8px 12px",
-                }}
-                onClick={() => {
-                  navigator.clipboard.writeText(editedRegistration.playerId);
-                  message.success("ID copiado al portapapeles");
-                }}
-              >
-                Copy user ID
-              </Button>
-              <Button
-                type="default"
-                style={{
-                  width: "100%",
-                  height: "auto",
-                  whiteSpace: "normal",
-                  textAlign: "left",
-                  padding: "8px 12px",
-                }}
-                onClick={() => {
-                  navigator.clipboard.writeText(
-                    editedRegistration.discordUsername
-                  );
-                  message.success("Discord copiado al portapapeles");
-                }}
-              >
-                Discord: {editedRegistration.discordUsername}
-              </Button>
-            </Space>
-          </Space>
-        </Col>
-        <Col
-          xs={24}
-          sm={16}
-          style={{ display: "flex", alignItems: "flex-start" }}
-        >
+      <MainGrid>
+        <SideCol>
+          <CopyBtn onClick={() => { navigator.clipboard.writeText(editedRegistration.playerId); message.success("ID copiado"); }}>
+            COPIAR ID
+          </CopyBtn>
+          <CopyBtn onClick={() => { navigator.clipboard.writeText(editedRegistration.discordUsername); message.success("Discord copiado"); }}>
+            DISCORD: {editedRegistration.discordUsername}
+          </CopyBtn>
+        </SideCol>
+        <FormCol>
           <UserFormFields
             style={{ width: "100%" }}
             editedRegistration={editedRegistration}
             onInputChange={handleChangeForm}
             AOE2_RESOURCES={AOE2_RESOURCES}
-            setOpenPopup={(open) =>
-              setUiState((prev) => ({ ...prev, openPopup: open }))
-            }
+            setOpenPopup={(open) => setUiState((prev) => ({ ...prev, openPopup: open }))}
           />
-        </Col>
-      </Row>
+        </FormCol>
+      </MainGrid>
 
+      <Section>
+        <SectionTitle>HISTORIAL TORNEOS</SectionTitle>
+        {loadingTournaments ? (
+          <LoadingDots />
+        ) : errorTournaments ? (
+          <MutedText>Error cargando los torneos</MutedText>
+        ) : (
+          <TournamentHistory tournamentHistory={editedRegistration.tournamentHistory} tournaments={tournaments || []} />
+        )}
+      </Section>
+
+      {tournamentState.status ? (
+        <Section>
+          <SectionTitle>COMENTARIOS</SectionTitle>
+          <CommentInput
+            placeholder="Escribe un comentario..."
+            value={commentState.newComment}
+            onChange={(e) => setCommentState((prev) => ({ ...prev, newComment: e.target.value }))}
+          />
+          <CommentBtn
+            onClick={() => {
+              if (!user) { message.error("Debes iniciar sesión para comentar"); return; }
+              if (commentState.newComment.trim()) {
+                setSaveState((prev) => ({ ...prev, showButton: true }));
+                setCommentState((prev) => ({
+                  newComment: "",
+                  pendingComment: {
+                    userId: user.playerId,
+                    userName: user.username || user.discordUsername,
+                    date: new Date().toISOString(),
+                    text: prev.newComment.trim(),
+                  },
+                }));
+              }
+            }}
+            disabled={!commentState.newComment.trim()}
+          >
+            COMENTAR
+          </CommentBtn>
+
+          <CommentList>
+            {[
+              ...(editedRegistration.tournamentHistory.find((t) => t.tournamentId === tournamentId)?.forumComments || []),
+              ...(commentState.pendingComment ? [{ ...commentState.pendingComment, isPending: true }] : []),
+            ].map((comment, index) => (
+              <CommentCard key={index} $pending={comment.isPending}>
+                <CommentHeader>
+                  <CommentAuthor>{comment.userName}</CommentAuthor>
+                  {comment.isPending && <PendingBadge>Pendiente</PendingBadge>}
+                  <CommentDate>{new Date(comment.date).toLocaleString()}</CommentDate>
+                  <DeleteBtn onClick={() => {
+                    const currentHistory = [...editedRegistration.tournamentHistory];
+                    const idx = currentHistory.findIndex((t) => t.tournamentId === tournamentId);
+                    if (idx === -1) return;
+                    currentHistory[idx].forumComments = (currentHistory[idx].forumComments || []).filter((_, i) => i !== index);
+                    setEditedRegistration((prev) => ({ ...prev, tournamentHistory: currentHistory }));
+                    setSaveState((prev) => ({ ...prev, showButton: true }));
+                    message.success("Comentario eliminado");
+                  }}><DeleteOutlined /></DeleteBtn>
+                </CommentHeader>
+                <CommentText>{comment.text}</CommentText>
+              </CommentCard>
+            ))}
+          </CommentList>
+
+          {tournamentState.comments !== undefined && (
+            <AdminCommentInput
+              placeholder="Comentarios del administrador"
+              value={tournamentState.comments}
+              onChange={handleCommentChange}
+            />
+          )}
+        </Section>
+      ) : (
+        <MutedText style={{ margin: "1rem 0" }}>El jugador no está registrado en el torneo</MutedText>
+      )}
+
+      <ActionsRow>
+        {saveState.showButton && (
+          <SaveBtn onClick={saveRegister} $loading={saveState.inProgress} $error={saveState.error} $done={saveState.done}>
+            {saveState.inProgress ? "GUARDANDO..." : saveState.error ? "ERROR! REINTENTAR" : saveState.done ? "GUARDADO" : "GUARDAR CAMBIOS"}
+          </SaveBtn>
+        )}
+        <StatusGroup>
+          {Object.entries(STATUS_CONFIG).map(([status, { Icon, title, color }]) => {
+            const isActive = tournamentState.status === status;
+            return (
+              <Tooltip key={status} title={title}>
+                <StatusBtn
+                  $active={isActive}
+                  $color={color}
+                  onClick={() => handleRegStatusChange(status)}
+                  disabled={!tournamentState.status}
+                >
+                  <Icon />
+                </StatusBtn>
+              </Tooltip>
+            );
+          })}
+        </StatusGroup>
+      </ActionsRow>
+
+      {/* AoE2 Info Popup Modal */}
       <Modal
-        className="dark-theme-modal"
-        style={{
-          top: 20,
-          maxWidth: "90vw",
-          width: "90vw",
-        }}
-        centered
-        width="90vw"
-        styles={{
-          body: {
-            background: "#141414",
-            padding: "24px",
-            color: "#fff",
-          },
-          header: {
-            background: "#141414",
-            borderBottom: "1px solid #303030",
-          },
-          mask: {
-            backgroundColor: "rgba(0, 0, 0, 0.85)",
-          },
-          content: {
-            background: "#141414",
-            borderRadius: "8px",
-            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
-          },
-          wrapper: {
-            background: "#141414",
-          },
-        }}
-        title={null}
         open={uiState.openPopup}
         onCancel={() => setUiState((prev) => ({ ...prev, openPopup: false }))}
         footer={null}
+        width="90vw"
+        styles={{
+          body: { background: "#141414", padding: "24px", color: "#fff" },
+          header: { background: "#141414", borderBottom: "1px solid #303030" },
+          mask: { backgroundColor: "rgba(0,0,0,0.85)" },
+          content: { background: "#141414", borderRadius: "8px", boxShadow: "0 0 8px rgba(0,0,0,0.3)" },
+        }}
       >
-        <Aoe2InfoPopup
-          setOpenPopup={(open) =>
-            setUiState((prev) => ({ ...prev, openPopup: open }))
-          }
-          user={editedRegistration}
-        />
+        <Aoe2InfoPopup setOpenPopup={(open) => setUiState((prev) => ({ ...prev, openPopup: open }))} user={editedRegistration} />
       </Modal>
 
+      {/* Clan Selector Modal */}
       <Modal
-        title={`Seleccionar clan ${
-          clans ? `(${clans.length} clanes disponibles)` : ""
-        }`}
+        title={`Seleccionar clan (${clans.length} clanes disponibles)`}
         open={uiState.showClanSelector}
-        onCancel={() => {
-          setUiState((prev) => ({ ...prev, showClanSelector: false }));
-        }}
+        onCancel={() => setUiState((prev) => ({ ...prev, showClanSelector: false }))}
         footer={null}
         width={800}
-        style={{ top: 20 }}
         styles={{
-          body: {
-            background: "#141414",
-            padding: "24px",
-            color: "#fff",
-          },
-          header: {
-            background: "#141414",
-            borderBottom: "1px solid #303030",
-          },
-          mask: {
-            backgroundColor: "rgba(0, 0, 0, 0.85)",
-          },
-          content: {
-            background: "#141414",
-            borderRadius: "8px",
-            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
-          },
+          body: { background: "#141414", padding: "24px", color: "#fff" },
+          header: { background: "#141414", borderBottom: "1px solid #303030" },
+          mask: { backgroundColor: "rgba(0,0,0,0.85)" },
+          content: { background: "#141414", borderRadius: "8px", boxShadow: "0 0 8px rgba(0,0,0,0.3)" },
         }}
       >
         <ClanSelector
           isOpen={true}
-          onClose={() =>
-            setUiState((prev) => ({ ...prev, showClanSelector: false }))
-          }
+          onClose={() => setUiState((prev) => ({ ...prev, showClanSelector: false }))}
           clans={clans}
           selectedClanId={selectedClanId}
           onSelectClan={setSelectedClanId}
-          onSave={() => {
-            setUiState((prev) => ({ ...prev, showClanSelector: false }));
-            setSaveState((prev) => ({ ...prev, showButton: true }));
-          }}
+          onSave={() => { setUiState((prev) => ({ ...prev, showClanSelector: false })); setSaveState((prev) => ({ ...prev, showButton: true })); }}
           loading={clansInProgress}
           error={clansError}
         />
       </Modal>
 
+      {/* Avatar Edit Modal */}
       <Modal
         title="Editar URL del avatar"
         open={uiState.showAvatarEdit}
-        onOk={() => {
-          if (editedRegistration.discordAvatarURL) {
-            setUiState((prev) => ({ ...prev, showAvatarEdit: false }));
-            setSaveState((prev) => ({ ...prev, showButton: true }));
-          }
-        }}
-        onCancel={() =>
-          setUiState((prev) => ({ ...prev, showAvatarEdit: false }))
-        }
+        onOk={() => { if (editedRegistration.discordAvatarURL) { setUiState((prev) => ({ ...prev, showAvatarEdit: false })); setSaveState((prev) => ({ ...prev, showButton: true })); }}}
+        onCancel={() => setUiState((prev) => ({ ...prev, showAvatarEdit: false }))}
         okButtonProps={{ disabled: !editedRegistration.discordAvatarURL }}
         styles={{
-          body: {
-            background: "#141414",
-            padding: "24px",
-            color: "#fff",
-          },
-          header: {
-            background: "#141414",
-            borderBottom: "1px solid #303030",
-          },
-          mask: {
-            backgroundColor: "rgba(0, 0, 0, 0.85)",
-          },
-          content: {
-            background: "#141414",
-            borderRadius: "8px",
-            boxShadow: "0 0 8px rgba(0,0,0,0.3)",
-          },
+          body: { background: "#141414", padding: "24px", color: "#fff" },
+          header: { background: "#141414", borderBottom: "1px solid #303030" },
+          mask: { backgroundColor: "rgba(0,0,0,0.85)" },
+          content: { background: "#141414", borderRadius: "8px", boxShadow: "0 0 8px rgba(0,0,0,0.3)" },
         }}
       >
         <Input
           placeholder="URL del avatar"
           value={editedRegistration.discordAvatarURL}
-          onChange={(e) => {
-            setEditedRegistration((prev) => ({
-              ...prev,
-              discordAvatarURL: e.target.value,
-            }));
-          }}
-          style={{
-            backgroundColor: "#1f1f1f",
-            borderColor: "#434343",
-            color: "#fff",
-          }}
+          onChange={(e) => setEditedRegistration((prev) => ({ ...prev, discordAvatarURL: e.target.value }))}
+          style={{ backgroundColor: "#1f1f1f", borderColor: "#434343", color: "#fff" }}
         />
       </Modal>
-
-      <Row style={{ marginTop: "24px" }}>
-        <Col span={24}>
-          <Title level={4} style={{ color: "#fff" }}>
-            Historial de Torneos:
-          </Title>
-          {loadingTournaments ? (
-            <Spin />
-          ) : errorTournaments ? (
-            <Text type="danger" style={{ color: "#ff4d4f" }}>
-              Error cargando los torneos
-            </Text>
-          ) : (
-            <TournamentHistory
-              tournamentHistory={editedRegistration.tournamentHistory}
-              tournaments={tournaments || []}
-            />
-          )}
-        </Col>
-      </Row>
-
-      <Row style={{ marginTop: "24px" }}>
-        <Col span={24}>
-          <Title level={4} style={{ color: "#fff" }}>
-            Comentarios:
-          </Title>
-          {tournamentState.status ? (
-            <div>
-              <div>
-                {/* Forum Comments Section - Always visible */}
-                <div style={{ marginBottom: "16px" }}>
-                  <TextArea
-                    placeholder="Escribe un comentario..."
-                    value={commentState.newComment}
-                    onChange={(e) =>
-                      setCommentState((prev) => ({
-                        ...prev,
-                        newComment: e.target.value,
-                      }))
-                    }
-                    style={{
-                      backgroundColor: "#1f1f1f",
-                      borderColor: "#434343",
-                      color: "#fff",
-                      marginBottom: "8px",
-                    }}
-                    rows={2}
-                  />
-                  <Button
-                    type="primary"
-                    onClick={() => {
-                      if (!user) {
-                        message.error("Debes iniciar sesión para comentar");
-                        return;
-                      }
-                      if (commentState.newComment.trim()) {
-                        setSaveState((prev) => ({ ...prev, showButton: true }));
-                        setCommentState((prev) => ({
-                          newComment: "",
-                          pendingComment: {
-                            userId: user.playerId,
-                            userName: user.username || user.discordUsername,
-                            date: new Date().toISOString(),
-                            text: prev.newComment.trim(),
-                          },
-                        }));
-                      }
-                    }}
-                    disabled={!commentState.newComment.trim()}
-                    style={{
-                      opacity: !commentState.newComment.trim() ? 0.65 : 1,
-                      color: "#fff",
-                    }}
-                  >
-                    Comentar
-                  </Button>
-                </div>
-
-                {/* Previous Comments Display */}
-                <div
-                  style={{
-                    maxHeight: "300px",
-                    overflowY: "auto",
-                    marginBottom: "16px",
-                    backgroundColor: "#1f1f1f",
-                    borderRadius: "8px",
-                    padding: "16px",
-                  }}
-                >
-                  {[
-                    ...(editedRegistration.tournamentHistory.find(
-                      (t) => t.tournamentId === tournamentId
-                    )?.forumComments || []),
-                    ...(commentState.pendingComment
-                      ? [{ ...commentState.pendingComment, isPending: true }]
-                      : []),
-                  ].map((comment, index) => (
-                    <div
-                      key={index}
-                      style={{
-                        marginBottom: "12px",
-                        padding: "8px",
-                        backgroundColor: comment.isPending
-                          ? "#1a365d"
-                          : "#141414",
-                        borderRadius: "6px",
-                        border: comment.isPending
-                          ? "1px solid #4299e1"
-                          : "none",
-                      }}
-                    >
-                      <Button
-                        type="link"
-                        danger
-                        size="small"
-                        icon={<DeleteOutlined />}
-                        style={{ float: "right" }}
-                        onClick={() => {
-                          // Get current tournament history
-                          const currentHistory = [
-                            ...editedRegistration.tournamentHistory,
-                          ];
-                          const tournamentIndex = currentHistory.findIndex(
-                            (t) => t.tournamentId === tournamentId
-                          );
-
-                          if (tournamentIndex === -1) return;
-
-                          // Ensure forumComments exists and filter
-                          const currentTournament =
-                            currentHistory[tournamentIndex];
-                          currentTournament.forumComments = (
-                            currentTournament.forumComments || []
-                          ).filter((_, i) => i !== index);
-
-                          setEditedRegistration((prev) => ({
-                            ...prev,
-                            tournamentHistory: currentHistory,
-                          }));
-                          setSaveState((prev) => ({
-                            ...prev,
-                            showButton: true,
-                          }));
-                          message.success("Comentario eliminado");
-                        }}
-                      >
-                        Eliminar
-                      </Button>
-                      <div
-                        style={{
-                          marginBottom: "4px",
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                        }}
-                      >
-                        <div>
-                          <Text strong style={{ color: "#1890ff" }}>
-                            {comment.userName}
-                          </Text>
-                          {comment.isPending && (
-                            <Text
-                              style={{
-                                color: "#4299e1",
-                                marginLeft: "8px",
-                                fontSize: "12px",
-                              }}
-                            >
-                              (Pendiente de guardar)
-                            </Text>
-                          )}
-                        </div>
-                        <Text style={{ color: "#8c8c8c", fontSize: "12px" }}>
-                          {new Date(comment.date).toLocaleString()}
-                        </Text>
-                      </div>
-                      <Text style={{ color: "#fff" }}>{comment.text}</Text>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Admin Comments - Only visible when they exist */}
-                {tournamentState.comments && (
-                  <TextArea
-                    placeholder="Comentarios del administrador"
-                    value={tournamentState.comments}
-                    onChange={(e) => handleCommentChange(e)}
-                    style={{
-                      height: 100,
-                      backgroundColor: "#1f1f1f",
-                      borderColor: "#434343",
-                      color: "#fff",
-                    }}
-                  />
-                )}
-              </div>
-            </div>
-          ) : (
-            <Text style={{ color: "#fff" }}>
-              El jugador no está registrado en el torneo
-            </Text>
-          )}
-        </Col>
-      </Row>
-
-      <Row style={{ marginTop: "24px" }} justify="center">
-        <Col>
-          <Space size="large" align="center">
-            {saveState.showButton && (
-              <Button
-                type="primary"
-                onClick={saveRegister}
-                loading={saveState.inProgress}
-                danger={saveState.error}
-              >
-                {!saveState.inProgress && !saveState.error && !saveState.done
-                  ? "Guardar cambios"
-                  : saveState.error
-                  ? "ERROR! Reintentar"
-                  : saveState.done
-                  ? "GUARDADOS!!!"
-                  : null}
-              </Button>
-            )}
-            {Object.entries(REGISTRATION_STATUS_ICONS).map(
-              ([status, { Icon, title }]) => {
-                const isActive = tournamentState.status === status;
-                const getButtonColor = () => {
-                  switch (status) {
-                    case PENDING:
-                      return "#faad14"; // Warning yellow
-                    case REV_IN_PROGRESS:
-                      return "#1890ff"; // Processing blue
-                    case APPROBED:
-                      return "#52c41a"; // Success green
-                    case REJECTED:
-                      return "#ff4d4f"; // Error red
-                    case BANNED:
-                      return "#cf1322"; // Dark red
-                    default:
-                      return "#d9d9d9"; // Default gray
-                  }
-                };
-
-                return (
-                  <Tooltip key={status} title={title}>
-                    <StyledStatusButton
-                      $isActive={isActive}
-                      $buttonColor={getButtonColor()}
-                      type={isActive ? "primary" : "default"}
-                      onClick={() => handleRegStatusChange(status)}
-                      disabled={!tournamentState.status}
-                      icon={<Icon size={20} />}
-                    />
-                  </Tooltip>
-                );
-              }
-            )}
-          </Space>
-        </Col>
-      </Row>
     </Card>
   );
 };
+
+const Card = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.5rem;
+`;
+
+const CardHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+`;
+
+const AvatarWrap = styled.div`
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  &:hover { border-color: var(--v-mint); }
+`;
+
+const AvatarImg = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+`;
+
+const AvatarPlaceholder = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--v-fg-muted);
+  font-size: 1.2rem;
+`;
+
+const CardTitle = styled.div`
+  flex: 1;
+  min-width: 0;
+`;
+
+const PlayerName = styled.div`
+  font-family: var(--v-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--v-fg);
+`;
+
+const PlayerId = styled.div`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  color: var(--v-fg-muted);
+  margin-top: 2px;
+`;
+
+const ClanWrap = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+  &:hover { opacity: 0.8; }
+`;
+
+const ClanImg = styled.img`
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: contain;
+`;
+
+const ClanPlaceholder = styled.div`
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--v-font-mono);
+  font-size: 14px;
+  color: var(--v-fg-muted);
+`;
+
+const ClanName = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--v-fg-muted);
+`;
+
+const MainGrid = styled.div`
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+`;
+
+const SideCol = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 140px;
+`;
+
+const CopyBtn = styled.button`
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--v-fg-muted);
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  line-height: 1.3;
+  &:hover { border-color: var(--v-mint); color: var(--v-mint); }
+`;
+
+const FormCol = styled.div`
+  min-width: 0;
+`;
+
+const Section = styled.div`
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+`;
+
+const SectionTitle = styled.h4`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--v-fg-muted);
+  margin: 0 0 0.75rem;
+`;
+
+const MutedText = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg-muted);
+  margin: 0;
+`;
+
+const LoadingDots = styled.div`
+  &::after {
+    content: "...";
+    font-family: var(--v-font-mono);
+    font-size: 14px;
+    color: var(--v-fg-muted);
+  }
+`;
+
+const CommentInput = styled.textarea`
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+  min-height: 3rem;
+  box-sizing: border-box;
+  margin-bottom: 0.5rem;
+  &:focus { border-color: var(--v-mint); }
+  &::placeholder { color: var(--v-fg-muted); opacity: 0.4; }
+`;
+
+const CommentBtn = styled.button`
+  background: var(--v-mint);
+  border: none;
+  color: #000;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.45rem 1.25rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  margin-bottom: 1rem;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.3; cursor: not-allowed; }
+`;
+
+const CommentList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
+`;
+
+const CommentCard = styled.div`
+  background: ${({ $pending }) => ($pending ? "rgba(56, 96, 190, 0.1)" : "rgba(255,255,255,0.02)")};
+  border: 1px solid ${({ $pending }) => ($pending ? "rgba(56, 96, 190, 0.2)" : "rgba(255,255,255,0.04)")};
+  border-radius: 12px;
+  padding: 0.75rem;
+`;
+
+const CommentHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+`;
+
+const CommentAuthor = styled.span`
+  font-family: var(--v-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v-hover);
+`;
+
+const PendingBadge = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #3860be;
+  background: rgba(56, 96, 190, 0.15);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+`;
+
+const CommentDate = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  color: var(--v-fg-muted);
+  margin-left: auto;
+`;
+
+const DeleteBtn = styled.button`
+  background: none;
+  border: none;
+  color: rgba(255, 59, 59, 0.5);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0.2rem;
+  display: flex;
+  &:hover { color: #ff3b3b; }
+`;
+
+const CommentText = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg);
+  margin: 0;
+`;
+
+const AdminCommentInput = styled.textarea`
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+  min-height: 4rem;
+  box-sizing: border-box;
+  &:focus { border-color: var(--v-mint); }
+  &::placeholder { color: var(--v-fg-muted); opacity: 0.4; }
+`;
+
+const ActionsRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  flex-wrap: wrap;
+`;
+
+const SaveBtn = styled.button`
+  background: ${({ $done }) => ($done ? "var(--v-mint)" : "var(--v-mint)")};
+  border: none;
+  color: #000;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  &:hover { opacity: 0.85; }
+  ${({ $loading }) => $loading && "opacity: 0.6; pointer-events: none;"}
+  ${({ $error }) => $error && "background: #ff3b3b; color: #fff;"}
+`;
+
+const StatusGroup = styled.div`
+  display: flex;
+  gap: 6px;
+`;
+
+const StatusBtn = styled.button`
+  width: 2.8rem;
+  height: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid ${({ $active, $color }) => ($active ? $color : "rgba(255,255,255,0.12)")};
+  background: ${({ $active, $color }) => ($active ? `${$color}20` : "transparent")};
+  color: ${({ $active, $color }) => ($active ? $color : "var(--v-fg-muted)")};
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border-color: ${({ $color }) => $color};
+    color: ${({ $color }) => $color};
+    background: ${({ $color }) => `${$color}10`};
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+`;
 
 RegistrationsItem.propTypes = {
   registration: PropTypes.shape({
@@ -891,29 +696,16 @@ RegistrationsItem.propTypes = {
     oldUserId: PropTypes.string,
     email: PropTypes.string,
     aoe2ProfileId: PropTypes.string,
-    tournamentHistory: PropTypes.arrayOf(
-      PropTypes.shape({
-        tournamentId: PropTypes.string,
-        status: PropTypes.string,
-        comments: PropTypes.string,
-        registerConditions: PropTypes.arrayOf(
-          PropTypes.shape({
-            name: PropTypes.string,
-            value: PropTypes.bool,
-          })
-        ),
-      })
-    ),
+    tournamentHistory: PropTypes.arrayOf(PropTypes.shape({
+      tournamentId: PropTypes.string,
+      status: PropTypes.string,
+      comments: PropTypes.string,
+      registerConditions: PropTypes.arrayOf(PropTypes.shape({ name: PropTypes.string, value: PropTypes.bool })),
+    })),
     clanId: PropTypes.number,
   }).isRequired,
   tournamentId: PropTypes.string.isRequired,
-  clans: PropTypes.arrayOf(
-    PropTypes.shape({
-      clanId: PropTypes.number.isRequired,
-      name: PropTypes.string.isRequired,
-      image: PropTypes.string.isRequired,
-    })
-  ).isRequired,
+  clans: PropTypes.arrayOf(PropTypes.shape({ clanId: PropTypes.number.isRequired, name: PropTypes.string.isRequired, image: PropTypes.string.isRequired })).isRequired,
   clansInProgress: PropTypes.bool.isRequired,
   clansError: PropTypes.bool.isRequired,
   tournaments: PropTypes.array.isRequired,

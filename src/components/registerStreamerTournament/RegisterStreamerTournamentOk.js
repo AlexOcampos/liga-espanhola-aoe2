@@ -3,342 +3,120 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { useNavContext } from "../../context/nav_context";
-import {
-  api_v3_user_detail_update,
-  current_background_video,
-} from "../../utils/constants";
+import { api_v3_user_detail_update } from "../../utils/constants";
 
 const RegisterStreamerTournamentOk = ({ tournamentId }) => {
   const { user, accessToken, refreshUser } = useNavContext();
-  const [userInfo] = useState(user);
   const [dataComplete, setDataComplete] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  // Inicializamos los campos twitchUrl y youtubeUrl basados en la info de socialMedia
-  const socialMediaInfo = userInfo?.socialMedia || [];
+  const socialMediaInfo = user?.socialMedia || [];
   const twitchInfo = socialMediaInfo.find((sm) => sm.platform === "twitch");
   const youtubeInfo = socialMediaInfo.find((sm) => sm.platform === "youtube");
 
   const [twitchUrl, setTwitchUrl] = useState(twitchInfo?.link || "");
   const [youtubeUrl, setYoutubeUrl] = useState(youtubeInfo?.link || "");
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  // Actualizar la información del usuario
   const handleUpdateUserDetails = async () => {
     setLoading(true);
     setError(null);
     try {
-      const access_token = accessToken || localStorage.getItem("access_token");
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
-
+      const token = accessToken || localStorage.getItem("access_token");
       const socialMedia = [
-        {
-          platform: "twitch",
-          link: twitchUrl,
-        },
-        {
-          platform: "youtube",
-          link: youtubeUrl,
-        },
+        { platform: "twitch", link: twitchUrl },
+        { platform: "youtube", link: youtubeUrl },
       ];
-      const updatedData = {
-        ...userInfo,
-        socialMedia: socialMedia,
-      };
-
-      const response = await axios.post(
+      const res = await axios.post(
         api_v3_user_detail_update(),
-        updatedData,
-        config
+        { ...user, socialMedia },
+        { headers: { Authorization: `Bearer ${token}` } }
       );
-
-      if (response.status === 200) {
-        console.log("User details updated");
-        refreshUser(); // Para refrescar la información del usuario
+      if (res.status === 200) {
+        refreshUser();
         setDataComplete(true);
       }
-    } catch (err) {
-      console.error("Error updating user details", err);
-      setError(
-        "Hubo un error al actualizar los datos. Por favor, intenta nuevamente."
-      );
-    } finally {
-      setLoading(false);
+    } catch {
+      setError("Hubo un error al actualizar los datos. Por favor, intenta nuevamente.");
     }
+    setLoading(false);
   };
 
-  if (!userInfo) {
+  if (!user) {
     return (
-      <Wrapper>
-        <div className="container">
-          <video
-            className="background-video"
-            src={current_background_video}
-            muted
-            autoPlay
-            preload="auto"
-            loop
-            type="video/mp4"
-          ></video>
-        </div>
-        <Content>
-          <div className="info">
-            <h2>REGISTRADO, PERO...</h2>
-            <Link to={`/register/tournament/${tournamentId}`}>
-              <button className="btn space-around">Reintentar registro</button>
-            </Link>
-            <p className="more-help">
-              <i>
-                Estás registrado en el torneo, pero es posible que nos falte
-                algún dato ya que hemos tenido un problema validando tus datos.
-                En los próximos días la organización revisará tus datos y si
-                falta algo nos pondremos en contacto contigo. Si no te decimos
-                nada, todo está bien.
-              </i>
-            </p>
-          </div>
-        </Content>
-      </Wrapper>
+      <Card>
+        <CardTitle>REGISTRADO, PERO...</CardTitle>
+        <BodyText>
+          Estás registrado en el torneo, pero es posible que nos falte algún dato
+          ya que hemos tenido un problema validando tus datos. En los próximos días
+          la organización revisará tus datos y si falta algo nos pondremos en contacto
+          contigo. Si no te decimos nada, todo está bien.
+        </BodyText>
+        <OutlineBtn to={`/register/tournament/${tournamentId}`}>REINTENTAR REGISTRO</OutlineBtn>
+      </Card>
     );
   }
 
   if (!dataComplete) {
     return (
-      <Wrapper>
-        <div className="container">
-          <video
-            className="background-video"
-            src={current_background_video}
-            muted
-            autoPlay
-            preload="auto"
-            loop
-            type="video/mp4"
-          ></video>
-        </div>
+      <Card>
+        <CardTitle>TUS REDES</CardTitle>
+        <BodyText>Opcional: añade los enlaces a tus canales para que los jugadores te encuentren.</BodyText>
 
-        <Content>
-          <div className="info">
-            <h2>Revisa tus datos:</h2>
+        <Field>
+          <Label htmlFor="twitch">TWITCH</Label>
+          <Input
+            id="twitch"
+            type="text"
+            placeholder="https://www.twitch.tv/tu_canal"
+            value={twitchUrl}
+            onChange={(e) => setTwitchUrl(e.target.value)}
+          />
+        </Field>
+        <Field>
+          <Label htmlFor="youtube">YOUTUBE</Label>
+          <Input
+            id="youtube"
+            type="text"
+            placeholder="https://www.youtube.com/tu_canal"
+            value={youtubeUrl}
+            onChange={(e) => setYoutubeUrl(e.target.value)}
+          />
+        </Field>
 
-            {/* Inputs para Twitch y YouTube */}
-            <label htmlFor="twitch">Twitch URL (opcional):</label>
-            <input
-              className="input-text-field-big"
-              type="text"
-              id="twitch"
-              placeholder="https://www.twitch.tv/mi_canal"
-              value={twitchUrl}
-              onChange={(e) => setTwitchUrl(e.target.value)}
-            />
-            <label htmlFor="youtube">YouTube URL (opcional):</label>
-            <input
-              className="input-text-field-big"
-              type="text"
-              id="youtube"
-              placeholder="https://www.youtube.com/mi_canal"
-              value={youtubeUrl}
-              onChange={(e) => setYoutubeUrl(e.target.value)}
-            />
+        {error && <ErrorText>{error}</ErrorText>}
 
-            {error && <p className="error">{error}</p>}
-            <button
-              className="btn"
-              onClick={handleUpdateUserDetails}
-              disabled={loading}
-            >
-              {loading ? "Guardando..." : "Guardar y completar registro"}
-            </button>
-          </div>
-        </Content>
-      </Wrapper>
+        <MintBtn onClick={handleUpdateUserDetails} disabled={loading}>
+          {loading ? "GUARDANDO..." : "GUARDAR Y COMPLETAR"}
+        </MintBtn>
+      </Card>
     );
   }
 
   return (
-    <Wrapper>
-      <div className="container">
-        <video
-          className="background-video"
-          src={current_background_video}
-          muted
-          autoPlay
-          preload="auto"
-          loop
-          type="video/mp4"
-        ></video>
-      </div>
-
-      <Content>
-        <div className="info">
-          <h2>Estás inscrito!!</h2>
-          <p>
-            Muchas gracias! Acuérdate de apuntar en los partidos que vas a
-            stremear para que llegue a todos.
-          </p>
-          <Link to={"/"}>
-            <button className="btn space-around">Volver a la Home</button>
-          </Link>
-        </div>
-      </Content>
-    </Wrapper>
+    <Card>
+      <CardTitle>¡ESTÁS INSCRITO!</CardTitle>
+      <BodyText>
+        Muchas gracias! Acuérdate de apuntar en los partidos que vas a stremear
+        para que llegue a todos.
+      </BodyText>
+      <OutlineBtn to="/">VOLVER A LA HOME</OutlineBtn>
+    </Card>
   );
 };
 
-const Wrapper = styled.section`
-  .rrss {
-    width: 2rem;
-    height: 2rem;
-    cursor: pointer;
-    margin: 0.5rem;
-  }
-  h4 {
-    margin-top: 3rem;
-  }
-  .container {
-    width: 100%;
-    height: 88vh;
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-  }
+const Card = styled.div`background: var(--v-surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 2rem; margin-bottom: 1.25rem;`;
+const CardTitle = styled.h3`font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--v-fg-muted); margin: 0 0 1rem;`;
+const BodyText = styled.p`font-family: var(--v-font-body); font-size: 14px; line-height: 1.6; color: var(--v-fg); margin: 0 0 1.5rem;`;
 
-  .background-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -10;
-    position: absolute;
-  }
+const Field = styled.div`margin-bottom: 1rem;`;
+const Label = styled.label`display: block; font-family: var(--v-font-mono); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--v-fg-muted); margin-bottom: 0.4rem;`;
+const Input = styled.input`width: 100%; padding: 0.6rem 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; color: var(--v-fg); font-family: var(--v-font-body); font-size: 14px; outline: none; transition: border-color 0.15s ease; box-sizing: border-box; &:focus { border-color: var(--v-mint); } &::placeholder { color: rgba(255,255,255,0.2); }`;
 
-  .info-user-field {
-    cursor: pointer;
-    width: 12rem;
-    display: flex;
-    align-items: center;
-    margin: 1rem;
-    img {
-      width: 6rem;
-    }
-    a,
-    span {
-      margin-left: 0.3rem;
-      font-size: 1rem;
-    }
-  }
-  .info-user-field:hover {
-    filter: blur(1px);
-  }
-`;
+const ErrorText = styled.p`font-family: var(--v-font-body); font-size: 12px; color: #ff3b3b; margin: 0 0 1rem;`;
 
-const Content = styled.div`
-  width: 100%;
-  height: 50vh;
-  margin-top: 2vh;
-  margin-bottom: 25vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
-  position: absolute;
-  font-size: 1.5rem;
+const MintBtn = styled.button`background: var(--v-mint); border: none; color: #000; font-family: var(--v-font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.6rem 1.5rem; border-radius: 24px; cursor: pointer; transition: opacity 0.15s ease; &:hover { opacity: 0.85; } &:disabled { opacity: 0.5; cursor: not-allowed; }`;
 
-  .info {
-    margin-left: 2rem;
-    margin-right: 2rem;
-    background-color: var(--black-transparency);
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-
-    label {
-      margin-top: 2rem;
-      margin-bottom: 1.2rem;
-    }
-
-    button {
-      margin-top: 2.5rem;
-    }
-  }
-
-  a:hover {
-    color: var(--clr-grey-1);
-  }
-
-  img {
-    width: 55vw;
-    margin-bottom: 2rem;
-  }
-
-  .icon {
-    cursor: pointer;
-  }
-
-  .register-options {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-  }
-  .options-center {
-  }
-  .options-right {
-    position: absolute;
-    right: 10rem;
-    font-size: 1rem;
-    text-decoration: underline;
-    text-align: right;
-
-    p {
-      cursor: pointer;
-    }
-  }
-
-  .more-help {
-    font-size: 1rem;
-    margin-top: 1.5rem;
-    a {
-      color: var(--clr-primary-light-2);
-    }
-    a:hover {
-      color: var(--clr-primary-light-4);
-    }
-  }
-
-  @media (max-width: 992px) {
-    padding: 1rem;
-
-    img {
-      width: 100%;
-      margin-bottom: 2rem;
-    }
-
-    .register-options {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .options-center {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-
-    .options-right {
-      position: inherit;
-      right: 1rem;
-      width: 100%;
-    }
-  }
-`;
+const OutlineBtn = styled(Link)`display: inline-flex; align-items: center; padding: 0.5rem 1.25rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; color: var(--v-fg); font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none; transition: border-color 0.15s ease; &:hover { border-color: var(--v-mint); }`;
 
 export default RegisterStreamerTournamentOk;

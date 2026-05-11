@@ -1,344 +1,514 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import styled from "styled-components";
 import {
   api_v3_get_division_by_id,
   api_v3_get_classification,
   api_v3_get_tournament_by_id,
+  api_v3_get_matches_by_tournament_division_group,
 } from "../utils/constants";
-import { ListView, DivisionsList } from "../components";
-import { Link } from "react-router-dom";
+import { ListView, Loading } from "../components";
 
-// URL: /division/:divisionId/group/:groupId
+const MATCH_FINISHED = "FINISHED";
+const MATCH_REVIEWED = "REVIEWED";
+
+function fmtYMD(d) {
+  const date = new Date(d);
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+}
+
 const DivisionPage = () => {
   const { divisionId, groupId } = useParams();
-  const [isRegularLeague, setIsRegularLeague] = useState(true);
-  const [showDivisions, setShowDivisions] = useState(false);
 
-  const [divisionsInProgress, setDivisionsInProgress] = useState(true);
-  const [divisionsError, setDivisionsError] = useState(false);
-  const [division, setDivision] = useState([]);
-  const [groupInfo, setGroupInfo] = useState([]);
-  const [tournamentId, setTournamentId] = useState();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [division, setDivision] = useState(null);
+  const [groupInfo, setGroupInfo] = useState(null);
+  const [tournamentId, setTournamentId] = useState(null);
   const [tournamentName, setTournamentName] = useState("");
-
-  const [classificationInProgress, setClassificationInProgress] =
-    useState(false);
-  const [classificationError, setClassificationError] = useState(false);
-  const [classification, setClassification] = useState();
-
-  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
   const [divisions, setDivisions] = useState([]);
+  const [showDivisions, setShowDivisions] = useState(false);
+  const [classification, setClassification] = useState(null);
+
+  const [tickerMatches, setTickerMatches] = useState([]);
+  const [tickerPaused, setTickerPaused] = useState(false);
 
   useEffect(() => {
-    const loadDivisions = async () => {
-      const url = api_v3_get_tournament_by_id(tournamentId);
+    if (!divisionId || !groupId) return;
 
+    const load = async () => {
+      setLoading(true);
+      setError(false);
       try {
-        setDivisionsInProgress(true);
-        const response = await axios.get(url);
-        if (response.status === 200) {
-          const divs = response.data.divisions.sort((a, b) =>
-            a.sequence > b.sequence ? 1 : -1
-          );
-          setDivisions(divs);
-          if (response.data.name) setTournamentName(response.data.name);
-          setDivisionsInProgress(false);
-          setDivisionsError(false);
-          setDivisionsCompleted(true);
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          setDivisionsInProgress(false);
-          setDivisionsError(true);
-          return false;
+        const divRes = await axios.get(api_v3_get_division_by_id(divisionId));
+        if (divRes.status !== 200) { setError(true); setLoading(false); return; }
+        const divInfo = divRes.data;
+        setDivision(divInfo);
+        setTournamentId(divInfo.tournamentId);
+
+        const group = (divInfo.groups || []).find((g) => g.groupId === groupId);
+        if (group) setGroupInfo(group);
+
+        const classRes = await axios.get(api_v3_get_classification(divisionId, groupId));
+        if (classRes.status === 200) setClassification(classRes.data);
+
+        const tournRes = await axios.get(api_v3_get_tournament_by_id(divInfo.tournamentId));
+        if (tournRes.status === 200) {
+          const tData = tournRes.data;
+          if (tData.name) setTournamentName(tData.name);
+          const sorted = (tData.divisions || []).sort((a, b) => a.sequence > b.sequence ? 1 : -1);
+          setDivisions(sorted);
         }
-      } catch (error) {
-        setDivisionsInProgress(false);
-        setDivisionsError(true);
-        return false;
+
+        setLoading(false);
+      } catch (err) {
+        setError(true);
+        setLoading(false);
       }
     };
 
-    if (tournamentId) loadDivisions();
-  }, [tournamentId]);
-
-  useEffect(() => {
-    const loadDivisionDetails = async (divisionId, groupId) => {
-      const url = api_v3_get_division_by_id(divisionId, groupId);
-
-      try {
-        setDivisionsInProgress(true);
-        const response = await axios.get(url);
-        if (response.status === 200) {
-          const divInfo = response.data;
-          setTournamentId(divInfo.tournamentId);
-          setDivision(divInfo);
-          console.log(divInfo);
-          setDivisionsInProgress(false);
-          setDivisionsError(false);
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          setDivisionsInProgress(false);
-          setDivisionsError(true);
-          return false;
-        }
-      } catch (error) {
-        setDivisionsInProgress(false);
-        setDivisionsError(true);
-        return false;
-      }
-    };
-
-    const loadClassification = async (divisionId, groupId) => {
-      const url = api_v3_get_classification(divisionId, groupId);
-
-      try {
-        setClassificationInProgress(true);
-        const response = await axios.get(url);
-        if (response.status === 200) {
-          const classification = response.data;
-
-          setClassification(classification);
-          setClassificationInProgress(false);
-          setClassificationError(false);
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          setClassificationInProgress(false);
-          setClassificationError(true);
-          return false;
-        }
-      } catch (error) {
-        setClassificationInProgress(false);
-        setClassificationError(true);
-        return false;
-      }
-    };
-
-    if (divisionId && groupId) {
-      loadDivisionDetails(divisionId, groupId);
-      loadClassification(divisionId, groupId);
-    }
+    load();
   }, [divisionId, groupId]);
 
   useEffect(() => {
-    if (division && division.groups && groupId && divisionId) {
-      const group = division.groups.find((group) => group.groupId === groupId);
-      if (group) {
-        setGroupInfo(group);
-      }
-    }
-  }, [division, groupId, divisionId]);
+    if (!tournamentId || !divisionId || !groupId) return;
+    const loadMatches = async () => {
+      try {
+        const res = await axios.get(
+          api_v3_get_matches_by_tournament_division_group(tournamentId, divisionId, groupId)
+        );
+        if (res.status === 200) setTickerMatches(res.data || []);
+      } catch (_) {}
+    };
+    loadMatches();
+  }, [tournamentId, divisionId, groupId]);
 
-  if (classificationInProgress || divisionsInProgress) {
+  const today = new Date();
+  const todayStr = fmtYMD(today);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const tomorrowStr = fmtYMD(tomorrow);
+
+  const nowTicker = tickerMatches.filter((m) => {
+    if (m.status === "HIDDEN") return false;
+    if (!m.matchDate) return false;
+    const d = fmtYMD(new Date(m.matchDate));
+    return d === todayStr || d === tomorrowStr;
+  });
+
+  const formatTime = (dateStr) => {
+    try {
+      return new Date(dateStr).toLocaleString("es-ES", {
+        hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid",
+      });
+    } catch { return ""; }
+  };
+
+  if (loading) {
     return (
-      <Wrapper>
-        <div className="loading">
-          <div className="lds-dual-ring"></div>
-        </div>
-      </Wrapper>
+      <Canvas>
+        <Loading />
+      </Canvas>
     );
   }
 
-  if (classificationError || divisionsError) {
+  if (error || !division) {
     return (
-      <main>
-        <Wrapper className="page section section-center">
-          <div className="error">
-            Error cargando los datos de la clasificación.
-          </div>
-        </Wrapper>
-      </main>
+      <Canvas>
+        <ErrorBox>Error cargando los datos de la clasificación.</ErrorBox>
+      </Canvas>
     );
   }
+
+  const tickerItems = [...nowTicker, ...nowTicker, ...nowTicker];
 
   return (
-    <Wrapper>
-      <article>
-        <p className="breadcrumb">
-          <span>{tournamentName || "Cargando..."}</span>
-          <span className="separator">&gt;</span>
-          <span
-            onClick={() => setShowDivisions(!showDivisions)}
-            className="div-name gradient-text"
-            style={{ fontWeight: "bold", fontSize: "1.2rem" }}
-          >
+    <Canvas className="v-noise">
+      <Inner>
+        {/* Breadcrumb */}
+        <Breadcrumb>
+          <BcrumbLink to={`/`}>{tournamentName || "Inicio"}</BcrumbLink>
+          <Sep>/</Sep>
+          <BcrumbCurrent onClick={() => setShowDivisions(!showDivisions)}>
             {division.name}
-          </span>
-          <span className="separator">&gt;</span>
-          <span>{groupInfo.name}</span>
-        </p>
-        {showDivisions ? (
-          <div className="list-of-divisions">
-            {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
-              <DivisionsList divisions={divisions} />
-            ) : (
-              ""
-            )}
-          </div>
-        ) : (
-          ""
+          </BcrumbCurrent>
+          <Sep>/</Sep>
+          <BcrumbDim>{groupInfo?.name}</BcrumbDim>
+        </Breadcrumb>
+
+        {showDivisions && divisions.length > 0 && (
+          <DivDropdown>
+            {divisions.map((d) => (
+              <DivOption key={d.divisionId} onClick={() => setShowDivisions(false)}>
+                <Link to={`/division/${d.divisionId}/group/${(d.groups && d.groups[0])?.groupId || ""}`}>
+                  {d.name}
+                </Link>
+              </DivOption>
+            ))}
+          </DivDropdown>
         )}
-        <GroupInfo>
-          <div className="groups-list">
-            {isRegularLeague
-              ? division.groups.map((group) => {
-                  return (
-                    <div
-                      key={group.groupId}
-                      className={`group-sel ${
-                        group.groupId === groupId ? "selected" : ""
-                      }`}
-                    >
-                      <Link
-                        to={`/division/${division.divisionId}/group/${group.groupId}`}
-                      >
-                        {group.name}
-                      </Link>
-                    </div>
-                  );
-                })
-              : ""}
-          </div>
-          <div className="phase-selector">
-            <div
-              className={`group-sel ${isRegularLeague ? "selected" : ""}`}
-              onClick={() => setIsRegularLeague(true)}
-            >
-              Liga
-            </div>{" "}
-            {/* <div
-              className={`group-sel ${!isRegularLeague ? "selected" : ""}`}
-              onClick={() => setIsRegularLeague(false)}
-            >
-              Playoffs
-            </div> */}
-          </div>
-        </GroupInfo>
 
-        {isRegularLeague ? <ListView classification={classification} /> : ""}
-        {!isRegularLeague ? "Aún no hay playoffs definidos" : ""}
+        {/* Ticker */}
+        {nowTicker.length > 0 && (
+          <TickerTrack
+            onMouseEnter={() => setTickerPaused(true)}
+            onMouseLeave={() => setTickerPaused(false)}
+          >
+            <TickerScroller style={{ animationPlayState: tickerPaused ? "paused" : "running" }}>
+              {tickerItems.map((m, i) => {
+                const isFinished = m.status === MATCH_FINISHED || m.status === MATCH_REVIEWED;
+                const winnerA = isFinished && ((m.playerAresult || 0) > (m.playerBresult || 0) || m.playerAaw === "AW");
+                const winnerB = isFinished && ((m.playerBresult || 0) > (m.playerAresult || 0) || m.playerBaw === "AW");
+                return (
+                  <Tile key={`${m.matchId}-${i}`}>
+                    <TickerLink to={`/match/${m.matchId}/detail`}>
+                      <TimeBox>
+                        <TickerDot />
+                        <TickerTime>{formatTime(m.matchDate)}</TickerTime>
+                      </TimeBox>
+                      <TickerTeams>
+                        <TickerPlayer className={winnerA ? "win" : ""}>{m.playerAusername}</TickerPlayer>
+                        {isFinished ? (
+                          <TickerScore className={winnerA ? "win" : ""}>{m.playerAaw || m.playerAresult}</TickerScore>
+                        ) : (
+                          <TickerVs>VS</TickerVs>
+                        )}
+                        <TickerPlayer className={winnerB ? "win" : ""}>{m.playerBusername}</TickerPlayer>
+                        {isFinished ? (
+                          <TickerScore className={winnerB ? "win" : ""}>{m.playerBaw || m.playerBresult}</TickerScore>
+                        ) : null}
+                      </TickerTeams>
+                    </TickerLink>
+                  </Tile>
+                );
+              })}
+            </TickerScroller>
+          </TickerTrack>
+        )}
 
-        {/* {isRegularLeague ? {<ListView group={groupInfo} />}  : ""} */}
-        {/* !isRegularLeague ? <PlayoffsView playoffs={playoffsInfo} /> : "" */}
-      </article>
+        {/* Group pills + phase */}
+        <TopBar>
+          <GroupPills>
+            {division.groups?.map((group) => (
+              <Pill
+                key={group.groupId}
+                as={Link}
+                to={`/division/${division.divisionId}/group/${group.groupId}`}
+                className={group.groupId === groupId ? "active" : ""}
+              >
+                {group.name}
+              </Pill>
+            ))}
+          </GroupPills>
+          <PhasePill className="active">LIGA</PhasePill>
+        </TopBar>
 
-      <img
-        className="background"
-        src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/bannerE.png"
-        alt="background 1"
-      />
-    </Wrapper>
+        {/* Classification */}
+        {classification ? (
+          <ListView classification={classification} />
+        ) : (
+          <Loading />
+        )}
+      </Inner>
+    </Canvas>
   );
 };
 
-const Wrapper = styled.section`
-  padding: 2rem;
+const Canvas = styled.main`
+  background: var(--v-canvas);
+  min-height: 100vh;
+  padding: 1.5rem;
+  position: relative;
 
-  article {
-    display: flex;
+  @media (min-width: 1024px) {
+    padding: 2.5rem;
   }
+`;
 
-  .div-name {
-    cursor: pointer;
+const Inner = styled.div`
+  max-width: 1280px;
+  margin: 0 auto;
+`;
+
+const ErrorBox = styled.div`
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  color: var(--v-secondary);
+  text-align: center;
+  padding: 4rem 2rem;
+`;
+
+/* Breadcrumb */
+const Breadcrumb = styled.nav`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+`;
+
+const Sep = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  color: var(--v-secondary);
+  opacity: 0.3;
+`;
+
+const BcrumbLink = styled(Link)`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--v-secondary);
+  text-decoration: none;
+  transition: color var(--v-transition);
+
+  &:hover {
+    color: var(--v-hover);
   }
+`;
 
-  .background {
-    width: 100%;
-    position: absolute;
-    z-index: -10;
-    top: var(--header-height);
-    right: 0;
-    opacity: 0.5;
+const BcrumbCurrent = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--v-mint);
+  cursor: pointer;
+  transition: opacity var(--v-transition);
+
+  &:hover {
+    opacity: 0.7;
   }
+`;
 
-  article {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-  }
+const BcrumbDim = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--v-secondary);
+  opacity: 0.6;
+`;
 
-  .breadcrumb {
-    display: flex;
-    justify-content: flex-start;
-    width: 100%;
+/* Divisions dropdown */
+const DivDropdown = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  background: var(--v-surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+`;
 
-    .separator {
-      margin-left: 0.5rem;
-      margin-right: 0.5rem;
-    }
-  }
+const DivOption = styled.div`
+  a {
+    font-family: var(--v-font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--v-secondary);
+    text-decoration: none;
+    padding: 3px 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 999px;
+    transition: border-color var(--v-transition), color var(--v-transition);
 
-  .error {
-    margin: 3rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  @media (max-width: 600px) {
-    .no-mobile {
-      display: none;
+    &:hover {
+      border-color: rgba(255,255,255,0.15);
+      color: var(--v-white);
     }
   }
 `;
 
-const GroupInfo = styled.div`
-  width: 100%;
+/* Ticker */
+const TickerTrack = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 0.6rem 0;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  position: relative;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 60px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  &::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--v-canvas), transparent);
+  }
+  &::after {
+    right: 0;
+    background: linear-gradient(90deg, transparent, var(--v-canvas));
+  }
+`;
+
+const TickerScroller = styled.div`
   display: flex;
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+  width: max-content;
+  animation: dtickerScroll 80s linear infinite;
 
-  .groups-list {
-    width: 70%;
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
+  @keyframes dtickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.333%); }
+  }
+`;
+
+const Tile = styled.div`
+  flex-shrink: 0;
+`;
+
+const TickerLink = styled(Link)`
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--v-transition), background var(--v-transition);
+
+  &:hover {
+    border-color: rgba(60, 255, 208, 0.3);
+    background: rgba(60, 255, 208, 0.06);
+  }
+`;
+
+const TimeBox = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 3.5rem;
+`;
+
+const TickerDot = styled.div`
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--v-mint);
+  flex-shrink: 0;
+`;
+
+const TickerTime = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--v-secondary);
+  white-space: nowrap;
+`;
+
+const TickerTeams = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+const TickerPlayer = styled.span`
+  font-family: var(--v-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v-white);
+  white-space: nowrap;
+
+  &.win { color: var(--v-mint); font-weight: 600; }
+`;
+
+const TickerVs = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--v-secondary);
+  opacity: 0.3;
+`;
+
+const TickerScore = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--v-secondary);
+  min-width: 1rem;
+  text-align: center;
+
+  &.win { color: var(--v-mint); }
+`;
+
+/* Top bar: group pills + phase */
+const TopBar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+`;
+
+const GroupPills = styled.div`
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+`;
+
+const Pill = styled(Link)`
+  display: inline-block;
+  padding: 6px 16px;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--v-secondary);
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color var(--v-transition), color var(--v-transition), background var(--v-transition);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--v-white);
+    background: rgba(255, 255, 255, 0.04);
   }
 
-  .group-sel {
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 0.7rem;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    background: rgba(255,255,255,0.03);
-    backdrop-filter: blur(5px);
-    transition: all 0.3s ease;
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
+  &.active {
+    color: var(--v-black);
+    background: var(--v-mint);
+    border-color: var(--v-mint);
   }
+`;
 
-  .group-sel:hover {
-    background: rgba(255,255,255,0.08);
-    transform: translateY(-2px);
-  }
+const PhasePill = styled.span`
+  display: inline-block;
+  padding: 6px 16px;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 999px;
+  margin-left: auto;
 
-  .selected {
-    background: linear-gradient(135deg, var(--clr-violet) 0%, var(--clr-primary-light-4) 100%);
-    color: var(--clr-white);
-    border-color: transparent;
-    box-shadow: 0 4px 15px rgba(123, 97, 255, 0.4);
-    a {
-      color: var(--clr-white);
-      font-weight: bold;
-    }
-  }
-
-  .phase-selector {
-    width: 30%;
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  @media (max-width: 550px) {
-    .group-sel {
-      padding: 0.4rem;
-    }
+  &.active {
+    color: var(--v-black);
+    background: var(--v-gold);
+    border-color: var(--v-gold);
   }
 `;
 

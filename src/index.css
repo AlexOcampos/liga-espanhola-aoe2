@@ -568,3 +568,455 @@ h2.dark-special-title {
               radial-gradient(circle at bottom left, rgba(230, 62, 62, 0.1), transparent 40%);
 }
 
+/* ========================================================================
+   VERGE-INSPIRED DESIGN SYSTEM (LEA REDESIGN)
+   ======================================================================== */
+
+:root {
+  --v-canvas: #131313;
+  --v-surface: #1a1a1a;
+  --v-slate: #2d2d2d;
+  --v-mint: #3cffd0;
+  --v-uv: #5200ff;
+  --v-mint-border: #309875;
+  --v-hover: #3860be;
+  --v-white: #ffffff;
+  --v-secondary: #949494;
+  --v-muted: #e9e9e9;
+  --v-black: #000000;
+  --v-gold: #c9a04e;
+  --v-gold-bright: #e8c46a;
+  --v-gold-dim: #8a6e32;
+  --v-yellow: #ffd700;
+  --v-pink: #ff4d85;
+  --v-orange: #ff6b35;
+  --v-yellow-tile: #ffd700;
+  --v-pink-tile: #ff4d85;
+  --v-orange-tile: #ff6b35;
+  --v-blue-tile: #1eaedb;
+
+  --v-radius-2: 2px;
+  --v-radius-3: 3px;
+  --v-radius-4: 4px;
+  --v-radius-20: 20px;
+  --v-radius-24: 24px;
+  --v-radius-30: 30px;
+  --v-radius-40: 40px;
+  --v-radius-full: 50%;
+
+  --v-font-display: 'Anton', 'Impact', sans-serif;
+  --v-font-ui: 'Space Grotesk', 'Helvetica', 'Arial', sans-serif;
+  --v-font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --v-font-body: 'Space Grotesk', 'Helvetica', 'Arial', sans-serif;
+
+  --v-transition: 150ms ease;
+  --v-transition-slow: 250ms ease;
+}
+
+/* --- Section container for verge pages --- */
+.v-section {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .v-section {
+    padding: 3rem 2.5rem;
+  }
+}
+
+/* --- Labels and kickers --- */
+.v-label {
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--v-mint);
+}
+
+.v-eyebrow {
+  font-family: var(--v-font-ui);
+  font-size: 19px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 1.9px;
+  color: var(--v-secondary);
+}
+
+.v-mono-timestamp {
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--v-secondary);
+  white-space: nowrap;
+}
+
+/* --- Buttons --- */
+.v-btn-mint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 24px;
+  background: var(--v-mint);
+  border: none;
+  border-radius: 24px;
+  color: var(--v-black);
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background var(--v-transition), color var(--v-transition);
+  text-decoration: none;
+  line-height: 2;
+}
+
+.v-btn-mint:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--v-black);
+  box-shadow: 0 0 0 1px #c2c2c2;
+}
+
+.v-btn-mint a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v-btn-slate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 24px;
+  background: var(--v-slate);
+  border: none;
+  border-radius: 24px;
+  color: var(--v-muted);
+  font-family: var(--v-font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background var(--v-transition), color var(--v-transition);
+  text-decoration: none;
+}
+
+.v-btn-slate:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--v-black);
+}
+
+.v-btn-slate a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v-btn-outline-mint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--v-mint);
+  border-radius: 40px;
+  color: var(--v-mint);
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background var(--v-transition), color var(--v-transition);
+  text-decoration: none;
+}
+
+.v-btn-outline-mint:hover {
+  background: var(--v-mint);
+  color: var(--v-black);
+}
+
+.v-btn-outline-mint a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v-btn-outline-uv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--v-uv);
+  border-radius: 30px;
+  color: var(--v-white);
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background var(--v-transition), color var(--v-transition);
+  text-decoration: none;
+}
+
+.v-btn-outline-uv:hover {
+  background: var(--v-uv);
+  color: var(--v-white);
+}
+
+.v-btn-outline-uv a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Cards --- */
+.v-card {
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: border-color var(--v-transition);
+}
+
+.v-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.v-card-accent {
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.v-card-accent.mint {
+  background: var(--v-mint);
+  color: var(--v-black);
+}
+
+.v-card-accent.uv {
+  background: var(--v-uv);
+  color: var(--v-white);
+}
+
+.v-card-accent.gold {
+  background: var(--v-gold);
+  color: var(--v-black);
+}
+
+.v-card-accent.yellow {
+  background: var(--v-yellow-tile);
+  color: var(--v-black);
+}
+
+.v-card-accent.pink {
+  background: var(--v-pink-tile);
+  color: var(--v-white);
+}
+
+.v-card-accent.orange {
+  background: var(--v-orange-tile);
+  color: var(--v-white);
+}
+
+/* --- Link hover override --- */
+.v-link {
+  color: var(--v-white);
+  text-decoration: none;
+  transition: color var(--v-transition);
+}
+
+.v-link:hover {
+  color: var(--v-hover);
+}
+
+/* --- StoryStream timeline --- */
+.v-timeline {
+  position: relative;
+}
+
+.v-timeline::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--v-uv);
+  opacity: 0.6;
+}
+
+.v-timeline-item {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  position: relative;
+}
+
+.v-timeline-marker {
+  width: 56px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-top: 1.25rem;
+}
+
+.v-timeline-body {
+  flex: 1;
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.25rem;
+}
+
+/* --- Responsive text utilities --- */
+.v-heading-display {
+  font-family: var(--v-font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 1.07px;
+  color: var(--v-white);
+}
+
+.v-heading-xl {
+  font-family: var(--v-font-ui);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--v-white);
+}
+
+@media (max-width: 768px) {
+  .v-heading-xl {
+    font-size: 24px;
+  }
+}
+
+.v-heading-md {
+  font-family: var(--v-font-ui);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--v-white);
+}
+
+.v-body {
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--v-white);
+}
+
+/* --- Animations --- */
+@keyframes v-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes v-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.v-anim-fade-up {
+  animation: v-fade-up 0.6s ease forwards;
+}
+
+.v-anim-fade-in {
+  animation: v-fade-in 0.6s ease forwards;
+}
+
+.v-anim-scale-in {
+  animation: v-scale-in 0.4s ease forwards;
+}
+
+.v-delay-1 { animation-delay: 0.1s; }
+.v-delay-2 { animation-delay: 0.2s; }
+.v-delay-3 { animation-delay: 0.3s; }
+.v-delay-4 { animation-delay: 0.4s; }
+.v-delay-5 { animation-delay: 0.5s; }
+.v-delay-6 { animation-delay: 0.6s; }
+
+/* --- Noise texture overlay --- */
+.v-noise::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* --- Calendar pill day --- */
+.v-cal-day {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  font-family: var(--v-font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--v-white);
+  cursor: pointer;
+  transition: background var(--v-transition), color var(--v-transition), border-color var(--v-transition);
+  border: 1px solid transparent;
+  position: relative;
+  user-select: none;
+}
+
+.v-cal-day:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.v-cal-day.selected {
+  border-color: var(--v-mint);
+  color: var(--v-mint);
+  background: rgba(60, 255, 208, 0.1);
+}
+
+.v-cal-day.today {
+  border-color: var(--v-gold);
+  box-shadow: 0 0 0 1px var(--v-gold);
+}
+
+.v-cal-day.has-matches {
+  font-weight: 700;
+}
+
+/* --- Section divider --- */
+.v-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  margin: 0.5rem 0;
+}
+

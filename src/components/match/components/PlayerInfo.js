@@ -1,110 +1,90 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { Loading } from "../../../components";
 import { randomAvatar } from "../../../utils/constants";
 import ImageWithFallback from "./ImageWithFallback";
 
 const PlayerInfo = ({ player, clanInfo, loadingClan }) => (
-  <PlayerInfoContainer>
-    <PlayerIcon>
+  <Container>
+    <Avatar>
       <ImageWithFallback
-        key={`imagefallback-${player.playerId}`}
+        key={`avatar-${player.playerId}`}
         src={player.discordAvatarURL || randomAvatar()}
         alt={player.username}
         fallbackSrc={randomAvatar()}
       />
-    </PlayerIcon>
-    <PlayerDetails>
-      <Link to={`/player/${player.playerId}`}>
-        <span className="username">{player.username}</span>
-      </Link>
-      <span className="discord-username">{player.discordUsername}</span>
-    </PlayerDetails>
-    {clanInfo && (
-      <ClanIcon>
-        {loadingClan ? (
-          <Loading />
-        ) : (
-          <img
-            key={`clanimage-${player.playerId}`}
-            src={clanInfo.image}
-            alt={clanInfo.name}
-            title={clanInfo.name}
-          />
-        )}
-      </ClanIcon>
+    </Avatar>
+    <Details>
+      <UsernameLink to={`/player/${player.playerId}`}>
+        {player.username}
+      </UsernameLink>
+      <DiscordName>{player.discordUsername}</DiscordName>
+    </Details>
+    {clanInfo && !loadingClan && (
+      <ClanIcon src={clanInfo.image} alt={clanInfo.name} title={clanInfo.name} />
     )}
-  </PlayerInfoContainer>
+  </Container>
 );
 
-const PlayerInfoContainer = styled.div`
+const Container = styled.div`
   display: flex;
-  flex-direction: row;
-  justify-content: left;
   align-items: center;
-  width: 100%;
-  position: relative;
+  gap: 0.75rem;
 `;
 
-const PlayerIcon = styled.div`
-  position: relative;
+const Avatar = styled.div`
+  width: 4.5rem;
+  height: 4.5rem;
   border-radius: 50%;
-  border: 1px solid var(--clr-violet);
-  padding: 0.6rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--clr-black);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  flex-shrink: 0;
 
   img {
-    border-radius: 50%;
-    width: 6rem;
-    height: 6rem;
-  }
-
-  @media (max-width: 400px) {
-    img {
-      width: 4rem;
-      height: 4rem;
-    }
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 `;
 
-const PlayerDetails = styled.div`
+const Details = styled.div`
   display: flex;
   flex-direction: column;
-  height: 100%;
-  width: 60%;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+`;
 
-  .username {
-    margin-left: 1rem;
-    font-size: 1.2rem;
-    font-weight: bold;
-  }
+const UsernameLink = styled(Link)`
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--v-fg);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
-  .discord-username {
-    margin-left: 1rem;
-    font-style: italic;
-    font-size: 0.8rem;
-    color: var(--clr-grey-5);
+  &:hover {
+    color: var(--v-hover);
   }
 `;
 
-const ClanIcon = styled.div`
-  background-color: var(--clr-primary-light-2);
-  border-radius: 50%;
-  width: 5rem;
-  height: 5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+const DiscordName = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  color: var(--v-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
 
-  img {
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50%;
-  }
+const ClanIcon = styled.img`
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 `;
 
 export default PlayerInfo;

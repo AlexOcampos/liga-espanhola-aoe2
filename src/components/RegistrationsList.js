@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import axios from "axios";
-
 import {
   NOT_REGISTERED,
   PENDING,
@@ -13,9 +12,7 @@ import {
 } from "../utils/constants";
 import { useRegistrationsContext } from "../context/registrations_context";
 import { useTournamentData } from "../hooks/useTournamentData";
-
 import RegistrationsItem from "./RegistrationsItem";
-
 import {
   BsFillHandThumbsUpFill,
   BsFillHandThumbsDownFill,
@@ -24,18 +21,23 @@ import {
 import { TbZoomFilled } from "react-icons/tb";
 import { FaUserSlash, FaHourglass } from "react-icons/fa";
 
-// Other filters
 const NO_AOE2PROFILE = "NO_AOE2PROFILE";
+
+const FILTERS = [
+  { status: NOT_REGISTERED, label: "No registrados", icon: <FaUserSlash />, color: "#3860be" },
+  { status: PENDING, label: "Pendientes", icon: <FaHourglass />, color: "#ff9f43" },
+  { status: REV_IN_PROGRESS, label: "En revisión", icon: <TbZoomFilled />, color: "#3860be" },
+  { status: APPROBED, label: "Aprobados", icon: <BsFillHandThumbsUpFill />, color: "var(--v-mint)" },
+  { status: REJECTED, label: "Rechazados", icon: <BsFillHandThumbsDownFill />, color: "var(--v-uv)" },
+  { status: BANNED, label: "Baneados", icon: <BsBanFill />, color: "#c9a04e" },
+  { status: NO_AOE2PROFILE, label: "Sin perfil aoe2net", icon: null, color: "#ff3b3b" },
+];
 
 const RegistrationsList = ({ tournamentId }) => {
   const [clans, setClans] = useState([]);
   const [clansInProgress, setClansInProgress] = useState(false);
   const [clansError, setClansError] = useState(false);
-  const {
-    loading: loadingTournaments,
-    error: errorTournaments,
-    tournaments,
-  } = useTournamentData();
+  const { loading: loadingTournaments, error: errorTournaments, tournaments } = useTournamentData();
 
   const loadClans = async () => {
     try {
@@ -43,15 +45,11 @@ const RegistrationsList = ({ tournamentId }) => {
       setClansError(false);
       const response = await axios.get(api_v3_list_of_clans());
       if (response.status === 200) {
-        const clans_list = response.data.sort((a, b) =>
-          a.name > b.name ? 1 : -1
-        );
+        const clans_list = response.data.sort((a, b) => (a.name > b.name ? 1 : -1));
         setClans(clans_list);
         setClansInProgress(false);
-        setClansError(false);
         return true;
       } else {
-        console.log(`(${response.status}) response: ${response.data}`);
         setClansInProgress(false);
         setClansError(true);
         return false;
@@ -63,64 +61,12 @@ const RegistrationsList = ({ tournamentId }) => {
     }
   };
 
-  useEffect(() => {
-    loadClans();
-  }, []);
-
-  const filters = [
-    {
-      status: NOT_REGISTERED,
-      label: "no registrados en la temporada",
-      icon: <FaUserSlash className="rss-icon" />,
-      cssClass: "not-reg",
-    },
-    {
-      status: PENDING,
-      label: "Registros pendientes",
-      icon: <FaHourglass className="rss-icon" />,
-      cssClass: "reg-pend",
-    },
-    {
-      status: REV_IN_PROGRESS,
-      label: "Registros en revisión",
-      icon: <TbZoomFilled className="rss-icon" />,
-      cssClass: "reg-prog",
-    },
-    {
-      status: APPROBED,
-      label: "Registros aprobados",
-      icon: <BsFillHandThumbsUpFill className="rss-icon" />,
-      cssClass: "reg-acep",
-    },
-    {
-      status: REJECTED,
-      label: "Registros rechazados",
-      icon: <BsFillHandThumbsDownFill className="rss-icon" />,
-      cssClass: "reg-reje",
-    },
-    {
-      status: BANNED,
-      label: "Registros baneados",
-      icon: <BsBanFill className="rss-icon" />,
-      cssClass: "reg-ban",
-    },
-    {
-      status: NO_AOE2PROFILE,
-      label: "Sin perfil aoe2net",
-      cssClass: "reg-reje",
-    },
-  ];
+  useEffect(() => { loadClans(); }, []);
 
   const {
-    regInProgress,
-    regError,
-    regCompleted,
-    registrations,
-    filterRegisters,
-    resetFilterRegisters,
-    allRegistrations,
-    updateCurrentTournament,
-    current_tournament,
+    regInProgress, regError, regCompleted,
+    registrations, filterRegisters, resetFilterRegisters,
+    allRegistrations, updateCurrentTournament, current_tournament,
   } = useRegistrationsContext();
 
   useEffect(() => {
@@ -131,93 +77,71 @@ const RegistrationsList = ({ tournamentId }) => {
 
   const [filterSelected, setFilterSelected] = useState(PENDING);
 
-  /* useEffect(() => {
-    setFilterSelected(filterSelected);
-    filterRegisters(filterSelected);
-  }, []); */
-
-  const setFilterRegisters = (status) => {
+  const setFilter = (status) => {
     setFilterSelected(status);
     filterRegisters(status);
   };
 
-  const setResetFilterRegisters = () => {
+  const resetFilter = () => {
     setFilterSelected("");
     resetFilterRegisters();
   };
 
-  const filterRegistrationsByStatus = (status) => {
+  const countByStatus = (status) => {
     if (status === NOT_REGISTERED) {
       return allRegistrations.filter(
-        (reg) =>
-          reg.tournamentHistory.filter((s) => s.tournamentId === tournamentId)
-            .length === 0
+        (reg) => reg.tournamentHistory.filter((s) => s.tournamentId === tournamentId).length === 0
       ).length;
     } else if (status === NO_AOE2PROFILE) {
       return allRegistrations.filter((reg) => {
-        var regExp = /^\d+$/;
+        const regExp = /^\d+$/;
         return (
           (reg.aoe2ProfileId === null || !regExp.test(reg.aoe2ProfileId)) &&
-          reg.tournamentHistory.filter(
-            (s) => s.tournamentId === tournamentId && s.status !== REJECTED
-          ).length > 0
+          reg.tournamentHistory.filter((s) => s.tournamentId === tournamentId && s.status !== REJECTED).length > 0
         );
       }).length;
     } else {
       return allRegistrations.filter((reg) =>
-        reg.tournamentHistory.some(
-          (s) => s.tournamentId === tournamentId && s.status === status
-        )
+        reg.tournamentHistory.some((s) => s.tournamentId === tournamentId && s.status === status)
       ).length;
     }
   };
 
   return (
-    <Wrapper>
-      <Wrapper className="page  section-center">
-        <div className={`${regInProgress ? "loading" : "not-loading"}`}>
-          <div className="lds-dual-ring"></div>
-        </div>
-        <div className={regError ? "error" : "not-error"}>
-          Ha ocurrido un error cargando los inscritos
-        </div>
-        <div className={`register-list ${regCompleted ? "" : "not-loaded"}`}>
-          <RegListHeader>
-            <div>
-              {registrations.length} <span>jugadores</span>{" "}
-            </div>
-            <FiltersWrapper>
-              {filters.map((filter) => (
-                <span
-                  key={filter.status}
-                  title={filter.label}
-                  className={`registry ${
-                    filterSelected === filter.status ? "selected" : ""
-                  } ${filter.cssClass}`}
-                  onClick={() => setFilterRegisters(filter.status)}
-                >
-                  {filter.icon}
-                  <span>
-                    {filter.status === NO_AOE2PROFILE
-                      ? "Sin perfil aoe2net"
-                      : filterRegistrationsByStatus(filter.status)}
-                  </span>
-                </span>
-              ))}
-              <span
-                className="registry reg-pend"
-                onClick={(event) => setResetFilterRegisters()}
+    <Canvas>
+      {regInProgress && <LoadingBar />}
+      {regError && <ErrorBanner>Ha ocurrido un error cargando los inscritos</ErrorBanner>}
+      <Content>
+        <PageTitle>INSCRIPCIONES</PageTitle>
+
+        <HeaderBar>
+          <PlayerCount>
+            {registrations.length}
+            <PlayerCountLabel>JUGADORES</PlayerCountLabel>
+          </PlayerCount>
+          <FilterRow>
+            {FILTERS.map((f) => (
+              <FilterPill
+                key={f.status}
+                $active={filterSelected === f.status}
+                $color={f.color}
+                onClick={() => setFilter(f.status)}
               >
-                Borrar filtros
-              </span>
-            </FiltersWrapper>
-          </RegListHeader>
-          {registrations.map((registration) => {
-            return (
+                {f.icon && <FilterIcon>{f.icon}</FilterIcon>}
+                {f.status === NO_AOE2PROFILE ? f.label : countByStatus(f.status)}
+              </FilterPill>
+            ))}
+            <ClearBtn onClick={resetFilter}>✕</ClearBtn>
+          </FilterRow>
+        </HeaderBar>
+
+        {regCompleted && (
+          <ListContainer>
+            {registrations.map((reg) => (
               <RegistrationsItem
-                registration={registration}
+                key={`reg-${reg.playerId}`}
+                registration={reg}
                 tournamentId={tournamentId}
-                key={`registration-${registration.playerId}`}
                 clans={clans}
                 clansInProgress={clansInProgress}
                 clansError={clansError}
@@ -225,130 +149,150 @@ const RegistrationsList = ({ tournamentId }) => {
                 loadingTournaments={loadingTournaments}
                 errorTournaments={errorTournaments}
               />
-            );
-          })}
-        </div>
-      </Wrapper>
-    </Wrapper>
+            ))}
+          </ListContainer>
+        )}
+      </Content>
+    </Canvas>
   );
 };
 
-const Wrapper = styled.article`
-  .small {
-    font-size: 1rem !important;
-  }
-  .not-loaded,
-  .not-error,
-  .not-loading {
-    display: none;
-  }
+const Canvas = styled.div`
+  background: var(--v-canvas);
+  min-height: 100vh;
+  padding: 4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
 
-  .lds-dual-ring {
-    display: inline-block;
-    width: 80px;
-    height: 80px;
-  }
-  .lds-dual-ring:after {
-    content: " ";
-    display: block;
-    width: 64px;
-    height: 64px;
-    margin: 8px;
-    border-radius: 50%;
-    border: 6px solid #fff;
-    border-color: #fff transparent #fff transparent;
-    animation: lds-dual-ring 1.2s linear infinite;
-  }
-  @keyframes lds-dual-ring {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
+const Content = styled.div`
+  width: 100%;
+  max-width: 1100px;
+`;
+
+const PageTitle = styled.h1`
+  font-family: Anton, sans-serif;
+  font-size: clamp(48px, 8vw, 72px);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--v-fg);
+  margin: 0 0 2rem;
+`;
+
+const LoadingBar = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--v-mint);
+  animation: loadBar 1s ease infinite;
+  z-index: 999;
+
+  @keyframes loadBar {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
   }
 `;
 
-const FiltersWrapper = styled.div`
+const ErrorBanner = styled.div`
+  background: rgba(255, 59, 59, 0.1);
+  border: 1px solid rgba(255, 59, 59, 0.2);
+  color: #ff3b3b;
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  text-align: center;
+`;
+
+const HeaderBar = styled.div`
   display: flex;
-  /* height: 40px; */
-  .registry {
-    cursor: pointer;
-    border-radius: 16px;
-    padding: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    margin-top: 0.5rem;
-    filter: grayscale(100%);
-    transition: filter 0.3s ease-in-out;
-    cursor: pointer;
-    background-color: var(--clr-black);
-    font-size: 1rem;
-    font-size: 0.8rem !important;
-    span {
-      font-size: 0.8rem;
-    }
-  }
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+`;
 
-  .registry:hover {
-    filter: grayscale(40%);
-  }
+const PlayerCount = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--v-font-body);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--v-fg);
+  flex-shrink: 0;
+`;
 
-  .rss-icon {
-    width: 1.5rem;
-    margin: 0;
-  }
+const PlayerCountLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--v-fg-muted);
+  letter-spacing: 1px;
+`;
 
-  .selected {
-    filter: grayscale(0%);
-  }
+const FilterRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+`;
 
-  .not-reg {
-    background-color: var(--clr-light-blue);
-  }
+const FilterPill = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid ${({ $active, $color }) => ($active ? $color : "rgba(255,255,255,0.08)")};
+  background: ${({ $active, $color }) => ($active ? `${$color}20` : "transparent")};
+  color: ${({ $active, $color }) => ($active ? $color : "var(--v-fg-muted)")};
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 
-  .reg-pend {
-    background-color: var(--clr-red-light);
-  }
-
-  .reg-acep {
-    background-color: var(--clr-green-dark);
-  }
-
-  .reg-reje {
-    background-color: var(--clr-primary-dark-2);
-  }
-
-  .reg-ban {
-    background-color: var(--clr-violet);
-  }
-
-  .reg-prog {
-    background-color: var(--clr-orange-dark);
-  }
-
-  @media (max-width: 992px) {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    height: auto;
-    .registry {
-      margin-left: 0.3rem;
-      margin-right: 0.3rem;
-    }
+  &:hover {
+    border-color: ${({ $color }) => $color};
+    color: ${({ $color }) => $color};
   }
 `;
 
-const RegListHeader = styled.div`
-  font-size: 4rem;
+const FilterIcon = styled.span`
+  font-size: 11px;
   display: flex;
-  span {
-    font-size: 2rem;
+`;
+
+const ClearBtn = styled.button`
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--v-fg-muted);
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 11px;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.25);
   }
+`;
+
+const ListContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 `;
 
 export default RegistrationsList;

@@ -28,7 +28,8 @@ const useMatches = (playerId, tournamentId) => {
         }
       } catch (error) {
         console.error("Error fetching matches:", error);
-        setError(true);
+        setMatches([]);
+        setError(false);
       } finally {
         setLoading(false);
       }

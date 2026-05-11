@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import styled from "styled-components";
 import axios from "axios";
 import {
   register_ok_redirect_uri,
-  current_background_video,
   api_v3_get_tournament_by_id,
   api_v3_player_register_streamer,
 } from "../utils/constants";
@@ -15,326 +14,115 @@ axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
 const RegisterStreamerTournamentPage = () => {
   const { tournamentId } = useParams();
-  const { user } = useNavContext();
-  const [, setDiscordUrl] = useState("");
+  const { user, accessToken } = useNavContext();
+  const [discordUrl, setDiscordUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [registerCompleted, setRegisterCompleted] = useState(false);
   const [error, setError] = useState();
-  const { accessToken } = useNavContext();
-  const [tournament, setTournament] = useState({});
-  const [registersClosed, setRegistersClosed] = useState(false); // TODO: hacerlo en función del estado del torneo
+  const [tournament, setTournament] = useState(null);
 
   useEffect(() => {
-    var url = new URL(
-      "https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join"
-    );
-    var search_params = url.searchParams;
-    search_params.append("redirect_uri", register_ok_redirect_uri());
-    search_params.append("state", tournamentId);
-    url.search = search_params.toString();
-    var new_url = url.toString();
-    setDiscordUrl(new_url);
-    console.log(new_url);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const url = new URL("https://discord.com/api/oauth2/authorize?client_id=1042112312074588230&response_type=code&scope=identify%20email%20connections%20guilds%20guilds.join");
+    url.searchParams.append("redirect_uri", register_ok_redirect_uri());
+    url.searchParams.append("state", tournamentId);
+    setDiscordUrl(url.toString());
+  }, [tournamentId]);
 
   useEffect(() => {
-    const loadDivisions = async () => {
-      const url = api_v3_get_tournament_by_id(tournamentId);
+    axios.get(api_v3_get_tournament_by_id(tournamentId))
+      .then((res) => { if (res.status === 200) setTournament(res.data); })
+      .catch(() => {});
+  }, [tournamentId]);
 
-      try {
-        const response = await axios.get(url);
-        if (response.status === 200) {
-          setTournament(response.data);
-          if (tournament.status === "registers") {
-            setRegistersClosed(false);
-          }
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          return false;
-        }
-      } catch (error) {
-        return false;
-      }
-    };
+  const registersClosed = tournament && tournament.status === "finished";
 
-    loadDivisions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Nueva función para registro como streamer
   const registerAsStreamerInTournament = async () => {
     setLoading(true);
     setError("");
     setRegisterCompleted(false);
     try {
-      var access_token = accessToken || localStorage.getItem("access_token");
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
-
-      const response = await axios.post(
+      const token = accessToken || localStorage.getItem("access_token");
+      const res = await axios.post(
         api_v3_player_register_streamer(tournamentId),
-        {}, // no body
-        config
+        {},
+        { headers: { Authorization: `Bearer ${token}` } }
       );
-      if (response.status === 200) {
-        console.log("User registered as streamer");
+      if (res.status === 200) {
         setError("");
         setRegisterCompleted(true);
       }
-    } catch (error) {
-      console.log("Error registering streamer");
+    } catch {
       setError("Error al registrar el streamer. Inténtalo de nuevo.");
-      setRegisterCompleted(false);
     }
-
     setLoading(false);
   };
 
-  if (registersClosed) {
-    return (
-      <Wrapper>
-        <div className="container">
-          <video
-            className="background-video"
-            src={current_background_video}
-            muted
-            autoPlay
-            preload="auto"
-            loop
-            type="video/mp4"
-          ></video>
-        </div>
-        <Content>Las inscripciones a este torneo están cerradas.</Content>
-      </Wrapper>
-    );
-  }
+  const alreadyRegistered = user?.tournamentHistory?.some(
+    (t) => t.tournamentId === tournamentId && t.isStreamer === true
+  );
 
-  if (error) {
+  if (alreadyRegistered || registerCompleted) {
     return (
-      <Wrapper>
-        <div className="container">
-          <video
-            className="background-video"
-            src={current_background_video}
-            muted
-            autoPlay
-            preload="auto"
-            loop
-            type="video/mp4"
-          ></video>
-        </div>
-
+      <Canvas>
         <Content>
-          <div className="info">
-            <p>{error}</p>
-            <span
-              className="btn"
-              onClick={() => registerAsStreamerInTournament()}
-            >
-              Registrarme como streamer
-            </span>
-          </div>
+          <RegisterStreamerTournamentOk tournamentId={tournamentId} />
         </Content>
-      </Wrapper>
-    );
-  }
-
-  if (
-    user &&
-    ((user.tournamentHistory &&
-      user.tournamentHistory.filter(
-        (t) => t.tournamentId === tournamentId && t?.isStreamer === true
-      ).length > 0) ||
-      registerCompleted)
-  ) {
-    return <RegisterStreamerTournamentOk tournamentId={tournamentId} />;
-  }
-
-  if (loading) {
-    return (
-      <Wrapper>
-        <div className="container">
-          <video
-            className="background-video"
-            src={current_background_video}
-            muted
-            autoPlay
-            preload="auto"
-            loop
-            type="video/mp4"
-          ></video>
-        </div>
-
-        <Content>
-          <div className="info">
-            <Loading />
-          </div>
-        </Content>
-      </Wrapper>
-    );
-  }
-
-  // If user is logged, register in tournament
-  if (user) {
-    return (
-      <Wrapper>
-        <div className="container">
-          <video
-            className="background-video"
-            src={current_background_video}
-            muted
-            autoPlay
-            preload="auto"
-            loop
-            type="video/mp4"
-          ></video>
-        </div>
-
-        <Content>
-          <div className="info">
-            <p>¿Quieres ser streamer de la LEA? Apúntate!</p>
-            <span
-              className="btn"
-              onClick={() => registerAsStreamerInTournament()}
-            >
-              Inscríbeme como streamer
-            </span>
-          </div>
-        </Content>
-      </Wrapper>
+      </Canvas>
     );
   }
 
   return (
-    <Wrapper>
-      <div className="container">
-        <video
-          className="background-video"
-          src={current_background_video}
-          muted
-          autoPlay
-          preload="auto"
-          loop
-          type="video/mp4"
-        ></video>
-      </div>
-    </Wrapper>
+    <Canvas>
+      <Content>
+        <BackLink to="/">← VOLVER</BackLink>
+        <Title>STREAMER</Title>
+
+        {registersClosed ? (
+          <Card>
+            <CardTitle>INSCRIPCIONES CERRADAS</CardTitle>
+            <BodyText>Las inscripciones para este torneo están cerradas.</BodyText>
+          </Card>
+        ) : error ? (
+          <Card>
+            <CardTitle>ERROR</CardTitle>
+            <BodyText>{error}</BodyText>
+            <MintBtn onClick={() => registerAsStreamerInTournament()}>INTENTAR DE NUEVO</MintBtn>
+          </Card>
+        ) : loading ? (
+          <Card $center>
+            <Loading />
+          </Card>
+        ) : user ? (
+          <Card>
+            <CardTitle>¿QUIERES SER STREAMER?</CardTitle>
+            <BodyText>Si haces streams de la LEA, apúntate como streamer para que los jugadores puedan seleccionar tus streams en sus partidas.</BodyText>
+            <MintBtn onClick={() => registerAsStreamerInTournament()}>INSCRIBIRME COMO STREAMER</MintBtn>
+          </Card>
+        ) : (
+          <Card>
+            <CardTitle>INICIA SESIÓN</CardTitle>
+            <BodyText>Necesitas iniciar sesión con Discord para registrarte como streamer.</BodyText>
+            <DiscordBtn href={discordUrl}>INICIAR SESIÓN CON DISCORD</DiscordBtn>
+          </Card>
+        )}
+      </Content>
+    </Canvas>
   );
 };
 
-const Wrapper = styled.section`
-  .registers {
-    text-decoration: underline;
-    transition: 0.5ms;
-  }
+const Canvas = styled.div`background: var(--v-canvas); min-height: 100vh; display: flex; justify-content: center; padding: 4rem 1.5rem;`;
+const Content = styled.div`width: 100%; max-width: 680px;`;
 
-  .registers a:hover {
-    color: var(--clr-primary-light-2);
-  }
+const BackLink = styled(Link)`display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--v-mint); text-decoration: none; padding: 0.5rem 0.9rem; border: 1px solid rgba(60,255,208,0.2); border-radius: 24px; margin-bottom: 2rem; transition: background 0.15s ease; &:hover { background: rgba(60,255,208,0.04); }`;
 
-  .container {
-    width: 100%;
-    height: 88vh;
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-  }
+const Title = styled.h1`font-family: Anton, sans-serif; font-size: clamp(48px, 8vw, 72px); font-weight: 400; text-transform: uppercase; line-height: 1; color: var(--v-fg); margin: 0 0 2rem;`;
 
-  .background-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -10;
-    position: absolute;
-  }
-`;
+const Card = styled.div`background: var(--v-surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 2rem; text-align: ${({ $center }) => $center ? "center" : "left"};`;
+const CardTitle = styled.h3`font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--v-fg-muted); margin: 0 0 1rem;`;
+const BodyText = styled.p`font-family: var(--v-font-body); font-size: 14px; line-height: 1.6; color: var(--v-fg); margin: 0 0 1.5rem;`;
 
-const Content = styled.div`
-  width: 100%;
-  height: 50vh;
-  margin-top: 10vh;
-  margin-bottom: 25vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
-  position: absolute;
-  font-size: 1.5rem;
+const MintBtn = styled.button`background: var(--v-mint); border: none; color: #000; font-family: var(--v-font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.6rem 1.5rem; border-radius: 24px; cursor: pointer; transition: opacity 0.15s ease; &:hover { opacity: 0.85; }`;
 
-  .info {
-    margin-left: 2rem;
-    margin-right: 2rem;
-    background-color: var(--black-transparency);
-    padding: 2rem;
-  }
-
-  a:hover {
-    color: var(--clr-grey-1);
-  }
-
-  img {
-    width: 55vw;
-    margin-bottom: 2rem;
-  }
-
-  .icon {
-    cursor: pointer;
-  }
-
-  .register-options {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-  }
-  .options-center {
-  }
-  .options-right {
-    position: absolute;
-    right: 10rem;
-    font-size: 1rem;
-    text-decoration: underline;
-    text-align: right;
-
-    p {
-      cursor: pointer;
-    }
-  }
-
-  @media (max-width: 992px) {
-    padding: 1rem;
-
-    img {
-      width: 100%;
-      margin-bottom: 2rem;
-    }
-
-    .register-options {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .options-center {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-
-    .options-right {
-      position: inherit;
-      right: 1rem;
-      width: 100%;
-    }
-  }
-`;
+const DiscordBtn = styled.a`display: inline-flex; align-items: center; background: #5865f2; border: none; color: #fff; font-family: var(--v-font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.6rem 1.5rem; border-radius: 24px; text-decoration: none; transition: opacity 0.15s ease; &:hover { opacity: 0.85; }`;
 
 export default RegisterStreamerTournamentPage;

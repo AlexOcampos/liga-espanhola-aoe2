@@ -1,5 +1,6 @@
 import AdminGroupDraggableElement from "./AdminGroupDraggableElement";
 import ClanSelector from "./ClanSelector";
+import AdminCalendar from "./AdminCalendar";
 import AdminGroupDragList from "./AdminGroupDragList";
 import AdminGroupItem from "./AdminGroupItem";
 import AdminGroupPlayerList from "./AdminGroupPlayerList";
@@ -45,6 +46,12 @@ import Lightbox from "./Lightbox";
 import CalendarHome from "./home/CalendarHome";
 import DivisionsList from "./home/DivisionsList";
 import PlayoffMatches from "./home/PlayoffMatches";
+import HomeHero from "./home/HomeHero";
+import HomeSupport from "./home/HomeSupport";
+import HomeDivisions from "./home/HomeDivisions";
+import HomePlayoffs from "./home/HomePlayoffs";
+import HomeCalendar from "./home/HomeCalendar";
+import HomeTicker from "./home/HomeTicker";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 import PlayerProfileCard from "./match/components/PlayerProfileCard";
 import StreamerMenu from "./match/components/StreamerMenu";
@@ -53,6 +60,7 @@ import TournamentMaps from "./TournamentMaps";
 import TournamentSelector from "./TournamentSelector";
 
 export {
+  AdminCalendar,
   AdminGroupDragList,
   AdminGroupDraggableElement,
   ClanSelector,
@@ -74,6 +82,12 @@ export {
   GroupRow,
   GroupRowOld,
   Hero,
+  HomeHero,
+  HomeSupport,
+  HomeTicker,
+  HomeDivisions,
+  HomePlayoffs,
+  HomeCalendar,
   ImageWithFallback,
   InputFieldText,
   Lightbox,

@@ -1,520 +1,175 @@
-import { Parallax, ParallaxLayer } from "@react-spring/parallax";
-import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { TfiAngleDown } from "react-icons/tfi";
-import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
-import {
-  ButtonModern,
-  Calendar,
-  DivisionsList,
-  TournamentMaps,
-} from "../components";
-import { useNavContext } from "../context/nav_context";
+import { useParams, Link } from "react-router-dom";
+import axios from "axios";
+import { Loading, Calendar, DivisionsList, TournamentMaps } from "../components";
 import {
   current_tournament,
   api_v3_get_tournament_by_id,
   api_v3_get_tournament_details,
-  current_background_video,
 } from "../utils/constants";
+
+const formatDate = (str) => {
+  if (!str) return "";
+  try {
+    const d = new Date(str);
+    const m = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DEC"];
+    return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()}`;
+  } catch { return str; }
+};
 
 const TournamentInfo = () => {
   const { tournamentId } = useParams();
+  const id = tournamentId || current_tournament;
 
-
-
-  const [divisionsInProgress, setDivisionsInProgress] = useState(true);
-  const [divisionsError, setDivisionsError] = useState(false);
-  const [divisionsCompleted, setDivisionsCompleted] = useState(false);
+  const [tournament, setTournament] = useState(null);
   const [divisions, setDivisions] = useState([]);
-  const [tournament, setTournament] = useState({});
-  const [tournamentDetails, setTournamentDetails] = useState(null);
-  const [, setTournamentDetailsLoading] = useState(true);
-  const [, setTournamentDetailsError] = useState(false);
-
-
-
-  const [registersClosed, setRegistersClosed] = useState(true);
+  const [details, setDetails] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    const loadDivisions = async () => {
-      const url = api_v3_get_tournament_by_id(
-        tournamentId || current_tournament
-      );
+    setLoading(true);
+    setError(false);
+    Promise.all([
+      axios.get(api_v3_get_tournament_by_id(id)),
+      axios.get(api_v3_get_tournament_details(id)).catch(() => null),
+    ])
+      .then(([tRes, dRes]) => {
+        const t = tRes.data;
+        setTournament(t);
+        if (t.divisions) setDivisions(t.divisions.sort((a, b) => a.sequence - b.sequence));
+        if (dRes?.status === 200) setDetails(dRes.data);
+      })
+      .catch((err) => { console.error("Error loading tournament:", err); setError(true); })
+      .finally(() => setLoading(false));
+  }, [id]);
 
-      try {
-        setDivisionsInProgress(true);
-        const response = await axios.get(url);
-        if (response.status === 200) {
-          const divs = response.data.divisions.sort((a, b) =>
-            a.sequence > b.sequence ? 1 : -1
-          );
-          setTournament(response.data);
-          setDivisions(divs);
-          setDivisionsInProgress(false);
-          setDivisionsError(false);
-          setDivisionsCompleted(true);
+  const registersOpen = tournament?.status === "registers";
+  const prizeDesc = details?.tournamentDescriptions?.find((d) => d.title === "Premios");
 
-          if (tournament.status === "registers") {
-            setRegistersClosed(false);
-          }
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          setDivisionsInProgress(false);
-          setDivisionsError(true);
-          return false;
-        }
-      } catch (error) {
-        setDivisionsInProgress(false);
-        setDivisionsError(true);
-        return false;
-      }
-    };
-
-    loadDivisions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tournamentId]);
-
-
-
-  useEffect(() => {
-    const loadTournamentDetails = async () => {
-      try {
-        setTournamentDetailsLoading(true);
-        const url = api_v3_get_tournament_details(
-          tournamentId || current_tournament
-        );
-        const response = await axios.get(url);
-
-        if (response.status === 200) {
-          setTournamentDetails(response.data);
-          setTournamentDetailsLoading(false);
-          setTournamentDetailsError(false);
-          return true;
-        } else {
-          console.log(`(${response.status}) response: ${response.data}`);
-          setTournamentDetailsLoading(false);
-          setTournamentDetailsError(true);
-          return false;
-        }
-      } catch (error) {
-        console.error("Error loading tournament details:", error);
-        setTournamentDetailsLoading(false);
-        setTournamentDetailsError(true);
-        return false;
-      }
-    };
-
-    loadTournamentDetails();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tournamentId]);
+  if (loading) return <Canvas><Loading /></Canvas>;
+  if (error) return <Canvas><Empty>Error al cargar la información del torneo.</Empty></Canvas>;
+  if (!tournament) return <Canvas><Empty>Torneo no encontrado.</Empty></Canvas>;
 
   return (
-    <Wrapper>
-      <Parallax pages={6.2} style={{ top: "10vh", left: "0", height: "90vh" }}>
-        <ParallaxLayer offset={0} speed={1.5}>
-          <div className="container">
-            <video
-              className="background-video"
-              src={current_background_video}
-              muted
-              autoPlay
-              preload="auto"
-              loop
-              type="video/mp4"
-            ></video>
-          </div>
-        </ParallaxLayer>
-        <ParallaxLayer offset={0} speed={2.5}>
-          <div className="container">
-            <img
-              src={
-                tournamentDetails?.image ||
-                "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/lea_t9.png"
-              }
-              alt="logo liga española AoE2"
-              style={{
-                marginTop: "10vh",
-                width: "40vh",
-              }}
-              className="logo fade-slide-down-opacity-4"
-            />
-            <MoreNews2>
-              <div className="bounce fade-in-opacity">
-                <TfiAngleDown size={42} />
-              </div>
-            </MoreNews2>
-          </div>
-        </ParallaxLayer>
-        <ParallaxLayer offset={0} speed={3}>
-          <div className="container-notification">
-            {/* <NotificationHome texts={["La liga termina el 18/Julio!"]} /> */}
-          </div>
-        </ParallaxLayer>
-        <ParallaxLayer
-          offset={0.99}
-          speed={0.5}
-          style={{
-            display: "flex",
-            justifyContent: "space-around",
-            alignItems: "center",
-            flexDirection: "column",
-          }}
-        >
-          <h1 className="special-title shake">Hemos vuelto!!!!</h1>
-          {registersClosed ? (
-            ""
-          ) : (
-            <h3>
-              La T10 viene cargada de novedades así que no te lo pienses más
-              y....
-            </h3>
-          )}
-          {registersClosed ? (
-            ""
-          ) : (
-            <div className="links">
-              <ButtonModern
-                text="APÚNTATE!"
-                link={`/register/tournament/${tournamentId}`}
-                marginTop="0.8rem"
-                marginBottom="0.8rem"
-                fontSize="1.8em"
-              />
-            </div>
-          )}
-          <div className="registers">
-            <Link to={`/registers/${tournamentId || current_tournament}`}>Ver inscritos</Link>
-          </div>
-          <MoreNews>
-            <div className="bounce">
-              <TfiAngleDown size={42} />
-            </div>
-          </MoreNews>
-        </ParallaxLayer>
-        <ParallaxLayer
-          offset={1.5}
-          speed={0.5}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            color: "white",
-            backgroundColor: "var(--clr-grey-1)",
-            flexDirection: "column",
-          }}
-        >
-          <h1 className="dark-special-title">Calendario</h1>
-          <p style={{ color: "var(--clr-black)" }}>
-            Igual que la temporada anterior tendremos{" "}
-            <b>7 Jornadas + 2 semanas de PlayOffs</b>.
-          </p>
-          <p style={{ color: "var(--clr-black)" }}>
-            Microsoft suele hacer mantenimientos los miércoles, por lo que esta
-            temporada el <b>inicio y fin de las jornadas será los Martes</b>.
-          </p>
-          {divisionsCompleted && tournament && tournament.milestones ? (
-            <Calendar events={tournament.milestones} filterEvents={false} />
-          ) : (
-            <p style={{ color: "var(--clr-red)" }}>
-              Error cargando el calendario <br />
-              {divisionsCompleted} <br />
-              {JSON.stringify(tournament)}
-            </p>
-          )}
+    <Canvas>
+      <Content>
+        <BackLink to="/">← VOLVER</BackLink>
 
-          <p style={{ color: "var(--clr-black)" }}>
-            Tendréis 2 semanas para jugar cada jornada.{" "}
-          </p>
-          <p style={{ color: "var(--clr-black)" }}>
-            Esta temporada, como novedad,{" "}
-            <b>volveremos a publicar las jornadas 5, 6 y 7 juntas</b> para que
-            tengáis 2 semanas para jugar 2 jornadas.
-          </p>
-          <p style={{ color: "var(--clr-black)" }}>
-            En el inicio de cada jornada iremos revelando tu próximo rival.
-          </p>
-        </ParallaxLayer>
-        <ParallaxLayer
-          offset={2.6}
-          speed={0.8}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            color: "white",
-            flexDirection: "column",
-          }}
-        >
-          <h1 className="special-title">Pool de mapas y Drafts</h1>
-          <TournamentMaps maps={tournamentDetails?.maps} />
-          <p>
-            {/* Suscríbete al mod{" "}
-            <a
-              href="https://www.ageofempires.com/mods/details/309249"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--clr-yellow-dark)" }}
-            >
-              LEA-LigaEspanolaT9
-            </a>{" "}
-            para tenerlos en el juego. */}{" "}
-            Publicaremos un mod con todos los mapas, una vez que sean todos
-            anunciados.{" "}
-            <u>Es obligatorio utilizar el mod en las partidas de la LEA</u>.
-          </p>
-          {tournamentDetails && tournamentDetails.drafts ? (
-            <Drafts>
-              <h2>Drafts de mapas y civis</h2>
-              <div className="links-drafts">
-                {tournamentDetails.drafts.draft_PA3.mapLink && (
-                  <button className="btn">
-                    <a href={tournamentDetails.drafts.draft_PA3.mapLink}>
-                      Draft de mapas PA3
-                    </a>
-                  </button>
-                )}
-                {tournamentDetails.drafts.draft_PA3.civLink && (
-                  <button className="btn">
-                    <a href={tournamentDetails.drafts.draft_PA3.civLink}>
-                      Draft de civis PA3
-                    </a>
-                  </button>
-                )}
-                {tournamentDetails.drafts.draft_BO5.mapLink && (
-                  <button className="btn">
-                    <a href={tournamentDetails.drafts.draft_BO5.mapLink}>
-                      Draft de mapas BO5
-                    </a>
-                  </button>
-                )}
-                {tournamentDetails.drafts.draft_BO5.civLink && (
-                  <button className="btn">
-                    <a href={tournamentDetails.drafts.draft_BO5.civLink}>
-                      Draft de civis BO5
-                    </a>
-                  </button>
-                )}
-              </div>
-            </Drafts>
-          ) : (
-            <p>Cargando información de drafts...</p>
-          )}
-        </ParallaxLayer>
-        <ParallaxLayer
-          offset={3.5}
-          speed={0.8}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            color: "white",
-            backgroundColor: "var(--clr-grey-1)",
-            flexDirection: "column",
-          }}
-        >
-          <h1 className="dark-special-title">Divisiones</h1>
-          <p style={{ color: "var(--clr-black)" }}>
-            En las pasadas temporadas os ha gustado el formato así que hemos
-            tomado nota y lo repetiremos.{" "}
-            <u>
-              Grupos de 8 jugadores en los que se jugará todos contra todos.
-            </u>
-          </p>
-          <p>Los grupos estarán repartidos en las siguientes divisiones:</p>
-          {divisionsCompleted && !divisionsError && !divisionsInProgress ? (
+        <HeroBlock>
+          {details?.image && <Logo src={details.image} alt={tournament.name} />}
+          <Title>{tournament.name}</Title>
+          <HeroMeta>
+            <StatusPill $status={tournament.status}>{tournament.status}</StatusPill>
+            {tournament.startDate && (
+              <DateRange>{formatDate(tournament.startDate)} — {formatDate(tournament.endDate)}</DateRange>
+            )}
+          </HeroMeta>
+        </HeroBlock>
+
+        {registersOpen && (
+          <Card>
+            <CardTitle>INSCRÍBETE</CardTitle>
+            <CTARow>
+              <PrimaryBtn to={`/register/tournament/${id}`}>APUNTARTE</PrimaryBtn>
+              <SecLink to={`/registers/${id}`}>VER INSCRIPTOS →</SecLink>
+            </CTARow>
+          </Card>
+        )}
+
+        {tournament.milestones?.length > 0 && (
+          <Card>
+            <CardTitle>CALENDARIO</CardTitle>
+            <Calendar events={tournament.milestones} filterEvents={false} />
+          </Card>
+        )}
+
+        {divisions.length > 0 && (
+          <Card>
+            <CardTitle>DIVISIONES</CardTitle>
             <DivisionsList divisions={divisions} />
-          ) : (
-            ""
-          )}
-          <p style={{ color: "var(--clr-black)" }}>
-            En función del número de participantes, intentaremos equilibrar
-            algunas divisiones en las que había diferencias de ELO muy
-            significativas, por lo que puede que se produzcan algunos ascensos
-            administrativos, siempre por el bien de la competición.
-          </p>
-        </ParallaxLayer>
-        <ParallaxLayer
-          offset={4.2}
-          speed={0.5}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            color: "white",
-            flexDirection: "column",
-          }}
-        >
-          <h1 className="special-title">Otras normas</h1>
-          <div style={{ marginLeft: "2rem", marginRight: "2rem" }}>
-            <p>
-              Si vas a intentar hacer trampas o ser poco deportivo, mejor no te
-              apuntes. Aquí venimos a pasarlo bien y disfrutar de nuestro amado
-              AoE2.
-            </p>
-            <p>
-              Aún así siempre habrá alguno que se apunte igualmente y que la
-              líe, así que desde la Organización y con la ayuda de los Admin,
-              intentaremos estar atentos a todo aquel que haga trampas o cometa
-              cualquier tipo de falta de respeto, para expulsarlo tanto de la
-              temporada actual, como de las posteriores.
-            </p>
-            <p>
-              Desde la organización esperamos que disfrutes la temporada, lo
-              pases bien y conozcas a los maravillosos seres humanos que
-              formamos parte de esta nuestra comunidad.
-            </p>
-            <p>
-              Estamos poniendo nuestro máximo esfuerzo en intentar que todos los
-              jugadores lo paséis bien.
-            </p>
-            <p>(en serio, estaría fantástico que te leyeras el Handbook)</p>
-            <p style={{ marginTop: "2rem" }}>
-              <a
-                href={tournamentDetails?.handbookLink || ""}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <button className="btn">Handbook {tournament.name}</button>
-              </a>
-            </p>
-          </div>
-        </ParallaxLayer>
-        <ParallaxLayer
-          offset={5.1}
-          speed={0.8}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            color: "white",
-            backgroundColor: "var(--clr-grey-1)",
-            flexDirection: "column",
-          }}
-        >
-          <h1 className="dark-special-title">Premios</h1>
-          {tournamentDetails && tournamentDetails.tournamentDescriptions
-            ? tournamentDetails.tournamentDescriptions.map((description) => {
-              if (description.title === "Premios") {
-                return (
-                  <Prizes key={description.id}>
-                    <div
-                      dangerouslySetInnerHTML={{ __html: description.text }}
-                    />
-                  </Prizes>
-                );
-              }
-              return null;
-            })
-            : ""}
-        </ParallaxLayer>
-      </Parallax>
-    </Wrapper>
+          </Card>
+        )}
+
+        {(details?.maps?.length > 0 || details?.drafts) && (
+          <Card>
+            <CardTitle>MAPAS & DRAFTS</CardTitle>
+            {details.maps?.length > 0 && <TournamentMaps maps={details.maps} />}
+            {details.drafts && Object.keys(details.drafts).length > 0 && (
+              <DraftGrid>
+                {Object.entries(details.drafts).map(([key, draft]) => (
+                  <React.Fragment key={key}>
+                    {draft.mapLink && <DraftBtn href={draft.mapLink} target="_blank" rel="noopener noreferrer">MAPAS {key.replace("draft_", "")}</DraftBtn>}
+                    {draft.civLink && <DraftBtn href={draft.civLink} target="_blank" rel="noopener noreferrer">CIVS {key.replace("draft_", "")}</DraftBtn>}
+                  </React.Fragment>
+                ))}
+              </DraftGrid>
+            )}
+          </Card>
+        )}
+
+        {details?.handbookLink && (
+          <Card>
+            <CardTitle>REGLAMENTO</CardTitle>
+            <HandbookBtn href={details.handbookLink} target="_blank" rel="noopener noreferrer">
+              HANDBOOK {tournament.name}
+            </HandbookBtn>
+          </Card>
+        )}
+
+        {prizeDesc && (
+          <Card>
+            <CardTitle>PREMIOS</CardTitle>
+            <PrizesHTML dangerouslySetInnerHTML={{ __html: prizeDesc.text }} />
+          </Card>
+        )}
+      </Content>
+    </Canvas>
   );
 };
 
-const Prizes = styled.div`
-  color: var(--clr-black);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  p,
-  ul,
-  li {
-    color: var(--clr-black);
-  }
+const Canvas = styled.div`background: var(--v-canvas); min-height: 100vh; display: flex; justify-content: center; padding: 4rem 1.5rem;`;
+const Content = styled.div`width: 100%; max-width: 900px;`;
+const Empty = styled.p`font-family: var(--v-font-body); font-size: 14px; color: var(--v-fg-muted); text-align: center; padding: 4rem 1rem;`;
 
-  ul {
-    list-style-type: circle;
-    padding-left: 2rem;
-  }
+const BackLink = styled(Link)`display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--v-mint); text-decoration: none; padding: 0.5rem 0.9rem; border: 1px solid rgba(60,255,208,0.2); border-radius: 24px; transition: background 0.15s ease; margin-bottom: 2rem; &:hover { background: rgba(60,255,208,0.04); }`;
 
-  a {
-    color: var(--clr-primary);
-  }
+const HeroBlock = styled.div`display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 2.5rem;`;
+const Logo = styled.img`max-width: 240px; margin-bottom: 1.5rem; border-radius: 20px;`;
+const Title = styled.h1`font-family: Anton, sans-serif; font-size: clamp(48px, 8vw, 72px); font-weight: 400; text-transform: uppercase; line-height: 1; color: var(--v-fg); margin: 0 0 0.75rem;`;
+const HeroMeta = styled.div`display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: center;`;
 
-  @media (max-width: 992px) {
-    margin-bottom: 2rem;
-    padding: 2rem;
-  }
-`;
+const StatusPill = styled.span`font-family: var(--v-font-mono); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.25rem 0.65rem; border-radius: 12px; background: ${({ $status }) =>
+  $status === "registers" || $status === "on going" ? "rgba(60,255,208,0.12)" :
+  $status === "playoffs" || $status === "registers-closed" ? "rgba(201,160,78,0.12)" :
+  $status === "finished" ? "rgba(255,255,255,0.04)" :
+  "rgba(82,0,255,0.12)"};
+color: ${({ $status }) =>
+  $status === "registers" || $status === "on going" ? "var(--v-mint)" :
+  $status === "playoffs" || $status === "registers-closed" ? "var(--v-gold-bright, #c9a04e)" :
+  $status === "finished" ? "var(--v-fg-muted)" :
+  "var(--v-uv, #5200ff)"};
+border: 1px solid ${({ $status }) =>
+  $status === "registers" || $status === "on going" ? "rgba(60,255,208,0.3)" :
+  $status === "playoffs" || $status === "registers-closed" ? "rgba(201,160,78,0.3)" :
+  $status === "finished" ? "rgba(255,255,255,0.08)" :
+  "rgba(82,0,255,0.3)"};`;
 
-const Drafts = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin-top: 4rem;
+const DateRange = styled.span`font-family: var(--v-font-mono); font-size: 10px; color: var(--v-fg-muted); letter-spacing: 0.3px;`;
 
-  .links-drafts {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    button {
-      margin: 2rem;
-    }
-  }
-`;
+const Card = styled.div`background: var(--v-surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 1.5rem; margin-bottom: 1.25rem;`;
+const CardTitle = styled.h3`font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--v-fg-muted); margin: 0 0 1rem;`;
 
-const Wrapper = styled.main`
-  margin-top: 10vh;
-  background-color: var(--clr-red-light);
+const CTARow = styled.div`display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;`;
+const PrimaryBtn = styled(Link)`display: inline-flex; align-items: center; justify-content: center; background: var(--v-mint); color: #000; font-family: var(--v-font-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.6rem 1.5rem; border-radius: 24px; text-decoration: none; transition: opacity 0.15s ease; &:hover { opacity: 0.85; }`;
+const SecLink = styled(Link)`font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--v-fg-muted); text-decoration: none; transition: color 0.15s ease; &:hover { color: var(--v-fg); }`;
 
-  h3,
-  p {
-    margin: 0.4rem;
-  }
+const DraftGrid = styled.div`display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;`;
+const DraftBtn = styled.a`display: inline-flex; align-items: center; padding: 0.4rem 0.9rem; background: rgba(60,255,208,0.06); border: 1px solid rgba(60,255,208,0.2); border-radius: 20px; color: var(--v-mint); font-family: var(--v-font-mono); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none; transition: background 0.15s ease; &:hover { background: rgba(60,255,208,0.12); }`;
 
-  h3 {
-    margin: 1rem;
-  }
+const HandbookBtn = styled.a`display: inline-flex; align-items: center; padding: 0.5rem 1.25rem; background: transparent; border: 1px solid rgba(255,255,255,0.15); border-radius: 24px; color: var(--v-fg); font-family: var(--v-font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none; transition: border-color 0.15s ease; &:hover { border-color: var(--v-mint); }`;
 
-  .container {
-    width: 100%;
-    height: 100vh;
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .container-notification {
-    width: 100vw;
-    height: 100vh;
-    position: absolute;
-    right: 0;
-
-    @media (max-width: 992px) {
-      display: flex;
-      justify-content: center;
-      right: auto;
-    }
-  }
-  .logo {
-    width: 20rem;
-  }
-  .background-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -10;
-    position: absolute;
-  }
-`;
-
-const MoreNews = styled.div`
-  position: relative;
-  bottom: 0;
-`;
-
-const MoreNews2 = styled.div`
-  position: relative;
-  bottom: -6rem;
-`;
+const PrizesHTML = styled.div`font-family: var(--v-font-body); font-size: 14px; color: var(--v-fg); line-height: 1.6; p, ul, li { color: var(--v-fg); margin: 0 0 0.5rem; } ul { padding-left: 1.5rem; } a { color: var(--v-mint); }`;
 
 export default TournamentInfo;

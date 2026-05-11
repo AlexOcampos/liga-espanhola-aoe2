@@ -14,41 +14,41 @@ import { TfiAngleLeft } from "react-icons/tfi";
 import { Loading } from "../components";
 import PlayoffGenerationModal from "../components/admin/PlayoffGenerationModal";
 
+const DIVISION_TEMPLATES = [
+  { name: "Paladines", seq: 1, img: "paladines" },
+  { name: "Campeones", seq: 2, img: "campeones" },
+  { name: "Mandobles", seq: 3, img: "mandobles" },
+  { name: "Espadas Largas", seq: 4, img: "espadas-largas" },
+  { name: "Hombre de Armas", seq: 5, img: "hombres-de-armas" },
+  { name: "Alabarderos", seq: 6, img: "alabarderos" },
+  { name: "Milicias", seq: 7, img: "milicias" },
+  { name: "Piqueros", seq: 8, img: "piqueros" },
+  { name: "Lanceros", seq: 9, img: "lanceros" },
+];
+
 const AdminDivisions = () => {
   const { tournamentId } = useParams();
   const { user, accessToken } = useNavContext();
-
   const [divisionsInProgress, setDivisionsInProgress] = useState(false);
   const [divisionsError, setDivisionsError] = useState(false);
   const [divisions, setDivisions] = useState([]);
   const [isCreatingDivisions, setIsCreatingDivisions] = useState(false);
-  const [selectedDivisionForPlayoffs, setSelectedDivisionForPlayoffs] =
-    useState(null);
-
-  const [publishLeagueDayBtnInProgress, setPublishLeagueDayBtnInProgress] =
-    useState(false);
-  const [publishLeagueDayBtnError, setPublishLeagueDayBtnError] =
-    useState(false);
-  const [publishLeagueDayBtnDone, setPublishLeagueDayBtnDone] = useState(false);
+  const [selectedDivisionForPlayoffs, setSelectedDivisionForPlayoffs] = useState(null);
+  const [pubState, setPubState] = useState({ inProgress: false, error: false, done: false });
 
   useEffect(() => {
     const loadDivisions = async () => {
       const url = api_v3_get_tournament_by_id(tournamentId);
-
       try {
         setDivisionsInProgress(true);
         const response = await axios.get(url);
         if (response.status === 200) {
-          const divs = response.data.divisions.sort((a, b) =>
-            a.sequence > b.sequence ? 1 : -1
-          );
-          console.log(divs);
+          const divs = response.data.divisions.sort((a, b) => (a.sequence > b.sequence ? 1 : -1));
           setDivisions(divs);
           setDivisionsInProgress(false);
           setDivisionsError(false);
           return true;
         } else {
-          console.log(`(${response.status}) response: ${response.data}`);
           setDivisionsInProgress(false);
           setDivisionsError(true);
           return false;
@@ -63,104 +63,25 @@ const AdminDivisions = () => {
   }, [tournamentId]);
 
   useEffect(() => {
-    if (publishLeagueDayBtnDone) {
-      setTimeout(function () {
-        setPublishLeagueDayBtnDone(false);
-      }, 3000);
-    }
-  }, [publishLeagueDayBtnDone]);
+    if (pubState.done) setTimeout(() => setPubState((p) => ({ ...p, done: false })), 3000);
+  }, [pubState.done]);
 
   const createDivisions = async (tournamentId) => {
     setIsCreatingDivisions(true);
-    const divisions = [
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/paladines.png",
-        name: "Paladines",
-        sequence: 1,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/campeones.png",
-        name: "Campeones",
-        sequence: 2,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/mandobles.png",
-        name: "Mandobles",
-        sequence: 3,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/espadas-largas.png",
-        name: "Espadas Largas",
-        sequence: 4,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/hombres-de-armas.png",
-        name: "Hombre de Armas",
-        sequence: 5,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/alabarderos.png",
-        name: "Alabarderos",
-        sequence: 6,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/milicias.png",
-        name: "Milicias",
-        sequence: 7,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/piqueros.png",
-        name: "Piqueros",
-        sequence: 8,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-      {
-        tournamentId: tournamentId,
-        image:
-          "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions/lanceros.png",
-        name: "Lanceros",
-        sequence: 9,
-        groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-      },
-    ];
-
+    const baseUrl = "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions";
     try {
-      for (const division of divisions) {
-        const response = await axios.post(api_v3_create_division(), division);
-        console.log(`Created division ${division.name}:`, response.data);
+      for (const t of DIVISION_TEMPLATES) {
+        await axios.post(api_v3_create_division(), {
+          tournamentId,
+          image: `${baseUrl}/${t.img}.png`,
+          name: t.name,
+          sequence: t.seq,
+          groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+        });
       }
-
-      // Reload divisions
-      const url = api_v3_get_tournament_by_id(tournamentId);
-      const response = await axios.get(url);
+      const response = await axios.get(api_v3_get_tournament_by_id(tournamentId));
       if (response.status === 200) {
-        const divs = response.data.divisions.sort((a, b) =>
-          a.sequence > b.sequence ? 1 : -1
-        );
-        setDivisions(divs);
+        setDivisions(response.data.divisions.sort((a, b) => (a.sequence > b.sequence ? 1 : -1)));
       }
     } catch (error) {
       console.error("Error creating divisions:", error);
@@ -169,499 +90,429 @@ const AdminDivisions = () => {
     }
   };
 
-  if (!user) {
-    console.log(user);
-    return (
-      <Wrapper className="page section section-center">
-        Debes iniciar sesión para acceder a esta página.
-      </Wrapper>
-    );
-  }
-
-  if (!user.isAdmin) {
-    return (
-      <Wrapper className="page section section-center">
-        Lo siento majete pero estás intentando acceder a donde no debes.
-      </Wrapper>
-    );
-  }
-
-  if (divisionsInProgress) {
-    return (
-      <Wrapper>
-        <div className="loading">
-          <div className="lds-dual-ring"></div>
-        </div>
-      </Wrapper>
-    );
-  }
-
-  if (divisionsError) {
-    return (
-      <Wrapper>
-        <div className="error">
-          Ha ocurrido un error cargando las divisiones
-        </div>
-      </Wrapper>
-    );
-  }
-
-  if (!divisions || divisions.length === 0) {
-    return (
-      <Wrapper>
-        <div className="title">
-          <h2>Admin divisions</h2>
-          <div className="underline"></div>
-        </div>
-        <div className="no-divisions">
-          <h3>¿No hay divisiones aún?</h3>
-          {isCreatingDivisions ? (
-            <div className="loading">
-              <Loading />
-              <p>Creando divisiones...</p>
-            </div>
-          ) : (
-            <button
-              className="btn"
-              onClick={() => createDivisions(tournamentId)}
-            >
-              Crear divisiones
-            </button>
-          )}
-        </div>
-      </Wrapper>
-    );
-  }
-
   const addGroupToDivision = async (divisionId) => {
-    console.log(`addGroupToDivision :: divisionId: ${divisionId}`);
-
-    // Clonar el estado actual para evitar mutaciones directas
-    const updatedDivisions = divisions.map((division) => {
-      if (division.divisionId === divisionId) {
-        if (!division.groups || division.groups.length === 0) {
-          // Si no hay grupos, agregar "Grupo único"
-          division.groups = [{ name: "Grupo único", type: "REGULAR_LEAGUE" }];
-        } else {
-          // Si ya hay un grupo y es "Grupo único", cambiar su nombre a "Grupo A"
-          if (
-            division.groups.length === 1 &&
-            division.groups[0].name === "Grupo único"
-          ) {
-            division.groups[0].name = "Grupo A";
-          }
-          // Agregar el siguiente grupo en la secuencia (Grupo A, Grupo B, etc.)
-          const nextGroupLetter = String.fromCharCode(
-            65 + division.groups.length
-          ); // 65 es el código ASCII para 'A'
-          division.groups.push({
-            name: `Grupo ${nextGroupLetter}`,
-            type: "REGULAR_LEAGUE",
-          });
+    const updated = divisions.map((div) => {
+      if (div.divisionId !== divisionId) return div;
+      if (!div.groups || div.groups.length === 0) {
+        div.groups = [{ name: "Grupo único", type: "REGULAR_LEAGUE" }];
+      } else {
+        if (div.groups.length === 1 && div.groups[0].name === "Grupo único") {
+          div.groups[0].name = "Grupo A";
         }
+        const nextLetter = String.fromCharCode(65 + div.groups.length);
+        div.groups.push({ name: `Grupo ${nextLetter}`, type: "REGULAR_LEAGUE" });
       }
-      return division;
+      return div;
     });
-
-    // Actualizar el estado con las divisiones modificadas
-    setDivisions(updatedDivisions);
-
-    // Encontrar la división actualizada para enviar al servidor
-    const divisionToUpdate = updatedDivisions.find(
-      (division) => division.divisionId === divisionId
-    );
-
-    console.log(divisionToUpdate);
-
+    setDivisions(updated);
+    const divisionToUpdate = updated.find((d) => d.divisionId === divisionId);
     if (divisionToUpdate) {
-      try {
-        // Realizar la solicitud PUT para actualizar la división en el servidor
-        const response = await axios.put(
-          api_v3_update_division_by_id(divisionId),
-          divisionToUpdate
-        );
-        console.log("División actualizada con éxito:", response.data);
-      } catch (error) {
-        console.error("Error al actualizar la división:", error);
-      }
+      try { await axios.put(api_v3_update_division_by_id(divisionId), divisionToUpdate); }
+      catch (e) { console.error("Error updating division:", e); }
     }
   };
 
   const removeGroupFromDivision = async (divisionId) => {
-    console.log(`removeGroupFromDivision :: divisionId: ${divisionId}`);
-
-    const updatedDivisions = divisions.map((division) => {
-      if (division.divisionId === divisionId) {
-        // Asegurarse de que hay grupos para eliminar
-        if (division.groups && division.groups.length > 0) {
-          // Eliminar el último grupo
-          division.groups.pop();
-
-          // Si después de eliminar solo queda un grupo, renombrarlo a "Grupo único"
-          if (division.groups.length === 1) {
-            division.groups[0].name = "Grupo único";
-          }
-        }
+    const updated = divisions.map((div) => {
+      if (div.divisionId !== divisionId) return div;
+      if (div.groups && div.groups.length > 0) {
+        div.groups.pop();
+        if (div.groups.length === 1) div.groups[0].name = "Grupo único";
       }
-      return division;
+      return div;
     });
-
-    // Actualizar el estado con las divisiones modificadas
-    setDivisions(updatedDivisions);
-
-    // Encontrar la división actualizada para enviar al servidor
-    const divisionToUpdate = updatedDivisions.find(
-      (division) => division.divisionId === divisionId
-    );
-
+    setDivisions(updated);
+    const divisionToUpdate = updated.find((d) => d.divisionId === divisionId);
     if (divisionToUpdate) {
-      try {
-        // Realizar la solicitud PUT para actualizar la división en el servidor
-        const response = await axios.put(
-          api_v3_update_division_by_id(divisionId),
-          divisionToUpdate
-        );
-        console.log("División actualizada con éxito:", response.data);
-      } catch (error) {
-        console.error("Error al actualizar la división:", error);
-      }
+      try { await axios.put(api_v3_update_division_by_id(divisionId), divisionToUpdate); }
+      catch (e) { console.error("Error updating division:", e); }
     }
   };
 
   const publishLeagueDay = async (leagueDay) => {
     try {
-      setPublishLeagueDayBtnInProgress(true);
-      setPublishLeagueDayBtnError(false);
-      setPublishLeagueDayBtnDone(false);
-      var access_token = accessToken || localStorage.getItem("access_token");
-      if (!access_token) {
-        console.error(
-          `AdminGroupPlayerList :: publishLeagueDay -> it's necessary be logged`
-        );
-        return false;
-      }
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
-
-      console.log(`leagueDay: ${leagueDay}`);
-      console.log(divisions);
-      for (var i = 0; i < divisions.length; i++) {
-        console.log(`division: ${divisions[i].name}`);
-        for (var j = 0; j < divisions[i].groups.length; j++) {
-          console.log(
-            `publish -> /tournament/${divisions[i].tournamentId}/division/${divisions[i].divisionId}/group/${divisions[i].groups[j].groupId}/leagueDay/${leagueDay}`
-          );
-          const url = api_v3_publish_matches_by_league_day(
-            divisions[i].tournamentId,
-            divisions[i].divisionId,
-            divisions[i].groups[j].groupId,
-            leagueDay
-          );
+      setPubState({ inProgress: true, error: false, done: false });
+      const access_token = accessToken || localStorage.getItem("access_token");
+      if (!access_token) return false;
+      const config = { headers: { Authorization: `Bearer ${access_token}` } };
+      for (const div of divisions) {
+        for (const group of div.groups || []) {
+          const url = api_v3_publish_matches_by_league_day(div.tournamentId, div.divisionId, group.groupId, leagueDay);
           const response = await axios.put(url, config);
-          if (response.status === 200) {
-            continue;
-          } else {
-            setPublishLeagueDayBtnInProgress(false);
-            setPublishLeagueDayBtnError(true);
-            console.log(
-              `(${response.status}) response: ${JSON.stringify(response.data)}`
-            );
+          if (response.status !== 200) {
+            setPubState({ inProgress: false, error: true, done: false });
             return false;
           }
         }
       }
-      setPublishLeagueDayBtnDone(true);
-      setPublishLeagueDayBtnInProgress(false);
-      setPublishLeagueDayBtnError(false);
+      setPubState({ inProgress: false, error: false, done: true });
     } catch (error) {
-      setPublishLeagueDayBtnInProgress(false);
-      setPublishLeagueDayBtnError(true);
+      setPubState({ inProgress: false, error: true, done: false });
       return false;
     }
   };
 
+  if (!user) return <Canvas><EmptyState>Debes iniciar sesión para acceder a esta página.</EmptyState></Canvas>;
+  if (!user.isAdmin) return <Canvas><EmptyState>Lo siento majete pero estás intentando acceder a donde no debes.</EmptyState></Canvas>;
+  if (divisionsInProgress) return <Canvas><Loading /></Canvas>;
+  if (divisionsError) return <Canvas><EmptyState>Ha ocurrido un error cargando las divisiones</EmptyState></Canvas>;
+
+  if (!divisions || divisions.length === 0) {
+    return (
+      <Canvas>
+        <Content>
+          <PageTitle>ADMIN DIVISIONES</PageTitle>
+          <EmptyDivisions>
+            <EmptyTitle>¿No hay divisiones aún?</EmptyTitle>
+            {isCreatingDivisions ? (
+              <CreationBox>
+                <Loading />
+                <CreationText>Creando divisiones...</CreationText>
+              </CreationBox>
+            ) : (
+              <CreateBtn onClick={() => createDivisions(tournamentId)}>CREAR DIVISIONES</CreateBtn>
+            )}
+          </EmptyDivisions>
+        </Content>
+      </Canvas>
+    );
+  }
+
   return (
-    <Wrapper>
-      <article>
-        <div className="page-header">
-          <div>
-            <h2 className="gradient-text">Admin Divisiones</h2>
-            <p style={{ opacity: 0.6, marginTop: "0.3rem" }}>Gestiona las divisiones y grupos del torneo</p>
-          </div>
-          <Link to="/admin/" className="btn-premium" style={{ display: "flex", alignItems: "center", gap: "0.4rem", textDecoration: "none" }}>
-            <TfiAngleLeft />
-            Admin Home
-          </Link>
-        </div>
-        <AdminActions className="glass-card">
-          <h4 className="gradient-text" style={{ marginBottom: "0.5rem" }}>Publicar jornada</h4>
-          {publishLeagueDayBtnInProgress ? <Loading /> : ""}
-          {publishLeagueDayBtnError ? (
-            <div style={{ background: "rgba(220,50,50,0.2)", border: "1px solid rgba(220,50,50,0.4)", borderRadius: "8px", padding: "0.75rem", marginBottom: "0.5rem" }}>
-              Ha ocurrido un error publicando la jornada
-            </div>
+    <Canvas>
+      <Content>
+        <HeaderRow>
+          <PageTitle>ADMIN DIVISIONES</PageTitle>
+          <BackLink to="/admin/">
+            <TfiAngleLeft /> ADMIN HOME
+          </BackLink>
+        </HeaderRow>
+
+        <Section>
+          <SectionTitle>PUBLICAR JORNADA</SectionTitle>
+          {pubState.error && <AlertError>Ha ocurrido un error publicando la jornada</AlertError>}
+          {pubState.done && <AlertOk>Se ha publicado la jornada correctamente</AlertOk>}
+          {pubState.inProgress ? (
+            <Loading />
           ) : (
-            ""
+            <>
+              <SectionDesc>Publica una jornada en todas las divisiones y grupos. ¡Cuidado! No tiene marcha atrás.</SectionDesc>
+              <DayGrid>
+                {[1, 2, 3, 4, 5, 6, 7].map((day) => (
+                  <DayBtn key={day} onClick={() => publishLeagueDay(day)}>
+                    J{day}
+                  </DayBtn>
+                ))}
+              </DayGrid>
+            </>
           )}
-          {publishLeagueDayBtnDone ? (
-            <div style={{ background: "rgba(50,200,100,0.2)", border: "1px solid rgba(50,200,100,0.4)", borderRadius: "8px", padding: "0.75rem", marginBottom: "0.5rem" }}>
-              Se ha publicado la jornada correctamente
-            </div>
-          ) : (
-            ""
-          )}
-          <div style={{ margin: 0 }}>
-            {!publishLeagueDayBtnInProgress ? (
-              <p style={{ opacity: 0.6, fontSize: "0.85rem", marginBottom: "1rem" }}>
-                Publica una jornada en todas las divisiones y grupos. CUIDADO!
-                no tiene marcha atrás.
-              </p>
-            ) : (
-              ""
-            )}
-            {!publishLeagueDayBtnInProgress ? (
-              <div className="buttonsPublishLeagueDay">
-                {[1, 2, 3, 4, 5, 6, 7].map((key) => {
-                  return (
-                    <button
-                      className="btn-premium-sm"
-                      key={`publishLeagueDay-${key}`}
-                      onClick={() => publishLeagueDay(key)}
-                    >
-                      Jornada {key}
-                    </button>
-                  );
-                })}
-              </div>
-            ) : (
-              ""
-            )}
-          </div>
-        </AdminActions>
-        <div className="divisions-list">
-          {divisions.map((division) => {
-            return (
-              <Division key={division.divisionId} className="glass-card">
-                <img src={division.image} alt={division.name} />
-                <div className="div-name">
-                  <span className="gradient-text">{division.name}</span>
-                </div>
-                <div className="group-list">
-                  {division.groups.map((group) => {
-                    return (
-                      <Link
-                        key={`${division.divisionId}-${group.groupId}-${group.name}`}
-                        className="group-pill"
-                        to={`/admin/tournament/${tournamentId}/division/${division.divisionId}/group/${group.groupId}`}
-                      >
-                        {group.name}
-                      </Link>
-                    );
-                  })}
-                </div>
-                <div className="options">
-                  <button
-                    className="icon-btn"
-                    title="Añadir grupo"
-                    onClick={() => addGroupToDivision(division.divisionId)}
+        </Section>
+
+        <DivisionsList>
+          {divisions.map((division) => (
+            <DivisionCard key={division.divisionId}>
+              <DivIcon src={division.image} alt={division.name} />
+              <DivName>{division.name}</DivName>
+              <GroupList>
+                {(division.groups || []).map((group) => (
+                  <GroupPill
+                    key={`${division.divisionId}-${group.groupId || group.name}`}
+                    to={`/admin/tournament/${tournamentId}/division/${division.divisionId}/group/${group.groupId}`}
                   >
-                    +
-                  </button>
-                  <button
-                    className="icon-btn"
-                    title="Eliminar grupo"
-                    onClick={() => removeGroupFromDivision(division.divisionId)}
-                  >
-                    −
-                  </button>
-                  <button
-                    className="btn-premium-sm"
-                    onClick={() => setSelectedDivisionForPlayoffs(division)}
-                  >
-                    Playoffs
-                  </button>
-                </div>
-              </Division>
-            );
-          })}
-        </div>
+                    {group.name}
+                  </GroupPill>
+                ))}
+              </GroupList>
+              <DivActions>
+                <IconBtn title="Añadir grupo" onClick={() => addGroupToDivision(division.divisionId)}>+</IconBtn>
+                <IconBtn title="Eliminar grupo" onClick={() => removeGroupFromDivision(division.divisionId)}>−</IconBtn>
+                <PlayoffBtn onClick={() => setSelectedDivisionForPlayoffs(division)}>PLAYOFFS</PlayoffBtn>
+              </DivActions>
+            </DivisionCard>
+          ))}
+        </DivisionsList>
+
         {selectedDivisionForPlayoffs && (
           <PlayoffGenerationModal
             division={selectedDivisionForPlayoffs}
             onClose={() => setSelectedDivisionForPlayoffs(null)}
-            onGenerate={() => {
-              // Optionally reload divisions or show notification
-              // loadDivisions(); // If we had access to loadDivisions here easily, or just rely on the modal success
-            }}
+            onGenerate={() => {}}
           />
         )}
-      </article>
-    </Wrapper>
+      </Content>
+    </Canvas>
   );
 };
 
-const Wrapper = styled.section`
-  padding: 2rem 3rem;
-
-  .page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2.5rem;
-
-    h2 {
-      font-size: 2rem;
-    }
-  }
-
-  .divisions-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .error {
-    width: 100%;
-    height: 60vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .no-divisions {
-    text-align: center;
-    padding: 2rem;
-
-    h3 {
-      margin-bottom: 1.5rem;
-    }
-
-    .loading {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-
-      p {
-        color: var(--clr-primary-5);
-      }
-    }
-
-    button {
-      padding: 0.75rem 2rem;
-      font-size: 1.1rem;
-    }
-  }
-`;
-const Division = styled.div`
+const Canvas = styled.div`
+  background: var(--v-canvas);
+  min-height: 100vh;
   display: flex;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+`;
+
+const Content = styled.div`
+  width: 100%;
+  max-width: 960px;
+`;
+
+const PageTitle = styled.h1`
+  font-family: Anton, sans-serif;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--v-fg);
+  margin: 0;
+`;
+
+const EmptyState = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  color: var(--v-fg-muted);
+  text-align: center;
+  padding: 4rem 1rem;
+`;
+
+const HeaderRow = styled.div`
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1rem 1.5rem;
-  transition: transform 0.2s ease;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+`;
 
+const BackLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-mint);
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(60, 255, 208, 0.2);
+  border-radius: 24px;
+  transition: background 0.15s ease;
+  &:hover { background: rgba(60, 255, 208, 0.04); }
+`;
+
+const Section = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+`;
+
+const SectionTitle = styled.h3`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--v-fg-muted);
+  margin: 0 0 0.75rem;
+`;
+
+const SectionDesc = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg-muted);
+  margin: 0 0 1rem;
+`;
+
+const AlertError = styled.div`
+  background: rgba(255, 59, 59, 0.1);
+  border: 1px solid rgba(255, 59, 59, 0.2);
+  color: #ff3b3b;
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+`;
+
+const AlertOk = styled.div`
+  background: rgba(60, 255, 208, 0.08);
+  border: 1px solid rgba(60, 255, 208, 0.15);
+  color: var(--v-mint);
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+`;
+
+const DayGrid = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+`;
+
+const DayBtn = styled.button`
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--v-fg);
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
   &:hover {
-    transform: translateX(4px);
-  }
-
-  img {
-    width: 3.5rem;
-    height: 3.5rem;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-
-  .div-name {
-    min-width: 10rem;
-    width: 12%;
-    span {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-  }
-
-  .group-list {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    flex: 1;
-  }
-
-  .group-pill {
-    padding: 0.3rem 0.9rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--clr-white);
-    font-size: 0.85rem;
-    text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease;
-
-    &:hover {
-      background: rgba(123, 97, 255, 0.3);
-      border-color: var(--clr-violet);
-      transform: translateY(-2px);
-    }
-  }
-
-  .options {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-  }
-
-  .icon-btn {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.05);
-    color: var(--clr-white);
-    cursor: pointer;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s ease, transform 0.2s ease;
-
-    &:hover {
-      background: rgba(255,255,255,0.15);
-      transform: scale(1.1);
-    }
+    border-color: var(--v-mint);
+    background: rgba(60, 255, 208, 0.04);
   }
 `;
-const AdminActions = styled.div`
-  padding: 1.5rem;
-  margin-bottom: 2rem;
+
+const DivisionsList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 6px;
+`;
 
-  .buttonsPublishLeagueDay {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+const DivisionCard = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  transition: border-color 0.15s ease;
+  &:hover { border-color: rgba(60, 255, 208, 0.1); }
+`;
 
-  .btn-premium-sm {
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--clr-violet) 0%, var(--clr-primary) 100%);
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    font-size: 0.82rem;
-    font-weight: 600;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    box-shadow: 0 4px 12px rgba(123, 97, 255, 0.3);
+const DivIcon = styled.img`
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  flex-shrink: 0;
+`;
 
-    &:hover {
-      opacity: 0.85;
-      transform: translateY(-1px);
-    }
+const DivName = styled.span`
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--v-fg);
+  min-width: 8rem;
+`;
+
+const GroupList = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+`;
+
+const GroupPill = styled(Link)`
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--v-fg);
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  &:hover {
+    border-color: var(--v-mint);
+    background: rgba(60, 255, 208, 0.04);
   }
 `;
+
+const DivActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+`;
+
+const IconBtn = styled.button`
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: var(--v-fg-muted);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  &:hover {
+    border-color: var(--v-mint);
+    color: var(--v-mint);
+  }
+`;
+
+const PlayoffBtn = styled.button`
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(82, 0, 255, 0.3);
+  background: transparent;
+  color: var(--v-uv);
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  &:hover { background: rgba(82, 0, 255, 0.06); }
+`;
+
+const EmptyDivisions = styled.div`
+  text-align: center;
+  padding: 3rem 1rem;
+`;
+
+const EmptyTitle = styled.h3`
+  font-family: var(--v-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--v-fg);
+  margin: 0 0 1.5rem;
+`;
+
+const CreationBox = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+`;
+
+const CreationText = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg-muted);
+  margin: 0;
+`;
+
+const CreateBtn = styled.button`
+  background: var(--v-mint);
+  border: none;
+  color: #000;
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.7rem 2rem;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  &:hover { opacity: 0.85; }
+`;
+
 export default AdminDivisions;

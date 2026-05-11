@@ -3,7 +3,6 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { api_v3_list_of_tournaments } from "../utils/constants";
 import { SlArrowRightCircle } from "react-icons/sl";
-
 import axios from "axios";
 
 const HallOfFamePage = () => {
@@ -13,121 +12,171 @@ const HallOfFamePage = () => {
     axios
       .get(api_v3_list_of_tournaments())
       .then((response) => {
-        const sortedTournaments = response.data.sort((a, b) => {
-          return new Date(a.startDate) - new Date(b.startDate);
-        });
-        setTournaments(sortedTournaments);
+        const sorted = response.data.sort(
+          (a, b) => new Date(a.startDate) - new Date(b.startDate)
+        );
+        setTournaments(sorted);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
-  const groupTournamentsByYear = (tournaments) => {
-    return tournaments
-      .filter(
-        (tournament) =>
-          tournament.status === "finished" && tournament.type === "LEA"
-      )
-      .reduce((acc, tournament) => {
-        const year = tournament.startDate
-          ? new Date(tournament.startDate).getFullYear()
+  const groupByYear = (list) =>
+    list
+      .filter((t) => t.status === "finished" && t.type === "LEA")
+      .reduce((acc, t) => {
+        const year = t.startDate
+          ? new Date(t.startDate).getFullYear()
           : "";
-        if (!acc[year]) {
-          acc[year] = [];
-        }
-        acc[year].push(tournament);
+        if (!acc[year]) acc[year] = [];
+        acc[year].push(t);
         return acc;
       }, {});
+
+  const monthName = (dateString) => {
+    const d = new Date(dateString);
+    return d.toLocaleString("es-ES", { month: "long" }).replace(/^\w/, (c) => c.toUpperCase());
   };
 
-  const getMonthName = (dateString) => {
-    const date = new Date(dateString);
-    const monthName = date.toLocaleString("es-ES", { month: "long" });
-    const monthNameCamelCase =
-      monthName.charAt(0).toUpperCase() + monthName.slice(1);
-
-    return monthNameCamelCase;
-  };
-
-  const tournamentGroups = groupTournamentsByYear(tournaments);
+  const groups = groupByYear(tournaments);
 
   return (
-    <Wrapper>
-      <h2 className="gradient-text" style={{ fontSize: "3rem", marginTop: "2rem", marginBottom: "1rem" }}>Hall of Fame</h2>
-      <p style={{ opacity: 0.8, marginBottom: "2rem" }}>En breve añadiremos el resto de temporadas antiguas.</p>
-      <div className="tournaments">
-        {Object.keys(tournamentGroups).map((year) => (
-          <div key={year} style={{ width: "100%" }}>
-            <h2 className="gradient-text" style={{ paddingBottom: "0.5rem", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>{year}</h2>
-
-            <ul style={{ display: "flex", flexWrap: "wrap", padding: 0, gap: "2rem" }}>
-              {tournamentGroups[year].map((tournament) => (
-                <TournamentContainer className="glass-card" key={tournament.tournamentId}>
-                  <h4>{tournament.name}</h4>
-                  <p style={{ opacity: 0.8 }}>
-                    {getMonthName(tournament.startDate)} -{" "}
-                    {getMonthName(tournament.endDate)}
-                  </p>
-                  {tournament.link ? (
-                    <Link to={tournament.link}>
-                      <button className="btn-premium">
-                        <SlArrowRightCircle />
-                        Ver más
-                      </button>
-                    </Link>
-                  ) : (
-                    ""
+    <Canvas>
+      <Content>
+        <PageTitle>HALL OF FAME</PageTitle>
+        <Subtitle>En breve añadiremos el resto de temporadas antiguas.</Subtitle>
+        {Object.keys(groups).map((year) => (
+          <YearSection key={year}>
+            <YearHeader>{year}</YearHeader>
+            <CardGrid>
+              {groups[year].map((t) => (
+                <Card key={t.tournamentId}>
+                  <CardName>{t.name}</CardName>
+                  <CardDate>
+                    {monthName(t.startDate)} — {monthName(t.endDate)}
+                  </CardDate>
+                  {t.link && (
+                    <CardLink to={t.link}>
+                      VER MÁS <SlArrowRightCircle />
+                    </CardLink>
                   )}
-                </TournamentContainer>
+                </Card>
               ))}
-            </ul>
-          </div>
+            </CardGrid>
+          </YearSection>
         ))}
-      </div>
-    </Wrapper>
+      </Content>
+    </Canvas>
   );
 };
 
-const Wrapper = styled.main`
-  background: var(--clr-primary-10);
-  min-height: 70vh;
+const Canvas = styled.div`
+  background: var(--v-canvas);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+`;
+
+const Content = styled.div`
+  width: 100%;
+  max-width: 900px;
+`;
+
+const PageTitle = styled.h1`
+  font-family: Anton, sans-serif;
+  font-size: clamp(48px, 8vw, 72px);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--v-fg);
+  margin: 0 0 0.5rem;
+`;
+
+const Subtitle = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  color: var(--v-fg-muted);
+  margin: 0 0 3rem;
+`;
+
+const YearSection = styled.div`
+  margin-bottom: 3rem;
+`;
+
+const YearHeader = styled.h2`
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--v-fg-muted);
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+`;
+
+const CardGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+`;
+
+const Card = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  gap: 0.5rem;
+  transition: border-color 0.15s ease;
 
-  h1 {
-    font-size: 10rem;
-  }
-  h3 {
-    text-transform: none;
-    margin-bottom: 2rem;
-  }
-
-  .tournaments {
-    display: flex;
-    flex-direction: column;
-    justify-content: left;
-    align-items: flex-start;
-    width: 100%;
-    padding-left: 3rem;
-    padding-right: 3rem;
-
-    h2 {
-      text-align: left;
-    }
+  &:hover {
+    border-color: rgba(60, 255, 208, 0.12);
   }
 `;
 
-const TournamentContainer = styled.li`
-  padding: 2rem;
-  width: 22rem;
-  height: 18rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: flex-start;
-  text-align: left;
+const CardName = styled.h3`
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--v-fg);
+  margin: 0;
+`;
+
+const CardDate = styled.p`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  color: var(--v-fg-muted);
+  margin: 0;
+`;
+
+const CardLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-mint);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(60, 255, 208, 0.2);
+  border-radius: 24px;
+  align-self: flex-start;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: rgba(60, 255, 208, 0.04);
+    border-color: var(--v-mint);
+  }
+
+  svg {
+    font-size: 14px;
+  }
 `;
 
 export default HallOfFamePage;

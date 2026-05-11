@@ -28,17 +28,16 @@ const StreamerMenu = ({ matchId, tournamentId, isAdmin }) => {
     handleFutureSelectedOption,
   } = useStreamingData({ matchId, tournamentId, user, accessToken });
 
-  console.log(
-    `StreamerMenu: isStreamer: ${isStreamer} - selectedOption: ${selectedOption}`
-  );
-  if (!isStreamer && !selectedOption) {
-    return null;
-  }
+  if (!isStreamer && !selectedOption) return null;
 
   return (
-    <Wrapper>
-      {isStreamer ? <h2>Opciones de Streamer</h2> : ""}
-      {!isStreamer && selectedOption ? <h2>Streaming</h2> : ""}
+    <Block>
+      {isStreamer && !selectedOption && (
+        <SectionTitle>STREAMING</SectionTitle>
+      )}
+      {!isStreamer && selectedOption && (
+        <SectionTitle>STREAMING</SectionTitle>
+      )}
 
       {isStreamer && selectedOption === null && (
         <StreamerOptions
@@ -54,7 +53,7 @@ const StreamerMenu = ({ matchId, tournamentId, isAdmin }) => {
       )}
 
       {showDateTimePicker && (
-        <div>
+        <DatePickerWrap>
           <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="es">
             <StaticDateTimePicker
               ampm={false}
@@ -66,9 +65,46 @@ const StreamerMenu = ({ matchId, tournamentId, isAdmin }) => {
               localeText={{
                 toolbarTitle: "Selecciona fecha y hora",
               }}
+              sx={{
+                ".MuiPaper-root": {
+                  background: "#1a1a1a",
+                  color: "#e9e9e9",
+                },
+                ".MuiToolbar-root": {
+                  color: "#3cffd0",
+                },
+                ".MuiClock-pin": {
+                  background: "#3cffd0",
+                },
+                ".MuiClockPointer-root": {
+                  background: "#3cffd0",
+                },
+                ".MuiClockPointer-thumb": {
+                  border: "2px solid #3cffd0",
+                },
+                ".Mui-selected": {
+                  background: "#3cffd0 !important",
+                  color: "#000 !important",
+                },
+                ".MuiDayCalendar-weekDayLabel": {
+                  color: "#949494",
+                },
+                ".MuiPickersCalendarHeader-label": {
+                  color: "#e9e9e9",
+                },
+                ".MuiSvgIcon-root": {
+                  color: "#949494",
+                },
+                ".MuiInputBase-root": {
+                  color: "#e9e9e9",
+                },
+                ".MuiOutlinedInput-notchedOutline": {
+                  borderColor: "rgba(255,255,255,0.06)",
+                },
+              }}
             />
           </LocalizationProvider>
-        </div>
+        </DatePickerWrap>
       )}
 
       {!showDateTimePicker &&
@@ -95,40 +131,30 @@ const StreamerMenu = ({ matchId, tournamentId, isAdmin }) => {
           isStreamer={isStreamer}
         />
       )}
-    </Wrapper>
+    </Block>
   );
 };
 
-const Wrapper = styled.section`
-  background-color: var(--clr-yellow-light);
-  padding: 1rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  color: var(--clr-black);
-  display: flex;
-  flex-direction: column;
+const Block = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+`;
 
-  p {
-    color: var(--clr-black);
-  }
+const SectionTitle = styled.h4`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--v-mint);
+  margin: 0 0 0.75rem;
+`;
 
-  .btn {
-    width: 20rem;
-    margin: 0.5rem;
-  }
-
-  .button-container {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .input-text-field-big {
-    width: 100%;
-    padding: 0.5rem;
-    margin: 0.5rem 0;
-  }
+const DatePickerWrap = styled.div`
+  margin-top: 0.75rem;
 `;
 
 export default StreamerMenu;

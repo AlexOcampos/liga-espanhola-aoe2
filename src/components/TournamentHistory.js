@@ -1,6 +1,5 @@
 import React from "react";
 import styled from "styled-components";
-
 import {
   PENDING,
   REV_IN_PROGRESS,
@@ -11,45 +10,44 @@ import {
 
 const TournamentHistory = ({ tournamentHistory, tournaments }) => {
   return (
-    <Wrapper>
-      {tournamentHistory
+    <PillRow>
+      {tournamentHistory && tournaments
         ? tournaments
-            .slice() // Hacer una copia del array para evitar mutaciones
+            .slice()
             .sort((a, b) => {
-              // Extraer los números de los nombres de torneo (ej: "T4" -> 4)
-              const numA = parseInt(a.name.match(/\d+/)[0]);
-              const numB = parseInt(b.name.match(/\d+/)[0]);
-              return numA - numB; // Ordenar numéricamente
+              const numA = parseInt(a.name.match(/\d+/)?.[0] || "0");
+              const numB = parseInt(b.name.match(/\d+/)?.[0] || "0");
+              return numA - numB;
             })
             .map((tournament) => {
-              const tournamentInfo = tournamentHistory.find(
+              const info = tournamentHistory.find(
                 (t) => t.tournamentId === tournament.tournamentId
               );
 
-              let backgroundColor = "gray";
-              let tooltip = "No ha participado en el torneo";
+              let variant = "none";
+              let tooltip = "No ha participado";
 
-              if (tournamentInfo) {
-                switch (tournamentInfo.status) {
+              if (info) {
+                switch (info.status) {
                   case APPROBED:
-                    backgroundColor = "var(--clr-green-dark)";
-                    tooltip = "Participó en el torneo";
+                    variant = "approved";
+                    tooltip = "Participó";
                     break;
                   case REJECTED:
-                    backgroundColor = "var(--clr-primary-dark-2)";
-                    tooltip = `Su inscripción en el torneo fue rechazada. #${tournamentInfo.comments}#`;
+                    variant = "rejected";
+                    tooltip = `Inscripción rechazada`;
                     break;
                   case BANNED:
-                    backgroundColor = "var(--clr-violet)";
-                    tooltip = `Fue expulsado del torneo. #${tournamentInfo.comments}#`;
+                    variant = "banned";
+                    tooltip = `Expulsado del torneo`;
                     break;
                   case REV_IN_PROGRESS:
-                    backgroundColor = "var(--clr-orange-dark)";
-                    tooltip = `Inscripción en revisión`;
+                    variant = "review";
+                    tooltip = "Inscripción en revisión";
                     break;
                   case PENDING:
-                    backgroundColor = "var(--clr-red-light)";
-                    tooltip = `Pendiente revisar inscripción`;
+                    variant = "pending";
+                    tooltip = "Pendiente revisar inscripción";
                     break;
                   default:
                     break;
@@ -57,45 +55,61 @@ const TournamentHistory = ({ tournamentHistory, tournaments }) => {
               }
 
               return (
-                <TournamentItem
+                <Pill
                   key={tournament.tournamentId}
-                  style={{
-                    backgroundColor,
-                  }}
+                  $variant={variant}
                   title={tooltip}
                 >
-                  {tournament
-                    ? tournament.name.replace("Temporada", "T")
-                    : "Torneo Desconocido"}
-                </TournamentItem>
+                  {tournament.name.replace("Temporada", "T")}
+                </Pill>
               );
             })
-        : ""}
-    </Wrapper>
+        : null}
+    </PillRow>
   );
 };
 
-const Wrapper = styled.div`
+const PillRow = styled.div`
   display: flex;
   flex-wrap: wrap;
+  gap: 6px;
 `;
 
-const TournamentItem = styled.div`
-  background-color: gray;
-  border-radius: 12px;
-  padding: 0.5rem 1rem;
-  margin: 5px;
-  display: inline-block;
-  cursor: help;
-  color: #fff;
+const Pill = styled.div`
+  padding: 0.4rem 0.85rem;
+  border-radius: 20px;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
   font-weight: 600;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  
-  &:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
-  }
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  cursor: help;
+
+  background: ${({ $variant }) =>
+    $variant === "approved"
+      ? "var(--v-mint)"
+      : $variant === "rejected"
+      ? "var(--v-uv)"
+      : $variant === "banned"
+      ? "#c9a04e"
+      : $variant === "review"
+      ? "rgba(255, 159, 67, 0.2)"
+      : $variant === "pending"
+      ? "rgba(255, 59, 59, 0.15)"
+      : "rgba(255, 255, 255, 0.04)"};
+
+  color: ${({ $variant }) =>
+    $variant === "approved"
+      ? "#000"
+      : $variant === "banned"
+      ? "#000"
+      : $variant === "review"
+      ? "#ff9f43"
+      : $variant === "pending"
+      ? "#ff3b3b"
+      : $variant === "rejected"
+      ? "#fff"
+      : "var(--v-fg-muted)"};
 `;
 
 export default TournamentHistory;

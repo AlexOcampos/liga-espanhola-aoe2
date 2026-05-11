@@ -17,7 +17,7 @@ import {
 
 // Importaciones de dayjs y MUI X Date Pickers
 import dayjs from "dayjs";
-import "dayjs/locale/es"; // Importa la localización en español
+import "dayjs/locale/es";
 
 import { StaticDateTimePicker } from "@mui/x-date-pickers";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -135,7 +135,6 @@ const MatchPage = () => {
           var gamesTemplate = {};
 
           if (response.data.gamesFormat === "PA3") {
-            //console.log("Using PA3 template");
             gamesTemplate = gamesTemplate_PA3;
           } else if (response.data.gamesFormat === "BO5") {
             console.log("Using BO5 template");
@@ -319,11 +318,7 @@ const MatchPage = () => {
         setMatchResultB(
           gamesTemp.filter((game) => game.gameWinner === playerBid).length
         );
-      } /* else {
-        console.log("no calculo marcador");
-        console.log(winner);
-        console.log(match.games);
-      } */
+      }
     }
   }, [
     civA,
@@ -342,14 +337,10 @@ const MatchPage = () => {
   useEffect(() => {
     let timer;
     if (updatedMatchOk) {
-      // Espera 3 segundos antes de ejecutar la acción
       timer = setTimeout(() => {
         setUpdatedMatchOk(false);
-      }, 3000); // 3000 milisegundos = 3 segundos
+      }, 3000);
     }
-
-    // Limpieza: cancelar el temporizador si el componente se desmonta
-    // o si updatedMatchOk cambia antes de que pasen los 3 segundos.
     return () => clearTimeout(timer);
   }, [updatedMatchOk]);
 
@@ -491,10 +482,8 @@ const MatchPage = () => {
   const updateGameStep = (newGameStep) => {
     updateMatchState();
 
-    // game step
     setGameStep(newGameStep);
 
-    // games data
     setCivA(match.games[newGameStep].gameCivA);
     setCivB(match.games[newGameStep].gameCivB);
     setMap(match.games[newGameStep].map);
@@ -520,16 +509,25 @@ const MatchPage = () => {
     setShowCivBSelector(false);
   };
 
-  const onChangeDateTimePicker = (newDate) => {
+  const onAcceptDateTimePicker = (newDate) => {
     setMatchDate(newDate);
     setShowDateTimePicker(false);
+  };
+
+  const getMapImageUrl = (mapName) => {
+    if (tournamentDetails && tournamentDetails.maps) {
+      const found = tournamentDetails.maps.find(
+        (m) => m.mapName === mapName || m.name === mapName
+      );
+      if (found) return found.mapImage || found.image;
+    }
+    return getMapImage(mapName, maps);
   };
 
   const formatDate = (dateString) => {
     if (dateString) {
       const dateObj = new Date(dateString);
       if (!isNaN(dateObj)) {
-        // Convertir la fecha/hora a la zona horaria de España
         const options = {
           weekday: "short",
           day: "numeric",
@@ -642,7 +640,6 @@ const MatchPage = () => {
   };
 
   const gameSelector = () => {
-    // Determinar el número de juegos según el formato del partido
     var gamesCount = 0;
 
     if (match.gamesFormat === "PA3") {
@@ -655,21 +652,20 @@ const MatchPage = () => {
       gamesCount = 1;
     }
 
-    // Crear un array de elementos de juego
     const gameItems = [];
     for (let i = 0; i < gamesCount; i++) {
       gameItems.push(
-        <div
+        <GameTab
           key={i}
-          className={`game-item ${gameStep === i ? "game-item-selected" : ""}`}
+          $active={gameStep === i}
           onClick={() => updateGameStep(i)}
         >
-          <span className="game-number">Partida</span> {`${i + 1}`}
-        </div>
+          <GameTabLabel>Partida</GameTabLabel> {i + 1}
+        </GameTab>
       );
     }
 
-    return <div className="game-selector">{gameItems}</div>;
+    return <GameTabs>{gameItems}</GameTabs>;
   };
 
   if (loadingMatch || loadingPlayer) {
@@ -684,195 +680,162 @@ const MatchPage = () => {
   console.log(`Player B: ${match.playerBid}`);
   console.log(`User: ${user ? user.playerId : ""}`);
   return (
-    <Wrapper>
+    <Page>
       {updatingMatch ? (
-        <Snackbar style={{ backgroundColor: "var(--clr-orange-dark)" }}>
+        <Snackbar style={{ background: "rgba(82,0,255,0.85)" }}>
           <Loading />
         </Snackbar>
-      ) : (
-        ""
-      )}
+      ) : null}
       {errorUpdatingMatch ? (
         <Snackbar
           onClick={() => handlePublishUpdate()}
-          style={{ backgroundColor: "var(--clr-red)" }}
+          style={{ background: "rgba(255,59,59,0.85)" }}
         >
-          Ha ocurrido un error al publicar el resultado. Haz click aquí para
-          reintentarlo o contacta con la organización.
+          Error al publicar. Click para reintentar.
         </Snackbar>
-      ) : (
-        ""
-      )}
+      ) : null}
       {updatedMatchOk ? (
-        <Snackbar style={{ backgroundColor: "var(--clr-green-dark)" }}>
-          Se han actualizado los resultados correctamente.
+        <Snackbar style={{ background: "rgba(60,255,208,0.85)" }}>
+          <SnackbarText style={{ color: "#000" }}>
+            Resultados actualizados correctamente.
+          </SnackbarText>
         </Snackbar>
-      ) : (
-        ""
-      )}
+      ) : null}
       {!isPublic && changesPending2Publish && !updatingMatch ? (
-        <Snackbar onClick={() => handlePublishUpdate()}>
-          <h1 className="save-changes bounce">GUARDAR CAMBIOS</h1>
-        </Snackbar>
-      ) : (
-        ""
-      )}
+        <SaveSnackbar onClick={() => handlePublishUpdate()}>
+          <SaveText className="bounce">Guardar cambios</SaveText>
+        </SaveSnackbar>
+      ) : null}
 
       {!isPublic && showMapSelector && !tournamentDetailsLoading ? (
-        <MapSelector>
-          <div className="selector-container">
-            <div
-              className="close-icon"
-              onClick={() => setShowMapSelector(false)}
-            >
-              <TfiClose />
-            </div>
-            <h3>Selecciona el mapa</h3>
-            <div className="map-list">
+        <Overlay>
+          <OverlayInner>
+            <OverlayHeader>
+              <OverlayTitle>Selecciona el mapa</OverlayTitle>
+              <CloseBtn onClick={() => setShowMapSelector(false)}>
+                <TfiClose />
+              </CloseBtn>
+            </OverlayHeader>
+            <OverlayGrid>
               {tournamentDetails.maps.map((map) => (
-                <div
-                  className="map-item"
+                <OverlayItem
+                  key={`map-${map.id}`}
                   onClick={() => selectMap(map.mapName)}
-                  key={`mapselector-mapId-${map.id}`}
                 >
-                  <img src={map.mapImage} alt={map.mapName} />
-                  <span>{map.mapName}</span>
-                </div>
+                  <OverlayImg src={map.mapImage} alt={map.mapName} />
+                  <OverlayLabel>{map.mapName}</OverlayLabel>
+                </OverlayItem>
               ))}
-            </div>
-          </div>
-        </MapSelector>
-      ) : (
-        ""
-      )}
+            </OverlayGrid>
+          </OverlayInner>
+        </Overlay>
+      ) : null}
       {!isPublic && showCivASelector ? (
-        <CivSelector>
-          <div className="selector-container">
-            <div
-              className="close-icon"
-              onClick={() => setShowCivASelector(false)}
-            >
-              <TfiClose />
-            </div>
-            <h3>Selecciona la civilización</h3>
-            <div className="civ-list">
+        <Overlay>
+          <OverlayInner>
+            <OverlayHeader>
+              <OverlayTitle>Civilización A</OverlayTitle>
+              <CloseBtn onClick={() => setShowCivASelector(false)}>
+                <TfiClose />
+              </CloseBtn>
+            </OverlayHeader>
+            <OverlayGrid>
               {civilizations.map((civ) => (
-                <div
-                  className="civ-item"
+                <OverlayItem
+                  key={`civA-${civ.id}`}
                   onClick={() => selectCivA(civ.name)}
-                  key={`civselectorA-civId-${civ.id}`}
                 >
-                  <img
+                  <OverlayImg
                     src={`${static_server}/civs/${civ.name.toLocaleLowerCase()}.png`}
                     alt={civ.name}
                   />
-                  <span>{civ.name}</span>
-                </div>
+                  <OverlayLabel>{civ.name}</OverlayLabel>
+                </OverlayItem>
               ))}
-            </div>
-          </div>
-        </CivSelector>
-      ) : (
-        ""
-      )}
+            </OverlayGrid>
+          </OverlayInner>
+        </Overlay>
+      ) : null}
       {!isPublic && showCivBSelector ? (
-        <CivSelector>
-          <div className="selector-container">
-            <div
-              className="close-icon"
-              onClick={() => setShowCivBSelector(false)}
-            >
-              <TfiClose />
-            </div>
-            <h3>Selecciona la civilización</h3>
-            <div className="civ-list">
+        <Overlay>
+          <OverlayInner>
+            <OverlayHeader>
+              <OverlayTitle>Civilización B</OverlayTitle>
+              <CloseBtn onClick={() => setShowCivBSelector(false)}>
+                <TfiClose />
+              </CloseBtn>
+            </OverlayHeader>
+            <OverlayGrid>
               {civs.map((civ) => (
-                <div
-                  className="civ-item"
+                <OverlayItem
+                  key={`civB-${civ.id}`}
                   onClick={() => selectCivB(civ.name)}
-                  key={`civselectorB-civId-${civ.id}`}
                 >
-                  <img
+                  <OverlayImg
                     src={`${static_server}/civs/${civ.name.toLocaleLowerCase()}.png`}
                     alt={civ.name}
                   />
-                  <span>{civ.name}</span>
-                </div>
+                  <OverlayLabel>{civ.name}</OverlayLabel>
+                </OverlayItem>
               ))}
-            </div>
-          </div>
-        </CivSelector>
-      ) : (
-        ""
-      )}
+            </OverlayGrid>
+          </OverlayInner>
+        </Overlay>
+      ) : null}
 
       <ColumnLeft>
-        <WidgetHeader className="glass-card" style={{ background: "transparent", borderColor: "rgba(255,255,255,0.1)" }}>
-          <Row style={{ border: "none" }}>
-            <div className={`status ${matchStatus.toLowerCase()}`}>
+        <MatchHeaderCard>
+          <StatusRow>
+            <StatusPill $status={matchStatus.toLowerCase()}>
               {getMatchStatusName(matchStatus)}
-            </div>
-          </Row>
-          <Row>
-            <div className="info-match">
-              <div className="summary-column-left">
-                {match.phase === "PLAYOFF" ? (
-                  <h2 className="gradient-text">Playoff {match.playoffType}</h2>
-                ) : (
-                  ""
-                )}
-                {match.phase === "REGULAR_LEAGUE" ? (
-                  <h2 className="gradient-text">Jornada {match.leagueDay}</h2>
-                ) : (
-                  ""
-                )}
-                <span className="gradient-text" style={{ fontSize: "1.2rem" }}>
-                  <b>{playerA.username}</b> vs <b>{playerB.username}</b>
-                </span>
-              </div>
-              <div className="summary-column-right">
-                {divisionLoading ? <Loading /> : ""}
-                {!divisionLoading && !divisionError && division ? (
-                  <Link
-                    to={`/division/${match.divisionId}/group/${match.groupId}`}
-                  >
-                    <img src={division.image} alt={division.name} />
-                  </Link>
-                ) : (
-                  ""
-                )}
-                <Link
-                  to={`/division/${match.divisionId}/group/${match.groupId}`}
-                >
-                  <span>{match.groupName}</span>
-                </Link>
-              </div>
-            </div>
-          </Row>
-          <Row style={{ border: "none" }}>
-            <div className="result-info">
-              <PlayerIcon className="glass-card" key={playerA.playerId} style={{ border: "none", background: "rgba(0,0,0,0.3)" }}>
+            </StatusPill>
+          </StatusRow>
+
+          {match.phase === "PLAYOFF" ? (
+            <PhaseLabel>Playoff {match.playoffType}</PhaseLabel>
+          ) : null}
+          {match.phase === "REGULAR_LEAGUE" ? (
+            <PhaseLabel>Jornada {match.leagueDay}</PhaseLabel>
+          ) : null}
+
+          <VSMain>
+            <PlayerMini>
+              <PlayerMiniAvatar>
                 <ImageWithFallback
                   src={playerA.discordAvatarURL || randomAvatar()}
                   alt={playerA.username}
                   fallbackSrc={randomAvatar()}
                 />
-              </PlayerIcon>
-              <div className="result">
-                <span style={{ fontSize: "0.8rem" }}>{matchResultAWA}</span>{" "}
-                {matchResultA} : {matchResultB}{" "}
-                <span style={{ fontSize: "0.8rem" }}>{matchResultAWB}</span>
-              </div>
-              <PlayerIcon className="glass-card" key={playerB.playerId} style={{ border: "none", background: "rgba(0,0,0,0.3)" }}>
+              </PlayerMiniAvatar>
+              <PlayerMiniName>{playerA.username}</PlayerMiniName>
+            </PlayerMini>
+            <VSBox>
+              <VSResult>
+                <AWTag>{matchResultAWA}</AWTag>
+                {matchResultA} : {matchResultB}
+                <AWTag>{matchResultAWB}</AWTag>
+              </VSResult>
+            </VSBox>
+            <PlayerMini>
+              <PlayerMiniAvatar>
                 <ImageWithFallback
                   src={playerB.discordAvatarURL || randomAvatar()}
                   alt={playerB.username}
                   fallbackSrc={randomAvatar()}
                 />
-              </PlayerIcon>
-            </div>
-          </Row>
-        </WidgetHeader>
+              </PlayerMiniAvatar>
+              <PlayerMiniName>{playerB.username}</PlayerMiniName>
+            </PlayerMini>
+          </VSMain>
+
+          {!divisionLoading && !divisionError && division ? (
+            <DivisionBadge to={`/division/${match.divisionId}/group/${match.groupId}`}>
+              <DivisionImg src={division.image} alt={division.name} />
+              <DivisionName>{division.name} — {match.groupName}</DivisionName>
+            </DivisionBadge>
+          ) : null}
+        </MatchHeaderCard>
+
         <PlayerProfileCard
           key={`player-card-${playerAid}`}
           playerId={playerAid}
@@ -890,102 +853,81 @@ const MatchPage = () => {
           errorPlayer={errorPlayer}
         />
       </ColumnLeft>
-      <ColumnRight className="glass-card" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
+
+      <ColumnRight>
         <StreamerMenu
           matchId={matchId}
           tournamentId={tournamentId}
           isAdmin={isAdmin}
         />
+
         {isAdmin ? (
-          <AdminOptions className="glass-card" style={{ padding: "1.5rem", marginBottom: "2rem" }}>
-            <h4 className="gradient-text">Opciones de Admin</h4>
-            <div className="match-status">
-              <h5>Estado de la partida</h5>
-              <p>Actual: {matchStatus}</p>
-              <button
-                className="btn-premium"
-                onClick={() =>
+          <AdminSection>
+            <SectionHeader>ADMIN</SectionHeader>
+            <AdminBlock>
+              <AdminBlockLabel>Estado de la partida</AdminBlockLabel>
+              <AdminStatusText>Actual: {matchStatus}</AdminStatusText>
+              <AdminBtn onClick={() =>
                   updateMatch({
                     ...match,
                     status: MATCH_STATUS_REVIEWED,
                   })
-                }
-              >
+                }>
                 Marcar como REVISADO
-              </button>
-              <i>
+              </AdminBtn>
+              <AdminHint>
                 El estado REVISADO supone que el admin ha realizado una revisión
                 y está toda la información de la partida bien cubierta. Desde
                 ese momento la partida ya no podrá ser editada por los jugadores
                 y en caso de error solo un admin podrá modificarla.
-              </i>
-            </div>
+              </AdminHint>
+            </AdminBlock>
+            <AdminBlock>
+              <AdminBlockLabel>Admin Wins</AdminBlockLabel>
+              <AwGrid>
+                <AwPill
+                  $active={match.playerAaw === "AW"}
+                  onClick={() => awOptionSelected(AW_PLAYER_A)}
+                >
+                  AW para {playerA.username}
+                </AwPill>
+                <AwPill
+                  $active={match.playerBaw === "AW"}
+                  onClick={() => awOptionSelected(AW_PLAYER_B)}
+                >
+                  AW para {playerB.username}
+                </AwPill>
+                <AwPill
+                  $active={match.playerAaw === "AL" && match.playerBaw === "AL"}
+                  onClick={() => awOptionSelected(AW_BOTH_PLAYERS)}
+                >
+                  AL ambos jugadores
+                </AwPill>
+                <AwPill $danger onClick={() => awOptionSelected(AW_REMOVE)}>
+                  Borrar AWs
+                </AwPill>
+                <AwPill $danger onClick={() => deleteResults()}>
+                  Borrar resultado
+                </AwPill>
+              </AwGrid>
+            </AdminBlock>
+          </AdminSection>
+        ) : null}
 
-            <div className="aw-options">
-              <h5>Admin Wins</h5>
-              <div
-                className={`aw-selector ${
-                  match.playerAaw === "AW" ? "aw-selected" : ""
-                }`}
-                onClick={() => awOptionSelected(AW_PLAYER_A)}
-              >
-                AW para {playerA.username}
-              </div>
-              <div
-                className={`aw-selector ${
-                  match.playerBaw === "AW" ? "aw-selected" : ""
-                }`}
-                onClick={() => awOptionSelected(AW_PLAYER_B)}
-              >
-                AW para {playerB.username}
-              </div>
-              <div
-                className={`aw-selector ${
-                  match.playerAaw === "AL" && match.playerBaw === "AL"
-                    ? "aw-selected"
-                    : ""
-                }`}
-                onClick={() => awOptionSelected(AW_BOTH_PLAYERS)}
-              >
-                AL ambos jugadores
-              </div>
-              <div
-                className={`aw-selector`}
-                onClick={() => awOptionSelected(AW_REMOVE)}
-              >
-                <span role="img" aria-label="tache">
-                  ❌
-                </span>{" "}
-                Borrar AWs y dejar pendiente
-              </div>
-              <div className={`aw-selector`} onClick={() => deleteResults()}>
-                <span role="img" aria-label="tache">
-                  ❌
-                </span>{" "}
-                Borrar resultado y dejar pendiente
-              </div>
-            </div>
-          </AdminOptions>
-        ) : (
-          ""
-        )}
-        <Row style={{ border: "none" }}>
-          <Column>
-            <h2 className="gradient-text">Fecha</h2>
+        <SectionCard>
+          <SectionHeader>FECHA</SectionHeader>
+          <DateRow>
+            <TfiCalendar />
             {!showDateTimePicker ? (
-              <div className="date-selector">
-                <TfiCalendar />
-                <span onClick={() => setShowDateTimePicker(true)}>
-                  {formatDate(matchDate)}
-                </span>
-              </div>
+              <DateText onClick={() => setShowDateTimePicker(true)}>
+                {formatDate(matchDate)}
+              </DateText>
             ) : (
-              <div className="date-selector">
-                <TfiCalendar />
-                <span>Pendiente fecha</span>
-              </div>
+              <DateText>Pendiente fecha</DateText>
             )}
-            {!isPublic && showDateTimePicker ? (
+          </DateRow>
+          {!isPublic && showDateTimePicker ? (
+            <DatePickerWrap>
               <LocalizationProvider
                 dateAdapter={AdapterDayjs}
                 adapterLocale="es"
@@ -998,1012 +940,1045 @@ const MatchPage = () => {
                       ? dayjs(matchDate)
                       : null
                   }
-                  onChange={(newValue) => onChangeDateTimePicker(newValue)}
+                  onAccept={(newValue) => onAcceptDateTimePicker(newValue)}
                   slotProps={{
                     calendar: {
-                      firstDayOfWeek: 1, // La semana comienza en lunes
+                      firstDayOfWeek: 1,
+                    },
+                    actionBar: {
+                      actions: ['accept'],
+                    },
+                  }}
+                  sx={{
+                    ".MuiPaper-root": {
+                      background: "#1a1a1a",
+                      color: "#e9e9e9",
+                    },
+                    ".MuiToolbar-root": {
+                      color: "#3cffd0",
+                    },
+                    ".MuiClock-pin": {
+                      background: "#3cffd0",
+                    },
+                    ".MuiClockPointer-root": {
+                      background: "#3cffd0",
+                    },
+                    ".MuiClockPointer-thumb": {
+                      border: "2px solid #3cffd0",
+                    },
+                    ".Mui-selected": {
+                      background: "#3cffd0 !important",
+                      color: "#000 !important",
+                    },
+                    ".MuiDayCalendar-weekDayLabel": {
+                      color: "#949494",
+                    },
+                    ".MuiPickersCalendarHeader-label": {
+                      color: "#e9e9e9",
+                    },
+                    ".MuiSvgIcon-root": {
+                      color: "#949494",
                     },
                   }}
                 />
               </LocalizationProvider>
-            ) : (
-              ""
-            )}
-            {!isPublic ? (
-              <div className="date-info">
-                <TfiInfoAlt />
-                <span>
-                  Desde que se anuncie la partida tenéis que poneros de acuerdo
-                  cuando jugar y publicar la fecha aquí. Si hay cualquier
-                  problema, por favor contacta con el admin de tu división.
-                </span>
-              </div>
-            ) : (
-              ""
-            )}
-          </Column>
-        </Row>
+            </DatePickerWrap>
+          ) : null}
+          {!isPublic ? (
+            <InfoNote>
+              <TfiInfoAlt />
+              <span>
+                Desde que se anuncie la partida tenéis que poneros de acuerdo
+                cuando jugar y publicar la fecha aquí. Si hay cualquier
+                problema, por favor contacta con el admin de tu división.
+              </span>
+            </InfoNote>
+          ) : null}
+        </SectionCard>
+
         {!isPublic && !tournamentDetailsLoading ? (
-          <Row style={{ border: "none" }}>
-            <Column>
-              <h2 className="gradient-text">Antes de empezar</h2>
-              {match.gamesFormat !== "BO1" ? (
-                <div className="draft-form">
-                  <a
-                    target="_black"
-                    href={
-                      match.gamesFormat === "PA3"
-                        ? tournamentDetails.drafts.draft_PA3.mapLink
-                        : tournamentDetails.drafts.draft_BO5.mapLink
-                    }
-                  >
-                    <img
-                      src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                      alt="draft icon"
-                      className="draft-icon"
-                    />
-                  </a>
-                  <span>Draft mapas:</span>
-                  <input
-                    type="text"
-                    className="input-medium"
-                    placeholder="link draft mapas"
-                    value={mapDraft}
-                    onChange={(event) => setMapDraft(event.target.value)}
-                  />
-                </div>
-              ) : (
-                ""
-              )}
-              {match.gamesFormat !== "BO1" ? (
-                <div className="draft-form">
-                  <a
-                    target="_black"
-                    href={
-                      match.gamesFormat === "PA3"
-                        ? tournamentDetails.drafts.draft_PA3.civLink
-                        : tournamentDetails.drafts.draft_BO5.civLink
-                    }
-                  >
-                    <img
-                      src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                      alt="draft icon"
-                      className="draft-icon"
-                    />
-                  </a>
-                  <span>Draft civis:</span>
-                  <input
-                    type="text"
-                    className="input-medium"
-                    placeholder="link draft civis"
-                    value={civDraft}
-                    onChange={(event) => setCivDraft(event.target.value)}
-                  />
-                </div>
-              ) : (
-                ""
-              )}
-              {match.gamesFormat !== "BO1" ? (
-                <div className="draft-info">
-                  <TfiInfoAlt />
-                  <div>
-                    <p>Antes de comenzar a jugar debéis:</p>
-                    <p>
-                      {" "}
-                      - 1º draft de mapas (Anfitrión: {playerA.username} |
-                      Invitado: {playerB.username})
-                    </p>
-                    <p>
-                      {" "}
-                      - 2º draft de civis (Anfitrión: {playerA.username} |
-                      Invitado: {playerB.username})
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                ""
-              )}
-              {match.gamesFormat === "BO1" ? (
+          <SectionCard>
+            <SectionHeader>ANTES DE EMPEZAR</SectionHeader>
+            {match.gamesFormat !== "BO1" ? (
+              <DraftRow>
+                <DraftIcon
+                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                  alt="draft"
+                />
+                <DraftLabel>Draft mapas:</DraftLabel>
+                <DraftInput
+                  type="text"
+                  placeholder="link draft mapas"
+                  value={mapDraft}
+                  onChange={(event) => setMapDraft(event.target.value)}
+                />
+              </DraftRow>
+            ) : null}
+            {match.gamesFormat !== "BO1" ? (
+              <DraftRow>
+                <DraftIcon
+                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
+                  alt="draft"
+                />
+                <DraftLabel>Draft civis:</DraftLabel>
+                <DraftInput
+                  type="text"
+                  placeholder="link draft civis"
+                  value={civDraft}
+                  onChange={(event) => setCivDraft(event.target.value)}
+                />
+              </DraftRow>
+            ) : null}
+            {match.gamesFormat !== "BO1" ? (
+              <InfoNote>
+                <TfiInfoAlt />
                 <div>
-                  <p>
-                    No hay draft de mapas. Se juega el mapa decidido por la
-                    organización: {BO1T8Map}
-                  </p>
-                  <p>
-                    Tampoco hay draft de civis. Se juega la civilización que
-                    queráis (free pick incluido "random" y "espejo")
-                  </p>
+                  <p>Antes de comenzar a jugar debéis:</p>
+                  <p> - 1º draft de mapas (Anfitrión: {playerA.username} | Invitado: {playerB.username})</p>
+                  <p> - 2º draft de civis (Anfitrión: {playerA.username} | Invitado: {playerB.username})</p>
                 </div>
+              </InfoNote>
+            ) : (
+              <InfoNote>
+                <p>No hay draft de mapas. Se juega el mapa decidido por la organización: {BO1T8Map}</p>
+                <p>Tampoco hay draft de civis. Se juega la civilización que queráis (free pick incluido "random" y "espejo")</p>
+              </InfoNote>
+            )}
+          </SectionCard>
+        ) : (
+          <SectionCard>
+            <SectionHeader>DRAFTS</SectionHeader>
+            <DraftRow>
+              <DraftIcon src="https://www.aoe2cm.net/images/aoe2cm2.png" alt="draft" />
+              {mapDraft ? (
+                <DraftLink href={mapDraft} target="_blank">Draft mapas</DraftLink>
               ) : (
-                ""
+                <DraftLabel>Draft de mapas pendiente</DraftLabel>
               )}
-            </Column>
-          </Row>
-        ) : (
-          <Row>
-            <Column>
-              <div className="draft-form">
-                <img
-                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                  alt="draft icon"
-                  className="draft-icon"
-                />
-                {mapDraft ? (
-                  <a target="_black" href={mapDraft}>
-                    Draft mapas
-                  </a>
-                ) : (
-                  <span>Draft de mapas pendiente</span>
-                )}
-              </div>
-              <div className="draft-form">
-                <img
-                  src="https://www.aoe2cm.net/images/aoe2cm2.png"
-                  alt="draft icon"
-                  className="draft-icon"
-                />
-                {civDraft ? (
-                  <a target="_black" href={civDraft}>
-                    Draft civis
-                  </a>
-                ) : (
-                  <span>Draft de civis pendiente</span>
-                )}
-              </div>
-            </Column>
-          </Row>
+            </DraftRow>
+            <DraftRow>
+              <DraftIcon src="https://www.aoe2cm.net/images/aoe2cm2.png" alt="draft" />
+              {civDraft ? (
+                <DraftLink href={civDraft} target="_blank">Draft civis</DraftLink>
+              ) : (
+                <DraftLabel>Draft de civis pendiente</DraftLabel>
+              )}
+            </DraftRow>
+          </SectionCard>
         )}
-        <Row>
-          <Column>
-            <h2>A jugar!</h2>
-            <Row>
-              <PlayInfo>
-                <div className="play-column-left">
-                  <p>
-                    Sistema de competición: <b>{match.gamesFormat}</b>{" "}
-                    {match.gamesFormat === "PA3"
-                      ? "(se juegan las 3 partidas)"
-                      : ""}
-                    {match.gamesFormat === "BO5"
-                      ? "(se juega al mejor de 5)"
-                      : ""}
-                    {match.gamesFormat === "BO1"
-                      ? "(se juega una sola partida)"
-                      : ""}
-                  </p>
-                  <p>{"  "}</p>
-                  {match.gamesFormat !== "BO1" ? (
-                    <p>Orden de juego de las partidas:</p>
-                  ) : (
-                    ""
-                  )}
-                  {match.gamesFormat === "PA3" ? (
-                    <div style={{ marginBottom: "1rem" }}>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">1</div> Mapa neutral
-                      </div>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">2</div> Perdedor elige
-                        siguiente mapa
-                      </div>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">3</div> Último mapa que queda
-                      </div>
-                    </div>
-                  ) : (
-                    ""
-                  )}
-                  {match.gamesFormat === "BO5" ? (
-                    <div style={{ marginBottom: "1rem" }}>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">1</div> HM de{" "}
-                        {playerA.username}
-                      </div>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">2</div> HM de{" "}
-                        {playerB.username}
-                      </div>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">3</div> Mapa neutral
-                      </div>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">4</div> HM del que vaya
-                        perdiendo
-                      </div>
-                      <div style={{ display: "flex", marginBottom: "0.5rem" }}>
-                        <div className="game-no">5</div> HM restante
-                      </div>
-                    </div>
-                  ) : (
-                    ""
-                  )}
-                  {/* <div className="faq">F.A.Q.</div> */}
-                </div>
-                {!isPublic ? (
-                  <div className="play-column-right">
-                    <p>Temas a tener en cuenta:</p>
-                    <p>{"> "}Poned la partida PÚBLICA</p>
-                    <p>
-                      {"> "}Uníos a un canal de voz de la liga. Es OBLIGATORIO.
-                    </p>
-                  </div>
-                ) : (
-                  ""
-                )}
-              </PlayInfo>
-            </Row>
-          </Column>
-        </Row>
-        <Row>
-          <ResultsForm>
-            <h2>{!isPublic ? "Publicar Resultados" : "Resultados"}</h2>
-            <div className="games-form">
-              <div className="result-games">{gameSelector()}</div>
-              <div className="map-and-civs">
-                <div className="civ" onClick={() => setShowCivASelector(true)}>
-                  <img
-                    src={
-                      civA
-                        ? `${static_server}/civs/${civA.toLocaleLowerCase()}.png`
-                        : generic_civ
-                    }
-                    alt={civA}
-                  />
-                  <span>{civA}</span>
-                </div>
-                <div className="map" onClick={() => setShowMapSelector(true)}>
-                  <img
-                    src={
-                      map && getMapImage(map, maps)
-                        ? getMapImage(map, maps)
-                        : generic_map
-                    }
-                    alt={map || ""}
-                  />
-                  <span>{map && map !== "cm_generic" ? map : ""}</span>
-                </div>
-                <div className="civ" onClick={() => setShowCivBSelector(true)}>
-                  <img
-                    src={
-                      civB
-                        ? `${static_server}/civs/${civB.toLocaleLowerCase()}.png`
-                        : generic_civ
-                    }
-                    alt={civB}
-                  />
-                  <span>{civB}</span>
-                </div>
-              </div>
-              <div className="winner-selector-form">
-                <p>¿Quién ha ganado?</p>
-                {!isPublic ? (
-                  <div className="winner-selector">
-                    <div
-                      className={`winner-item ${
-                        winner === playerAid ? "winner-item-selected" : ""
-                      }`}
-                      onClick={() => setWinner(playerAid)}
-                    >
-                      {playerA.username}
-                    </div>
-                    <div
-                      className={`winner-item ${
-                        winner === playerBid ? "winner-item-selected" : ""
-                      }`}
-                      onClick={() => setWinner(playerBid)}
-                    >
-                      {playerB.username}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="winner-selector">
-                    <div
-                      className={`winner-item ${
-                        winner === playerAid ? "winner-item-selected" : ""
-                      }`}
-                      style={{ cursor: "auto" }}
-                    >
-                      {playerA.username}
-                    </div>
-                    <div
-                      className={`winner-item ${
-                        winner === playerBid ? "winner-item-selected" : ""
-                      }`}
-                      style={{ cursor: "auto" }}
-                    >
-                      {playerB.username}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </ResultsForm>
-        </Row>
+
+        <SectionCard>
+          <SectionHeader>A JUGAR</SectionHeader>
+          <PlayInfoGrid>
+            <PlayInfoLeft>
+              <FormatBadge>{match.gamesFormat}</FormatBadge>
+              <FormatDesc>
+                {match.gamesFormat === "PA3"
+                  ? "(se juegan las 3 partidas)"
+                  : match.gamesFormat === "BO5"
+                  ? "(se juega al mejor de 5)"
+                  : "(se juega una sola partida)"}
+              </FormatDesc>
+              {match.gamesFormat !== "BO1" ? (
+                <GameOrderLabel>Orden de juego:</GameOrderLabel>
+              ) : null}
+              {match.gamesFormat === "PA3" ? (
+                <GameOrderList>
+                  <GameOrderItem>
+                    <GameOrderNum>1</GameOrderNum> Mapa neutral
+                  </GameOrderItem>
+                  <GameOrderItem>
+                    <GameOrderNum>2</GameOrderNum> Perdedor elige siguiente mapa
+                  </GameOrderItem>
+                  <GameOrderItem>
+                    <GameOrderNum>3</GameOrderNum> Último mapa que queda
+                  </GameOrderItem>
+                </GameOrderList>
+              ) : null}
+              {match.gamesFormat === "BO5" ? (
+                <GameOrderList>
+                  <GameOrderItem>
+                    <GameOrderNum>1</GameOrderNum> HM de {playerA.username}
+                  </GameOrderItem>
+                  <GameOrderItem>
+                    <GameOrderNum>2</GameOrderNum> HM de {playerB.username}
+                  </GameOrderItem>
+                  <GameOrderItem>
+                    <GameOrderNum>3</GameOrderNum> Mapa neutral
+                  </GameOrderItem>
+                  <GameOrderItem>
+                    <GameOrderNum>4</GameOrderNum> HM del que vaya perdiendo
+                  </GameOrderItem>
+                  <GameOrderItem>
+                    <GameOrderNum>5</GameOrderNum> HM restante
+                  </GameOrderItem>
+                </GameOrderList>
+              ) : null}
+            </PlayInfoLeft>
+            {!isPublic ? (
+              <PlayInfoRight>
+                <PlayInfoTitle>Temas a tener en cuenta:</PlayInfoTitle>
+                <PlayInfoItem>{">"} Poned la partida PÚBLICA</PlayInfoItem>
+                <PlayInfoItem>{">"} Uníos a un canal de voz de la liga. Es OBLIGATORIO.</PlayInfoItem>
+              </PlayInfoRight>
+            ) : null}
+          </PlayInfoGrid>
+        </SectionCard>
+
+        <SectionCard>
+          <SectionHeader>{!isPublic ? "PUBLICAR RESULTADOS" : "RESULTADOS"}</SectionHeader>
+          <ResultsFormInner>
+            <GameTabsRow>{gameSelector()}</GameTabsRow>
+            <PickRow>
+              <PickCol onClick={() => setShowCivASelector(true)}>
+                <PickImage
+                  src={
+                    civA
+                      ? `${static_server}/civs/${civA.toLocaleLowerCase()}.png`
+                      : generic_civ
+                  }
+                  alt={civA}
+                />
+                <PickLabel>{civA || "?"}</PickLabel>
+              </PickCol>
+              <PickCol onClick={() => setShowMapSelector(true)}>
+            <PickMapImage
+              src={
+                map && getMapImageUrl(map)
+                  ? getMapImageUrl(map)
+                  : generic_map
+              }
+              alt={map || ""}
+            />
+                <PickLabel>{map && map !== "cm_generic" ? map : ""}</PickLabel>
+              </PickCol>
+              <PickCol onClick={() => setShowCivBSelector(true)}>
+                <PickImage
+                  src={
+                    civB
+                      ? `${static_server}/civs/${civB.toLocaleLowerCase()}.png`
+                      : generic_civ
+                  }
+                  alt={civB}
+                />
+                <PickLabel>{civB || "?"}</PickLabel>
+              </PickCol>
+            </PickRow>
+            <WinnerSection>
+              <WinnerPrompt>¿Quién ha ganado?</WinnerPrompt>
+              <WinnerRow>
+                <WinnerPill
+                  $active={winner === playerAid}
+                  onClick={() => !isPublic && setWinner(playerAid)}
+                >
+                  {playerA.username}
+                </WinnerPill>
+                <WinnerPill
+                  $active={winner === playerBid}
+                  onClick={() => !isPublic && setWinner(playerBid)}
+                >
+                  {playerB.username}
+                </WinnerPill>
+              </WinnerRow>
+            </WinnerSection>
+          </ResultsFormInner>
+        </SectionCard>
+
         {!isPublic ? (
-          <Row>
-            <Info>
-              <h3>Publicar las recs</h3>
-              <p>
-                Recuerda que hay que publicar las recs de las partidas en el
-                canal de discord{" "}
-                {division ? (
-                  <span style={{ color: "var(--clr-yellow-dark)" }}>
-                    #{division.name.replace(" ", "-").toLowerCase()}-recs
-                  </span>
-                ) : (
-                  ""
-                )}
-              </p>
-            </Info>
-          </Row>
-        ) : (
-          ""
-        )}
+          <SectionCard>
+            <SectionHeader>RECS</SectionHeader>
+            <RecText>
+              Recuerda publicar las recs en el canal de discord{" "}
+              {division ? (
+                <RecChannel>
+                  #{division.name.replace(" ", "-").toLowerCase()}-recs
+                </RecChannel>
+              ) : null}
+            </RecText>
+          </SectionCard>
+        ) : null}
       </ColumnRight>
-    </Wrapper>
+    </Page>
   );
 };
 
-const Wrapper = styled.div`
+const Page = styled.div`
   width: 100%;
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
+  justify-content: center;
+  gap: 1.5rem;
   margin-bottom: 6rem;
-
-  .status {
-    color: var(--clr-black);
-    width: 10rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    border-radius: 10px;
-  }
-
-  .pending_date {
-    background-color: var(--clr-red);
-    color: var(--clr-white);
-  }
-  .not_started {
-    background-color: var(--clr-primary-light-2);
-    color: var(--clr-black);
-  }
-  .not-started {
-    background-color: var(--clr-orange-dark);
-    color: var(--clr-white);
-  }
-  .finished {
-    background-color: var(--clr-green-light);
-    color: var(--clr-black);
-  }
-
-  .reviewed {
-    background-color: var(--clr-dark-violet);
-    color: var(--clr-white);
-  }
-
-  .info-match {
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-  }
-  .summary-column-left {
-    display: flex;
-    flex-direction: column;
-
-    h2 {
-      font-size: 1.5rem;
-    }
-    h3 {
-      font-size: 0.8rem;
-    }
-  }
-
-  .summary-column-right {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    img {
-      width: 3rem;
-    }
-  }
-
-  .result-info {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-  }
-
-  .result {
-    font-size: 2.5rem;
-  }
-
-  .info-user {
-    display: flex;
-    align-items: center;
-    margin: 1rem;
-    font-size: 10px;
-
-    img {
-      width: 1.2rem;
-    }
-    a {
-      margin-left: 0.3rem;
-    }
-  }
+  padding: 0 1rem;
 
   @media (max-width: 1100px) {
-    flex-wrap: wrap;
+    flex-direction: column;
+    padding: 0 0.5rem;
   }
 `;
 
 const ColumnLeft = styled.div`
   width: 32vw;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
   @media (max-width: 1100px) {
-    width: 90%;
-    padding: 0.5rem;
+    width: 100%;
+    min-width: 0;
   }
 `;
+
 const ColumnRight = styled.div`
-  border: 1px solid var(--clr-violet);
-  width: 60vw;
-  padding: 2rem;
-  border-radius: 20px;
-  margin-bottom: 1rem;
-
-  h2 {
-    font-size: 1.5rem;
-  }
-
-  .date-selector {
-    display: flex;
-    flex-direction: row;
-    justify-content: left;
-    align-items: center;
-
-    span {
-      margin-left: 1rem;
-      cursor: pointer;
-    }
-    span:hover {
-      color: var(--clr-red-dark);
-    }
-  }
-  .date-info {
-    margin-top: 1rem;
-    font-size: 0.8rem;
-    font-style: italic;
-
-    span {
-      margin-left: 0.5rem;
-    }
-  }
-
-  .draft-form {
-    display: flex;
-    flex-direction: row;
-    justify-content: left;
-    align-items: center;
-    margin-bottom: 1rem;
-    img {
-      width: 2rem;
-      margin-right: 0.5rem;
-    }
-    span {
-      margin-right: 0.5rem;
-      width: 14rem;
-    }
-  }
-
-  .draft-info {
-    display: flex;
-    margin-top: 1rem;
-    font-size: 0.8rem;
-    font-style: italic;
-
-    p {
-      margin: 0;
-    }
-
-    div {
-      margin-left: 0.5rem;
-    }
-  }
-
-  .play-column-left {
-    width: 65%;
-  }
-  .play-column-right {
-    width: 35%;
-    background-color: var(--clr-red);
-    padding: 1rem;
-  }
-  .game-no {
-    margin-right: 0.5rem;
-    width: 1.5rem;
-    height: 1.5rem;
-    justify-content: center;
-    align-items: center;
-    border-radius: 100%;
-    text-align: center;
-    display: flex;
-    color: var(--clr-grey-1);
-    background-color: var(--clr-violet);
-  }
-
-  @media (max-width: 1100px) {
-    width: 90%;
-
-    padding: 0.5rem;
-  }
-`;
-const WidgetHeader = styled.div`
-  border: 1px solid var(--clr-violet);
-  border-radius: 20px;
-  padding: 1rem;
-  margin-bottom: 2rem;
-  background-color: var(--clr-violet);
-`;
-
-const PlayerIcon = styled.div`
-  border-radius: 50%;
-  border: 1px solid var(--clr-violet);
-  padding: 0.6rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--clr-black);
-
-  img {
-    border-radius: 50%;
-    width: 6rem;
-    height: 6rem;
-  }
-
-  @media (max-width: 400px) {
-    img {
-      width: 4rem;
-      height: 4rem;
-    }
-  }
-`;
-
-const Row = styled.div`
-  border: 1px solid var(--clr-green);
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-`;
-
-const Column = styled.div`
+  flex: 1;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  margin-bottom: 4rem;
-`;
-
-const PlayInfo = styled.div`
-  display: flex;
-
-  @media (max-width: 400px) {
-    flex-direction: column;
-    flex-wrap: wrap;
-    .play-column-left {
-      width: 100%;
-    }
-    .play-column-right {
-      width: 100%;
-    }
-  }
-`;
-
-const ResultsForm = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  margin-bottom: 4rem;
-
-  .games-form {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
-  }
-
-  .game-selector {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-
-  .game-item {
-    width: 6rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 1rem;
-    cursor: pointer;
-  }
-
-  .game-item:hover {
-    font-weight: bold;
-    border-bottom: 1px solid var(--clr-violet);
-  }
-
-  .game-item-selected {
-    border-bottom: 1px solid var(--clr-violet);
-  }
-
-  .map-and-civs {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
-  }
-
-  .civ {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    img {
-      width: 4rem;
-      margin-bottom: 0.5rem;
-    }
-
-    :hover {
-      filter: grayscale(100%);
-    }
-  }
-
-  .map {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    img {
-      width: 8rem;
-      margin-bottom: 0.5rem;
-      max-height: 4rem;
-    }
-
-    :hover {
-      filter: grayscale(100%);
-    }
-  }
-
-  .winner-selector-form {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-  .winner-selector {
-    display: flex;
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-  }
-  .winner-item {
-    width: 40%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 0.3rem;
-    padding-top: 0.3rem;
-    margin-bottom: 0.3rem;
-    margin-top: 0.3rem;
-    cursor: pointer;
-  }
-  .winner-item:hover {
-    background-color: var(--clr-black);
-    border-radius: 20px;
-    border: 1px solid var(--clr-violet);
-  }
-  .winner-item-selected {
-    background-color: var(--clr-black);
-    border-radius: 20px;
-    border: 1px solid var(--clr-grey-e);
-  }
-  @media (max-width: 550px) {
-    .game-number {
-      font-size: 10px;
-    }
-    .games-form {
-      padding: 0.5rem;
-    }
-    .game-selector {
-      padding-left: 0;
-      padding-right: 0;
-    }
-    .map-and-civs {
-      flex-direction: column;
-      > * {
-        margin-top: 0.2rem;
-        margin-bottom: 0.2rem;
-      }
-    }
-    .winner-selector {
-      flex-direction: column;
-      padding-left: 0;
-      padding-right: 0;
-      width: 100%;
-    }
-    .winner-item {
-      width: 100%;
-    }
-  }
-`;
-
-const Info = styled.div`
-  background-color: var(--clr-primary);
-  padding: 1rem;
-`;
-
-const MapSelector = styled.div`
-  position: fixed; /* Sit on top of the page content */
-  /*display: none; /*Hidden by default */
-  width: 100%; /* Full width (cover the whole page) */
-  height: 100%; /* Full height (cover the whole page) */
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
-  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  .close-icon {
-    width: 100%;
-    z-index: 10;
-    color: var(--clr-black);
-    display: flex;
-    justify-content: flex-end;
-    cursor: pointer;
-
-    *:hover {
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
-      }
-
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
-      }
-
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-      }
-    }
-  }
-
-  .selector-container {
-    width: 80%;
-    height: 80%;
-    background-color: var(--clr-grey-1);
-    z-index: 5;
-    color: var(--clr-black);
-    padding: 2rem;
-
-    .map-list {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      height: 80%;
-    }
-
-    .map-item {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 2rem;
-      -webkit-filter: grayscale(100%);
-      filter: grayscale(100%);
-
-      img {
-        width: 10rem;
-      }
-      span {
-        color: var(--clr-black);
-      }
-    }
-    .map-item:hover {
-      -webkit-filter: grayscale(0);
-      filter: grayscale(0);
-    }
-  }
-`;
-const CivSelector = styled.div`
-  position: fixed; /* Sit on top of the page content */
-  /*display: none; /*Hidden by default */
-  width: 100%; /* Full width (cover the whole page) */
-  height: 100%; /* Full height (cover the whole page) */
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
-  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  .close-icon {
-    width: 100%;
-    z-index: 10;
-    color: var(--clr-black);
-    display: flex;
-    justify-content: flex-end;
-    cursor: pointer;
-
-    *:hover {
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
-      }
-
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
-      }
-
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-      }
-    }
-  }
-
-  .selector-container {
-    width: 80%;
-    height: 80%;
-    background-color: var(--clr-grey-1);
-    z-index: 5;
-    color: var(--clr-black);
-    padding: 2rem;
-    overflow: auto;
-
-    .civ-list {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      height: 80%;
-    }
-
-    .civ-item {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 2rem;
-      -webkit-filter: grayscale(100%);
-      filter: grayscale(100%);
-
-      img {
-        width: 6rem;
-      }
-      span {
-        color: var(--clr-black);
-      }
-    }
-    .civ-item:hover {
-      -webkit-filter: grayscale(0);
-      filter: grayscale(0);
-    }
-  }
+  gap: 1rem;
 `;
 
 const Snackbar = styled.div`
-  background-color: var(--clr-dark-violet);
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  border-top: 1px solid var(--clr-grey-2);
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem 1rem;
   z-index: 1000;
   text-align: center;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+const SnackbarText = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+`;
+
+const SaveSnackbar = styled.div`
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  cursor: pointer;
+  background: var(--v-mint);
+  padding: 0.85rem 2.5rem;
+  border-radius: 40px;
+  box-shadow: 0 0 30px rgba(60, 255, 208, 0.25);
+  transition: opacity var(--v-transition);
+
+  &:hover {
+    opacity: 0.85;
+  }
+`;
+
+const SaveText = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #000;
+`;
+
+/* Match header card */
+const MatchHeaderCard = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+`;
+
+const StatusRow = styled.div`
+  display: flex;
+  justify-content: center;
+`;
+
+const StatusPill = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 24px;
+  border: 1px solid;
+
+  background: ${({ $status }) =>
+    $status === "finished"
+      ? "rgba(60,255,208,0.12)"
+      : $status === "reviewed"
+      ? "rgba(60,255,208,0.12)"
+      : $status === "not_started" || $status === "not-started"
+      ? "rgba(201,160,78,0.12)"
+      : $status === "pending_date"
+      ? "rgba(255,59,59,0.12)"
+      : "rgba(255,255,255,0.04)"};
+
+  color: ${({ $status }) =>
+    $status === "finished" || $status === "reviewed"
+      ? "var(--v-mint)"
+      : $status === "not_started" || $status === "not-started"
+      ? "var(--v-gold)"
+      : $status === "pending_date"
+      ? "#ff3b3b"
+      : "var(--v-fg-muted)"};
+
+  border-color: ${({ $status }) =>
+    $status === "finished" || $status === "reviewed"
+      ? "var(--v-mint)"
+      : $status === "not_started" || $status === "not-started"
+      ? "var(--v-gold)"
+      : $status === "pending_date"
+      ? "#ff3b3b"
+      : "rgba(255,255,255,0.08)"};
+`;
+
+const PhaseLabel = styled.h2`
+  font-family: var(--v-font-display);
+  font-size: 60px;
+  font-weight: 400;
+  color: var(--v-gold);
+  text-align: center;
+  margin: 0;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  word-break: break-word;
+`;
+
+const VSMain = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+`;
+
+const PlayerMini = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
+`;
+
+const PlayerMiniAvatar = styled.div`
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+`;
+
+const PlayerMiniName = styled.span`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v-fg);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+`;
+
+const VSBox = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+`;
+
+const VSResult = styled.div`
+  font-family: var(--v-font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--v-fg);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+`;
+
+const AWTag = styled.span`
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v-gold);
+`;
+
+const DivisionBadge = styled(Link)`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(201, 160, 78, 0.2);
+  border-radius: 24px;
+`;
+
+const DivisionImg = styled.img`
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+`;
+
+const DivisionName = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-gold);
+`;
+
+/* Section card */
+const SectionCard = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.25rem;
+`;
+
+const SectionHeader = styled.h4`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--v-mint);
+  margin: 0 0 0.75rem;
+`;
+
+/* Date section */
+const DateRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--v-fg-muted);
+  font-size: 13px;
+`;
+
+const DateText = styled.span`
+  font-family: var(--v-font-body);
+  color: var(--v-fg);
   cursor: pointer;
 
   &:hover {
-    background-color: var(--clr-dark-violet-2);
-    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+    color: var(--v-hover);
   }
+`;
 
-  .save-changes {
-    font-size: 2rem;
+const DatePickerWrap = styled.div`
+  margin-top: 0.75rem;
+`;
+
+/* Info note */
+const InfoNote = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-family: var(--v-font-body);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--v-fg-muted);
+  line-height: 1.4;
+
+  p {
     margin: 0;
   }
 `;
 
-const AdminOptions = styled.div`
-  background-color: var(--clr-dark-violet);
-  padding: 1rem;
-  margin-bottom: 2rem;
+/* Drafts */
+const DraftRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+`;
 
-  .aw-options {
-    border: 1px solid var(--clr-grey-1);
-    border-style: dashed solid;
-    padding: 0.7rem;
+const DraftIcon = styled.img`
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  flex-shrink: 0;
+`;
+
+const DraftLabel = styled.span`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg);
+  white-space: nowrap;
+`;
+
+const DraftInput = styled.input`
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.4rem 0.6rem;
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  color: var(--v-fg);
+  outline: none;
+
+  &:focus {
+    border-color: var(--v-mint);
   }
 
-  .aw-selector {
-    margin: 1.4rem;
-    border: solid 1px var(--clr-grey-1);
-    padding: 0.6rem;
-    color: var(--clr-grey-1);
-    cursor: pointer;
+  &::placeholder {
+    color: var(--v-fg-muted);
+    opacity: 0.5;
   }
+`;
 
-  .aw-selector:hover {
-    background-color: var(--clr-grey-1);
-    color: var(--clr-black);
-  }
+const DraftLink = styled.a`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v-mint);
+  text-decoration: none;
 
-  .aw-selected {
-    background-color: var(--clr-grey-1);
-    color: var(--clr-black);
+  &:hover {
+    color: var(--v-hover);
   }
-  .match-status {
-    border: 1px solid var(--clr-grey-1);
-    border-style: dashed solid;
-    padding: 0.7rem;
-    margin-bottom: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
+`;
 
-    .btn {
-      margin: 0.4rem;
-    }
+/* Play info */
+const PlayInfoGrid = styled.div`
+  display: flex;
+  gap: 1rem;
+`;
+
+const PlayInfoLeft = styled.div`
+  flex: 1;
+`;
+
+const FormatBadge = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--v-gold);
+  border: 1px solid rgba(201, 160, 78, 0.3);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+`;
+
+const FormatDesc = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 12px;
+  color: var(--v-fg-muted);
+  margin: 0.4rem 0;
+`;
+
+const GameOrderLabel = styled.p`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-fg-muted);
+  margin: 0.75rem 0 0.5rem;
+`;
+
+const GameOrderList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+`;
+
+const GameOrderItem = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg);
+`;
+
+const GameOrderNum = styled.div`
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v-mint);
+  border: 1px solid var(--v-mint);
+  flex-shrink: 0;
+`;
+
+const PlayInfoRight = styled.div`
+  width: 35%;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 59, 59, 0.2);
+  border-radius: 12px;
+`;
+
+const PlayInfoTitle = styled.p`
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-fg-muted);
+  margin: 0 0 0.5rem;
+`;
+
+const PlayInfoItem = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 11px;
+  color: var(--v-fg);
+  margin: 0.2rem 0;
+`;
+
+/* Results form */
+const ResultsFormInner = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`;
+
+const GameTabsRow = styled.div`
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+`;
+
+const GameTabs = styled.div`
+  display: flex;
+  gap: 0.5rem;
+`;
+
+const GameTab = styled.div`
+  padding: 0.4rem 0.85rem;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: ${({ $active }) => ($active ? "#000" : "var(--v-fg-muted)")};
+  background: ${({ $active }) =>
+    $active ? "var(--v-mint)" : "rgba(255,255,255,0.04)"};
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background var(--v-transition);
+
+  &:hover {
+    background: ${({ $active }) =>
+      $active ? "var(--v-mint)" : "rgba(255,255,255,0.08)"};
   }
+`;
+
+const GameTabLabel = styled.span`
+  @media (max-width: 500px) {
+    display: none;
+  }
+`;
+
+const PickRow = styled.div`
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 1rem;
+`;
+
+const PickCol = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.7;
+  }
+`;
+
+const PickImage = styled.img`
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+`;
+
+const PickMapImage = styled.img`
+  width: 7rem;
+  height: 3.5rem;
+  object-fit: contain;
+`;
+
+const PickLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--v-fg-muted);
+  text-align: center;
+`;
+
+const WinnerSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+const WinnerPrompt = styled.p`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-fg-muted);
+  margin: 0;
+`;
+
+const WinnerRow = styled.div`
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+`;
+
+const WinnerPill = styled.div`
+  flex: 1;
+  text-align: center;
+  padding: 0.6rem 0.5rem;
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  font-weight: ${({ $active }) => ($active ? "700" : "500")};
+  color: ${({ $active }) => ($active ? "#000" : "var(--v-fg)")};
+  background: ${({ $active }) =>
+    $active ? "var(--v-mint)" : "rgba(255,255,255,0.04)"};
+  border: ${({ $active }) =>
+    $active ? "none" : "1px solid rgba(255,255,255,0.08)"};
+  border-radius: 24px;
+  cursor: ${({ onClick }) => (onClick ? "pointer" : "auto")};
+  transition: background var(--v-transition);
+
+  &:hover {
+    background: ${({ $active, onClick }) =>
+      onClick ? ($active ? "var(--v-mint)" : "rgba(255,255,255,0.08)") : ""};
+  }
+`;
+
+/* Admin section */
+const AdminSection = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(82, 0, 255, 0.2);
+  border-radius: 20px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`;
+
+const AdminBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`;
+
+const AdminBlockLabel = styled.h5`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-uv);
+  margin: 0;
+`;
+
+const AdminStatusText = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 12px;
+  color: var(--v-fg-muted);
+  margin: 0;
+`;
+
+const AdminHint = styled.i`
+  font-family: var(--v-font-body);
+  font-size: 11px;
+  color: var(--v-fg-muted);
+  line-height: 1.4;
+`;
+
+const AdminBtn = styled.button`
+  background: transparent;
+  border: 1px solid var(--v-mint);
+  color: var(--v-mint);
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.45rem 1rem;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background var(--v-transition);
+
+  &:hover {
+    background: var(--v-mint);
+    color: #000;
+  }
+`;
+
+const AwGrid = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+`;
+
+const AwPill = styled.div`
+  padding: 0.45rem 0.75rem;
+  border: 1px solid
+    ${({ $danger }) =>
+      $danger ? "rgba(255,75,75,0.2)" : "rgba(255,255,255,0.08)"};
+  border-radius: 12px;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: ${({ $active, $danger }) =>
+    $active ? "#000" : $danger ? "#ff4b4b" : "var(--v-fg-muted)"};
+  background: ${({ $active }) =>
+    $active ? "var(--v-mint)" : "transparent"};
+  cursor: pointer;
+  transition: background var(--v-transition);
+
+  &:hover {
+    background: ${({ $active, $danger }) =>
+      $active
+        ? "var(--v-mint)"
+        : $danger
+        ? "rgba(255,75,75,0.1)"
+        : "rgba(255,255,255,0.04)"};
+  }
+`;
+
+/* Rec info */
+const RecText = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-fg);
+  margin: 0;
+`;
+
+const RecChannel = styled.span`
+  color: var(--v-gold);
+  font-weight: 600;
+`;
+
+/* Overlays */
+const Overlay = styled.div`
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+`;
+
+const OverlayInner = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.5rem;
+  max-width: 900px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+`;
+
+const OverlayHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+`;
+
+const OverlayTitle = styled.h3`
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-mint);
+  margin: 0;
+`;
+
+const CloseBtn = styled.div`
+  color: var(--v-fg-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+
+  &:hover {
+    color: var(--v-fg);
+  }
+`;
+
+const OverlayGrid = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+`;
+
+const OverlayItem = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  padding: 0.75rem;
+  border-radius: 12px;
+  transition: background var(--v-transition);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+`;
+
+const OverlayImg = styled.img`
+  width: 6rem;
+  height: 4rem;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: filter var(--v-transition);
+
+  ${OverlayItem}:hover & {
+    filter: grayscale(0);
+  }
+`;
+
+const OverlayLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--v-fg-muted);
 `;
 
 export default MatchPage;
