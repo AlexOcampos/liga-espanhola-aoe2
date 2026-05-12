@@ -37,13 +37,13 @@ const GroupRow = (player) => {
           {player.position}
         </ColPos>
         <ColPlayer>{player.username}</ColPlayer>
-        <ColStat>{player.points ? player.points : 0}</ColStat>
-        <ColStat>{`${player.seriesWin ? player.seriesWin : 0} - ${
+        <ColStatPoints>{player.points ? player.points : 0}</ColStatPoints>
+        <ColStatSecondary>{`${player.seriesWin ? player.seriesWin : 0} - ${
           player.seriesLoose ? player.seriesLoose : 0
-        }`}</ColStat>
-        <ColStat>{`${player.mapsWin ? player.mapsWin : 0} - ${
+        }`}</ColStatSecondary>
+        <ColStatSecondary>{`${player.mapsWin ? player.mapsWin : 0} - ${
           player.mapsLoose ? player.mapsLoose : 0
-        }`}</ColStat>
+        }`}</ColStatSecondary>
         <ColMatchHistory>
           {player.history
             ? player.history.map((match, index) => {
@@ -109,6 +109,44 @@ const GroupRow = (player) => {
         <AngleIcon>{matchesDetail ? <FaAngleUp /> : <FaAngleDown />}</AngleIcon>
       </Row>
       <DetailPanel $open={matchesDetail}>
+        <MobileStats>
+          <MobileStatRow>
+            <MobileStatLabel>Series</MobileStatLabel>
+            <MobileStatValue>{player.seriesWin || 0} - {player.seriesLoose || 0}</MobileStatValue>
+          </MobileStatRow>
+          <MobileStatRow>
+            <MobileStatLabel>Mapas</MobileStatLabel>
+            <MobileStatValue>{player.mapsWin || 0} - {player.mapsLoose || 0}</MobileStatValue>
+          </MobileStatRow>
+          <MobileStatRow>
+            <MobileStatLabel>Partidas</MobileStatLabel>
+            <MobileStatPills>
+              {player.history
+                ? player.history.map((match) => {
+                    if (match.phase !== MATCH_PHASE_TYPE_REGULAR_LEAGUE) return null;
+                    let result = "hidden";
+                    let label = "?";
+                    if (match.status === MATCH_STATUS_NOT_STARTED || match.status === MATCH_STATUS_PENDING_DATE) result = "not-played";
+                    if (match.status === MATCH_STATUS_FINISHED || match.status === MATCH_STATUS_REVIEWED) {
+                      if ((player.playerId === match.playerAid && match.playerAresult > match.playerBresult) ||
+                          (player.playerId === match.playerBid && match.playerBresult > match.playerAresult)) {
+                        result = "win";
+                        label = String(player.playerId === match.playerAid ? match.playerAresult : match.playerBresult);
+                      } else {
+                        result = "defeat";
+                        label = String(player.playerId === match.playerAid ? match.playerAresult : match.playerBresult);
+                      }
+                    }
+                    if ((match.playerAusername === "DESCANSA" || match.playerBusername === "DESCANSA") && match.status !== MATCH_STATUS_HIDDEN) {
+                      result = "rest";
+                      label = "-";
+                    }
+                    return <MiniPill key={`mpill-${match.matchId}`} $result={result}>{label}</MiniPill>;
+                  })
+                : null}
+            </MobileStatPills>
+          </MobileStatRow>
+        </MobileStats>
         {player.history
           ? player.history
               .sort((a, b) => (a.leagueDay > b.leagueDay ? 1 : -1))
@@ -312,6 +350,11 @@ const Row = styled.div`
   border-radius: 12px;
   transition: background 0.2s ease;
 
+  @media (max-width: 800px) {
+    padding: 0.5rem 0;
+    gap: 0.35rem;
+  }
+
   &:hover {
     background: rgba(255, 255, 255, 0.03);
   }
@@ -367,6 +410,18 @@ const ColStat = styled.div`
   color: var(--v-fg-muted);
 `;
 
+const ColStatSecondary = styled(ColStat)`
+  @media (max-width: 800px) {
+    display: none;
+  }
+`;
+
+const ColStatPoints = styled(ColStat)`
+  @media (max-width: 800px) {
+    width: 2.5rem;
+  }
+`;
+
 const ColMatchHistory = styled.div`
   width: 14rem;
   flex-shrink: 0;
@@ -409,6 +464,71 @@ const MatchPill = styled.div`
     $result === "not-played" || $result === "hidden"
       ? "1px solid rgba(255,255,255,0.08)"
       : "none"};
+`;
+
+const MobileStats = styled.div`
+  display: none;
+
+  @media (max-width: 800px) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+  }
+`;
+
+const MobileStatRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+const MobileStatLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--v-secondary);
+`;
+
+const MobileStatValue = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v-fg);
+`;
+
+const MobileStatPills = styled.div`
+  display: flex;
+  gap: 3px;
+`;
+
+const MiniPill = styled.div`
+  width: 1.4rem;
+  height: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  background: ${({ $result }) =>
+    $result === "win" ? "var(--v-mint)"
+    : $result === "defeat" ? "var(--v-uv)"
+    : $result === "rest" ? "rgba(255,255,255,0.08)"
+    : $result === "not-played" ? "rgba(255,255,255,0.04)"
+    : "transparent"};
+  color: ${({ $result }) =>
+    $result === "win" ? "#000"
+    : $result === "defeat" ? "#fff"
+    : "var(--v-fg-muted)"};
+  border: ${({ $result }) =>
+    $result === "not-played" || $result === "hidden" ? "1px solid rgba(255,255,255,0.08)" : "none"};
 `;
 
 const AngleIcon = styled.div`

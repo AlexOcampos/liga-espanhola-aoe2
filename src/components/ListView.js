@@ -15,13 +15,14 @@ const ListView = ({ classification }) => {
         <ColPos>#</ColPos>
         <ColPlayer>Jugador</ColPlayer>
         <ColStat>Puntos</ColStat>
-        <ColStat>
+        <ColStatSecondary>
           Series<br />V-D
-        </ColStat>
-        <ColStat>
+        </ColStatSecondary>
+        <ColStatSecondary>
           Mapas<br />V-D
-        </ColStat>
+        </ColStatSecondary>
         <ColMatches>Partidas</ColMatches>
+        <HeaderSpacer />
       </HeaderRow>
       <Divider />
       {classification.players
@@ -55,6 +56,10 @@ const Wrapper = styled.div`
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 20px;
   padding: 1.25rem;
+
+  @media (max-width: 800px) {
+    padding: 0.75rem;
+  }
 `;
 
 const Divider = styled.div`
@@ -68,6 +73,11 @@ const HeaderRow = styled.div`
   align-items: center;
   padding: 0 0.5rem 0.75rem;
   gap: 0.5rem;
+
+  @media (max-width: 800px) {
+    padding: 0 0 0.75rem;
+    gap: 0.35rem;
+  }
 `;
 
 const ColPos = styled.div`
@@ -106,6 +116,12 @@ const ColStat = styled.div`
   line-height: 1.3;
 `;
 
+const ColStatSecondary = styled(ColStat)`
+  @media (max-width: 800px) {
+    display: none;
+  }
+`;
+
 const ColMatches = styled.div`
   width: 14rem;
   flex-shrink: 0;
@@ -120,6 +136,11 @@ const ColMatches = styled.div`
   @media (max-width: 800px) {
     display: none;
   }
+`;
+
+const HeaderSpacer = styled.div`
+  width: 1.5rem;
+  flex-shrink: 0;
 `;
 
 export default ListView;

@@ -32,8 +32,6 @@ import {
 } from "../components";
 import {
   api_v3_get_match_by_id,
-  generic_map,
-  generic_civ,
   api_v3_list_of_players_by_playerIds,
   gamesTemplate_PA3,
   gamesTemplate_BO5,
@@ -1131,37 +1129,46 @@ const MatchPage = () => {
             <GameTabsRow>{gameSelector()}</GameTabsRow>
             <PickRow>
               <PickCol onClick={() => setShowCivASelector(true)}>
-                <PickImage
-                  src={
-                    civA
-                      ? `${static_server}/civs/${civA.toLocaleLowerCase()}.png`
-                      : generic_civ
-                  }
-                  alt={civA}
-                />
-                <PickLabel>{civA || "?"}</PickLabel>
+                {civA ? (
+                  <>
+                    <PickImage
+                      src={`${static_server}/civs/${civA.toLocaleLowerCase()}.png`}
+                      alt={civA}
+                    />
+                    <PickLabel>{civA}</PickLabel>
+                  </>
+                ) : (
+                  <EmptySlot>
+                    <EmptyLabel>CIV</EmptyLabel>
+                  </EmptySlot>
+                )}
               </PickCol>
               <PickCol onClick={() => setShowMapSelector(true)}>
-            <PickMapImage
-              src={
-                map && getMapImageUrl(map)
-                  ? getMapImageUrl(map)
-                  : generic_map
-              }
-              alt={map || ""}
-            />
-                <PickLabel>{map && map !== "cm_generic" ? map : ""}</PickLabel>
+                {map && getMapImageUrl(map) ? (
+                  <>
+                    <PickMapImage src={getMapImageUrl(map)} alt={map} />
+                    <PickLabel>{map !== "cm_generic" ? map : ""}</PickLabel>
+                  </>
+                ) : (
+                  <MapEmptySlot>
+                    <EmptyLabel>MAPA</EmptyLabel>
+                  </MapEmptySlot>
+                )}
               </PickCol>
               <PickCol onClick={() => setShowCivBSelector(true)}>
-                <PickImage
-                  src={
-                    civB
-                      ? `${static_server}/civs/${civB.toLocaleLowerCase()}.png`
-                      : generic_civ
-                  }
-                  alt={civB}
-                />
-                <PickLabel>{civB || "?"}</PickLabel>
+                {civB ? (
+                  <>
+                    <PickImage
+                      src={`${static_server}/civs/${civB.toLocaleLowerCase()}.png`}
+                      alt={civB}
+                    />
+                    <PickLabel>{civB}</PickLabel>
+                  </>
+                ) : (
+                  <EmptySlot>
+                    <EmptyLabel>CIV</EmptyLabel>
+                  </EmptySlot>
+                )}
               </PickCol>
             </PickRow>
             <WinnerSection>
@@ -1733,6 +1740,28 @@ const PickLabel = styled.span`
   text-transform: uppercase;
   color: var(--v-fg-muted);
   text-align: center;
+`;
+
+const EmptySlot = styled.div`
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const MapEmptySlot = styled(EmptySlot)`
+  width: 7rem;
+`;
+
+const EmptyLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.25);
 `;
 
 const WinnerSection = styled.div`
