@@ -12,7 +12,8 @@ const HomeDivisions = ({ divisions }) => {
       const groupId = division.groups[0].groupId;
       navigate(`/division/${division.divisionId}/group/${groupId}`);
     } else if (division.groups && division.groups.length > 1) {
-      navigate(`/tournament/${division.tournamentId || ""}`);
+      const groupId = division.groups[0].groupId;
+      navigate(`/division/${division.divisionId}/group/${groupId}`);
     }
   };
 

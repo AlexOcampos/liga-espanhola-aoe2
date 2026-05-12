@@ -10,9 +10,6 @@ import {
 } from "../utils/constants";
 import { ListView, Loading } from "../components";
 
-const MATCH_FINISHED = "FINISHED";
-const MATCH_REVIEWED = "REVIEWED";
-
 function fmtYMD(d) {
   const date = new Date(d);
   return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
@@ -32,7 +29,6 @@ const DivisionPage = () => {
   const [classification, setClassification] = useState(null);
 
   const [tickerMatches, setTickerMatches] = useState([]);
-  const [tickerPaused, setTickerPaused] = useState(false);
 
   useEffect(() => {
     if (!divisionId || !groupId) return;
@@ -90,12 +86,20 @@ const DivisionPage = () => {
   tomorrow.setDate(tomorrow.getDate() + 1);
   const tomorrowStr = fmtYMD(tomorrow);
 
-  const nowTicker = tickerMatches.filter((m) => {
-    if (m.status === "HIDDEN") return false;
-    if (!m.matchDate) return false;
-    const d = fmtYMD(new Date(m.matchDate));
-    return d === todayStr || d === tomorrowStr;
-  });
+  const todayMatches = tickerMatches
+    .filter((m) => {
+      if (m.status === "HIDDEN") return false;
+      if (!m.matchDate) return false;
+      return fmtYMD(new Date(m.matchDate)) === todayStr;
+    })
+    .sort((a, b) => new Date(a.matchDate) - new Date(b.matchDate));
+  const tomorrowMatches = tickerMatches
+    .filter((m) => {
+      if (m.status === "HIDDEN") return false;
+      if (!m.matchDate) return false;
+      return fmtYMD(new Date(m.matchDate)) === tomorrowStr;
+    })
+    .sort((a, b) => new Date(a.matchDate) - new Date(b.matchDate));
 
   const formatTime = (dateStr) => {
     try {
@@ -120,8 +124,6 @@ const DivisionPage = () => {
       </Canvas>
     );
   }
-
-  const tickerItems = [...nowTicker, ...nowTicker, ...nowTicker];
 
   return (
     <Canvas className="v-noise">
@@ -149,44 +151,6 @@ const DivisionPage = () => {
           </DivDropdown>
         )}
 
-        {/* Ticker */}
-        {nowTicker.length > 0 && (
-          <TickerTrack
-            onMouseEnter={() => setTickerPaused(true)}
-            onMouseLeave={() => setTickerPaused(false)}
-          >
-            <TickerScroller style={{ animationPlayState: tickerPaused ? "paused" : "running" }}>
-              {tickerItems.map((m, i) => {
-                const isFinished = m.status === MATCH_FINISHED || m.status === MATCH_REVIEWED;
-                const winnerA = isFinished && ((m.playerAresult || 0) > (m.playerBresult || 0) || m.playerAaw === "AW");
-                const winnerB = isFinished && ((m.playerBresult || 0) > (m.playerAresult || 0) || m.playerBaw === "AW");
-                return (
-                  <Tile key={`${m.matchId}-${i}`}>
-                    <TickerLink to={`/match/${m.matchId}/detail`}>
-                      <TimeBox>
-                        <TickerDot />
-                        <TickerTime>{formatTime(m.matchDate)}</TickerTime>
-                      </TimeBox>
-                      <TickerTeams>
-                        <TickerPlayer className={winnerA ? "win" : ""}>{m.playerAusername}</TickerPlayer>
-                        {isFinished ? (
-                          <TickerScore className={winnerA ? "win" : ""}>{m.playerAaw || m.playerAresult}</TickerScore>
-                        ) : (
-                          <TickerVs>VS</TickerVs>
-                        )}
-                        <TickerPlayer className={winnerB ? "win" : ""}>{m.playerBusername}</TickerPlayer>
-                        {isFinished ? (
-                          <TickerScore className={winnerB ? "win" : ""}>{m.playerBaw || m.playerBresult}</TickerScore>
-                        ) : null}
-                      </TickerTeams>
-                    </TickerLink>
-                  </Tile>
-                );
-              })}
-            </TickerScroller>
-          </TickerTrack>
-        )}
-
         {/* Group pills + phase */}
         <TopBar>
           <GroupPills>
@@ -210,6 +174,52 @@ const DivisionPage = () => {
         ) : (
           <Loading />
         )}
+
+        {/* Próximos Partidos */}
+        <UpcomingSection>
+          <UpcomingTitle>Próximos Partidos</UpcomingTitle>
+          {todayMatches.length === 0 && tomorrowMatches.length === 0 ? (
+            <EmptyText>No hay partidos los próximos días</EmptyText>
+          ) : (
+            <>
+              {todayMatches.length > 0 && (
+                <>
+                  <DayLabel>HOY</DayLabel>
+                  <UpcomingList>
+                    {todayMatches.map((m) => (
+                      <UpcomingCard key={m.matchId} to={`/match/${m.matchId}/detail`}>
+                        <UpcomingTime>{formatTime(m.matchDate)}</UpcomingTime>
+                        <UpcomingTeams>
+                          <UpcomingPlayer>{m.playerAusername}</UpcomingPlayer>
+                          <UpcomingVs>VS</UpcomingVs>
+                          <UpcomingPlayer>{m.playerBusername}</UpcomingPlayer>
+                        </UpcomingTeams>
+                      </UpcomingCard>
+                    ))}
+                  </UpcomingList>
+                </>
+              )}
+              {tomorrowMatches.length > 0 && (
+                <>
+                  {todayMatches.length > 0 && <Spacer />}
+                  <DayLabel>MAÑANA</DayLabel>
+                  <UpcomingList>
+                    {tomorrowMatches.map((m) => (
+                      <UpcomingCard key={m.matchId} to={`/match/${m.matchId}/detail`}>
+                        <UpcomingTime>{formatTime(m.matchDate)}</UpcomingTime>
+                        <UpcomingTeams>
+                          <UpcomingPlayer>{m.playerAusername}</UpcomingPlayer>
+                          <UpcomingVs>VS</UpcomingVs>
+                          <UpcomingPlayer>{m.playerBusername}</UpcomingPlayer>
+                        </UpcomingTeams>
+                      </UpcomingCard>
+                    ))}
+                  </UpcomingList>
+                </>
+              )}
+            </>
+          )}
+        </UpcomingSection>
       </Inner>
     </Canvas>
   );
@@ -328,109 +338,68 @@ const DivOption = styled.div`
   }
 `;
 
-/* Ticker */
-const TickerTrack = styled.div`
-  background: var(--v-surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 20px;
-  padding: 0.6rem 0;
-  overflow: hidden;
-  margin-bottom: 1.5rem;
-  position: relative;
-
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 60px;
-    z-index: 2;
-    pointer-events: none;
-  }
-  &::before {
-    left: 0;
-    background: linear-gradient(90deg, var(--v-canvas), transparent);
-  }
-  &::after {
-    right: 0;
-    background: linear-gradient(90deg, transparent, var(--v-canvas));
-  }
+/* Próximos Partidos */
+const UpcomingSection = styled.div`
+  margin-top: 1.5rem;
 `;
 
-const TickerScroller = styled.div`
+const UpcomingTitle = styled.h3`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--v-mint);
+  margin: 0 0 0.75rem 0;
+`;
+
+const UpcomingList = styled.div`
   display: flex;
-  gap: 0.75rem;
-  width: max-content;
-  animation: dtickerScroll 80s linear infinite;
-
-  @keyframes dtickerScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-33.333%); }
-  }
+  flex-direction: column;
+  gap: 0.5rem;
 `;
 
-const Tile = styled.div`
-  flex-shrink: 0;
-`;
-
-const TickerLink = styled(Link)`
+const UpcomingCard = styled(Link)`
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.35rem 0.8rem;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
   text-decoration: none;
   color: inherit;
   transition: border-color var(--v-transition), background var(--v-transition);
 
   &:hover {
-    border-color: rgba(60, 255, 208, 0.3);
-    background: rgba(60, 255, 208, 0.06);
+    border-color: rgba(60, 255, 208, 0.2);
+    background: rgba(60, 255, 208, 0.04);
   }
 `;
 
-const TimeBox = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
+const UpcomingTime = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--v-secondary);
+  white-space: nowrap;
   min-width: 3.5rem;
 `;
 
-const TickerDot = styled.div`
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--v-mint);
-  flex-shrink: 0;
-`;
-
-const TickerTime = styled.span`
-  font-family: var(--v-font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: var(--v-secondary);
-  white-space: nowrap;
-`;
-
-const TickerTeams = styled.div`
+const UpcomingTeams = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
 `;
 
-const TickerPlayer = styled.span`
+const UpcomingPlayer = styled.span`
   font-family: var(--v-font-ui);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--v-white);
-  white-space: nowrap;
-
-  &.win { color: var(--v-mint); font-weight: 600; }
 `;
 
-const TickerVs = styled.span`
+const UpcomingVs = styled.span`
   font-family: var(--v-font-mono);
   font-size: 8px;
   font-weight: 600;
@@ -440,15 +409,25 @@ const TickerVs = styled.span`
   opacity: 0.3;
 `;
 
-const TickerScore = styled.span`
+const DayLabel = styled.div`
   font-family: var(--v-font-mono);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   color: var(--v-secondary);
-  min-width: 1rem;
-  text-align: center;
+  margin-bottom: 0.5rem;
+`;
 
-  &.win { color: var(--v-mint); }
+const Spacer = styled.div`
+  height: 0.75rem;
+`;
+
+const EmptyText = styled.div`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  color: var(--v-secondary);
+  opacity: 0.6;
 `;
 
 /* Top bar: group pills + phase */
