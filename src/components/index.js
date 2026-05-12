@@ -52,6 +52,7 @@ import HomeDivisions from "./home/HomeDivisions";
 import HomePlayoffs from "./home/HomePlayoffs";
 import HomeCalendar from "./home/HomeCalendar";
 import HomeTicker from "./home/HomeTicker";
+import HomeClans from "./home/HomeClans";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 import PlayerProfileCard from "./match/components/PlayerProfileCard";
 import StreamerMenu from "./match/components/StreamerMenu";
@@ -85,6 +86,7 @@ export {
   HomeHero,
   HomeSupport,
   HomeTicker,
+  HomeClans,
   HomeDivisions,
   HomePlayoffs,
   HomeCalendar,

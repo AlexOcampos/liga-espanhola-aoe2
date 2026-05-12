@@ -8,6 +8,7 @@ import {
   HomeHero,
   HomeSupport,
   HomeTicker,
+  HomeClans,
   HomeDivisions,
   HomePlayoffs,
   HomeCalendar,
@@ -305,6 +306,11 @@ const HomePage2024 = () => {
       {/* Ticker: próximos partidos */}
       <SectionBlock>
         <HomeTicker tournamentId={currentTournamentId} />
+      </SectionBlock>
+
+      {/* Clans */}
+      <SectionBlock>
+        <HomeClans tournamentId={currentTournamentId} />
       </SectionBlock>
 
       {/* Divisions */}
