@@ -10,6 +10,8 @@ const SORT_FIELDS = [
   { key: "avgElo", label: "Elo medio" },
   { key: "currentElo", label: "Elo actual" },
   { key: "maxElo", label: "Elo máx" },
+  { key: "eloChange24h", label: "Elo 24h" },
+  { key: "eloChange7d", label: "Elo 7d" },
 ];
 
 const getInitialAvatar = (name) => {
@@ -19,6 +21,20 @@ const getInitialAvatar = (name) => {
     <text x="14" y="14" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.6)" font-family="sans-serif" font-size="14" font-weight="600">${initial}</text>
   </svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+};
+
+const fmtRelativeTime = (isoDate) => {
+  if (!isoDate) return "—";
+  const d = new Date(isoDate);
+  if (isNaN(d.getTime())) return "—";
+  const diffMs = Date.now() - d.getTime();
+  const diffH = Math.floor(diffMs / 3600000);
+  const diffD = Math.floor(diffMs / 86400000);
+  if (diffMs < 0) return "—";
+  if (diffH < 1) return "<1h";
+  if (diffH < 24) return `hace ${diffH}h`;
+  if (diffD < 7) return `hace ${diffD}d`;
+  return `hace ${Math.floor(diffD / 7)}sem`;
 };
 
 const LeaderboardPage = () => {
@@ -475,15 +491,27 @@ const LeaderboardPage = () => {
                     )}
                   </Th>
                 ))}
+                <Th>Últ. partida</Th>
                 <Th>Últimas 10</Th>
               </tr>
             </thead>
             <tbody>
-              {filteredEntries.map((entry, i) => (
+              {filteredEntries.map((entry, i) => {
+                const comunidad = comunidades.find(c => c.id === entry.comunidadAutonoma);
+                return (
                 <tr key={entry.playerId}>
-                  <Td>{i + 1}</Td>
                   <Td>
-                    <PlayerLink to={`/player/${entry.playerId}`}>
+                    <RankCell>
+                      <RankNum>{i + 1}</RankNum>
+                      {entry.rankChange != null && entry.rankChange !== 0 && (
+                        <RankBadge $positive={entry.rankChange > 0}>
+                          {entry.rankChange > 0 ? "+" : ""}{entry.rankChange}
+                        </RankBadge>
+                      )}
+                    </RankCell>
+                  </Td>
+                  <Td>
+                    <PlayerCell>
                       <Avatar
                         src={
                           entry.discordAvatarURL ||
@@ -497,14 +525,54 @@ const LeaderboardPage = () => {
                           }
                         }}
                       />
-                      <Username>{entry.username}</Username>
-                    </PlayerLink>
+                      <PlayerInfo>
+                        <PlayerLink to={`/player/${entry.playerId}`}>
+                          <Username>{entry.username}</Username>
+                        </PlayerLink>
+                        <SubInfoRow>
+                          {comunidad && (
+                            <>
+                              <SubFlag src={comunidad.flagUrl} alt={comunidad.name} />
+                              <SubText>{comunidad.name}</SubText>
+                            </>
+                          )}
+                          {entry.clanName && (
+                            <>
+                              {comunidad && <SubSep>|</SubSep>}
+                              {entry.clanImage && <SubClanLogo src={entry.clanImage} alt={entry.clanName} />}
+                              <SubText>{entry.clanName}</SubText>
+                            </>
+                          )}
+                        </SubInfoRow>
+                      </PlayerInfo>
+                    </PlayerCell>
                   </Td>
                   <Td>
                     <EloValue>{entry.avgElo ?? "—"}</EloValue>
                   </Td>
-                  <Td>{entry.currentElo ?? "—"}</Td>
-                  <Td>{entry.maxElo ?? "—"}</Td>
+                  <Td title={`Elo actual: ${entry.currentElo ?? "—"} | Elo máximo: ${entry.maxElo ?? "—"}`}>
+                    <EloStack>
+                      <EloCurrent>{entry.currentElo ?? "—"}</EloCurrent>
+                      <EloMax>{entry.maxElo ?? "—"}</EloMax>
+                    </EloStack>
+                  </Td>
+                  <Td>
+                    <EloChangeSpan $positive={(entry.eloChange24h ?? 0) > 0} $zero={entry.eloChange24h == null || entry.eloChange24h === 0}>
+                      {entry.eloChange24h != null ? (
+                        <>{entry.eloChange24h > 0 ? "↗ +" : entry.eloChange24h < 0 ? "↘ " : "±"}{entry.eloChange24h === 0 ? "0" : Math.abs(entry.eloChange24h)}</>
+                      ) : "—"}
+                    </EloChangeSpan>
+                  </Td>
+                  <Td>
+                    <EloChangeSpan $positive={(entry.eloChange7d ?? 0) > 0} $zero={entry.eloChange7d == null || entry.eloChange7d === 0}>
+                      {entry.eloChange7d != null ? (
+                        <>{entry.eloChange7d > 0 ? "↗ +" : entry.eloChange7d < 0 ? "↘ " : "±"}{entry.eloChange7d === 0 ? "0" : Math.abs(entry.eloChange7d)}</>
+                      ) : "—"}
+                    </EloChangeSpan>
+                  </Td>
+                  <Td>
+                    <RelTime>{fmtRelativeTime(entry.lastGameDate)}</RelTime>
+                  </Td>
                   <Td>
                     <Last10Row>
                       {entry.last10 && entry.last10.length > 0
@@ -519,7 +587,8 @@ const LeaderboardPage = () => {
                     </Last10Row>
                   </Td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </Table>
         </TableWrapper>
@@ -538,7 +607,7 @@ const Canvas = styled.div`
 
 const Content = styled.div`
   width: 100%;
-  max-width: 900px;
+  max-width: 1200px;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -785,9 +854,6 @@ const Td = styled.td`
 `;
 
 const PlayerLink = styled(Link)`
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
   text-decoration: none;
   color: inherit;
   transition: color 0.15s ease;
@@ -812,6 +878,100 @@ const Username = styled.span`
 const EloValue = styled.span`
   font-weight: 600;
   color: var(--v-mint);
+`;
+
+const RankCell = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+`;
+
+const RankNum = styled.span`
+  font-weight: 600;
+`;
+
+const RankBadge = styled.span`
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--v-font-mono);
+  color: ${(p) => (p.$positive ? "var(--v-mint)" : "#ff4d6a")};
+`;
+
+const PlayerCell = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+`;
+
+const PlayerInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+`;
+
+const SubInfoRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: var(--v-fg-muted);
+  font-family: var(--v-font-mono);
+  line-height: 1;
+`;
+
+const SubFlag = styled.img`
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  object-fit: cover;
+  flex-shrink: 0;
+`;
+
+const SubClanLogo = styled.img`
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+`;
+
+const SubText = styled.span`
+  white-space: nowrap;
+`;
+
+const SubSep = styled.span`
+  color: rgba(255, 255, 255, 0.15);
+`;
+
+const EloStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+`;
+
+const EloCurrent = styled.span`
+  font-weight: 600;
+  font-size: 14px;
+`;
+
+const EloMax = styled.span`
+  font-size: 11px;
+  color: var(--v-fg-muted);
+`;
+
+const EloChangeSpan = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: ${(p) =>
+    p.$zero ? "var(--v-fg-muted)" : p.$positive ? "var(--v-mint)" : "#ff4d6a"};
+`;
+
+const RelTime = styled.span`
+  font-size: 12px;
+  color: var(--v-fg-muted);
+  font-family: var(--v-font-mono);
 `;
 
 const SortArrow = styled.span`
