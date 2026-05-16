@@ -3379,6 +3379,14 @@ export const api_v3_get_aoe2_player_info = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}/aoe2info`;
 export const api_v3_leaderboard = () =>
   `${backend_server_v3}/api/v1/player/leaderboard`;
+export const api_v3_sync_history = (limit = 50) =>
+  `${backend_server_v3}/api/v1/jobs/sync-history?limit=${limit}`;
+export const api_v3_sync_kill = (recordId) =>
+  `${backend_server_v3}/api/v1/jobs/sync-history/${recordId}/kill`;
+export const api_v3_sync_force_cancel = (recordId) =>
+  `${backend_server_v3}/api/v1/jobs/sync-history/${recordId}/force-cancel`;
+export const api_v3_jobs_unlock = () =>
+  `${backend_server_v3}/api/v1/jobs/unlock`;
 
 // User APIs
 export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;

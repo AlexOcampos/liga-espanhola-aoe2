@@ -2,7 +2,8 @@ import React, { useEffect, useState, useMemo, useRef, useCallback } from "react"
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import { api_v3_leaderboard, api_v3_list_of_clans, comunidades } from "../utils/constants";
+import { api_v3_leaderboard, api_v3_list_of_clans, api_v3_sync_history, api_v3_sync_kill, api_v3_sync_force_cancel, api_v3_jobs_unlock, comunidades } from "../utils/constants";
+import { useNavContext } from "../context/nav_context";
 import { Loading } from "../components";
 
 const SORT_FIELDS = [
@@ -12,6 +13,8 @@ const SORT_FIELDS = [
 ];
 
 const LeaderboardPage = () => {
+  const { user } = useNavContext();
+
   const [entries, setEntries] = useState([]);
   const [meta, setMeta] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -24,7 +27,13 @@ const LeaderboardPage = () => {
   const [selectedComunidadId, setSelectedComunidadId] = useState(null);
   const [openPopover, setOpenPopover] = useState(null);
 
+  const [debugOpen, setDebugOpen] = useState(false);
+  const [syncHistory, setSyncHistory] = useState([]);
+  const [syncHistoryLoading, setSyncHistoryLoading] = useState(false);
+  const [now, setNow] = useState(Date.now());
+
   const popoverRef = useRef(null);
+  const syncRefreshRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -71,6 +80,51 @@ const LeaderboardPage = () => {
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tick);
+  }, []);
+
+  useEffect(() => {
+    if (!debugOpen) return;
+    const doFetch = () => {
+      const token = localStorage.getItem("access_token");
+      axios.get(api_v3_sync_history(50), {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
+        .then((res) => setSyncHistory(res.data || []))
+        .catch(() => {});
+    };
+    syncRefreshRef.current = setInterval(doFetch, 60000);
+    return () => clearInterval(syncRefreshRef.current);
+  }, [debugOpen]);
+
+  const fmtLocalTime = (iso) => {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso.slice(0, 19).replace("T", " ");
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  };
+
+  const fmtDuration = (seconds) => {
+    if (seconds == null || isNaN(seconds)) return "—";
+    const totalSec = Math.round(seconds);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (h > 0) return `${h}h ${m}m ${s}s`;
+    if (m > 0) return `${m}m ${s}s`;
+    return `${s}s`;
+  };
+
+  const runningElapsed = (h) => {
+    if (h.elapsedSeconds != null) return fmtDuration(h.elapsedSeconds);
+    if (!h.startedAt) return "—";
+    const elapsed = (now - new Date(h.startedAt).getTime()) / 1000;
+    return fmtDuration(elapsed);
+  };
+
   const handleSort = (field) => {
     if (sortField === field) {
       setSortDir((d) => (d === "desc" ? "asc" : "desc"));
@@ -92,6 +146,63 @@ const LeaderboardPage = () => {
   const handleComunidadClick = (comunidadId) => {
     setSelectedComunidadId((prev) => (prev === comunidadId ? null : comunidadId));
     setOpenPopover(null);
+  };
+
+  const handleKillJob = async (recordId) => {
+    if (!window.confirm("¿Estás seguro de cancelar esta ejecución?")) return;
+    const token = localStorage.getItem("access_token");
+    try {
+      await axios.post(
+        api_v3_sync_kill(recordId),
+        {},
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+      );
+      setSyncHistory((prev) =>
+        prev.map((h) =>
+          h.id === recordId ? { ...h, killRequested: true } : h
+        )
+      );
+    } catch {
+      alert("Error al solicitar el kill");
+    }
+  };
+
+  const handleForceCancel = async (recordId) => {
+    if (!window.confirm("¿Forzar cancelación? (el job no responderá)")) return;
+    const token = localStorage.getItem("access_token");
+    try {
+      const res = await axios.post(
+        api_v3_sync_force_cancel(recordId),
+        {},
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+      );
+      if (res.status === 200) {
+        setSyncHistory((prev) =>
+          prev.map((h) =>
+            h.id === recordId
+              ? { ...h, status: "canceled", killRequested: true, elapsedSeconds: 0 }
+              : h
+          )
+        );
+      }
+    } catch {
+      alert("Error al forzar cancelación");
+    }
+  };
+
+  const handleUnlock = async () => {
+    if (!window.confirm("¿Liberar el lock? (solo si no hay ningún job ejecutándose)")) return;
+    const token = localStorage.getItem("access_token");
+    try {
+      await axios.post(
+        api_v3_jobs_unlock(),
+        {},
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+      );
+      alert("Lock liberado");
+    } catch {
+      alert("Error al liberar el lock");
+    }
   };
 
   const handleClear = () => {
@@ -154,11 +265,11 @@ const LeaderboardPage = () => {
     <Canvas>
       <Content>
         <PageTitle>RANKING</PageTitle>
-        {meta && (
+        {meta && user?.isSuperAdmin && (
           <MetaBar>
             <MetaText>
               {meta.lastSyncedAt
-                ? `Última actualización: ${meta.lastSyncedAt}`
+                ? `Última actualización: ${fmtLocalTime(meta.lastSyncedAt)}`
                 : "Sin datos sincronizados"}
             </MetaText>
             <MetaText>
@@ -167,6 +278,88 @@ const LeaderboardPage = () => {
                 ` · ${meta.playersWithoutData} sin datos`}
             </MetaText>
           </MetaBar>
+        )}
+        {user?.isSuperAdmin && (
+          <DebugToggle onClick={() => {
+            if (!debugOpen) {
+              setDebugOpen(true);
+              setSyncHistoryLoading(true);
+              const token = localStorage.getItem("access_token");
+              axios.get(api_v3_sync_history(50), {
+                headers: token ? { Authorization: `Bearer ${token}` } : {},
+              })
+                .then((res) => setSyncHistory(res.data || []))
+                .catch(() => setSyncHistory([]))
+                .finally(() => setSyncHistoryLoading(false));
+            } else {
+              setDebugOpen(false);
+            }
+          }}>
+            {debugOpen ? "OCULTAR DEBUG" : "DEBUG SYNC"}
+          </DebugToggle>
+        )}
+        {debugOpen && user?.isSuperAdmin && (
+          <DebugPanel>
+            <DebugTitle>Sync Job History (últimas 50 ejecuciones)</DebugTitle>
+            {syncHistoryLoading ? (
+              <DebugEmpty>Cargando...</DebugEmpty>
+            ) : syncHistory.length === 0 ? (
+              <DebugEmpty>Sin registros</DebugEmpty>
+            ) : (
+              <DebugTable>
+                  <thead>
+                    <tr>
+                      <DebugTh>Inicio</DebugTh>
+                      <DebugTh>Duración</DebugTh>
+                      <DebugTh>Estado</DebugTh>
+                      <DebugTh>Total</DebugTh>
+                      <DebugTh>OK</DebugTh>
+                      <DebugTh>Err</DebugTh>
+                      <DebugTh>Skip</DebugTh>
+                      <DebugTh>Nunca</DebugTh>
+                      <DebugTh>Stale</DebugTh>
+                      <DebugTh></DebugTh>
+                    </tr>
+                  </thead>
+                <tbody>
+                  {syncHistory.map((h) => (
+                    <tr key={h.id}>
+                      <DebugTd>{fmtLocalTime(h.startedAt)}</DebugTd>
+                      <DebugTd>{runningElapsed(h)}</DebugTd>
+                      <DebugTd>
+                        <StatusBadge $status={h.status}>
+                          {h.status === "completed" ? "✅" : h.status === "failed" ? "❌" : h.status === "canceled" ? "🛑" : "⏳"} {h.status}
+                        </StatusBadge>
+                      </DebugTd>
+                      <DebugTd>{h.totalPlayers ?? "—"}</DebugTd>
+                      <DebugTd>{h.successCount ?? "—"}</DebugTd>
+                      <DebugTd>{h.errorCount ?? "—"}</DebugTd>
+                      <DebugTd>{h.skippedCount ?? "—"}</DebugTd>
+                      <DebugTd>{h.neverSynced ?? "—"}</DebugTd>
+                      <DebugTd>{h.staleCount ?? "—"}</DebugTd>
+                      <DebugTd>
+                        {h.status === "running" && !h.killRequested ? (
+                          <KillBtn onClick={() => handleKillJob(h.id)}>Kill</KillBtn>
+                        ) : h.status === "running" && h.killRequested ? (
+                          <KillBtn $danger onClick={() => handleForceCancel(h.id)}>Force</KillBtn>
+                        ) : null}
+                      </DebugTd>
+                    </tr>
+                  ))}
+                </tbody>
+              </DebugTable>
+            )}
+            {syncHistory.filter(h => h.status === "failed").length > 0 && (
+              <DebugDetails>
+                {syncHistory.filter(h => h.status === "failed").map(h => (
+                  <DebugError key={h.id}>
+                    <strong>{fmtLocalTime(h.startedAt)}</strong>: {h.errorLog}
+                  </DebugError>
+                ))}
+              </DebugDetails>
+            )}
+            <UnlockBtn onClick={handleUnlock}>UNLOCK</UnlockBtn>
+          </DebugPanel>
         )}
 
         <FilterBar ref={popoverRef}>
@@ -596,6 +789,138 @@ const EmptyState = styled.p`
   color: var(--v-fg-muted);
   text-align: center;
   padding: 4rem 1rem;
+`;
+
+const DebugToggle = styled.button`
+  align-self: flex-start;
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--v-fg-muted);
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: var(--v-mint);
+    color: var(--v-mint);
+  }
+`;
+
+const DebugPanel = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1rem;
+  overflow-x: auto;
+`;
+
+const DebugTitle = styled.h3`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--v-fg-muted);
+  margin: 0 0 0.75rem 0;
+`;
+
+const DebugTable = styled.table`
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+`;
+
+const DebugTh = styled.th`
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  font-weight: 600;
+  color: var(--v-fg-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+`;
+
+const DebugTd = styled.td`
+  padding: 0.35rem 0.5rem;
+  color: var(--v-fg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+`;
+
+const StatusBadge = styled.span`
+  color: ${(p) =>
+    p.$status === "completed"
+      ? "var(--v-mint)"
+      : p.$status === "failed"
+        ? "#ff4d6a"
+        : "var(--v-fg-muted)"};
+`;
+
+const DebugEmpty = styled.p`
+  font-family: var(--v-font-body);
+  font-size: 12px;
+  color: var(--v-fg-muted);
+  text-align: center;
+  padding: 2rem 0;
+`;
+
+const DebugDetails = styled.div`
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+`;
+
+const UnlockBtn = styled.button`
+  margin-top: 0.75rem;
+  width: 100%;
+  background: none;
+  border: 1px solid #ffa500;
+  color: #ffa500;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 165, 0, 0.1);
+  }
+`;
+
+const KillBtn = styled.button`
+  background: ${(p) => (p.$danger ? "rgba(255, 77, 106, 0.15)" : "none")};
+  border: 1px solid #ff4d6a;
+  color: #ff4d6a;
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 77, 106, 0.25);
+  }
+`;
+
+const DebugError = styled.p`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  color: #ff4d6a;
+  margin: 0.25rem 0;
 `;
 
 export default LeaderboardPage;
