@@ -34,7 +34,9 @@ const Sidebar = () => {
           </CloseIcon>
         </Header>
         <NavLinks>
-          {links.map(({ id, text, url }) => (
+          {links
+            .filter(l => !l.adminOnly || (userInfo && userInfo.isAdmin))
+            .map(({ id, text, url }) => (
             <li key={id}>
               <NavItem to={url} onClick={closeSidebar}>
                 {text}
