@@ -1,11 +1,15 @@
-//  export const frontend_server = "http://localhost:3000";
-export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
-// export const frontend_server = "https://glowing-space-spoon-6q67564jjfx6qw-3000.app.github.dev";
+export const frontend_server =
+  process.env.REACT_APP_FRONTEND_URL || "https://ligaespanolaaoe2.netlify.app";
+export const backend_server_v3 =
+  process.env.REACT_APP_BACKEND_URL || "https://lea-be-3-b751e0637183.herokuapp.com";
 
+//  export const frontend_server = "http://localhost:3000";
+// export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
+// export const frontend_server = "https://glowing-space-spoon-6q67564jjfx6qw-3000.app.github.dev";
 // export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-export const backend_server_v3 = "http://127.0.0.1:8000";
+// export const backend_server_v3 = "http://127.0.0.1:8000";
 //export const backend_server_v3 = "https://leabe3.azurewebsites.net";
-// export const backend_server_v3 = "https://ubiquitous-trout-x76qp6v6v2697g-8000.app.github.dev";
+// export const backend_server_v3 = "https://ubiquitous-trout-x76qp6v6v2697g-8000.app.github.dev"; 
 
 export const links = [
   {
