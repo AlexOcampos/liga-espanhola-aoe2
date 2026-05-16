@@ -12,6 +12,15 @@ const SORT_FIELDS = [
   { key: "maxElo", label: "Elo máx" },
 ];
 
+const getInitialAvatar = (name) => {
+  const initial = (name || "?")[0].toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+    <rect width="28" height="28" rx="14" fill="#3a3a4a"/>
+    <text x="14" y="14" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.6)" font-family="sans-serif" font-size="14" font-weight="600">${initial}</text>
+  </svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+};
+
 const LeaderboardPage = () => {
   const { user } = useNavContext();
 
@@ -26,6 +35,7 @@ const LeaderboardPage = () => {
   const [selectedClanId, setSelectedClanId] = useState(null);
   const [selectedComunidadId, setSelectedComunidadId] = useState(null);
   const [openPopover, setOpenPopover] = useState(null);
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
 
   const [debugOpen, setDebugOpen] = useState(false);
   const [syncHistory, setSyncHistory] = useState([]);
@@ -363,6 +373,14 @@ const LeaderboardPage = () => {
         )}
 
         <FilterBar ref={popoverRef}>
+          <DiscBtn
+            $active={showDisclaimer}
+            onClick={() => setShowDisclaimer((s) => !s)}
+            title="Cómo se calcula el ranking"
+          >
+            ⓘ
+          </DiscBtn>
+
           <PopoverAnchor>
             <ChipBtn
               $active={selectedClanId}
@@ -434,13 +452,15 @@ const LeaderboardPage = () => {
           )}
         </FilterBar>
 
-        <Disclaimer>
-          El ranking se ordena por <strong>Elo medio</strong> por defecto.
-          El Elo medio se calcula como la media de los últimos 50 partidas 1v1
-          sumado al Elo máximo, dividido entre 2.
-          Puedes cambiar el orden pinchando en las columnas.
-          Los jugadores sin datos aparecen al final.
-        </Disclaimer>
+        {showDisclaimer && (
+          <Explanation>
+            El ranking se ordena por <strong>Elo medio</strong> por defecto.
+            El Elo medio se calcula como la media de los últimos 50 partidas 1v1
+            sumado al Elo máximo, dividido entre 2.
+            Puedes cambiar el orden pinchando en las columnas.
+            Los jugadores sin datos aparecen al final.
+          </Explanation>
+        )}
         <TableWrapper>
           <Table>
             <thead>
@@ -470,6 +490,12 @@ const LeaderboardPage = () => {
                           "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/default-avatar.png"
                         }
                         alt={entry.username}
+                        onError={(e) => {
+                          if (!e.target.dataset.fallback) {
+                            e.target.dataset.fallback = "1";
+                            e.target.src = getInitialAvatar(entry.username);
+                          }
+                        }}
                       />
                       <Username>{entry.username}</Username>
                     </PlayerLink>
@@ -532,7 +558,31 @@ const MetaText = styled.span`
   color: var(--v-fg-muted);
 `;
 
-const Disclaimer = styled.p`
+const DiscBtn = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--v-surface);
+  border: 1px solid
+    ${({ $active }) =>
+      $active ? "var(--v-mint)" : "rgba(255, 255, 255, 0.08)"};
+  border-radius: 50%;
+  color: ${({ $active }) =>
+    $active ? "var(--v-mint)" : "var(--v-fg-muted)"};
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    border-color: var(--v-mint);
+    color: var(--v-mint);
+    background: rgba(60, 255, 208, 0.04);
+  }
+`;
+
+const Explanation = styled.p`
   font-family: var(--v-font-body);
   font-size: 12px;
   color: var(--v-fg-muted);
@@ -546,12 +596,16 @@ const Disclaimer = styled.p`
 
 const PageTitle = styled.h1`
   font-family: var(--v-font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--v-fg-muted);
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--v-mint), #7c5cfc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin: 0;
+  line-height: 1.2;
 `;
 
 const FilterBar = styled.div`
