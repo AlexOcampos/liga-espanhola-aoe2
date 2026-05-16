@@ -1,10 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
-import { randomAvatar } from "../../../utils/constants";
+import { randomAvatar, comunidades } from "../../../utils/constants";
 import ImageWithFallback from "./ImageWithFallback";
 
-const PlayerInfo = ({ player, clanInfo, loadingClan }) => (
+const PlayerInfo = ({ player, clanInfo, loadingClan }) => {
+  const comunidad = player.comunidadAutonoma
+    ? comunidades.find(c => c.id === player.comunidadAutonoma)
+    : null;
+
+  return (
   <Container>
     <Avatar>
       <ImageWithFallback
@@ -23,8 +28,12 @@ const PlayerInfo = ({ player, clanInfo, loadingClan }) => (
     {clanInfo && !loadingClan && (
       <ClanIcon src={clanInfo.image} alt={clanInfo.name} title={clanInfo.name} />
     )}
+    {comunidad && (
+      <ComunidadIcon src={comunidad.flagUrl} alt={comunidad.name} title={comunidad.name} />
+    )}
   </Container>
-);
+  );
+};
 
 const Container = styled.div`
   display: flex;
@@ -80,6 +89,14 @@ const DiscordName = styled.span`
 `;
 
 const ClanIcon = styled.img`
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+`;
+
+const ComunidadIcon = styled.img`
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;

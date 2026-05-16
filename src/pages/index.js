@@ -36,6 +36,7 @@ import TournamentInfo from "./TournamentInfo";
 import AdminTournamentDetails from "./AdminTournamentDetails";
 import T7DivisionListPage from "./T7DivisionListPage";
 import ModManagementPage from "./ModManagementPage";
+import LeaderboardPage from "./LeaderboardPage";
 
 export {
   About,
@@ -76,4 +77,5 @@ export {
   Temp5PlayoffPage,
   TournamentInfo,
   T7DivisionListPage,
+  LeaderboardPage,
 };

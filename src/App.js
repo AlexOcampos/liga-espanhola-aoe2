@@ -38,6 +38,7 @@ import {
   TournamentInfo,
   T7DivisionListPage,
   AdminTournamentMatches,
+  LeaderboardPage,
 } from "./pages/index";
 import { StyledEngineProvider } from "@mui/material/styles";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
@@ -68,6 +69,7 @@ function App() {
             <Route exact path="/profile" element={<Profile />} />
             <Route exact path="/player/:playerId" element={<Profile />} />
             <Route exact path="/about" element={<About />} />
+            <Route exact path="/leaderboard" element={<LeaderboardPage />} />
             <Route exact path="/donations" element={<Donations />} />
             <Route exact path="/hall-of-fame" element={<HallOfFamePage />} />
             <Route

@@ -18,6 +18,8 @@ import MatchList from "../components/profile/MatchList";
 import EditProfileSection from "../components/profile/EditProfileSection";
 import UsernameEditModal from "../components/profile/UsernameEditModal";
 import ClanSelectorModal from "../components/profile/ClanSelectorModal";
+import ComunidadSelectorModal from "../components/profile/ComunidadSelectorModal";
+import { comunidades } from "../utils/constants";
 
 const Profile = () => {
   const { playerId } = useParams();
@@ -28,9 +30,11 @@ const Profile = () => {
   const [editUsername, setEditUsername] = useState(false);
   const [username, setUsername] = useState("");
   const [showClanSelector, setShowClanSelector] = useState(false);
+  const [showComunidadSelector, setShowComunidadSelector] = useState(false);
   const [showAvatarEdit, setShowAvatarEdit] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState("");
   const [selectedClanId, setSelectedClanId] = useState(-1);
+  const [comunidadAutonoma, setComunidadAutonoma] = useState("");
 
   const {
     loading: loadingPlayer,
@@ -69,6 +73,7 @@ const Profile = () => {
       setUsername(playerData.username || "");
       setAvatarUrl(playerData.discordAvatarURL || "");
       setSelectedClanId(playerData.clanId || -1);
+      setComunidadAutonoma(playerData.comunidadAutonoma || "");
     }
   }, [playerData]);
 
@@ -150,6 +155,24 @@ const Profile = () => {
     }
   };
 
+  const saveComunidad = async () => {
+    if (!access_token) {
+      console.error("Es necesario iniciar sesión para guardar la comunidad");
+      return;
+    }
+    const config = { headers: { Authorization: `Bearer ${access_token}` } };
+    const data = { ...playerData, comunidadAutonoma };
+    try {
+      const response = await axios.post(api_v3_user_detail_update(), data, config);
+      if (response.status === 200) {
+        await refreshUser();
+        setShowComunidadSelector(false);
+      }
+    } catch (error) {
+      console.error("Error al guardar la comunidad:", error);
+    }
+  };
+
   if (loadingPlayer) {
     return (
       <Canvas>
@@ -207,6 +230,15 @@ const Profile = () => {
         error={errorClans}
       />
 
+      <ComunidadSelectorModal
+        isOpen={showComunidadSelector}
+        onClose={() => setShowComunidadSelector(false)}
+        comunidades={comunidades}
+        selectedComunidadId={comunidadAutonoma}
+        onSelectComunidad={setComunidadAutonoma}
+        onSave={saveComunidad}
+      />
+
       {showAvatarEdit && (
         <AvatarModalOverlay onClick={() => setShowAvatarEdit(false)}>
           <AvatarModalBody onClick={(e) => e.stopPropagation()}>
@@ -238,6 +270,7 @@ const Profile = () => {
                 ...playerData,
                 username,
                 clanId: isPublicProfile ? playerData.clanId : selectedClanId,
+                comunidadAutonoma: isPublicProfile ? playerData.comunidadAutonoma : comunidadAutonoma,
               }}
               loadingPlayer={false}
               errorPlayer={false}
@@ -256,6 +289,7 @@ const Profile = () => {
             <EditProfileSection
               onEditUsername={() => setEditUsername(true)}
               onEditClan={() => setShowClanSelector(true)}
+              onEditComunidad={() => setShowComunidadSelector(true)}
               onLogout={handleLogoutClick}
             />
           </Section>

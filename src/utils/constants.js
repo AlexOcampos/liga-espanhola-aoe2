@@ -2,8 +2,8 @@
 export const frontend_server = "https://ligaespanolaaoe2.netlify.app";
 // export const frontend_server = "https://glowing-space-spoon-6q67564jjfx6qw-3000.app.github.dev";
 
-export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
-// export const backend_server_v3 = "http://127.0.0.1:8000";
+// export const backend_server_v3 = "https://lea-be-3-b751e0637183.herokuapp.com";
+export const backend_server_v3 = "http://127.0.0.1:8000";
 //export const backend_server_v3 = "https://leabe3.azurewebsites.net";
 // export const backend_server_v3 = "https://ubiquitous-trout-x76qp6v6v2697g-8000.app.github.dev";
 
@@ -22,6 +22,11 @@ export const links = [
     id: 3,
     text: "quienes somos",
     url: "/about",
+  },
+  {
+    id: 4,
+    text: "Ranking",
+    url: "/leaderboard",
   },
 ];
 export const divisionesT3 = [
@@ -862,6 +867,28 @@ export const clans = [
     name: "Otro clan",
     image: "other-clan.png",
   },
+];
+
+export const comunidades = [
+  { id: "andalucia", name: "Andalucía", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/andalucia.png" },
+  { id: "aragon", name: "Aragón", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/aragon.png" },
+  { id: "asturias", name: "Principado de Asturias", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/asturias.png" },
+  { id: "baleares", name: "Islas Baleares", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/baleares.png" },
+  { id: "canarias", name: "Canarias", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/canarias.png" },
+  { id: "cantabria", name: "Cantabria", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/cantabria.png" },
+  { id: "castilla-mancha", name: "Castilla-La Mancha", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/castilla-mancha.png" },
+  { id: "castilla-leon", name: "Castilla y León", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/castilla-leon.png" },
+  { id: "cataluna", name: "Cataluña", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/cataluna.png" },
+  { id: "ceuta", name: "Ceuta", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/ceuta.png" },
+  { id: "extremadura", name: "Extremadura", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/extremadura.png" },
+  { id: "galicia", name: "Galicia", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/galicia.png" },
+  { id: "madrid", name: "Comunidad de Madrid", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/madrid.png" },
+  { id: "melilla", name: "Melilla", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/melilla.png" },
+  { id: "murcia", name: "Región de Murcia", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/murcia.png" },
+  { id: "navarra", name: "Comunidad Foral de Navarra", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/navarra.png" },
+  { id: "pais-vasco", name: "País Vasco", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/pais-vasco.png" },
+  { id: "rioja", name: "La Rioja", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/rioja.png" },
+  { id: "valencia", name: "Comunidad Valenciana", flagUrl: "https://alexocampos.github.io/liga-espanhola-aoe2-static/flags/comunidades/valencia.png" },
 ];
 
 export const draftT5 = {
@@ -3345,6 +3372,8 @@ export const api_v3_update_player_tournament_status_admin = (
   `${backend_server_v3}/api/v1/player/${playerId}/tournament/${tournamentId}/status`;
 export const api_v3_get_aoe2_player_info = (playerId) =>
   `${backend_server_v3}/api/v1/player/${playerId}/aoe2info`;
+export const api_v3_leaderboard = () =>
+  `${backend_server_v3}/api/v1/player/leaderboard`;
 
 // User APIs
 export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;

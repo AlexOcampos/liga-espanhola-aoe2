@@ -2,7 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import { FaPen, FaSignOutAlt } from "react-icons/fa";
 
-const EditProfileSection = ({ onEditUsername, onEditClan, onLogout }) => (
+const EditProfileSection = ({ onEditUsername, onEditClan, onEditComunidad, onLogout }) => (
   <Grid>
     <ActionRow onClick={onEditUsername}>
       <ActionIcon><FaPen /></ActionIcon>
@@ -13,6 +13,12 @@ const EditProfileSection = ({ onEditUsername, onEditClan, onLogout }) => (
     <ActionRow onClick={onEditClan}>
       <ActionIcon><FaPen /></ActionIcon>
       <ActionLabel>EDITAR CLAN</ActionLabel>
+      <ActionArrow>→</ActionArrow>
+    </ActionRow>
+    <Divider />
+    <ActionRow onClick={onEditComunidad}>
+      <ActionIcon><FaPen /></ActionIcon>
+      <ActionLabel>EDITAR COMUNIDAD</ActionLabel>
       <ActionArrow>→</ActionArrow>
     </ActionRow>
     <Divider />
