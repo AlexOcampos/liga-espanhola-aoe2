@@ -267,6 +267,17 @@ const LeaderboardPage = () => {
     });
   }, [sortedEntries, selectedClanId, selectedComunidadId]);
 
+  const insights = useMemo(() => {
+    const with7d = entries.filter(e => e.eloChange7d != null && e.eloChange7d !== 0);
+    const with24h = entries.filter(e => e.eloChange24h != null && e.eloChange24h !== 0);
+    return {
+      gainers7d: [...with7d].sort((a, b) => b.eloChange7d - a.eloChange7d).slice(0, 3),
+      losers7d:  [...with7d].sort((a, b) => a.eloChange7d - b.eloChange7d).slice(0, 3),
+      gainer24h: [...with24h].sort((a, b) => b.eloChange24h - a.eloChange24h).slice(0, 1),
+      loser24h:  [...with24h].sort((a, b) => a.eloChange24h - b.eloChange24h).slice(0, 1),
+    };
+  }, [entries]);
+
   const selectedClan = selectedClanId
     ? clans.find((c) => c.clanId === selectedClanId)
     : null;
@@ -491,6 +502,77 @@ const LeaderboardPage = () => {
             Los jugadores sin datos aparecen al final.
           </Explanation>
         )}
+        <InsightsSection>
+          <InsightCard>
+            <InsightHeader>
+              <InsightArrow $positive>↗</InsightArrow>
+              <span>Subida 7d</span>
+            </InsightHeader>
+            <InsightList>
+              {insights.gainers7d.length > 0 ? insights.gainers7d.map((player, i) => (
+                <InsightRow key={player.playerId}>
+                  <InsightPos>{i + 1}</InsightPos>
+                  <PlayerLink to={`/player/${player.playerId}`}>
+                    <InsightName>{player.username}</InsightName>
+                  </PlayerLink>
+                  <InsightValue $positive>+{player.eloChange7d}</InsightValue>
+                </InsightRow>
+              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+            </InsightList>
+          </InsightCard>
+
+          <InsightCard>
+            <InsightHeader>
+              <InsightArrow>↘</InsightArrow>
+              <span>Bajada 7d</span>
+            </InsightHeader>
+            <InsightList>
+              {insights.losers7d.length > 0 ? insights.losers7d.map((player, i) => (
+                <InsightRow key={player.playerId}>
+                  <InsightPos>{i + 1}</InsightPos>
+                  <PlayerLink to={`/player/${player.playerId}`}>
+                    <InsightName>{player.username}</InsightName>
+                  </PlayerLink>
+                  <InsightValue>{player.eloChange7d}</InsightValue>
+                </InsightRow>
+              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+            </InsightList>
+          </InsightCard>
+
+          <InsightCard>
+            <InsightHeader>
+              <InsightArrow $positive>↗</InsightArrow>
+              <span>Subida 24h</span>
+            </InsightHeader>
+            <InsightList>
+              {insights.gainer24h.length > 0 ? insights.gainer24h.map((player) => (
+                <InsightRow key={player.playerId}>
+                  <PlayerLink to={`/player/${player.playerId}`}>
+                    <InsightName $strong>{player.username}</InsightName>
+                  </PlayerLink>
+                  <InsightValue $positive $large>+{player.eloChange24h}</InsightValue>
+                </InsightRow>
+              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+            </InsightList>
+          </InsightCard>
+
+          <InsightCard>
+            <InsightHeader>
+              <InsightArrow>↘</InsightArrow>
+              <span>Bajada 24h</span>
+            </InsightHeader>
+            <InsightList>
+              {insights.loser24h.length > 0 ? insights.loser24h.map((player) => (
+                <InsightRow key={player.playerId}>
+                  <PlayerLink to={`/player/${player.playerId}`}>
+                    <InsightName $strong>{player.username}</InsightName>
+                  </PlayerLink>
+                  <InsightValue $large>{player.eloChange24h}</InsightValue>
+                </InsightRow>
+              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+            </InsightList>
+          </InsightCard>
+        </InsightsSection>
         <TableWrapper>
           <Table>
             <thead>
@@ -1161,6 +1243,98 @@ const DebugError = styled.p`
   font-size: 10px;
   color: #ff4d6a;
   margin: 0.25rem 0;
+`;
+
+const InsightsSection = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0.75rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const InsightCard = styled.div`
+  background: var(--v-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+`;
+
+const InsightHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-fg-muted);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+`;
+
+const InsightArrow = styled.span`
+  font-size: 12px;
+  line-height: 1;
+  color: ${(p) => (p.$positive ? "var(--v-mint)" : "#ff4d6a")};
+`;
+
+const InsightList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+`;
+
+const InsightRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 12px;
+  line-height: 1.4;
+  min-width: 0;
+`;
+
+const InsightPos = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  color: var(--v-fg-muted);
+  min-width: 14px;
+  text-align: right;
+  flex-shrink: 0;
+`;
+
+const InsightName = styled.span`
+  font-weight: ${(p) => (p.$strong ? 600 : 500)};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+`;
+
+const InsightValue = styled.span`
+  font-family: var(--v-font-mono);
+  font-weight: 700;
+  font-size: ${(p) => (p.$large ? "13px" : "11px")};
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: ${(p) => (p.$positive ? "var(--v-mint)" : "#ff4d6a")};
+`;
+
+const InsightEmpty = styled.span`
+  font-size: 11px;
+  color: var(--v-fg-muted);
+  font-style: italic;
 `;
 
 export default LeaderboardPage;
