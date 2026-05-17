@@ -2,17 +2,24 @@ import React, { useEffect, useState, useMemo, useRef, useCallback } from "react"
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { Tooltip } from "antd";
 import { api_v3_leaderboard, api_v3_list_of_clans, api_v3_sync_history, api_v3_sync_kill, api_v3_sync_force_cancel, api_v3_jobs_unlock, comunidades } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { Loading } from "../components";
 
 const SORT_FIELDS = [
-  { key: "avgElo", label: "Elo medio" },
+  { key: "avgElo", label: "Rating" },
   { key: "currentElo", label: "Elo actual" },
-  { key: "maxElo", label: "Elo máx" },
   { key: "eloChange24h", label: "Elo 24h" },
   { key: "eloChange7d", label: "Elo 7d" },
 ];
+
+const TOOLTIPS = {
+  avgElo: "Media de los últimos 50 1v1 y Elo máximo, dividido entre 2",
+  currentElo: "Elo actual y Elo máximo histórico alcanzado",
+  eloChange24h: "Cambio de Elo en las últimas 24 horas",
+  eloChange7d: "Cambio de Elo en los últimos 7 días",
+};
 
 const getInitialAvatar = (name) => {
   const initial = (name || "?")[0].toUpperCase();
@@ -130,7 +137,14 @@ const LeaderboardPage = () => {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return iso.slice(0, 19).replace("T", " ");
     const pad = (n) => String(n).padStart(2, "0");
-    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    const parts = new Intl.DateTimeFormat("es", {
+      timeZone: "Europe/Madrid",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(d);
+    const get = (type) => parts.find((p) => p.type === type).value;
+    return `${get("day")}/${get("month")}/${get("year")} ${get("hour")}:${get("minute")}:${get("second")}`;
   };
 
   const fmtDuration = (seconds) => {
@@ -350,7 +364,7 @@ const LeaderboardPage = () => {
                 <tbody>
                   {syncHistory.map((h) => (
                     <tr key={h.id}>
-                      <DebugTd>{fmtLocalTime(h.startedAt)}</DebugTd>
+                      <DebugTd>{`${fmtLocalTime(h.startedAt)} - ${h.finishedAt ? fmtLocalTime(h.finishedAt) : ""}`}</DebugTd>
                       <DebugTd>{runningElapsed(h)}</DebugTd>
                       <DebugTd>
                         <StatusBadge $status={h.status}>
@@ -470,8 +484,8 @@ const LeaderboardPage = () => {
 
         {showDisclaimer && (
           <Explanation>
-            El ranking se ordena por <strong>Elo medio</strong> por defecto.
-            El Elo medio se calcula como la media de los últimos 50 partidas 1v1
+            El ranking se ordena por <strong>Rating</strong> por defecto.
+            El Rating se calcula como la media de los últimos 50 partidas 1v1
             sumado al Elo máximo, dividido entre 2.
             Puedes cambiar el orden pinchando en las columnas.
             Los jugadores sin datos aparecen al final.
@@ -481,18 +495,30 @@ const LeaderboardPage = () => {
           <Table>
             <thead>
               <tr>
-                <Th>#</Th>
-                <Th>Jugador</Th>
+                <Th>
+                  <Tooltip title="Posición actual en el ranking">#</Tooltip>
+                </Th>
+                <Th>
+                  <Tooltip title="Nombre, clan y comunidad autónoma del jugador">Jugador</Tooltip>
+                </Th>
                 {SORT_FIELDS.map(({ key, label }) => (
                   <Th key={key} clickable onClick={() => handleSort(key)}>
-                    {label}
-                    {sortField === key && (
-                      <SortArrow>{sortDir === "desc" ? " ▼" : " ▲"}</SortArrow>
-                    )}
+                    <Tooltip title={TOOLTIPS[key]}>
+                      {label}
+                      {sortField === key && (
+                        <SortArrow>{sortDir === "desc" ? " ▼" : " ▲"}</SortArrow>
+                      )}
+                    </Tooltip>
                   </Th>
                 ))}
-                <Th>Últ. partida</Th>
-                <Th>Últimas 10</Th>
+                <Th>
+                  <Tooltip title="Tiempo desde la última partida registrada">Últ. partida</Tooltip>
+                </Th>
+                <Th>
+                  <Tooltip title="Resultados de las últimas 10 partidas (verde: victoria, rojo: derrota, gris: sin datos)">
+                    Últimas 10
+                  </Tooltip>
+                </Th>
               </tr>
             </thead>
             <tbody>

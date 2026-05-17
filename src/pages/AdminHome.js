@@ -15,6 +15,7 @@ import {
   FiShield,
   FiChevronDown,
   FiShuffle,
+  FiGitMerge,
 } from "react-icons/fi";
 import axios from "axios";
 import {
@@ -430,6 +431,15 @@ const AdminHome = () => {
                 <GeneralDesc>Gestionar moderadores de la plataforma</GeneralDesc>
               </GeneralText>
             </GeneralCard>
+            {user.isSuperAdmin && (
+              <GeneralCard to="/admin/merge-players" style={{ marginTop: "0.5rem" }}>
+                <GeneralIcon><FiGitMerge /></GeneralIcon>
+                <GeneralText>
+                  <GeneralTitle>MERGE JUGADORES</GeneralTitle>
+                  <GeneralDesc>Fusionar cuentas duplicadas de un mismo usuario</GeneralDesc>
+                </GeneralText>
+              </GeneralCard>
+            )}
           </GeneralSection>
         )}
 

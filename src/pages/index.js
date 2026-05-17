@@ -6,6 +6,7 @@ import AdminGroupPlayers from "./AdminGroupPlayers";
 import AdminGroups from "./AdminGroups";
 import AdminHallOfFame from "./AdminHallOfFame";
 import AdminHome from "./AdminHome";
+import AdminMergePlayers from "./AdminMergePlayers";
 import AdminMatches from "./AdminMatches";
 import AdminRegistrations from "./AdminRegistrations";
 import AdminTournamentMatches from "./AdminTournamentMatches";
@@ -47,6 +48,7 @@ export {
   AdminCreateGroups,
   AdminHallOfFame,
   AdminHome,
+  AdminMergePlayers,
   AdminMatches,
   AdminRegistrations,
   AdminTournamentMatches,

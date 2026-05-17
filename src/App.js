@@ -12,6 +12,7 @@ import {
   AdminHallOfFame,
   AdminHome,
   AdminMatches,
+  AdminMergePlayers,
   AdminRegistrations,
   AdminTournamentDetails,
   BigAnnouncement,
@@ -164,6 +165,7 @@ function App() {
               element={<AdminGroupPlayers />}
             />
             <Route exact path="/admin/mods" element={<ModManagementPage />} />
+            <Route exact path="/admin/merge-players" element={<AdminMergePlayers />} />
             <Route
               exact
               path="/admin/tournament/:tournamentId/hall-of-fame"
