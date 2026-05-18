@@ -31,7 +31,6 @@ export const links = [
     id: 4,
     text: "Leaderboard",
     url: "/leaderboard",
-    adminOnly: true,
   },
 ];
 export const divisionesT3 = [

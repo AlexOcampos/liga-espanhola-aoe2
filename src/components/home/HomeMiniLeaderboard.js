@@ -6,6 +6,7 @@ import { api_v3_leaderboard } from "../../utils/constants";
 
 const HomeMiniLeaderboard = () => {
   const [entries, setEntries] = useState([]);
+  const [allItems, setAllItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -18,6 +19,7 @@ const HomeMiniLeaderboard = () => {
         if (!cancelled) {
           const data = res.data || {};
           const items = data.items || [];
+          setAllItems(items);
           setEntries(items.slice(0, 10));
           setError(false);
         }
@@ -30,6 +32,18 @@ const HomeMiniLeaderboard = () => {
     fetchData();
     return () => { cancelled = true; };
   }, []);
+
+  const onFire = React.useMemo(() => {
+    const valid = allItems.filter(e => e.eloChange24h != null && e.eloChange24h > 0);
+    if (valid.length === 0) return null;
+    return valid.reduce((a, b) => (a.eloChange24h > b.eloChange24h ? a : b));
+  }, [allItems]);
+
+  const titanic = React.useMemo(() => {
+    const valid = allItems.filter(e => e.eloChange24h != null && e.eloChange24h < 0);
+    if (valid.length === 0) return null;
+    return valid.reduce((a, b) => (a.eloChange24h < b.eloChange24h ? a : b));
+  }, [allItems]);
 
   const getInitialAvatar = (name) => {
     const initial = (name || "?")[0].toUpperCase();
@@ -87,6 +101,67 @@ const HomeMiniLeaderboard = () => {
             </Row>
           ))}
         </List>
+      )}
+
+      {!loading && !error && allItems.length > 0 && (
+        <StatsRow>
+          <StatCard>
+            <StatLabel>
+              <FireIcon>▲</FireIcon> ON FIRE
+            </StatLabel>
+            {onFire ? (
+              <StatPlayer>
+                <StatAvatar
+                  src={
+                    onFire.discordAvatarURL ||
+                    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/default-avatar.png"
+                  }
+                  alt={onFire.username}
+                  onError={(e) => {
+                    if (!e.target.dataset.fallback) {
+                      e.target.dataset.fallback = "1";
+                      e.target.src = getInitialAvatar(onFire.username);
+                    }
+                  }}
+                />
+                <StatName to={`/player/${onFire.playerId}`}>
+                  {onFire.username}
+                </StatName>
+                <StatChange $positive>+{onFire.eloChange24h}</StatChange>
+              </StatPlayer>
+            ) : (
+              <StatEmpty>—</StatEmpty>
+            )}
+          </StatCard>
+          <StatCard>
+            <StatLabel>
+              <IceIcon>▼</IceIcon> TITANIC
+            </StatLabel>
+            {titanic ? (
+              <StatPlayer>
+                <StatAvatar
+                  src={
+                    titanic.discordAvatarURL ||
+                    "https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/default-avatar.png"
+                  }
+                  alt={titanic.username}
+                  onError={(e) => {
+                    if (!e.target.dataset.fallback) {
+                      e.target.dataset.fallback = "1";
+                      e.target.src = getInitialAvatar(titanic.username);
+                    }
+                  }}
+                />
+                <StatName to={`/player/${titanic.playerId}`}>
+                  {titanic.username}
+                </StatName>
+                <StatChange $negative>{titanic.eloChange24h}</StatChange>
+              </StatPlayer>
+            ) : (
+              <StatEmpty>—</StatEmpty>
+            )}
+          </StatCard>
+        </StatsRow>
       )}
     </Wrapper>
   );
@@ -226,6 +301,94 @@ const StateText = styled.p`
   text-align: center;
   padding: 2rem 0;
   margin: auto;
+`;
+
+const StatsRow = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+`;
+
+const StatCard = styled.div`
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 0.6rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+`;
+
+const StatLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--v-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+`;
+
+const FireIcon = styled.span`
+  font-size: 10px;
+  color: #ff6b35;
+`;
+
+const IceIcon = styled.span`
+  font-size: 10px;
+  color: #4fc3f7;
+`;
+
+const StatPlayer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+`;
+
+const StatAvatar = styled.img`
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+`;
+
+const StatName = styled(Link)`
+  font-family: var(--v-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v-white);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--v-mint);
+  }
+`;
+
+const StatChange = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: ${({ $positive, $negative }) =>
+    $positive ? "#ff6b35" : $negative ? "#4fc3f7" : "var(--v-secondary)"};
+`;
+
+const StatEmpty = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  color: var(--v-secondary);
 `;
 
 export default HomeMiniLeaderboard;
