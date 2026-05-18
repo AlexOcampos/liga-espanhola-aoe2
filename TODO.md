@@ -3,3 +3,4 @@
 [x] Runner de github actions
 [ ] Securizar endpoints admin
 [ ] Refactor página partido
+[ ] Heatmap profile jugador

@@ -115,7 +115,6 @@ const Title = styled.h1`
   letter-spacing: 1.07px;
   color: var(--v-white);
   margin: 0 0 1.25rem 0;
-  max-width: 800px;
 `;
 
 const Subtitle = styled.p`
@@ -125,7 +124,6 @@ const Subtitle = styled.p`
   line-height: 1.6;
   color: var(--v-secondary);
   margin: 0 0 2rem 0;
-  max-width: 600px;
 `;
 
 const Actions = styled.div`

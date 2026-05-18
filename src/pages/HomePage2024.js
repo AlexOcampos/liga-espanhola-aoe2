@@ -12,6 +12,7 @@ import {
   HomeDivisions,
   HomePlayoffs,
   HomeCalendar,
+  HomeMiniLeaderboard,
 } from "../components";
 import { useNavContext } from "../context/nav_context";
 
@@ -289,18 +290,19 @@ const HomePage2024 = () => {
         </Banner>
       )}
 
-      {/* Hero + Support sidebar */}
+      {/* Hero + Leaderboard top row */}
       <TopRow>
-        <HeroWrap>
+        <HeroCol>
           <HomeHero
             tournament={tournament}
             currentTournamentId={currentTournamentId}
             isPrivateAdminView={isPrivateAdminView}
           />
-        </HeroWrap>
-        <SupportWrap>
-          <HomeSupport />
-        </SupportWrap>
+          <HomeSupport layout="horizontal" />
+        </HeroCol>
+        <LeaderboardCol>
+          <HomeMiniLeaderboard />
+        </LeaderboardCol>
       </TopRow>
 
       {/* Ticker: próximos partidos */}
@@ -313,13 +315,13 @@ const HomePage2024 = () => {
         <HomeClans tournamentId={currentTournamentId} />
       </SectionBlock>
 
-      {/* Divisions */}
+      {/* Divisiones */}
       {showCompetition && (
         <SectionBlock>
           {divisionsInProgress ? (
             <Loading />
           ) : divisionsCompleted && !divisionsError && !divisionsInProgress ? (
-            <HomeDivisions divisions={divisions} />
+            <HomeDivisions divisions={divisions} tournamentName={tournament.name} />
           ) : null}
         </SectionBlock>
       )}
@@ -369,26 +371,30 @@ const Canvas = styled.main`
 
 const TopRow = styled.div`
   display: flex;
-  gap: 1rem;
-  align-items: flex-start;
+  gap: 1.5rem;
+  align-items: stretch;
   max-width: 1280px;
   margin: 0 auto;
 
-  @media (max-width: 800px) {
+  @media (max-width: 1000px) {
     flex-direction: column;
   }
 `;
 
-const HeroWrap = styled.div`
-  flex: 1;
+const HeroCol = styled.div`
+  flex: 2;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 `;
 
-const SupportWrap = styled.div`
-  flex: 0 0 260px;
+const LeaderboardCol = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
 
-  @media (max-width: 800px) {
-    flex: 1;
+  @media (max-width: 1000px) {
     width: 100%;
   }
 `;

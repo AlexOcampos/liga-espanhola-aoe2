@@ -52,6 +52,7 @@ import HomeDivisions from "./home/HomeDivisions";
 import HomePlayoffs from "./home/HomePlayoffs";
 import HomeCalendar from "./home/HomeCalendar";
 import HomeTicker from "./home/HomeTicker";
+import HomeMiniLeaderboard from "./home/HomeMiniLeaderboard";
 import HomeClans from "./home/HomeClans";
 import RegisterTournamentOk from "./registerTournament/RegisterTournamentOk";
 import PlayerProfileCard from "./match/components/PlayerProfileCard";
@@ -88,6 +89,7 @@ export {
   HomeTicker,
   HomeClans,
   HomeDivisions,
+  HomeMiniLeaderboard,
   HomePlayoffs,
   HomeCalendar,
   ImageWithFallback,

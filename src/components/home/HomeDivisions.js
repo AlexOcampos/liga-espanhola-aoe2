@@ -4,7 +4,13 @@ import styled from "styled-components";
 
 const TILE_COLORS = ["mint", "uv", "gold", "yellow", "pink", "orange", "blue", "mint"];
 
-const HomeDivisions = ({ divisions }) => {
+const HomeDivisions = ({ divisions, tournamentName }) => {
+  const seasonLabel = React.useMemo(() => {
+    if (!tournamentName) return "TEMPORADA";
+    const match = tournamentName.match(/Temporada\s*(\d+)/i);
+    if (match) return `TEMPORADA ${match[1]}`;
+    return "TEMPORADA";
+  }, [tournamentName]);
   const navigate = useNavigate();
 
   const handleClick = (division) => {
@@ -21,7 +27,7 @@ const HomeDivisions = ({ divisions }) => {
 
   return (
     <Wrapper className="v-anim-fade-up v-delay-2">
-      <SectionLabel>COMPETICIÓN</SectionLabel>
+      <SectionLabel>{seasonLabel}</SectionLabel>
       <SectionTitle>DIVISIONES</SectionTitle>
       <Grid>
         {divisions.map((division, i) => (

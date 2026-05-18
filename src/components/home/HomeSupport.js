@@ -5,9 +5,11 @@ import { SlPaypal } from "react-icons/sl";
 import { LiaDiscord } from "react-icons/lia";
 import { discordUrl } from "../../utils/constants";
 
-const HomeSupport = () => {
+const HomeSupport = ({ layout = "vertical" }) => {
+  const isHorizontal = layout === "horizontal";
+
   return (
-    <Wrapper className="v-anim-fade-up v-delay-3">
+    <Wrapper $horizontal={isHorizontal} className="v-anim-fade-up v-delay-3">
       <Card className="v-card-accent gold">
         <IconWrap><SlPaypal /></IconWrap>
         <CardTitle>AYÚDANOS</CardTitle>
@@ -41,9 +43,13 @@ const HomeSupport = () => {
 
 const Wrapper = styled.aside`
   display: flex;
-  flex-direction: column;
+  flex-direction: ${({ $horizontal }) => ($horizontal ? "row" : "column")};
   gap: 0.75rem;
   opacity: 0;
+
+  @media (max-width: 700px) {
+    flex-direction: column;
+  }
 `;
 
 const Card = styled.div`
@@ -52,6 +58,7 @@ const Card = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  flex: 1;
 `;
 
 const IconWrap = styled.div`

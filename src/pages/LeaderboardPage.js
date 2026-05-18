@@ -509,15 +509,19 @@ const LeaderboardPage = () => {
               <span>Subida 7d</span>
             </InsightHeader>
             <InsightList>
-              {insights.gainers7d.length > 0 ? insights.gainers7d.map((player, i) => (
+              {insights.gainers7d.length > 0 ? insights.gainers7d.map((player) => {
+                const c = comunidades.find(x => x.id === player.comunidadAutonoma);
+                return (
                 <InsightRow key={player.playerId}>
-                  <InsightPos>{i + 1}</InsightPos>
                   <PlayerLink to={`/player/${player.playerId}`}>
                     <InsightName>{player.username}</InsightName>
                   </PlayerLink>
+                  {c && <InsightFlag src={c.flagUrl} alt={c.name} />}
+                  {player.clanImage && <InsightClanLogo src={player.clanImage} alt={player.clanName} />}
                   <InsightValue $positive>+{player.eloChange7d}</InsightValue>
                 </InsightRow>
-              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+                );
+              }) : <InsightEmpty>Sin datos</InsightEmpty>}
             </InsightList>
           </InsightCard>
 
@@ -527,15 +531,19 @@ const LeaderboardPage = () => {
               <span>Bajada 7d</span>
             </InsightHeader>
             <InsightList>
-              {insights.losers7d.length > 0 ? insights.losers7d.map((player, i) => (
+              {insights.losers7d.length > 0 ? insights.losers7d.map((player) => {
+                const c = comunidades.find(x => x.id === player.comunidadAutonoma);
+                return (
                 <InsightRow key={player.playerId}>
-                  <InsightPos>{i + 1}</InsightPos>
                   <PlayerLink to={`/player/${player.playerId}`}>
                     <InsightName>{player.username}</InsightName>
                   </PlayerLink>
+                  {c && <InsightFlag src={c.flagUrl} alt={c.name} />}
+                  {player.clanImage && <InsightClanLogo src={player.clanImage} alt={player.clanName} />}
                   <InsightValue>{player.eloChange7d}</InsightValue>
                 </InsightRow>
-              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+                );
+              }) : <InsightEmpty>Sin datos</InsightEmpty>}
             </InsightList>
           </InsightCard>
 
@@ -545,14 +553,19 @@ const LeaderboardPage = () => {
               <span>Subida 24h</span>
             </InsightHeader>
             <InsightList>
-              {insights.gainer24h.length > 0 ? insights.gainer24h.map((player) => (
+              {insights.gainer24h.length > 0 ? insights.gainer24h.map((player) => {
+                const c = comunidades.find(x => x.id === player.comunidadAutonoma);
+                return (
                 <InsightRow key={player.playerId}>
                   <PlayerLink to={`/player/${player.playerId}`}>
                     <InsightName $strong>{player.username}</InsightName>
                   </PlayerLink>
+                  {c && <InsightFlag src={c.flagUrl} alt={c.name} />}
+                  {player.clanImage && <InsightClanLogo src={player.clanImage} alt={player.clanName} />}
                   <InsightValue $positive $large>+{player.eloChange24h}</InsightValue>
                 </InsightRow>
-              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+                );
+              }) : <InsightEmpty>Sin datos</InsightEmpty>}
             </InsightList>
           </InsightCard>
 
@@ -562,14 +575,19 @@ const LeaderboardPage = () => {
               <span>Bajada 24h</span>
             </InsightHeader>
             <InsightList>
-              {insights.loser24h.length > 0 ? insights.loser24h.map((player) => (
+              {insights.loser24h.length > 0 ? insights.loser24h.map((player) => {
+                const c = comunidades.find(x => x.id === player.comunidadAutonoma);
+                return (
                 <InsightRow key={player.playerId}>
                   <PlayerLink to={`/player/${player.playerId}`}>
                     <InsightName $strong>{player.username}</InsightName>
                   </PlayerLink>
+                  {c && <InsightFlag src={c.flagUrl} alt={c.name} />}
+                  {player.clanImage && <InsightClanLogo src={player.clanImage} alt={player.clanName} />}
                   <InsightValue $large>{player.eloChange24h}</InsightValue>
                 </InsightRow>
-              )) : <InsightEmpty>Sin datos</InsightEmpty>}
+                );
+              }) : <InsightEmpty>Sin datos</InsightEmpty>}
             </InsightList>
           </InsightCard>
         </InsightsSection>
@@ -1335,6 +1353,22 @@ const InsightEmpty = styled.span`
   font-size: 11px;
   color: var(--v-fg-muted);
   font-style: italic;
+`;
+
+const InsightFlag = styled.img`
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  object-fit: cover;
+  flex-shrink: 0;
+`;
+
+const InsightClanLogo = styled.img`
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 `;
 
 export default LeaderboardPage;
