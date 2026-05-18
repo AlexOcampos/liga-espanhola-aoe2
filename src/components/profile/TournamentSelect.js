@@ -2,20 +2,28 @@ import React from "react";
 import styled from "styled-components";
 import { FaCaretDown } from "react-icons/fa";
 
-const TournamentSelect = ({ tournaments, selectedId, onChange }) => (
-  <SelectContainer>
-    <Select value={selectedId || ""} onChange={onChange}>
-      {tournaments.map((tournament) => (
-        <option key={tournament.tournamentId} value={tournament.tournamentId}>
-          {tournament.name}
-        </option>
-      ))}
-    </Select>
-    <Caret>
-      <FaCaretDown />
-    </Caret>
-  </SelectContainer>
-);
+const TournamentSelect = ({ tournaments, selectedId, onChange }) => {
+  const sorted = [...tournaments].sort((a, b) => {
+    const numA = parseInt(a.name.match(/\d+/)?.[0] || "0");
+    const numB = parseInt(b.name.match(/\d+/)?.[0] || "0");
+    return numB - numA;
+  });
+
+  return (
+    <SelectContainer>
+      <Select value={selectedId || ""} onChange={onChange}>
+        {sorted.map((tournament) => (
+          <option key={tournament.tournamentId} value={tournament.tournamentId}>
+            {tournament.name}
+          </option>
+        ))}
+      </Select>
+      <Caret>
+        <FaCaretDown />
+      </Caret>
+    </SelectContainer>
+  );
+};
 
 const SelectContainer = styled.div`
   position: relative;
