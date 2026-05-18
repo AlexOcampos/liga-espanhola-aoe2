@@ -3388,7 +3388,8 @@ export const api_v3_jobs_unlock = () =>
   `${backend_server_v3}/api/v1/jobs/unlock`;
 export const api_v3_merge_players = () =>
   `${backend_server_v3}/api/v1/admin/merge-players`;
-
+export const api_v3_player_stats = (playerId) =>
+  `${backend_server_v3}/api/v1/player/${playerId}/stats`;
 // User APIs
 export const api_v3_user_detail = () => `${backend_server_v3}/api/v1/users/me`;
 export const api_v3_user_detail_update = () =>

@@ -4,6 +4,7 @@ import { useNavContext } from "../context/nav_context";
 import { useParams } from "react-router-dom";
 import {
   api_v3_user_detail_update,
+  api_v3_player_stats,
   frontend_server,
 } from "../utils/constants";
 import axios from "axios";
@@ -19,6 +20,7 @@ import EditProfileSection from "../components/profile/EditProfileSection";
 import UsernameEditModal from "../components/profile/UsernameEditModal";
 import ClanSelectorModal from "../components/profile/ClanSelectorModal";
 import ComunidadSelectorModal from "../components/profile/ComunidadSelectorModal";
+import PlayerStats from "../components/profile/PlayerStats";
 import { comunidades } from "../utils/constants";
 
 const Profile = () => {
@@ -35,6 +37,9 @@ const Profile = () => {
   const [avatarUrl, setAvatarUrl] = useState("");
   const [selectedClanId, setSelectedClanId] = useState(-1);
   const [comunidadAutonoma, setComunidadAutonoma] = useState("");
+
+  const [playerStats, setPlayerStats] = useState(null);
+  const [loadingStats, setLoadingStats] = useState(false);
 
   const {
     loading: loadingPlayer,
@@ -82,6 +87,16 @@ const Profile = () => {
       fetchMatchesByTournament(playerData.playerId, selectedTournamentId);
     }
   }, [selectedTournamentId, playerData, fetchMatchesByTournament]);
+
+  useEffect(() => {
+    if (!playerData) return;
+    const playerId = playerData.playerId;
+    setLoadingStats(true);
+    axios.get(api_v3_player_stats(playerId))
+      .then((res) => setPlayerStats(res.data))
+      .catch(() => {})
+      .finally(() => setLoadingStats(false));
+  }, [playerData]);
 
   const handleUsernameChange = (event) => {
     setUsername(event.target.value);
@@ -281,6 +296,11 @@ const Profile = () => {
               CAMBIAR AVATAR
             </AvatarEditHint>
           )}
+        </Section>
+
+        <Section>
+          <SectionHeader>ESTADÍSTICAS</SectionHeader>
+          <PlayerStats stats={playerStats} loading={loadingStats} />
         </Section>
 
         {!isPublicProfile && (
