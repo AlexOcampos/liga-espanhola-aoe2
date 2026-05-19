@@ -332,7 +332,7 @@ const Nav = () => {
                           <ResultName>{player.username}</ResultName>
                           <ResultDiscord>
                             <DiscordMini src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png" alt="" />
-                            {player.discordUsername.replace("#0", "")}
+                            {(player.discordUsername || "").replace("#0", "")}
                           </ResultDiscord>
                         </ResultInfo>
                       </ResultRow>
