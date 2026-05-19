@@ -462,7 +462,7 @@ const LeaderboardPage = () => {
             >
               {selectedComunidad ? (
                 <>
-                  <ChipIcon src={selectedComunidad.flagUrl} alt="" />
+                  <ChipIcon src={selectedComunidad.flagUrl} alt="" style={selectedComunidad.id === "valencia" ? { objectPosition: "15% center" } : {}} />
                   {selectedComunidad.name}
                 </>
               ) : (
@@ -479,7 +479,7 @@ const LeaderboardPage = () => {
                       $selected={selectedComunidadId === com.id}
                       onClick={() => handleComunidadClick(com.id)}
                     >
-                      <PopoverIcon src={com.flagUrl} alt={com.name} />
+                      <PopoverIcon src={com.flagUrl} alt={com.name} style={com.id === "valencia" ? { objectPosition: "15% center" } : {}} />
                       <PopoverName>{com.name}</PopoverName>
                     </PopoverItem>
                   ))}

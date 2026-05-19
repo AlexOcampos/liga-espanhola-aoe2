@@ -29,7 +29,7 @@ const PlayerInfo = ({ player, clanInfo, loadingClan }) => {
       <ClanIcon src={clanInfo.image} alt={clanInfo.name} title={clanInfo.name} />
     )}
     {comunidad && (
-      <ComunidadIcon src={comunidad.flagUrl} alt={comunidad.name} title={comunidad.name} />
+      <ComunidadIcon src={comunidad.flagUrl} alt={comunidad.name} title={comunidad.name} style={comunidad.id === "valencia" ? { objectPosition: "15% center" } : {}} />
     )}
   </Container>
   );

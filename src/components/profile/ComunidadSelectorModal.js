@@ -35,7 +35,7 @@ const ComunidadSelectorModal = ({
               $selected={com.id === selectedComunidadId}
               onClick={() => onSelectComunidad(com.id)}
             >
-              <FlagImage src={com.flagUrl} alt={com.name} />
+              <FlagImage src={com.flagUrl} alt={com.name} style={com.id === "valencia" ? { objectPosition: "15% center" } : {}} />
               <ComunidadName>{com.name}</ComunidadName>
             </ComunidadTile>
           ))}

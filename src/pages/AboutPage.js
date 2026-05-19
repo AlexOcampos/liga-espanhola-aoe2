@@ -22,11 +22,8 @@ const AboutPage = () => {
               la comunidad española de nuestro amado Age of Empires II.
             </Paragraph>
             <Paragraph>
-              Uno de nuestros grandes hitos ha sido lograr la organización de la
-              {`Liga Española de AoE2 que ya va por su ${current_season}ª temporada y cuenta con más`}
-              de 150 jugadores activos.
+              Uno de nuestros grandes hitos ha sido lograr la organización de la Liga Española de Age of Empires II, la Clan Wars o el TNE.
             </Paragraph>
-            <Paragraph>Otros torneos importantes son la Clan Wars o el TNE.</Paragraph>
             <SignOff>Bienvenidos y 14!</SignOff>
           </TextBlock>
           <LogoBlock>
