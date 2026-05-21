@@ -440,6 +440,15 @@ const AdminHome = () => {
                 </GeneralText>
               </GeneralCard>
             )}
+            {user.isSuperAdmin && (
+              <GeneralCard to="/admin/users" style={{ marginTop: "0.5rem" }}>
+                <GeneralIcon><FiUsers /></GeneralIcon>
+                <GeneralText>
+                  <GeneralTitle>GESTIÓN USUARIOS</GeneralTitle>
+                  <GeneralDesc>Administrar usuarios de la comunidad</GeneralDesc>
+                </GeneralText>
+              </GeneralCard>
+            )}
           </GeneralSection>
         )}
 

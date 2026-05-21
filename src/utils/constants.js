@@ -3386,6 +3386,8 @@ export const api_v3_sync_force_cancel = (recordId) =>
   `${backend_server_v3}/api/v1/jobs/sync-history/${recordId}/force-cancel`;
 export const api_v3_jobs_unlock = () =>
   `${backend_server_v3}/api/v1/jobs/unlock`;
+export const api_v3_sync_delete_all = () =>
+  `${backend_server_v3}/api/v1/jobs/sync-history`;
 export const api_v3_merge_players = () =>
   `${backend_server_v3}/api/v1/admin/merge-players`;
 export const api_v3_player_stats = (playerId) =>

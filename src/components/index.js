@@ -60,6 +60,7 @@ import StreamerMenu from "./match/components/StreamerMenu";
 import Aoe2InfoPopup from "./admin/registration/Aoe2InfoPopup";
 import TournamentMaps from "./TournamentMaps";
 import TournamentSelector from "./TournamentSelector";
+import UserItem from "./UserItem";
 
 export {
   AdminCalendar,
@@ -124,4 +125,5 @@ export {
   TournamentMaps,
   TournamentSelector,
   StreamerMenu,
+  UserItem,
 };

@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { Tooltip } from "antd";
-import { api_v3_leaderboard, api_v3_list_of_clans, api_v3_sync_history, api_v3_sync_kill, api_v3_sync_force_cancel, api_v3_jobs_unlock, comunidades } from "../utils/constants";
+import { api_v3_leaderboard, api_v3_list_of_clans, api_v3_sync_history, api_v3_sync_kill, api_v3_sync_force_cancel, api_v3_jobs_unlock, api_v3_sync_delete_all, comunidades } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { Loading } from "../components";
 
@@ -245,6 +245,21 @@ const LeaderboardPage = () => {
     }
   };
 
+  const handleDeleteHistory = async () => {
+    if (!window.confirm("¿Borrar todo el historial de sync? Esta acción no se puede deshacer.")) return;
+    const token = localStorage.getItem("access_token");
+    try {
+      await axios.delete(
+        api_v3_sync_delete_all(),
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+      );
+      setSyncHistory([]);
+      alert("Historial borrado");
+    } catch {
+      alert("Error al borrar el historial");
+    }
+  };
+
   const handleClear = () => {
     setSelectedClanId(null);
     setSelectedComunidadId(null);
@@ -410,6 +425,7 @@ const LeaderboardPage = () => {
               </DebugDetails>
             )}
             <UnlockBtn onClick={handleUnlock}>UNLOCK</UnlockBtn>
+            <DeleteBtn onClick={handleDeleteHistory}>BORRAR HISTORIAL</DeleteBtn>
           </DebugPanel>
         )}
 
@@ -1234,6 +1250,27 @@ const UnlockBtn = styled.button`
 
   &:hover {
     background: rgba(255, 165, 0, 0.1);
+  }
+`;
+
+const DeleteBtn = styled.button`
+  margin-top: 0.5rem;
+  width: 100%;
+  background: none;
+  border: 1px solid #ff4d6a;
+  color: #ff4d6a;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 77, 106, 0.1);
   }
 `;
 

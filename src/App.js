@@ -15,6 +15,8 @@ import {
   AdminMergePlayers,
   AdminRegistrations,
   AdminTournamentDetails,
+  AdminTournamentMatches,
+  AdminUsers,
   BigAnnouncement,
   DivisionPage,
   Donations,
@@ -38,7 +40,6 @@ import {
   Temp5PlayoffPage,
   TournamentInfo,
   T7DivisionListPage,
-  AdminTournamentMatches,
   LeaderboardPage,
 } from "./pages/index";
 import { StyledEngineProvider } from "@mui/material/styles";
@@ -166,6 +167,7 @@ function App() {
             />
             <Route exact path="/admin/mods" element={<ModManagementPage />} />
             <Route exact path="/admin/merge-players" element={<AdminMergePlayers />} />
+            <Route exact path="/admin/users" element={<AdminUsers />} />
             <Route
               exact
               path="/admin/tournament/:tournamentId/hall-of-fame"
