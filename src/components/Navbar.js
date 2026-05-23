@@ -198,11 +198,9 @@ const Nav = () => {
     if (players && searchValue) {
       const filtered = players.filter((player) => {
         return (
-          player.playerId.includes(searchValue) ||
-          player.username.toLowerCase().includes(searchValue.toLowerCase()) ||
-          player.discordUsername
-            .toLowerCase()
-            .includes(searchValue.toLowerCase())
+          player.playerId?.toString().toLowerCase().includes(searchValue.toLowerCase()) ||
+          player.username?.toLowerCase().includes(searchValue.toLowerCase()) ||
+          player.discordUsername?.toLowerCase().includes(searchValue.toLowerCase())
         );
       });
       setFilteredPlayers(filtered);
