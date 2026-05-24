@@ -701,14 +701,14 @@ const LeaderboardPage = () => {
                   <Td>
                     <EloChangeSpan $positive={(entry.eloChange24h ?? 0) > 0} $zero={entry.eloChange24h == null || entry.eloChange24h === 0}>
                       {entry.eloChange24h != null ? (
-                        <>{entry.eloChange24h > 0 ? "↗ +" : entry.eloChange24h < 0 ? "↘ " : "±"}{entry.eloChange24h === 0 ? "0" : Math.abs(entry.eloChange24h)}</>
+                        <>{entry.eloChange24h > 0 ? "↗ +" : entry.eloChange24h < 0 ? "↘ -" : "±"}{entry.eloChange24h === 0 ? "0" : Math.abs(entry.eloChange24h)}</>
                       ) : "—"}
                     </EloChangeSpan>
                   </Td>
                   <Td>
                     <EloChangeSpan $positive={(entry.eloChange7d ?? 0) > 0} $zero={entry.eloChange7d == null || entry.eloChange7d === 0}>
                       {entry.eloChange7d != null ? (
-                        <>{entry.eloChange7d > 0 ? "↗ +" : entry.eloChange7d < 0 ? "↘ " : "±"}{entry.eloChange7d === 0 ? "0" : Math.abs(entry.eloChange7d)}</>
+                        <>{entry.eloChange7d > 0 ? "↗ +" : entry.eloChange7d < 0 ? "↘ -" : "±"}{entry.eloChange7d === 0 ? "0" : Math.abs(entry.eloChange7d)}</>
                       ) : "—"}
                     </EloChangeSpan>
                   </Td>

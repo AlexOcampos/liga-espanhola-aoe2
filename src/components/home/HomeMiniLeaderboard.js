@@ -382,7 +382,7 @@ const StatChange = styled.span`
   font-weight: 700;
   flex-shrink: 0;
   color: ${({ $positive, $negative }) =>
-    $positive ? "#ff6b35" : $negative ? "#4fc3f7" : "var(--v-secondary)"};
+    $positive ? "var(--v-mint)" : $negative ? "#ff4d6a" : "var(--v-secondary)"};
 `;
 
 const StatEmpty = styled.span`
