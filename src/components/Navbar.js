@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import axios from "axios";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 import { FiMenu } from "react-icons/fi";
 import styled from "styled-components";
 import {
@@ -18,9 +18,11 @@ import { MdErrorOutline } from "react-icons/md";
 import { TfiSearch } from "react-icons/tfi";
 import { Loading } from "../components";
 import { ImageWithFallback } from "../components/match";
+import Fuse from "fuse.js";
 
 const Nav = () => {
   const inputRef = useRef(null);
+  const resultListRef = useRef(null);
 
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,7 +34,8 @@ const Nav = () => {
   const [loadPlayersInProgress, setLoadPlayersInProgress] = useState(false);
   const [loadPlayersError, setLoadPlayersError] = useState(false);
   const [players, setPlayers] = useState();
-  const [filteredPlayers, setFilteredPlayers] = useState([]);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const [debouncedValue, setDebouncedValue] = useState("");
 
   const location = useLocation();
   const url = links.filter((link) => link.url === location.pathname);
@@ -49,6 +52,7 @@ const Nav = () => {
   }
 
   const [activePage, setActivePage] = useState(activePageUrl);
+  const navigate = useNavigate();
 
   const {
     openSidebar,
@@ -182,7 +186,6 @@ const Nav = () => {
       fetchPlayers();
     }
     setSearchValue("");
-    setFilteredPlayers([]);
     if (isSearchFocused) {
       document.body.style.overflow = "hidden";
     } else {
@@ -195,17 +198,63 @@ const Nav = () => {
   }, [isSearchFocused]);
 
   useEffect(() => {
-    if (players && searchValue) {
-      const filtered = players.filter((player) => {
-        return (
-          player.playerId?.toString().toLowerCase().includes(searchValue.toLowerCase()) ||
-          player.username?.toLowerCase().includes(searchValue.toLowerCase()) ||
-          player.discordUsername?.toLowerCase().includes(searchValue.toLowerCase())
-        );
-      });
-      setFilteredPlayers(filtered);
+    if (searchValue.length < 2) {
+      setDebouncedValue("");
+      return;
     }
-  }, [searchValue, players]);
+    const timeout = setTimeout(() => setDebouncedValue(searchValue), 250);
+    return () => clearTimeout(timeout);
+  }, [searchValue]);
+
+  const fuse = useMemo(() => {
+    if (!players) return null;
+    return new Fuse(players, {
+      keys: [
+        { name: "username", weight: 0.7 },
+        { name: "discordUsername", weight: 0.2 },
+        { name: "playerId", weight: 0.1 },
+      ],
+      threshold: 0.6,
+      includeScore: true,
+    });
+  }, [players]);
+
+  const results = useMemo(() => {
+    if (!fuse || debouncedValue.length < 2) return [];
+    return fuse.search(debouncedValue).map((r) => r.item);
+  }, [fuse, debouncedValue]);
+
+  const displayPlayers = useMemo(() => results.slice(0, 20), [results]);
+
+  useEffect(() => {
+    setSelectedIndex(-1);
+  }, [results]);
+
+  useEffect(() => {
+    if (selectedIndex < 0 || !resultListRef.current) return;
+    const items = resultListRef.current.children;
+    if (items[selectedIndex]) {
+      items[selectedIndex].scrollIntoView({ block: "nearest" });
+    }
+  }, [selectedIndex]);
+
+  const handleSearchKeyDown = (event) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setSelectedIndex((prev) =>
+        prev < displayPlayers.length - 1 ? prev + 1 : prev
+      );
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setSelectedIndex((prev) => (prev > 0 ? prev - 1 : 0));
+    } else if (event.key === "Enter" && selectedIndex >= 0) {
+      const player = displayPlayers[selectedIndex];
+      if (player) {
+        navigate(`/player/${player.playerId}`);
+        setIsSearchFocused(false);
+      }
+    }
+  };
 
   const handleSearchClick = () => {
     setIsSearchFocused(true);
@@ -288,6 +337,7 @@ const Nav = () => {
               placeholder="Buscar jugador..."
               value={searchValue}
               onChange={(event) => setSearchValue(event.target.value)}
+              onKeyDown={handleSearchKeyDown}
               autoFocus
             />
             <SearchHint>ESC para cerrar</SearchHint>
@@ -304,38 +354,56 @@ const Nav = () => {
             ) : null}
             {!loadPlayersInProgress && !loadPlayersError ? (
               <>
-                {(!searchValue || filteredPlayers.length === 0) && (
+                {searchValue === "" && (
                   <SearchStatus>Empieza a escribir para buscar jugadores</SearchStatus>
                 )}
-                {filteredPlayers.length > 0 ? (
-                  <ResultCount>{filteredPlayers.length} jugador{filteredPlayers.length !== 1 ? "es" : ""} encontrado{filteredPlayers.length !== 1 ? "s" : ""}</ResultCount>
-                ) : null}
-                {filteredPlayers.length > 0 ? (
-                  <ResultList>
-                    {filteredPlayers.map((player, i) => (
-                      <ResultRow
-                        key={`player-${player.playerId}`}
-                        to={`/player/${player.playerId}`}
-                        onClick={() => setIsSearchFocused(false)}
-                        style={{ animationDelay: `${i * 30}ms` }}
-                      >
-                        <ResultAvatar>
-                          <ImageWithFallback
-                            src={player.discordAvatarURL || randomAvatar()}
-                            alt={player.username}
-                            fallbackSrc={randomAvatar()}
-                          />
-                        </ResultAvatar>
-                        <ResultInfo>
-                          <ResultName>{player.username}</ResultName>
-                          <ResultDiscord>
-                            <DiscordMini src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png" alt="" />
-                            {(player.discordUsername || "").replace("#0", "")}
-                          </ResultDiscord>
-                        </ResultInfo>
-                      </ResultRow>
-                    ))}
-                  </ResultList>
+                {searchValue.length === 1 && (
+                  <SearchStatus>Escribe al menos 2 caracteres</SearchStatus>
+                )}
+                {searchValue.length >= 2 && results.length === 0 && debouncedValue.length >= 2 && (
+                  <SearchStatus>No se encontraron jugadores</SearchStatus>
+                )}
+                {results.length > 0 ? (
+                  <>
+                    <ResultCount>
+                      {displayPlayers.length} de {results.length} jugador
+                      {results.length !== 1 ? "es" : ""} encontrado
+                      {results.length !== 1 ? "s" : ""}
+                    </ResultCount>
+                    <ResultList ref={resultListRef}>
+                      {displayPlayers.map((player, i) => (
+                        <ResultRow
+                          key={`player-${player.playerId}`}
+                          to={`/player/${player.playerId}`}
+                          onClick={() => setIsSearchFocused(false)}
+                          style={{
+                            animationDelay: `${i * 30}ms`,
+                            ...(i === selectedIndex
+                              ? {
+                                  background: "rgba(60, 255, 208, 0.08)",
+                                  borderColor: "rgba(60, 255, 208, 0.3)",
+                                }
+                              : {}),
+                          }}
+                        >
+                          <ResultAvatar>
+                            <ImageWithFallback
+                              src={player.discordAvatarURL || randomAvatar()}
+                              alt={player.username}
+                              fallbackSrc={randomAvatar()}
+                            />
+                          </ResultAvatar>
+                          <ResultInfo>
+                            <ResultName>{player.username}</ResultName>
+                            <ResultDiscord>
+                              <DiscordMini src="https://alexocampos.github.io/liga-espanhola-aoe2-static/assets/discord.png" alt="" />
+                              {(player.discordUsername || "").replace("#0", "")}
+                            </ResultDiscord>
+                          </ResultInfo>
+                        </ResultRow>
+                      ))}
+                    </ResultList>
+                  </>
                 ) : null}
               </>
             ) : null}
@@ -420,8 +488,7 @@ const SearchInput = styled.input`
   outline: none;
 
   &::placeholder {
-    color: var(--v-fg-muted);
-    opacity: 0.5;
+    color: rgba(255, 255, 255, 0.45);
   }
 `;
 
@@ -607,7 +674,7 @@ const SearchInputLarge = styled.input`
   letter-spacing: 1px;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.3);
     text-transform: uppercase;
   }
 `;
@@ -618,7 +685,7 @@ const SearchHint = styled.span`
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.4);
   flex-shrink: 0;
 `;
 
@@ -643,7 +710,7 @@ const SearchLoading = styled.div`
 const SearchStatus = styled.p`
   font-family: var(--v-font-body);
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.65);
   margin: 2rem 0;
   text-align: center;
 `;
