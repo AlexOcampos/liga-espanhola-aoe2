@@ -450,14 +450,11 @@ const MatchPage = () => {
       preparedMatchDate = dateObj.toISOString();
     }
 
-    var gamesTemp = [...match.games];
-    gamesTemp[gameStep] = {
-      gameCivA: civA,
-      gameCivB: civB,
-      gameWinner: winner,
-      map: map,
-      sequence: gameStep + 1,
-    };
+    const gameDataChanged =
+      civA !== match.games[gameStep].gameCivA ||
+      civB !== match.games[gameStep].gameCivB ||
+      map !== match.games[gameStep].map ||
+      winner !== match.games[gameStep].gameWinner;
 
     var matchUpdated = {
       ...match,
@@ -467,8 +464,19 @@ const MatchPage = () => {
       playerAresult: matchResultA,
       playerBresult: matchResultB,
       matchDate: preparedMatchDate,
-      games: gamesTemp,
     };
+
+    if (gameDataChanged) {
+      var gamesTemp = [...match.games];
+      gamesTemp[gameStep] = {
+        gameCivA: civA,
+        gameCivB: civB,
+        gameWinner: winner,
+        map: map,
+        sequence: gameStep + 1,
+      };
+      matchUpdated.games = gamesTemp;
+    }
 
     console.log(matchUpdated);
 

@@ -25,6 +25,8 @@ import {
   api_v3_update_tournament_by_id,
   api_v3_create_tournament_by_id,
   api_v3_delete_tournament_by_id,
+  api_v3_get_classification_strategies,
+  api_v3_refresh_all_classifications,
   randomAvatar,
 } from "../utils/constants";
 
@@ -40,11 +42,19 @@ const AdminHome = () => {
   const [activeTournament, setActiveTournament] = useState(null);
   const [loadState, setLoadState] = useState({ isLoading: false, error: null });
   const [newTournament, setNewTournament] = useState({
-    name: "", link: "", type: "", status: "private", startDate: "", endDate: "",
+    name: "", link: "", type: "", status: "private", startDate: "", endDate: "", classificationStrategy: "LEA_V1"
   });
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [collapseOpen, setCollapseOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [classificationStrategies, setClassificationStrategies] = useState([]);
+  const [refreshTarget, setRefreshTarget] = useState(null);
+  const [refreshResult, setRefreshResult] = useState(null);
+
+  const STRATEGY_SUMMARIES = {
+    LEA_V1: 'Puntos → Admin Lose → Diferencia de series → Series ganadas → Duelo directo',
+    LEA_V2: 'Puntos → Admin Lose → Duelo directo → Diferencia de series → Series ganadas → Diferencia de mapas',
+  };
 
   const funnyPhrases = [
     "Que la flecha del arquero no desvíe tu camino",
@@ -97,14 +107,16 @@ const AdminHome = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const [tRes, aRes] = await Promise.all([
+        const [tRes, aRes, sRes] = await Promise.all([
           axios.get(api_v3_list_of_tournaments()),
           axios.get(api_v1_get_current_tournament()),
+          axios.get(api_v3_get_classification_strategies()),
         ]);
         const sorted = tRes.data.sort(
           (a, b) => new Date(b.startDate) - new Date(a.startDate)
         );
         setTournaments(sorted);
+        setClassificationStrategies(sRes.data);
         if (sorted.length > 0) {
           setSelectedTournament({
             id: sorted[0].tournamentId,
@@ -162,6 +174,21 @@ const AdminHome = () => {
       { tournamentId: id },
       () => setActiveTournament(id)
     );
+  };
+
+  const handleRefreshClassifications = () => {
+    const t = tournaments.find((x) => x.tournamentId === selectedTournament.id);
+    if (!t) return;
+    setLoadState({ isLoading: true, error: null });
+    axios
+      .post(api_v3_refresh_all_classifications(selectedTournament.id))
+      .then((response) => {
+        setLoadState({ isLoading: false, error: false });
+        setRefreshResult(response.data);
+      })
+      .catch(() => {
+        setLoadState({ isLoading: false, error: true });
+      });
   };
 
   const updateField = (id, field, value) =>
@@ -592,26 +619,48 @@ const AdminHome = () => {
                     }
                   />
                 </Field>
-                <Field>
-                  <FieldLabel>STATUS</FieldLabel>
-                  <SelectInput
-                    value={tournament.status || ""}
-                    onChange={(e) =>
-                      updateField(
-                        tournament.tournamentId,
-                        "status",
-                        e.target.value
-                      )
-                    }
-                  >
-                    <option value="private">private</option>
-                    <option value="registers">registers</option>
-                    <option value="registers-closed">registers-closed</option>
-                    <option value="on going">on going</option>
-                    <option value="playoffs">playoffs</option>
-                    <option value="finished">finished</option>
-                  </SelectInput>
-                </Field>
+                 <Field>
+                   <FieldLabel>STATUS</FieldLabel>
+                   <SelectInput
+                     value={tournament.status || ""}
+                     onChange={(e) =>
+                       updateField(
+                         tournament.tournamentId,
+                         "status",
+                         e.target.value
+                       )
+                     }
+                   >
+                     <option value="private">private</option>
+                     <option value="registers">registers</option>
+                     <option value="registers-closed">registers-closed</option>
+                     <option value="on going">on going</option>
+                     <option value="playoffs">playoffs</option>
+                     <option value="finished">finished</option>
+                   </SelectInput>
+                 </Field>
+                  <Field>
+                    <FieldLabel>CLASSIFICATION STRATEGY</FieldLabel>
+                    <SelectInput
+                      value={tournament.classificationStrategy || "LEA_V1"}
+                      onChange={(e) =>
+                        updateField(
+                          tournament.tournamentId,
+                          "classificationStrategy",
+                          e.target.value
+                        )
+                      }
+                    >
+                      {classificationStrategies.map((s) => (
+                        <option key={s.key} value={s.key}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </SelectInput>
+                    <FieldDescription>
+                      {STRATEGY_SUMMARIES[tournament.classificationStrategy || "LEA_V1"]}
+                    </FieldDescription>
+                  </Field>
               </FieldGrid>
 
               <SubSection>
@@ -641,6 +690,12 @@ const AdminHome = () => {
                   }
                 />
               </SubSection>
+
+              <RefreshSection>
+                <RefreshBtn onClick={() => setRefreshTarget(tournament)}>
+                  RECALCULAR CLASIFICACIONES
+                </RefreshBtn>
+              </RefreshSection>
 
               <ActionsRow>
                 <ActivateBtn
@@ -688,6 +743,43 @@ const AdminHome = () => {
                 </DangerBtn>
               </ConfirmActions>
             </ConfirmBox>
+          </Overlay>
+        )}
+
+        {refreshTarget && (
+          <Overlay>
+            <ConfirmBox>
+              <ConfirmTitle>RECALCULAR CLASIFICACIONES</ConfirmTitle>
+              <ConfirmText>
+                Se van a recalcular las clasificaciones de <strong>todos los grupos</strong> del torneo <strong>"{refreshTarget.name}"</strong>
+                usando la estrategia actual ({refreshTarget.classificationStrategy || "LEA_V1"}).
+                {refreshTarget.classificationStrategy === "LEA_V2" && (
+                  <><br /><br />Asegúrate de que los partidos tienen correctamente asignados los AW/AL antes de recalcular.</>
+                )}
+              </ConfirmText>
+              <ConfirmActions>
+                <CancelBtn onClick={() => setRefreshTarget(null)}>
+                  CANCELAR
+                </CancelBtn>
+                <SaveBtn onClick={() => { setRefreshTarget(null); handleRefreshClassifications(); }}>
+                  RECALCULAR
+                </SaveBtn>
+              </ConfirmActions>
+            </ConfirmBox>
+          </Overlay>
+        )}
+
+        {refreshResult && (
+          <Overlay onClick={() => setRefreshResult(null)}>
+            <OverlayBox>
+              <p>
+                Clasificaciones recalculadas correctamente:
+                {refreshResult.refreshedGroups} grupos actualizados.
+              </p>
+              <OverlayClose onClick={() => setRefreshResult(null)}>
+                CERRAR
+              </OverlayClose>
+            </OverlayBox>
           </Overlay>
         )}
 
@@ -743,20 +835,38 @@ const AdminHome = () => {
                     }
                   />
                 </Field>
-                <Field>
-                  <FieldLabel>STATUS</FieldLabel>
-                  <SelectInput
-                    value={newTournament.status}
-                    onChange={(e) =>
-                      setNewTournament({ ...newTournament, status: e.target.value })
-                    }
-                  >
-                    <option value="private">Private</option>
-                    <option value="registers">Registers</option>
-                    <option value="on going">On Going</option>
-                    <option value="finished">Finished</option>
-                  </SelectInput>
-                </Field>
+                 <Field>
+                   <FieldLabel>STATUS</FieldLabel>
+                   <SelectInput
+                     value={newTournament.status}
+                     onChange={(e) =>
+                       setNewTournament({ ...newTournament, status: e.target.value })
+                     }
+                   >
+                     <option value="private">Private</option>
+                     <option value="registers">Registers</option>
+                     <option value="on going">On Going</option>
+                     <option value="finished">Finished</option>
+                   </SelectInput>
+                 </Field>
+                  <Field>
+                    <FieldLabel>CLASSIFICATION STRATEGY</FieldLabel>
+                    <SelectInput
+                      value={newTournament.classificationStrategy}
+                      onChange={(e) =>
+                        setNewTournament({ ...newTournament, classificationStrategy: e.target.value })
+                      }
+                    >
+                      {classificationStrategies.map((s) => (
+                        <option key={s.key} value={s.key}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </SelectInput>
+                    <FieldDescription>
+                      {STRATEGY_SUMMARIES[newTournament.classificationStrategy]}
+                    </FieldDescription>
+                  </Field>
               </FieldGrid>
               <CreateDialogActions>
                 <CancelBtn onClick={() => setShowCreateDialog(false)}>CANCELAR</CancelBtn>
@@ -1174,6 +1284,15 @@ const SelectInput = styled.select`
   }
 `;
 
+const FieldDescription = styled.div`
+  margin-top: 0.35rem;
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3px;
+  color: var(--v-fg-muted);
+  line-height: 1.4;
+`;
+
 const SubSection = styled.div`
   margin-top: 1.25rem;
   padding-top: 1.25rem;
@@ -1411,6 +1530,34 @@ const DangerBtn = styled.button`
 
   &:hover {
     opacity: 0.85;
+  }
+`;
+
+const RefreshSection = styled.div`
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  justify-content: center;
+`;
+
+const RefreshBtn = styled.button`
+  background: rgba(60, 255, 208, 0.08);
+  border: 1px solid rgba(60, 255, 208, 0.3);
+  color: var(--v-mint);
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: rgba(60, 255, 208, 0.18);
+    border-color: var(--v-mint);
   }
 `;
 

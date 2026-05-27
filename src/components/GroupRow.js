@@ -22,6 +22,7 @@ const getPositionColor = (position, lastPosition) => {
 
 const GroupRow = (player) => {
   const [matchesDetail, setMatchesDetail] = useState(false);
+  const [showCriteria, setShowCriteria] = useState(false);
   const posColor = getPositionColor(player.position, player.lastPosition);
 
   if (player.username === "DESCANSA") return null;
@@ -34,9 +35,15 @@ const GroupRow = (player) => {
       >
         <ColPos>
           <PosDot $color={posColor} />
-          {player.position}
+          <PosClickable onClick={(e) => { e.stopPropagation(); setShowCriteria(true); }}>
+            {player.position}
+          </PosClickable>
         </ColPos>
-        <ColPlayer>{player.username}</ColPlayer>
+        <ColPlayer>
+          <PlayerLink to={`/player/${player.playerId}`} onClick={(e) => e.stopPropagation()}>
+            {player.username}
+          </PlayerLink>
+        </ColPlayer>
         <ColStatPoints>{player.points ? player.points : 0}</ColStatPoints>
         <ColStatSecondary>{`${player.seriesWin ? player.seriesWin : 0} - ${
           player.seriesLoose ? player.seriesLoose : 0
@@ -241,6 +248,53 @@ const GroupRow = (player) => {
               })
           : null}
       </DetailPanel>
+      {showCriteria && (
+        <CriteriaOverlay onClick={(e) => { e.stopPropagation(); setShowCriteria(false); }}>
+          <CriteriaPopover onClick={(e) => e.stopPropagation()}>
+            <CriteriaHeader>
+              <span>{player.username}</span>
+              <CloseBtn onClick={() => setShowCriteria(false)}>&times;</CloseBtn>
+            </CriteriaHeader>
+            <CriteriaBody>
+              <CriteriaRow>
+                <CriteriaLabel>Posici&oacute;n</CriteriaLabel>
+                <CriteriaValue>#{player.position}{player.lastPosition ? ` / ${player.lastPosition}` : ''}</CriteriaValue>
+              </CriteriaRow>
+              <CriteriaRow>
+                <CriteriaLabel>Puntos</CriteriaLabel>
+                <CriteriaValue>{player.points || 0}{player.decidedBy === 1 ? ' \u2190' : ''}</CriteriaValue>
+              </CriteriaRow>
+              <CriteriaRow>
+                <CriteriaLabel>Admin Lose</CriteriaLabel>
+                <CriteriaValue>{player.alCriteria || 0}{player.decidedBy === 2 ? ' \u2190' : ''}</CriteriaValue>
+              </CriteriaRow>
+              <CriteriaRow>
+                <CriteriaLabel>Diferencia de series</CriteriaLabel>
+                <CriteriaValue>{(player.seriesWin || 0) - (player.seriesLoose || 0)}{player.decidedBy === 3 ? ' \u2190' : ''}</CriteriaValue>
+              </CriteriaRow>
+              <CriteriaRow>
+                <CriteriaLabel>Series ganadas</CriteriaLabel>
+                <CriteriaValue>{player.seriesWin || 0}{player.decidedBy === 4 ? ' \u2190' : ''}</CriteriaValue>
+              </CriteriaRow>
+              {player.decidedBy === 5 && (
+                <CriteriaRow>
+                  <CriteriaLabel>Duelo directo</CriteriaLabel>
+                  <CriteriaValue>{player.decidedByDetail || 'N/A'}</CriteriaValue>
+                </CriteriaRow>
+              )}
+              {player.decidedByName && (
+                <DecidedByBanner>
+                  <strong>Decidido por:</strong> {player.decidedByName}<br/>
+                  <small>{player.decidedByDetail}</small>
+                </DecidedByBanner>
+              )}
+              {player.position === 1 && (
+                <DecidedByBanner>Lidera la clasificaci&oacute;n</DecidedByBanner>
+              )}
+            </CriteriaBody>
+          </CriteriaPopover>
+        </CriteriaOverlay>
+      )}
       <RowDivider />
     </Wrapper>
   );
@@ -401,6 +455,16 @@ const ColPlayer = styled.div`
   text-overflow: ellipsis;
 `;
 
+const PlayerLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #3860be;
+  }
+`;
+
 const ColStat = styled.div`
   width: 5rem;
   flex-shrink: 0;
@@ -558,6 +622,128 @@ const RowDivider = styled.div`
   height: 1px;
   background: rgba(255, 255, 255, 0.03);
   margin: 0 0.5rem;
+`;
+
+const PosClickable = styled.span`
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--v-mint, #3cffd0);
+  }
+`;
+
+const CriteriaOverlay = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+`;
+
+const CriteriaPopover = styled.div`
+  background: #131313;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  width: 280px;
+  max-width: 90vw;
+  overflow: hidden;
+`;
+
+const CriteriaHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #2d2d2d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--v-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #3cffd0;
+`;
+
+const CloseBtn = styled.button`
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #949494;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: all 0.15s ease;
+
+  &:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+`;
+
+const CriteriaBody = styled.div`
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+`;
+
+const CriteriaRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+`;
+
+const CriteriaLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #949494;
+`;
+
+const CriteriaValue = styled.span`
+  font-family: var(--v-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+`;
+
+const DecidedByBanner = styled.div`
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  background: rgba(60, 255, 208, 0.08);
+  border: 1px solid rgba(60, 255, 208, 0.2);
+  border-radius: 12px;
+  font-family: var(--v-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #3cffd0;
+  line-height: 1.5;
+
+  small {
+    opacity: 0.7;
+    font-size: 9px;
+  }
 `;
 
 export default GroupRow;

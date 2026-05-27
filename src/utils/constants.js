@@ -3533,3 +3533,9 @@ export const api_v1_update_current_tournament = () =>
 
 export const api_v3_generate_playoffs = (divisionId) =>
   `${backend_server_v3}/api/v1/division/${divisionId}/generate-playoffs`;
+
+export const api_v3_get_classification_strategies = () =>
+  `${backend_server_v3}/api/v1/tournament/classification-strategies`;
+
+export const api_v3_refresh_all_classifications = (tournamentId) =>
+  `${backend_server_v3}/api/v1/tournament/${tournamentId}/refresh-classifications`;
