@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import dayjs from "dayjs";
 import {
-  api_v3_get_streaming_by_match,
-  api_v3_create_streaming_by_match,
-  api_v3_update_streaming_by_match,
-  api_v3_delete_streaming_by_match,
-  api_v3_list_of_players_by_playerIds,
-} from "../../../utils/constants";
+  getStreamingByMatch,
+  createStreamingByMatch,
+  updateStreamingByMatch,
+  deleteStreamingByMatch,
+} from "../../../services/streamingService";
+import { getPlayers } from "../../../services/playerService";
 
 const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
   const [selectedOption, setSelectedOption] = useState(null);
@@ -29,17 +29,7 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
 
     const fetchStreamingData = async () => {
       try {
-        const response = await fetch(api_v3_get_streaming_by_match(matchId), {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-
-        const data = await response.json();
+        const data = await getStreamingByMatch(matchId, accessToken);
         if (data && data.streamingType) {
           setMatchStreamingId(data.matchStreamingId);
           let option = null;
@@ -66,20 +56,9 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
             if (user && streamerId === user.playerId) {
               setStreamerName(user.username);
             } else {
-              const playerResponse = await fetch(
-                api_v3_list_of_players_by_playerIds(streamerId),
-                {
-                  headers: {
-                    Authorization: `Bearer ${accessToken}`,
-                  },
-                }
-              );
-              if (!playerResponse.ok) {
-                throw new Error("Error fetching streamer info");
-              }
-              const playerData = await playerResponse.json();
-              if (playerData && playerData.length > 0) {
-                setStreamerName(playerData[0].username);
+              const players = await getPlayers(streamerId, accessToken);
+              if (players && players.length > 0) {
+                setStreamerName(players[0].username);
               }
             }
           }
@@ -104,31 +83,10 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
 
     try {
       if (matchStreamingId) {
-        const response = await fetch(
-          api_v3_update_streaming_by_match(matchStreamingId),
-          {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${accessToken}`,
-            },
-            body: JSON.stringify(body),
-          }
-        );
-        if (!response.ok) throw new Error("Error updating streaming");
-        await response.json();
+        await updateStreamingByMatch(matchStreamingId, body, accessToken);
         setIsUrlSaved(true);
       } else {
-        const response = await fetch(api_v3_create_streaming_by_match(), {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${accessToken}`,
-          },
-          body: JSON.stringify(body),
-        });
-        if (!response.ok) throw new Error("Error creating streaming");
-        const data = await response.json();
+        const data = await createStreamingByMatch(body, accessToken);
         setMatchStreamingId(data.matchStreamingId);
         setIsUrlSaved(true);
       }
@@ -154,29 +112,9 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
 
     try {
       if (matchStreamingId) {
-        const response = await fetch(
-          api_v3_update_streaming_by_match(matchStreamingId),
-          {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${accessToken}`,
-            },
-            body: JSON.stringify(body),
-          }
-        );
-        if (!response.ok) throw new Error("Error updating streaming");
+        await updateStreamingByMatch(matchStreamingId, body, accessToken);
       } else {
-        const response = await fetch(api_v3_create_streaming_by_match(), {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${accessToken}`,
-          },
-          body: JSON.stringify(body),
-        });
-        if (!response.ok) throw new Error("Error creating streaming");
-        const data = await response.json();
+        const data = await createStreamingByMatch(body, accessToken);
         setMatchStreamingId(data.matchStreamingId);
       }
     } catch (error) {
@@ -187,18 +125,7 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
   const deleteStreaming = async () => {
     if (matchStreamingId) {
       try {
-        const response = await fetch(
-          api_v3_delete_streaming_by_match(matchStreamingId),
-          {
-            method: "DELETE",
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-            },
-          }
-        );
-        if (!response.ok) throw new Error("Error deleting streaming");
-
-        // Reset state
+        await deleteStreamingByMatch(matchStreamingId, accessToken);
         setMatchStreamingId(null);
         setSelectedOption(null);
         setDateTime(null);
@@ -210,7 +137,6 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
         console.error("Error deleting streaming:", error);
       }
     } else {
-      // Just reset state if no matchStreamingId
       setSelectedOption(null);
       setDateTime(null);
       setShowDateTimePicker(false);
