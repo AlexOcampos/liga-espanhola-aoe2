@@ -20,11 +20,17 @@ const useStreamingData = ({ matchId, tournamentId, user, accessToken }) => {
 
   useEffect(() => {
     if (user) {
+      const tournamentHistory = Array.isArray(user.tournamentHistory)
+        ? user.tournamentHistory
+        : [];
+
       setIsStreamer(
-        user.tournamentHistory.some(
+        tournamentHistory.some(
           (t) => t.tournamentId === tournamentId && t.isStreamer === true
         )
       );
+    } else {
+      setIsStreamer(false);
     }
 
     const fetchStreamingData = async () => {

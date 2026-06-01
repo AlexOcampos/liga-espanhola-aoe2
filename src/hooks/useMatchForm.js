@@ -7,6 +7,11 @@ const useMatchForm = (match) => {
   const { accessToken } = useNavContext();
   const [state, dispatch] = useReducer(matchFormReducer, initialState);
 
+  const getCurrentMatchId = useCallback(
+    () => state._match?.matchId || state._match?._id || state._match?.id,
+    [state._match]
+  );
+
   const initForm = useCallback(() => {
     if (match) {
       dispatch({ type: "INIT_MATCH", payload: match });
@@ -14,7 +19,7 @@ const useMatchForm = (match) => {
   }, [match]);
 
   const publish = useCallback(async () => {
-    const matchId = state._match?._id || state._match?.id;
+    const matchId = getCurrentMatchId();
     if (!matchId) return false;
 
     const preparedMatchDate = state.matchDate
@@ -41,10 +46,10 @@ const useMatchForm = (match) => {
     } catch {
       return false;
     }
-  }, [state, accessToken]);
+  }, [state, accessToken, getCurrentMatchId]);
 
   const publishAdmin = useCallback(async () => {
-    const matchId = state._match?._id || state._match?.id;
+    const matchId = getCurrentMatchId();
     if (!matchId) return false;
 
     const preparedMatchDate = state.matchDate
@@ -71,7 +76,7 @@ const useMatchForm = (match) => {
     } catch {
       return false;
     }
-  }, [state, accessToken]);
+  }, [state, accessToken, getCurrentMatchId]);
 
   return {
     state,
