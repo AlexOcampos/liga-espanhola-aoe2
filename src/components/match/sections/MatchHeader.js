@@ -9,12 +9,16 @@ const MatchHeader = ({
   playerA,
   playerB,
   division,
+  playerARegularDivision,
+  playerBRegularDivision,
   matchResultA,
   matchResultB,
   matchResultAWA,
   matchResultAWB,
   matchStatus,
 }) => {
+  const isPlayoff = match.phase === "PLAYOFF";
+
   return (
     <Card>
       <StatusRow>
@@ -23,7 +27,7 @@ const MatchHeader = ({
         </StatusPill>
       </StatusRow>
 
-      {match.phase === "PLAYOFF" ? (
+      {isPlayoff ? (
         <PhaseLabel>Playoff {match.playoffType}</PhaseLabel>
       ) : null}
       {match.phase === "REGULAR_LEAGUE" ? (
@@ -60,7 +64,36 @@ const MatchHeader = ({
         </PlayerMini>
       </VSMain>
 
-      {division ? (
+      {isPlayoff ? (
+        <PlayoffDivisionsRow>
+          {playerARegularDivision ? (
+            <PlayerDivisionBadge
+              to={`/division/${playerARegularDivision.divisionId}/group/${playerARegularDivision.groupId}`}
+            >
+              <PlayerDivisionLabel>{playerA?.username}</PlayerDivisionLabel>
+              <DivisionName>
+                {playerARegularDivision.divisionName}
+                {playerARegularDivision.groupName
+                  ? ` — ${playerARegularDivision.groupName}`
+                  : ""}
+              </DivisionName>
+            </PlayerDivisionBadge>
+          ) : null}
+          {playerBRegularDivision ? (
+            <PlayerDivisionBadge
+              to={`/division/${playerBRegularDivision.divisionId}/group/${playerBRegularDivision.groupId}`}
+            >
+              <PlayerDivisionLabel>{playerB?.username}</PlayerDivisionLabel>
+              <DivisionName>
+                {playerBRegularDivision.divisionName}
+                {playerBRegularDivision.groupName
+                  ? ` — ${playerBRegularDivision.groupName}`
+                  : ""}
+              </DivisionName>
+            </PlayerDivisionBadge>
+          ) : null}
+        </PlayoffDivisionsRow>
+      ) : division ? (
         <DivisionBadge
           to={`/division/${match.divisionId}/group/${match.groupId}`}
         >
@@ -216,6 +249,39 @@ const DivisionBadge = styled(Link)`
   padding: 0.4rem 0.75rem;
   border: 1px solid rgba(201, 160, 78, 0.2);
   border-radius: 24px;
+`;
+
+const PlayoffDivisionsRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+`;
+
+const PlayerDivisionBadge = styled(Link)`
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(201, 160, 78, 0.2);
+  border-radius: 24px;
+`;
+
+const PlayerDivisionLabel = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--v-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 `;
 
 const DivisionImg = styled.img`

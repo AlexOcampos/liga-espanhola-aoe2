@@ -12,6 +12,7 @@ import { updateMatchByAdmin } from "../services/matchService";
 import useMatch from "../hooks/useMatch";
 import usePlayers from "../hooks/usePlayers";
 import useDivision from "../hooks/useDivision";
+import usePlayerRegularDivision from "../hooks/usePlayerRegularDivision";
 import useTournamentDetails from "../hooks/useTournamentDetails";
 import useMatchForm from "../hooks/useMatchForm";
 import MatchHeader from "../components/match/sections/MatchHeader";
@@ -33,6 +34,15 @@ const MatchPage = () => {
     match?.playerAid, match?.playerBid
   );
   const { division } = useDivision(match?.divisionId);
+  const isPlayoff = match?.phase === "PLAYOFF";
+  const { info: playerARegularDivision } = usePlayerRegularDivision(
+    isPlayoff ? match?.playerAid : null,
+    isPlayoff ? match?.tournamentId : null
+  );
+  const { info: playerBRegularDivision } = usePlayerRegularDivision(
+    isPlayoff ? match?.playerBid : null,
+    isPlayoff ? match?.tournamentId : null
+  );
   const { details: tournamentDetails, loading: tournamentDetailsLoading } =
     useTournamentDetails(match?.tournamentId);
 
@@ -217,6 +227,8 @@ const MatchPage = () => {
           playerA={playerA}
           playerB={playerB}
           division={division}
+          playerARegularDivision={playerARegularDivision}
+          playerBRegularDivision={playerBRegularDivision}
           matchResultA={state.matchResultA}
           matchResultB={state.matchResultB}
           matchResultAWA={state.playerAaw}
