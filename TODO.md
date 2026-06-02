@@ -6,3 +6,4 @@
 [ ] Securizar endpoints admin
 [x] Refactor página partido
 [ ] Heatmap profile jugador
+[ ] Playoffs

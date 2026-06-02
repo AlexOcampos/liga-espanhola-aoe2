@@ -21,8 +21,9 @@ const usePlayers = (playerAid, playerBid) => {
         const ids = [playerAid, playerBid].join(",");
         const players = await getPlayers(ids, accessToken);
         if (!cancelled && players) {
-          setPlayerA(players[0] || null);
-          setPlayerB(players[1] || null);
+          const byId = new Map(players.map((p) => [p?.playerId, p]));
+          setPlayerA(byId.get(playerAid) || null);
+          setPlayerB(byId.get(playerBid) || null);
         }
       } catch {
         if (!cancelled) setError(true);
