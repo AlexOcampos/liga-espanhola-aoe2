@@ -8,6 +8,7 @@ import {
   api_v3_player_register_streamer,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig } from "../utils/authHeaders";
 import { Loading, RegisterStreamerTournamentOk } from "../components";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
@@ -41,11 +42,10 @@ const RegisterStreamerTournamentPage = () => {
     setError("");
     setRegisterCompleted(false);
     try {
-      const token = accessToken || localStorage.getItem("access_token");
       const res = await axios.post(
         api_v3_player_register_streamer(tournamentId),
         {},
-        { headers: { Authorization: `Bearer ${token}` } }
+        getAuthConfig(accessToken)
       );
       if (res.status === 200) {
         setError("");

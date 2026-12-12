@@ -22,11 +22,13 @@ import ClanSelectorModal from "../components/profile/ClanSelectorModal";
 import ComunidadSelectorModal from "../components/profile/ComunidadSelectorModal";
 import PlayerStats from "../components/profile/PlayerStats";
 import { comunidades } from "../utils/constants";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
+import { clearSession } from "../utils/authStorage";
 
 const Profile = () => {
   const { playerId } = useParams();
   const { user, accessToken, refreshUser } = useNavContext();
-  const access_token = accessToken || localStorage.getItem("access_token");
+  const access_token = getAccessToken(accessToken);
 
   const [isPublicProfile, setIsPublicProfile] = useState(false);
   const [editUsername, setEditUsername] = useState(false);
@@ -103,7 +105,7 @@ const Profile = () => {
   };
 
   const handleLogoutClick = () => {
-    localStorage.clear();
+    clearSession();
     window.location.href = frontend_server;
   };
 
@@ -121,7 +123,7 @@ const Profile = () => {
       console.error("Es necesario iniciar sesión para guardar el nombre de usuario");
       return;
     }
-    const config = { headers: { Authorization: `Bearer ${access_token}` } };
+    const config = getAuthConfig(accessToken);
     const data = { ...playerData, username };
     try {
       const response = await axios.post(api_v3_user_detail_update(), data, config);
@@ -139,7 +141,7 @@ const Profile = () => {
       console.error("Es necesario iniciar sesión para guardar el avatar");
       return;
     }
-    const config = { headers: { Authorization: `Bearer ${access_token}` } };
+    const config = getAuthConfig(accessToken);
     const data = { ...playerData, discordAvatarURL: avatarUrl };
     try {
       const response = await axios.post(api_v3_user_detail_update(), data, config);
@@ -157,7 +159,7 @@ const Profile = () => {
       console.error("Es necesario iniciar sesión para guardar el clan");
       return;
     }
-    const config = { headers: { Authorization: `Bearer ${access_token}` } };
+    const config = getAuthConfig(accessToken);
     const data = { ...playerData, clanId: selectedClanId };
     try {
       const response = await axios.post(api_v3_user_detail_update(), data, config);
@@ -175,7 +177,7 @@ const Profile = () => {
       console.error("Es necesario iniciar sesión para guardar la comunidad");
       return;
     }
-    const config = { headers: { Authorization: `Bearer ${access_token}` } };
+    const config = getAuthConfig(accessToken);
     const data = { ...playerData, comunidadAutonoma };
     try {
       const response = await axios.post(api_v3_user_detail_update(), data, config);

@@ -2,6 +2,14 @@ import React, { useContext, useReducer, useCallback, useEffect } from "react";
 import axios from "axios";
 import reducer from "../reducers/nav_reducer";
 import { api_v3_user_detail } from "../utils/constants";
+import { getAuthConfig } from "../utils/authHeaders";
+import {
+  getAccessToken,
+  getRefreshToken,
+  setAuthTokens as persistAuthTokens,
+  setStoredUser,
+  clearSession,
+} from "../utils/authStorage";
 import {
   SIDEBAR_OPEN,
   SIDEBAR_CLOSE,
@@ -18,8 +26,8 @@ const initialState = {
   isSidebarOpen: false,
   isNavbarOpen: true,
   isNotificationOpen: false,
-  accessToken: localStorage.getItem("access_token") || "",
-  refreshToken: localStorage.getItem("refresh_token") || "",
+  accessToken: getAccessToken(),
+  refreshToken: getRefreshToken(),
   user: null,
 };
 
@@ -57,31 +65,13 @@ export const NavProvider = ({ children }) => {
   const refreshUser = useCallback(async () => {
     //console.log(`refreshUser :: access_token=${state.accessToken}`);
 
-    if (
-      !state.accessToken &&
-      !state.accessToken.length > 0 &&
-      !localStorage.getItem("access_token")
-    ) {
+    const access_token = getAccessToken(state.accessToken);
+    if (!access_token) {
       console.error(`User must login`);
       return;
     }
 
-    if (!state.accessToken && !state.accessToken.length > 0) {
-    }
-    var access_token = !state.accessToken
-      ? localStorage.getItem("access_token")
-      : state.accessToken;
-    /* var refresh_token = !state.refreshToken
-      ? localStorage.getItem("refresh_token")
-      : state.refreshToken; */
-
-    /* console.log(
-      `access_token: ${access_token} | refresh_token: ${refresh_token}`
-    ); */
-
-    const config = {
-      headers: { Authorization: `Bearer ${access_token}` },
-    };
+    const config = getAuthConfig(state.accessToken);
 
     try {
       const response = await axios.get(api_v3_user_detail(), config);
@@ -93,7 +83,7 @@ export const NavProvider = ({ children }) => {
         }) -> ${JSON.stringify(response.data)}`
       ); */
 
-      localStorage.setItem("user", JSON.stringify(user));
+      setStoredUser(user);
       //console.log(`refreshUser :: user updated in localStorage`);
 
       window.clarity?.('identify', String(user.playerId));
@@ -108,9 +98,7 @@ export const NavProvider = ({ children }) => {
             "JWT validation error: Signature has expired."
         ) {
           console.log("Signature has expired");
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("refresh_token");
-          localStorage.removeItem("user");
+          clearSession();
           window.clarity?.('identify');
           dispatch({
             type: SET_AUTH_TOKENS,
@@ -127,9 +115,7 @@ export const NavProvider = ({ children }) => {
             `Error HTTP: ${error.response.status} - ${error.response.statusText}`
           );
           if (error.response && error.response.status) {
-            localStorage.removeItem("access_token");
-            localStorage.removeItem("refresh_token");
-            localStorage.removeItem("user");
+            clearSession();
             window.clarity?.('identify');
             dispatch({
               type: SET_AUTH_TOKENS,
@@ -144,15 +130,14 @@ export const NavProvider = ({ children }) => {
   }, [state.accessToken]);
 
   useEffect(() => {
-    const accessToken = localStorage.getItem("access_token");
+    const accessToken = getAccessToken();
     if (accessToken) {
       refreshUser();
     }
   }, [refreshUser]);
 
   const setAuthTokens = (access_token, refresh_token) => {
-    localStorage.setItem("access_token", access_token);
-    localStorage.setItem("refresh_token", refresh_token);
+    persistAuthTokens(access_token, refresh_token);
     dispatch({
       type: SET_AUTH_TOKENS,
       payload: { accessToken: access_token, refreshToken: refresh_token },

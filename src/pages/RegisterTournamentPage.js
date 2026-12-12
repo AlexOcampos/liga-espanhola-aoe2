@@ -11,6 +11,7 @@ import {
   api_v3_get_tournament_by_id,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig } from "../utils/authHeaders";
 import { Loading, RegisterTournamentOk } from "../components";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
@@ -72,10 +73,7 @@ const RegisterTournamentPage = () => {
     setError("");
     setRegisterCompleted(false);
     try {
-      var access_token = accessToken || localStorage.getItem("access_token");
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
+      const config = getAuthConfig(accessToken);
 
       const response = await axios.post(
         api_v3_user_register_tournament(tournamentId),

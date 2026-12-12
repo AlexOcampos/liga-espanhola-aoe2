@@ -12,6 +12,7 @@ import { FaHourglass, FaUserSlash } from "react-icons/fa";
 import { Input, Modal, Tooltip, message } from "antd";
 import { DeleteOutlined } from "@ant-design/icons";
 import { useNavContext } from "../context/nav_context";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
 import {
   PENDING, REV_IN_PROGRESS, APPROBED, REJECTED, BANNED,
   api_v3_update_player_admin, api_v3_update_player_tournament_status_admin,
@@ -99,9 +100,9 @@ const RegistrationsItem = ({
         forumComments: [...existingComments, ...(commentState.pendingComment && !isDuplicateComment ? [commentState.pendingComment] : [])],
       };
       if (tournamentIndex !== -1) new_reg_info.tournamentHistory[tournamentIndex] = tournamentInfo;
-      const access_token = accessToken || localStorage.getItem("access_token");
+      const access_token = getAccessToken(accessToken);
       if (!access_token) return false;
-      const config = { headers: { Authorization: `Bearer ${access_token}` } };
+      const config = getAuthConfig(accessToken);
       const [response, response2] = await Promise.all([
         axios.put(api_v3_update_player_admin(new_reg_info.playerId), new_reg_info, config),
         axios.put(api_v3_update_player_tournament_status_admin(new_reg_info.playerId, tournamentId), tournamentInfo, config),

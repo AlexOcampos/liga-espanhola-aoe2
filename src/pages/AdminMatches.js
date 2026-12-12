@@ -3,6 +3,7 @@ import axios from "axios";
 import styled from "styled-components";
 import { Link, useParams } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
 import {
   MATCH_PHASE_TYPE_REGULAR_LEAGUE,
   MATCH_PHASE_TYPE_PLAYOFF,
@@ -187,18 +188,14 @@ const AdminMatches = () => {
     setSaveBtnInProgress(true);
     try {
       console.log(`Saving....`);
-      var access_token = accessToken || localStorage.getItem("access_token");
+      var access_token = getAccessToken(accessToken);
       if (!access_token) {
         console.error(
           `AdminMatches :: createMatch -> it's necessary be logged`
         );
         return false;
       }
-      const config = {
-        headers: {
-          Authorization: `Bearer ${access_token}`,
-        },
-      };
+      const config = getAuthConfig(accessToken);
 
       const response = await axios.post(
         api_v3_create_match(),

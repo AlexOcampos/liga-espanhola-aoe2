@@ -7,6 +7,7 @@ import {
 } from "../../utils/constants";
 
 import { useNavContext } from "../../context/nav_context";
+import { getAuthConfig } from "../../utils/authHeaders";
 
 const PlayoffGenerationModal = ({ division, onClose, onGenerate }) => {
     const { accessToken } = useNavContext();
@@ -45,10 +46,7 @@ const PlayoffGenerationModal = ({ division, onClose, onGenerate }) => {
 
         try {
             const parsedRules = JSON.parse(jsonRules);
-            const access_token = accessToken || localStorage.getItem("access_token");
-            const config = {
-                headers: { Authorization: `Bearer ${access_token}` },
-            };
+            const config = getAuthConfig(accessToken);
 
             // 1. Update division with rules
             await axios.put(

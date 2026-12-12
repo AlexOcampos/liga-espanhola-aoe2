@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { useNavContext } from "../../context/nav_context";
+import { getAccessToken, getAuthConfig } from "../../utils/authHeaders";
 import {
   register_ok_title,
   register_ok_description_part_01,
@@ -119,14 +120,12 @@ const RegisterTournamentOk = ({ tournamentId }) => {
     setClanName(clan_filtered.name);
     setClanId(clan_filtered.clanId);
 
-    var access_token = accessToken || localStorage.getItem("access_token");
+    var access_token = getAccessToken(accessToken);
     if (!access_token) {
       console.error(`saveClan :: saveUsername -> it's necessary be loged`);
       return false;
     }
-    const config = {
-      headers: { Authorization: `Bearer ${access_token}` },
-    };
+    const config = getAuthConfig(accessToken);
     var data = { ...userInfo, clanId: selectedClanId };
 
     console.log(
@@ -161,14 +160,12 @@ const RegisterTournamentOk = ({ tournamentId }) => {
   };
 
   const saveUserData = async () => {
-    var access_token = accessToken || localStorage.getItem("access_token");
+    var access_token = getAccessToken(accessToken);
     if (!access_token) {
       console.error(`saveUserData -> it's necessary be loged`);
       return false;
     }
-    const config = {
-      headers: { Authorization: `Bearer ${access_token}` },
-    };
+    const config = getAuthConfig(accessToken);
     var data = {
       ...userInfo,
       aoe2ProfileId: aoe2ProfileId,

@@ -5,6 +5,7 @@ import axios from "axios";
 import { Tooltip } from "antd";
 import { api_v3_leaderboard, api_v3_list_of_clans, api_v3_sync_history, api_v3_sync_kill, api_v3_sync_force_cancel, api_v3_jobs_unlock, api_v3_sync_delete_all, comunidades } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig } from "../utils/authHeaders";
 import { Loading } from "../components";
 
 const SORT_FIELDS = [
@@ -121,10 +122,7 @@ const LeaderboardPage = () => {
   useEffect(() => {
     if (!debugOpen) return;
     const doFetch = () => {
-      const token = localStorage.getItem("access_token");
-      axios.get(api_v3_sync_history(50), {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      })
+      axios.get(api_v3_sync_history(50), getAuthConfig())
         .then((res) => setSyncHistory(res.data || []))
         .catch(() => {});
     };
@@ -190,12 +188,11 @@ const LeaderboardPage = () => {
 
   const handleKillJob = async (recordId) => {
     if (!window.confirm("¿Estás seguro de cancelar esta ejecución?")) return;
-    const token = localStorage.getItem("access_token");
     try {
       await axios.post(
         api_v3_sync_kill(recordId),
         {},
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+        getAuthConfig(),
       );
       setSyncHistory((prev) =>
         prev.map((h) =>
@@ -209,12 +206,11 @@ const LeaderboardPage = () => {
 
   const handleForceCancel = async (recordId) => {
     if (!window.confirm("¿Forzar cancelación? (el job no responderá)")) return;
-    const token = localStorage.getItem("access_token");
     try {
       const res = await axios.post(
         api_v3_sync_force_cancel(recordId),
         {},
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+        getAuthConfig(),
       );
       if (res.status === 200) {
         setSyncHistory((prev) =>
@@ -232,12 +228,11 @@ const LeaderboardPage = () => {
 
   const handleUnlock = async () => {
     if (!window.confirm("¿Liberar el lock? (solo si no hay ningún job ejecutándose)")) return;
-    const token = localStorage.getItem("access_token");
     try {
       await axios.post(
         api_v3_jobs_unlock(),
         {},
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+        getAuthConfig(),
       );
       alert("Lock liberado");
     } catch {
@@ -247,11 +242,10 @@ const LeaderboardPage = () => {
 
   const handleDeleteHistory = async () => {
     if (!window.confirm("¿Borrar todo el historial de sync? Esta acción no se puede deshacer.")) return;
-    const token = localStorage.getItem("access_token");
     try {
       await axios.delete(
         api_v3_sync_delete_all(),
-        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+        getAuthConfig(),
       );
       setSyncHistory([]);
       alert("Historial borrado");
@@ -350,10 +344,7 @@ const LeaderboardPage = () => {
             if (!debugOpen) {
               setDebugOpen(true);
               setSyncHistoryLoading(true);
-              const token = localStorage.getItem("access_token");
-              axios.get(api_v3_sync_history(50), {
-                headers: token ? { Authorization: `Bearer ${token}` } : {},
-              })
+              axios.get(api_v3_sync_history(50), getAuthConfig())
                 .then((res) => setSyncHistory(res.data || []))
                 .catch(() => setSyncHistory([]))
                 .finally(() => setSyncHistoryLoading(false));

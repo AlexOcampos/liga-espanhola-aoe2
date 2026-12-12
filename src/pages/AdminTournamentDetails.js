@@ -6,6 +6,7 @@ import { FiPlus, FiTrash2, FiArrowUp, FiArrowDown } from "react-icons/fi";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
 import { getAuthConfig, getAuthHeaders } from "../utils/authHeaders";
+import { sanitizeHtml } from "../utils/sanitizeHtml";
 import { Loading } from "../components";
 import {
   api_v3_get_tournament_details_admin,
@@ -249,7 +250,7 @@ const AdminTournamentDetails = () => {
                 {desc.text && (
                   <PreviewBlock>
                     <PreviewTitle>VISTA PREVIA</PreviewTitle>
-                    <div dangerouslySetInnerHTML={{ __html: desc.text }} />
+                    <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(desc.text) }} />
                   </PreviewBlock>
                 )}
               </DescBlock>

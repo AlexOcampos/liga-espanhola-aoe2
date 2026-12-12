@@ -2,6 +2,7 @@ import React, { useContext, useReducer } from "react";
 import axios from "axios";
 import reducer from "../reducers/match_reducer";
 import { match_detail_url } from "../utils/constants";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
 import {
   UPDATE_MATCH_GAME_IDS,
   MATCH_LOADING_IN_PROGRESS,
@@ -197,16 +198,14 @@ export const MatchProvider = ({ children }) => {
       let matchInfo = { ...match, games: gamesInfo };
       console.log(matchInfo);
 
-      var access_token = localStorage.getItem("access_token");
+      var access_token = getAccessToken();
       if (!access_token) {
         console.error(
           `match_context :: updateMatchInfo -> it's necessary be logged`
         );
         return false;
       }
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
+      const config = getAuthConfig();
 
       dispatch({ type: MATCH_UPDATING_IN_PROGRESS, payload: { ...matchInfo } });
 
