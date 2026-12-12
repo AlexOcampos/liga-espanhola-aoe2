@@ -22,3 +22,14 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 package-lock.json
+
+# maintenance scripts, notebooks and local data backups
+*.ipynb
+.ipynb_checkpoints/
+src/maintenance/
+**/load_history/
+backup_*.json
+backup_*.txt
+backup_*.csv
+*.dump
+*.bak
