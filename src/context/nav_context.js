@@ -3,6 +3,11 @@ import axios from "axios";
 import reducer from "../reducers/nav_reducer";
 import { api_v3_user_detail } from "../utils/constants";
 import {
+  persistAuthTokens,
+  clearAuthSession,
+  subscribeAuthSession,
+} from "../utils/authSession";
+import {
   SIDEBAR_OPEN,
   SIDEBAR_CLOSE,
   NAVBAR_OPEN,
@@ -55,29 +60,10 @@ export const NavProvider = ({ children }) => {
   };
 
   const refreshUser = useCallback(async () => {
-    //console.log(`refreshUser :: access_token=${state.accessToken}`);
-
-    if (
-      !state.accessToken &&
-      !state.accessToken.length > 0 &&
-      !localStorage.getItem("access_token")
-    ) {
-      console.error(`User must login`);
+    var access_token = state.accessToken || localStorage.getItem("access_token");
+    if (!access_token) {
       return;
     }
-
-    if (!state.accessToken && !state.accessToken.length > 0) {
-    }
-    var access_token = !state.accessToken
-      ? localStorage.getItem("access_token")
-      : state.accessToken;
-    /* var refresh_token = !state.refreshToken
-      ? localStorage.getItem("refresh_token")
-      : state.refreshToken; */
-
-    /* console.log(
-      `access_token: ${access_token} | refresh_token: ${refresh_token}`
-    ); */
 
     const config = {
       headers: { Authorization: `Bearer ${access_token}` },
@@ -87,61 +73,49 @@ export const NavProvider = ({ children }) => {
       const response = await axios.get(api_v3_user_detail(), config);
       const user = response.data;
 
-      /* console.log(
-        `refreshUser :: getUser response (${
-          response.status
-        }) -> ${JSON.stringify(response.data)}`
-      ); */
-
       localStorage.setItem("user", JSON.stringify(user));
-      //console.log(`refreshUser :: user updated in localStorage`);
 
-      window.clarity?.('identify', String(user.playerId));
+      window.clarity?.("identify", String(user.playerId));
 
       dispatch({ type: REFRESH_USER, payload: user });
     } catch (error) {
       console.error(`Error getting user detail: ${error}`);
       if (axios.isAxiosError(error)) {
-        if (
-          error.response?.status === 403 &&
-          error.response?.data?.detail ===
-            "JWT validation error: Signature has expired."
-        ) {
-          console.log("Signature has expired");
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("refresh_token");
-          localStorage.removeItem("user");
-          window.clarity?.('identify');
-          dispatch({
-            type: SET_AUTH_TOKENS,
-            payload: { accessToken: "", refreshToken: "" },
-          });
-          dispatch({ type: REFRESH_USER, payload: null });
-        }
+        const status = error.response?.status;
         if (!error.response) {
           console.log(
             "Network Error: No se pudo establecer una conexión con el servidor."
           );
+        } else if (status === 401 || status === 403 || status === 404) {
+          clearAuthSession();
         } else {
           console.log(
-            `Error HTTP: ${error.response.status} - ${error.response.statusText}`
+            `Error HTTP: ${status} - ${error.response.statusText}`
           );
-          if (error.response && error.response.status) {
-            localStorage.removeItem("access_token");
-            localStorage.removeItem("refresh_token");
-            localStorage.removeItem("user");
-            window.clarity?.('identify');
-            dispatch({
-              type: SET_AUTH_TOKENS,
-              payload: { accessToken: "", refreshToken: "" },
-            });
-            dispatch({ type: REFRESH_USER, payload: null });
-          }
-          console.error(error.response.status);
         }
       }
     }
   }, [state.accessToken]);
+
+  useEffect(() => {
+    return subscribeAuthSession((event) => {
+      if (event.type === "tokens") {
+        dispatch({
+          type: SET_AUTH_TOKENS,
+          payload: {
+            accessToken: event.accessToken,
+            refreshToken: event.refreshToken,
+          },
+        });
+      } else if (event.type === "clear") {
+        dispatch({
+          type: SET_AUTH_TOKENS,
+          payload: { accessToken: "", refreshToken: "" },
+        });
+        dispatch({ type: REFRESH_USER, payload: null });
+      }
+    });
+  }, []);
 
   useEffect(() => {
     const accessToken = localStorage.getItem("access_token");
@@ -151,12 +125,7 @@ export const NavProvider = ({ children }) => {
   }, [refreshUser]);
 
   const setAuthTokens = (access_token, refresh_token) => {
-    localStorage.setItem("access_token", access_token);
-    localStorage.setItem("refresh_token", refresh_token);
-    dispatch({
-      type: SET_AUTH_TOKENS,
-      payload: { accessToken: access_token, refreshToken: refresh_token },
-    });
+    persistAuthTokens(access_token, refresh_token);
   };
 
   const setUser = (user) => {
