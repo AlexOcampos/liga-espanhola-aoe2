@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { Loading, TournamentSelector, AdminCalendar } from "../components";
 import { ImageWithFallback } from "../components/match";
 import { useNavContext } from "../context/nav_context";
+import { getAuthHeaders, getAuthConfig } from "../utils/authHeaders";
 import {
   FiPlus,
   FiSettings,
@@ -31,7 +32,7 @@ import {
 } from "../utils/constants";
 
 const AdminHome = () => {
-  const { user } = useNavContext();
+  const { user, accessToken } = useNavContext();
   const [tournaments, setTournaments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedTournament, setSelectedTournament] = useState({
@@ -145,7 +146,7 @@ const AdminHome = () => {
 
   const handleRequest = (method, url, data, callback) => {
     setLoadState({ isLoading: true, error: null });
-    axios({ method, url, data })
+    axios({ method, url, data, headers: getAuthHeaders(accessToken) })
       .then((response) => {
         setLoadState({ isLoading: false, error: false });
         if (callback) callback(response.data);
@@ -181,7 +182,11 @@ const AdminHome = () => {
     if (!t) return;
     setLoadState({ isLoading: true, error: null });
     axios
-      .post(api_v3_refresh_all_classifications(selectedTournament.id))
+      .post(
+        api_v3_refresh_all_classifications(selectedTournament.id),
+        {},
+        getAuthConfig(accessToken)
+      )
       .then((response) => {
         setLoadState({ isLoading: false, error: false });
         setRefreshResult(response.data);

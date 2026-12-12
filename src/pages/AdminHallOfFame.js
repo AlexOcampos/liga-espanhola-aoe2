@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig } from "../utils/authHeaders";
 import { Loading } from "../components";
 import { TfiAngleLeft } from "react-icons/tfi";
 import { FiAward, FiSave, FiArrowUp, FiArrowDown, FiSearch, FiX, FiChevronDown } from "react-icons/fi";
@@ -121,9 +122,10 @@ const AdminHallOfFame = () => {
   const fetchData = useCallback(async () => {
     setIsLoading(true); setError(null);
     try {
-      const tRes = await axios.get(api_v3_get_tournament_by_id(tournamentId), { headers: { Authorization: `Bearer ${accessToken}` } });
+      const authConfig = getAuthConfig(accessToken);
+      const tRes = await axios.get(api_v3_get_tournament_by_id(tournamentId), authConfig);
       const tInfo = tRes.data; setTournamentInfo(tInfo);
-      const pRes = await axios.get(api_v3_list_of_players_admin(tournamentId, false), { headers: { Authorization: `Bearer ${accessToken}` } });
+      const pRes = await axios.get(api_v3_list_of_players_admin(tournamentId, false), authConfig);
       const approved = pRes.data.filter((p) => p.tournamentHistory.some((h) => h.tournamentId === tournamentId && h.status === "APPROBED"));
       approved.sort((a, b) => a.username.localeCompare(b.username));
       setPlayers(approved);
@@ -131,7 +133,7 @@ const AdminHallOfFame = () => {
       const sortedDivisions = [...(tInfo.divisions || [])].sort((a, b) => a.sequence - b.sequence);
       let initialState = initDivisionState(sortedDivisions);
       try {
-        const hofRes = await axios.get(api_v1_get_hall_of_fame(tournamentId), { headers: { Authorization: `Bearer ${accessToken}` } });
+        const hofRes = await axios.get(api_v1_get_hall_of_fame(tournamentId), authConfig);
         if (hofRes.data && hofRes.data.divisions) {
           initialState = sortedDivisions.map((div) => {
             const saved = hofRes.data.divisions.find((d) => d.division_name === div.name);
@@ -147,7 +149,13 @@ const AdminHallOfFame = () => {
     } finally { setIsLoading(false); }
   }, [tournamentId, accessToken]);
 
-  useEffect(() => { fetchData(); }, [fetchData]);
+  useEffect(() => {
+    if (user?.isAdmin) {
+      fetchData();
+    } else {
+      setIsLoading(false);
+    }
+  }, [fetchData, user]);
 
   const handleAutoFill = async () => {
     if (!tournamentInfo) return;
@@ -163,7 +171,10 @@ const AdminHallOfFame = () => {
         const newPromotions = []; const newRelegations = [];
         for (const group of sourceDiv.groups) {
           try {
-            const clsRes = await axios.get(api_v3_get_classification(sourceDiv.divisionId, group.groupId), { headers: { Authorization: `Bearer ${accessToken}` } });
+            const clsRes = await axios.get(
+              api_v3_get_classification(sourceDiv.divisionId, group.groupId),
+              getAuthConfig(accessToken)
+            );
             const playersData = clsRes.data.players || [];
             const sorted = [...playersData].sort((a, b) => { if (a.position === null) return 1; if (b.position === null) return -1; return a.position - b.position; });
             const valid = sorted.filter((p) => p.position !== null);
@@ -190,7 +201,11 @@ const AdminHallOfFame = () => {
     setIsSaving(true); setSaveMsg(null);
     try {
       const payload = { divisions: divisions.map((d) => ({ division_name: d.division_name, champion_id: d.champion_id || null, promotions: d.promotions, relegations: d.relegations })) };
-      await axios.put(api_v1_save_hall_of_fame(tournamentId), payload, { headers: { Authorization: `Bearer ${accessToken}` } });
+      await axios.put(
+        api_v1_save_hall_of_fame(tournamentId),
+        payload,
+        getAuthConfig(accessToken)
+      );
       setSaveMsg({ type: "success", text: "Hall of Fame guardado correctamente ✓" });
     } catch (err) { console.error("Error saving Hall of Fame:", err); setSaveMsg({ type: "error", text: "Error al guardar el Hall of Fame." }); }
     finally { setIsSaving(false); setTimeout(() => setSaveMsg(null), 4000); }
@@ -205,7 +220,7 @@ const AdminHallOfFame = () => {
   }));
 
   if (!user) return <Canvas><EmptyState>Debes iniciar sesión para acceder a esta página.</EmptyState></Canvas>;
-  if (!user.isAdmin && !user.isModerator) return <Canvas><EmptyState>Lo siento, no tienes permiso para acceder aquí.</EmptyState></Canvas>;
+  if (!user.isAdmin) return <Canvas><EmptyState>Lo siento, no tienes permiso para acceder aquí.</EmptyState></Canvas>;
   if (isLoading) return <Canvas><Loading /></Canvas>;
 
   return (

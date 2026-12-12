@@ -3,6 +3,7 @@ import axios from "axios";
 import { useParams, Link } from "react-router-dom";
 import styled from "styled-components";
 import { useNavContext } from "../context/nav_context";
+import { getAuthHeaders, getAuthConfig } from "../utils/authHeaders";
 import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import {
   api_v3_get_tournament_by_id,
@@ -115,9 +116,10 @@ const AdminCreateGroups = () => {
   const fetchTournamentInfo = async (tId) => {
     setLoadingTournament(true);
     try {
-      const response = await axios.get(api_v3_get_tournament_by_id(tId), {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
+      const response = await axios.get(
+        api_v3_get_tournament_by_id(tId),
+        getAuthConfig(accessToken)
+      );
       setTournamentInfo(response.data);
       return response.data;
     } catch (error) {
@@ -145,9 +147,10 @@ const AdminCreateGroups = () => {
 
     setLoadingElo((prev) => ({ ...prev, [playerId]: true }));
     try {
-      const response = await axios.get(api_v3_get_aoe2_player_info(playerId), {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
+      const response = await axios.get(
+        api_v3_get_aoe2_player_info(playerId),
+        getAuthConfig(accessToken)
+      );
       const avgElo = response.data.aoe2Info?.avgElo || 0;
       setPlayerEloMap((prev) => ({ ...prev, [playerId]: avgElo }));
       
@@ -169,9 +172,10 @@ const AdminCreateGroups = () => {
     setDynamicRelegations([]);
 
     try {
-      const prevTInfoRes = await axios.get(api_v3_get_tournament_by_id(prevTId), {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
+      const prevTInfoRes = await axios.get(
+        api_v3_get_tournament_by_id(prevTId),
+        getAuthConfig(accessToken)
+      );
       const prevTInfo = prevTInfoRes.data;
 
       const newPromotions = [];
@@ -180,9 +184,10 @@ const AdminCreateGroups = () => {
 
       // 1) Fetch Hall of Fame to get promotions & relegations directly
       try {
-        const hofRes = await axios.get(api_v1_get_hall_of_fame(prevTId), {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        });
+        const hofRes = await axios.get(
+          api_v1_get_hall_of_fame(prevTId),
+          getAuthConfig(accessToken)
+        );
         if (hofRes.data && hofRes.data.divisions) {
           hofRes.data.divisions.forEach(div => {
             if (div.promotions) {
@@ -205,7 +210,7 @@ const AdminCreateGroups = () => {
             try {
               const cRes = await axios.get(
                 api_v3_get_classification(division.divisionId, group.groupId),
-                { headers: { Authorization: `Bearer ${accessToken}` } }
+                getAuthConfig(accessToken)
               );
 
               const playersData = cRes.data.players;
@@ -260,9 +265,10 @@ const AdminCreateGroups = () => {
 
     try {
       // fetch players
-      const pRes = await axios.get(api_v3_list_of_players_admin(tournamentId, false), {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
+      const pRes = await axios.get(
+        api_v3_list_of_players_admin(tournamentId, false),
+        getAuthConfig(accessToken)
+      );
       const approvedPlayers = pRes.data.filter((player) =>
         player.tournamentHistory.some(
           (history) => history.tournamentId === tournamentId && history.status === "APPROBED"
@@ -277,7 +283,7 @@ const AdminCreateGroups = () => {
             try {
               const cRes = await axios.get(
                 api_v3_get_classification(division.divisionId, group.groupId),
-                { headers: { Authorization: `Bearer ${accessToken}` } }
+                getAuthConfig(accessToken)
               );
               cRes.data.players.forEach((p) => {
                 pDivMap[p.playerId] = division.divisionId;
@@ -295,9 +301,10 @@ const AdminCreateGroups = () => {
       // fetch draft
       let draftData = null;
       try {
-        const draftRes = await axios.get(api_v3_get_groups_draft(tournamentId), {
-          headers: { Authorization: `Bearer ${accessToken}` },
-        });
+        const draftRes = await axios.get(
+          api_v3_get_groups_draft(tournamentId),
+          getAuthConfig(accessToken)
+        );
         draftData = draftRes.data;
       } catch (err) {
         // En caso de que no exista el draft (404) o error
@@ -665,7 +672,7 @@ const AdminCreateGroups = () => {
     setPublishTasks(tasks);
 
     let taskIdx = 0;
-    const headers = { Authorization: `Bearer ${accessToken}` };
+    const headers = getAuthHeaders(accessToken);
 
     // Helper: actualiza el estado de una tarea capturando idx por valor
     const markTask = (idx, status) => {
@@ -801,9 +808,11 @@ const AdminCreateGroups = () => {
             };
           })
       };
-      await axios.put(api_v3_save_groups_draft(tournamentId), payload, {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
+      await axios.put(
+        api_v3_save_groups_draft(tournamentId),
+        payload,
+        getAuthConfig(accessToken)
+      );
       alert("Draft guardado exitosamente!");
     } catch (err) {
       console.error("Error saving draft:", err);

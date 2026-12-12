@@ -5,6 +5,7 @@ import axios from "axios";
 import ReactECharts from "echarts-for-react";
 import { Space, Button } from "antd";
 import { api_v3_user_aoe2_info } from "../../../utils/constants";
+import { getAuthConfig } from "../../../utils/authHeaders";
 
 const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
   const [playerInfo, setPlayerInfo] = useState(null);
@@ -15,7 +16,10 @@ const Aoe2InfoPopup = ({ setOpenPopup, user, resources = [] }) => {
   useEffect(() => {
     const fetchPlayerInfo = async () => {
       try {
-        const response = await axios.get(api_v3_user_aoe2_info(user.playerId));
+        const response = await axios.get(
+          api_v3_user_aoe2_info(user.playerId),
+          getAuthConfig()
+        );
         setPlayerInfo(response.data);
         setLoading(false);
       } catch (err) {

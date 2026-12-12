@@ -18,8 +18,8 @@ const initialState = {
   isSidebarOpen: false,
   isNavbarOpen: true,
   isNotificationOpen: false,
-  accessToken: "",
-  refreshToken: "",
+  accessToken: localStorage.getItem("access_token") || "",
+  refreshToken: localStorage.getItem("refresh_token") || "",
   user: null,
 };
 
@@ -103,8 +103,8 @@ export const NavProvider = ({ children }) => {
       console.error(`Error getting user detail: ${error}`);
       if (axios.isAxiosError(error)) {
         if (
-          error.response.status === 403 &&
-          error.response.data.detail ===
+          error.response?.status === 403 &&
+          error.response?.data?.detail ===
             "JWT validation error: Signature has expired."
         ) {
           console.log("Signature has expired");
@@ -112,6 +112,10 @@ export const NavProvider = ({ children }) => {
           localStorage.removeItem("refresh_token");
           localStorage.removeItem("user");
           window.clarity?.('identify');
+          dispatch({
+            type: SET_AUTH_TOKENS,
+            payload: { accessToken: "", refreshToken: "" },
+          });
           dispatch({ type: REFRESH_USER, payload: null });
         }
         if (!error.response) {
@@ -122,11 +126,15 @@ export const NavProvider = ({ children }) => {
           console.log(
             `Error HTTP: ${error.response.status} - ${error.response.statusText}`
           );
-          if (error.response & error.response.status) {
+          if (error.response && error.response.status) {
             localStorage.removeItem("access_token");
             localStorage.removeItem("refresh_token");
             localStorage.removeItem("user");
             window.clarity?.('identify');
+            dispatch({
+              type: SET_AUTH_TOKENS,
+              payload: { accessToken: "", refreshToken: "" },
+            });
             dispatch({ type: REFRESH_USER, payload: null });
           }
           console.error(error.response.status);

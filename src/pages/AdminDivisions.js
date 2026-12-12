@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig } from "../utils/authHeaders";
 import {
   api_v3_get_tournament_by_id,
   api_v3_update_division_by_id,
@@ -71,13 +72,17 @@ const AdminDivisions = () => {
     const baseUrl = "https://alexocampos.github.io/liga-espanhola-aoe2-static/divisions";
     try {
       for (const t of DIVISION_TEMPLATES) {
-        await axios.post(api_v3_create_division(), {
-          tournamentId,
-          image: `${baseUrl}/${t.img}.png`,
-          name: t.name,
-          sequence: t.seq,
-          groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
-        });
+        await axios.post(
+          api_v3_create_division(),
+          {
+            tournamentId,
+            image: `${baseUrl}/${t.img}.png`,
+            name: t.name,
+            sequence: t.seq,
+            groups: [{ name: "Grupo único", type: "REGULAR_LEAGUE" }],
+          },
+          getAuthConfig(accessToken)
+        );
       }
       const response = await axios.get(api_v3_get_tournament_by_id(tournamentId));
       if (response.status === 200) {
@@ -107,7 +112,13 @@ const AdminDivisions = () => {
     setDivisions(updated);
     const divisionToUpdate = updated.find((d) => d.divisionId === divisionId);
     if (divisionToUpdate) {
-      try { await axios.put(api_v3_update_division_by_id(divisionId), divisionToUpdate); }
+      try {
+        await axios.put(
+          api_v3_update_division_by_id(divisionId),
+          divisionToUpdate,
+          getAuthConfig(accessToken)
+        );
+      }
       catch (e) { console.error("Error updating division:", e); }
     }
   };
@@ -124,7 +135,13 @@ const AdminDivisions = () => {
     setDivisions(updated);
     const divisionToUpdate = updated.find((d) => d.divisionId === divisionId);
     if (divisionToUpdate) {
-      try { await axios.put(api_v3_update_division_by_id(divisionId), divisionToUpdate); }
+      try {
+        await axios.put(
+          api_v3_update_division_by_id(divisionId),
+          divisionToUpdate,
+          getAuthConfig(accessToken)
+        );
+      }
       catch (e) { console.error("Error updating division:", e); }
     }
   };
@@ -132,13 +149,12 @@ const AdminDivisions = () => {
   const publishLeagueDay = async (leagueDay) => {
     try {
       setPubState({ inProgress: true, error: false, done: false });
-      const access_token = accessToken || localStorage.getItem("access_token");
-      if (!access_token) return false;
-      const config = { headers: { Authorization: `Bearer ${access_token}` } };
+      const config = getAuthConfig(accessToken);
+      if (!config.headers.Authorization) return false;
       for (const div of divisions) {
         for (const group of div.groups || []) {
           const url = api_v3_publish_matches_by_league_day(div.tournamentId, div.divisionId, group.groupId, leagueDay);
-          const response = await axios.put(url, config);
+          const response = await axios.put(url, {}, config);
           if (response.status !== 200) {
             setPubState({ inProgress: false, error: true, done: false });
             return false;
