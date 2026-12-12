@@ -45,36 +45,6 @@ Prepare the project to be running
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-## Actualizar partidas destacadas
-
-Update the ./utils/featured-games.json with this info:
-
-```
-{
-    "date": "Jueves 07/Oct",
-    "matches": [
-        {
-            "hour": "13:00",
-            "playerA": "Poyardo de Élite (Nando AoE)",
-            "playerB": "kekojones",
-            "division": 3,
-            "caster": "craser09",
-            "casterPlatform": "twitch",
-            "casterUrl": "https://www.twitch.tv/siep_s"
-        },
-    ]
-}
-```
-
-If there aren't any featured matches, you must leave matches array empty:
-
-```
-{
-    "date": "Jueves 07/Oct",
-    "matches": []
-}
-```
-
 Boton abrir inscripciones
 
 ```
