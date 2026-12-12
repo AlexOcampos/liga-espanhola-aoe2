@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { TfiAngleLeft, TfiSearch } from "react-icons/tfi";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig } from "../utils/authHeaders";
 import { Loading } from "../components";
 import {
   api_v3_get_moderators,
@@ -12,7 +13,7 @@ import {
 } from "../utils/constants";
 
 const ModManagementPage = () => {
-  const { user } = useNavContext();
+  const { user, accessToken } = useNavContext();
   const [isLoading, setIsLoading] = useState(true);
   const [moderators, setModerators] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -20,10 +21,17 @@ const ModManagementPage = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (!user?.isAdmin) {
+      setIsLoading(false);
+      return;
+    }
     const fetchMods = async () => {
       setIsLoading(true);
       try {
-        const { data } = await axios.get(api_v3_get_moderators());
+        const { data } = await axios.get(
+          api_v3_get_moderators(),
+          getAuthConfig(accessToken)
+        );
         setModerators(data);
         setError(null);
       } catch (err) {
@@ -32,12 +40,15 @@ const ModManagementPage = () => {
       } finally { setIsLoading(false); }
     };
     fetchMods();
-  }, []);
+  }, [user, accessToken]);
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) { setSearchResults([]); return; }
     try {
-      const { data } = await axios.get(api_v3_list_of_players_admin(null));
+      const { data } = await axios.get(
+        api_v3_list_of_players_admin(null),
+        getAuthConfig(accessToken)
+      );
       const filtered = data.filter(
         (p) => p.username.toLowerCase().includes(searchQuery.toLowerCase()) && !moderators.some((mod) => mod.playerId === p.playerId)
       );
@@ -51,7 +62,11 @@ const ModManagementPage = () => {
 
   const addModerator = async (player) => {
     try {
-      await axios.put(api_v3_update_player_roles(player.playerId), { isAdmin: player.isAdmin, isModerator: true });
+      await axios.put(
+        api_v3_update_player_roles(player.playerId),
+        { isAdmin: player.isAdmin, isModerator: true },
+        getAuthConfig(accessToken)
+      );
       setModerators([...moderators, player]);
       setSearchResults(searchResults.filter((p) => p.playerId !== player.playerId));
       setError(null);
@@ -63,7 +78,11 @@ const ModManagementPage = () => {
 
   const removeModerator = async (player) => {
     try {
-      await axios.put(api_v3_update_player_roles(player.playerId), { isAdmin: player.isAdmin, isModerator: false });
+      await axios.put(
+        api_v3_update_player_roles(player.playerId),
+        { isAdmin: player.isAdmin, isModerator: false },
+        getAuthConfig(accessToken)
+      );
       setModerators(moderators.filter((mod) => mod.playerId !== player.playerId));
       setError(null);
     } catch (err) {

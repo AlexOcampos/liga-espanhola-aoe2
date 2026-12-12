@@ -1,12 +1,12 @@
 import axios from "axios";
 import { backend_server_v3 } from "../utils/constants";
+import { getAuthHeaders } from "../utils/authHeaders";
 
 const api = axios.create({
   baseURL: backend_server_v3,
 });
 
-const authHeader = (token) =>
-  token ? { Authorization: `Bearer ${token}` } : {};
+const authHeader = (token) => getAuthHeaders(token);
 
 export const authedGet = async (url, token) => {
   const response = await api.get(url, { headers: authHeader(token) });

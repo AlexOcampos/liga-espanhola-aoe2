@@ -5,6 +5,7 @@ import { TfiAngleLeft } from "react-icons/tfi";
 import { FiPlus, FiTrash2, FiArrowUp, FiArrowDown } from "react-icons/fi";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig, getAuthHeaders } from "../utils/authHeaders";
 import { Loading } from "../components";
 import {
   api_v3_get_tournament_details_admin,
@@ -13,7 +14,7 @@ import {
 
 const AdminTournamentDetails = () => {
   const { tournamentId } = useParams();
-  const { user } = useNavContext();
+  const { user, accessToken } = useNavContext();
   const [isLoading, setIsLoading] = useState(true);
   const [tournamentDetails, setTournamentDetails] = useState(null);
   const [error, setError] = useState(null);
@@ -27,10 +28,17 @@ const AdminTournamentDetails = () => {
   const [descriptions, setDescriptions] = useState([]);
 
   useEffect(() => {
+    if (!user?.isAdmin) {
+      setIsLoading(false);
+      return;
+    }
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get(api_v3_get_tournament_details_admin(tournamentId));
+        const response = await axios.get(
+          api_v3_get_tournament_details_admin(tournamentId),
+          getAuthConfig(accessToken)
+        );
         setTournamentDetails(response.data);
         setImage(response.data.image || "");
         setHandbookLink(response.data.handbookLink || "");
@@ -47,7 +55,7 @@ const AdminTournamentDetails = () => {
       } finally { setIsLoading(false); }
     };
     fetchData();
-  }, [tournamentId]);
+  }, [tournamentId, user, accessToken]);
 
   const formatDateForInput = (utcDateString) => {
     if (!utcDateString) return "";
@@ -76,9 +84,17 @@ const AdminTournamentDetails = () => {
     setSaveMessage(null);
     try {
       const method = tournamentDetails ? "put" : "post";
-      await axios({ method, url: api_v3_update_tournament_details(tournamentId), data: prepareDataForSave() });
+      await axios({
+        method,
+        url: api_v3_update_tournament_details(tournamentId),
+        data: prepareDataForSave(),
+        headers: getAuthHeaders(accessToken),
+      });
       setSaveMessage({ type: "success", text: "Detalles guardados correctamente" });
-      const response = await axios.get(api_v3_get_tournament_details_admin(tournamentId));
+      const response = await axios.get(
+        api_v3_get_tournament_details_admin(tournamentId),
+        getAuthConfig(accessToken)
+      );
       setTournamentDetails(response.data);
     } catch (err) {
       console.error("Error saving tournament details:", err);

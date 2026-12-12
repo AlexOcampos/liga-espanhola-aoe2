@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { TfiAngleLeft, TfiSearch, TfiAlert } from "react-icons/tfi";
 import axios from "axios";
 import { useNavContext } from "../context/nav_context";
+import { getAuthConfig } from "../utils/authHeaders";
 import {
   api_v3_list_of_players_admin,
   api_v3_merge_players,
@@ -28,7 +29,10 @@ const AdminMergePlayers = () => {
   const doSearch = async (query, setResults) => {
     if (!query.trim()) { setResults([]); return; }
     try {
-      const { data } = await axios.get(api_v3_list_of_players_admin(null));
+      const { data } = await axios.get(
+        api_v3_list_of_players_admin(null),
+        getAuthConfig(accessToken)
+      );
       const filtered = data.filter(
         (p) => p.username.toLowerCase().includes(query.toLowerCase())
       );

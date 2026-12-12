@@ -386,7 +386,7 @@ const AdminGroupPlayerList = ({ context }) => {
       const config = {
         headers: { Authorization: `Bearer ${access_token}` },
       };
-      const response = await axios.put(url, config);
+      const response = await axios.put(url, {}, config);
       if (response.status === 200) {
         setGenerateMatchesInProgress(false);
         setGenerateMatchesError(false);
@@ -426,7 +426,7 @@ const AdminGroupPlayerList = ({ context }) => {
       const config = {
         headers: { Authorization: `Bearer ${access_token}` },
       };
-      const response = await axios.put(url, config);
+      const response = await axios.put(url, {}, config);
       if (response.status === 200) {
         setPublishLeagueDayBtnInProgress(false);
         setPublishLeagueDayBtnError(false);
