@@ -99,6 +99,8 @@ const Nav = () => {
         userDetails = JSON.parse(userDetails);
       }
       setUserInfo(userDetails);
+    } else {
+      setUserInfo(null);
     }
   }, [user]);
 
@@ -125,16 +127,17 @@ const Nav = () => {
           if (response.status === 200) {
             setAuthTokens(
               response.data.access_token,
-              response.data.access_token
+              response.data.refresh_token
             );
             setLoading(false);
           }
         } catch (error) {
-          if (error.response.status > 500) {
+          const status = error.response?.status;
+          if (status > 500) {
             setError(
               `Se ha producido un error en el login (code=${4}). Por favor, inténtalo de nuevo.`
             );
-          } else if (error.response.status === 409) {
+          } else if (status === 409) {
             setError("");
             setLoading(false);
           } else {
