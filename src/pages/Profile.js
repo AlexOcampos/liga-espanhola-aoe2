@@ -23,7 +23,7 @@ import ComunidadSelectorModal from "../components/profile/ComunidadSelectorModal
 import PlayerStats from "../components/profile/PlayerStats";
 import { comunidades } from "../utils/constants";
 import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
-import { clearSession } from "../utils/authStorage";
+import { clearAuthSession } from "../utils/authSession";
 
 const Profile = () => {
   const { playerId } = useParams();
@@ -105,7 +105,7 @@ const Profile = () => {
   };
 
   const handleLogoutClick = () => {
-    clearSession();
+    clearAuthSession();
     window.location.href = frontend_server;
   };
 

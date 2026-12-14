@@ -46,10 +46,9 @@ const RegisterTournamentOkPage = () => {
           const currentUrl = `${protocol}//${host}${pathname}`;
           const response = await axios.post(api_v3_register(code, currentUrl));
           if (response.status === 200) {
-            console.log(response.data); // DEBUG
             setAuthTokens(
               response.data.access_token,
-              response.data.access_token
+              response.data.refresh_token
             );
           } else {
             console.log("Error registering user");

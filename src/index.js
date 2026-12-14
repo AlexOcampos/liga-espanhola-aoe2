@@ -1,9 +1,14 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import axios from "axios";
 import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import { NavProvider } from "./context/nav_context";
+import { setupAuthInterceptor } from "./utils/authSession";
+
+setupAuthInterceptor(axios);
+
 const root = createRoot(document.getElementById("root"));
 root.render(
   <NavProvider>

@@ -3398,6 +3398,8 @@ export const api_v3_user_detail_update = () =>
   `${backend_server_v3}/api/v1/users/update`;
 export const api_v3_login_register = () =>
   `${backend_server_v3}/api/v1/auth/login`;
+export const api_v3_refresh_token = () =>
+  `${backend_server_v3}/api/v1/auth/refresh`;
 export const api_v3_register = (code, redirectUri) =>
   `${backend_server_v3}/api/v1/users/register?code=${code}&redirectUri=${redirectUri}`;
 export const api_v3_user_register_tournament = (tournamentId) =>
