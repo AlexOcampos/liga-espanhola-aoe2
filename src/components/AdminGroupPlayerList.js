@@ -14,6 +14,7 @@ import {
   PLAYERDESCANSA,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
 import { useRegistrationsContext } from "../context/registrations_context";
 import { Loading } from "../components";
 
@@ -292,16 +293,14 @@ const AdminGroupPlayerList = ({ context }) => {
     const url = api_v3_update_players_to_group(divisionId, groupId);
     try {
       console.log(`Saving....`);
-      var access_token = accessToken || localStorage.getItem("access_token");
+      var access_token = getAccessToken(accessToken);
       if (!access_token) {
         console.error(
           `AdminGroupPlayerList :: saveGroup -> it's necessary be logged`
         );
         return false;
       }
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
+      const config = getAuthConfig(accessToken);
       var listOfPlayers = registersInGroup.map((reg) =>
         reg.playerId ? reg.playerId : reg.playerId
       );
@@ -337,16 +336,14 @@ const AdminGroupPlayerList = ({ context }) => {
     const url = api_v3_delete_matches_by_group(groupId);
     try {
       console.log(`Saving....`);
-      var access_token = accessToken || localStorage.getItem("access_token");
+      var access_token = getAccessToken(accessToken);
       if (!access_token) {
         console.error(
           `AdminGroupPlayerList :: deleteMatches -> it's necessary be logged`
         );
         return false;
       }
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
+      const config = getAuthConfig(accessToken);
       const response = await axios.delete(url, config);
       if (response.status === 200) {
         setDeleteInProgress(false);
@@ -376,16 +373,14 @@ const AdminGroupPlayerList = ({ context }) => {
     );
     try {
       console.log(`Saving....`);
-      var access_token = accessToken || localStorage.getItem("access_token");
+      var access_token = getAccessToken(accessToken);
       if (!access_token) {
         console.error(
           `AdminGroupPlayerList :: generateMatchesRoundRobin -> it's necessary be logged`
         );
         return false;
       }
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
+      const config = getAuthConfig(accessToken);
       const response = await axios.put(url, {}, config);
       if (response.status === 200) {
         setGenerateMatchesInProgress(false);
@@ -416,16 +411,14 @@ const AdminGroupPlayerList = ({ context }) => {
       leagueDay
     );
     try {
-      var access_token = accessToken || localStorage.getItem("access_token");
+      var access_token = getAccessToken(accessToken);
       if (!access_token) {
         console.error(
           `AdminGroupPlayerList :: publishLeagueDay -> it's necessary be logged`
         );
         return false;
       }
-      const config = {
-        headers: { Authorization: `Bearer ${access_token}` },
-      };
+      const config = getAuthConfig(accessToken);
       const response = await axios.put(url, {}, config);
       if (response.status === 200) {
         setPublishLeagueDayBtnInProgress(false);

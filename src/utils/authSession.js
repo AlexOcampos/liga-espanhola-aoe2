@@ -1,4 +1,5 @@
 import { api_v3_refresh_token, backend_server_v3 } from "./constants";
+import { clearSession, getRefreshToken, setAuthTokens } from "./authStorage";
 
 const listeners = new Set();
 const installedInterceptors = new WeakMap();
@@ -22,8 +23,7 @@ export function subscribeAuthSession(listener) {
 }
 
 export function persistAuthTokens(accessToken, refreshToken) {
-  localStorage.setItem("access_token", accessToken);
-  localStorage.setItem("refresh_token", refreshToken);
+  setAuthTokens(accessToken, refreshToken);
   notifyAuthSession({
     type: "tokens",
     accessToken,
@@ -32,9 +32,7 @@ export function persistAuthTokens(accessToken, refreshToken) {
 }
 
 export function clearAuthSession() {
-  localStorage.removeItem("access_token");
-  localStorage.removeItem("refresh_token");
-  localStorage.removeItem("user");
+  clearSession();
   if (typeof window !== "undefined") {
     window.clarity?.("identify");
   }
@@ -93,7 +91,7 @@ export function refreshAccessToken(httpClient) {
     return inFlightRefresh;
   }
 
-  const refreshToken = localStorage.getItem("refresh_token");
+  const refreshToken = getRefreshToken();
   if (!refreshToken) {
     clearAuthSession();
     return Promise.reject(new Error("Missing refresh token"));

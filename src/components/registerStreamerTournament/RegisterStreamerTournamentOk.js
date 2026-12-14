@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { useNavContext } from "../../context/nav_context";
+import { getAuthConfig } from "../../utils/authHeaders";
 import { api_v3_user_detail_update } from "../../utils/constants";
 
 const RegisterStreamerTournamentOk = ({ tournamentId }) => {
@@ -22,7 +23,6 @@ const RegisterStreamerTournamentOk = ({ tournamentId }) => {
     setLoading(true);
     setError(null);
     try {
-      const token = accessToken || localStorage.getItem("access_token");
       const socialMedia = [
         { platform: "twitch", link: twitchUrl },
         { platform: "youtube", link: youtubeUrl },
@@ -30,7 +30,7 @@ const RegisterStreamerTournamentOk = ({ tournamentId }) => {
       const res = await axios.post(
         api_v3_user_detail_update(),
         { ...user, socialMedia },
-        { headers: { Authorization: `Bearer ${token}` } }
+        getAuthConfig(accessToken)
       );
       if (res.status === 200) {
         refreshUser();

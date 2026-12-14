@@ -9,6 +9,7 @@ import {
   MATCH_UPDATING_ERROR,
 } from "../actions";
 import { match_detail_url } from "../utils/constants";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
 import _ from "lodash";
 import axios from "axios";
 
@@ -135,14 +136,12 @@ const compareGames = (games1, games2) => {
 };
 
 const doPut = async (matchInfo) => {
-  var access_token = localStorage.getItem("access_token");
+  var access_token = getAccessToken();
   if (!access_token) {
     console.error(`match_reducer :: doPut -> it's necessary be logged`);
     return false;
   }
-  const config = {
-    headers: { Authorization: `Bearer ${access_token}` },
-  };
+  const config = getAuthConfig();
 
   var data = { ...matchInfo };
   console.log("data:");
