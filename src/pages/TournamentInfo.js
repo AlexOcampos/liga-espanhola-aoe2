@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { Loading, Calendar, DivisionsList, TournamentMaps } from "../components";
+import { sanitizeHtml } from "../utils/sanitizeHtml";
 import {
   current_tournament,
   api_v3_get_tournament_by_id,
@@ -121,7 +122,7 @@ const TournamentInfo = () => {
         {prizeDesc && (
           <Card>
             <CardTitle>PREMIOS</CardTitle>
-            <PrizesHTML dangerouslySetInnerHTML={{ __html: prizeDesc.text }} />
+            <PrizesHTML dangerouslySetInnerHTML={{ __html: sanitizeHtml(prizeDesc.text) }} />
           </Card>
         )}
       </Content>

@@ -15,6 +15,7 @@ import {
   REG_UPDATE_TOURNAMENT_NOGROUP,
 } from "../actions";
 import { useNavContext } from "../context/nav_context";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
 
 axios.defaults.headers.post["Access-Control-Allow-Origin"] = "*";
 
@@ -51,24 +52,16 @@ export const RegistrationsProvider = ({ children }) => {
   const fetchRegistrations = async (url) => {
     if (state.current_tournament) {
       dispatch({ type: REG_LOADING_IN_PROGRESS });
-      console.log(
-        `RegistrationsContext :: fetchRegistrations (access_token: ${accessToken})`
-      );
 
-      var access_token = accessToken || localStorage.getItem("access_token");
+      var access_token = getAccessToken(accessToken);
       if (!access_token) {
         console.error(
           `RegistrationsContext :: fetchRegistrations -> it's necessary be loged`
         );
         dispatch({ type: REG_LOADING_ERROR });
       } else {
-        console.log(
-          `RegistrationsContext :: fetchRegistrations access_token=${access_token}`
-        );
         try {
-          const config = {
-            headers: { Authorization: `Bearer ${access_token}` },
-          };
+          const config = getAuthConfig(accessToken);
           const response = await axios.get(url, config);
           const registrations = response.data;
 

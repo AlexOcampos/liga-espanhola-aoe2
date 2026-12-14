@@ -1,5 +1,6 @@
-export const getAccessToken = (contextToken) =>
-  contextToken || localStorage.getItem("access_token") || "";
+import { getAccessToken } from "./authStorage";
+
+export { getAccessToken };
 
 export const getAuthHeaders = (contextToken) => {
   const token = getAccessToken(contextToken);

@@ -2,6 +2,12 @@ import React, { useContext, useReducer, useCallback, useEffect } from "react";
 import axios from "axios";
 import reducer from "../reducers/nav_reducer";
 import { api_v3_user_detail } from "../utils/constants";
+import { getAuthConfig } from "../utils/authHeaders";
+import {
+  getAccessToken,
+  getRefreshToken,
+  setStoredUser,
+} from "../utils/authStorage";
 import {
   persistAuthTokens,
   clearAuthSession,
@@ -23,8 +29,8 @@ const initialState = {
   isSidebarOpen: false,
   isNavbarOpen: true,
   isNotificationOpen: false,
-  accessToken: localStorage.getItem("access_token") || "",
-  refreshToken: localStorage.getItem("refresh_token") || "",
+  accessToken: getAccessToken(),
+  refreshToken: getRefreshToken(),
   user: null,
 };
 
@@ -60,20 +66,18 @@ export const NavProvider = ({ children }) => {
   };
 
   const refreshUser = useCallback(async () => {
-    var access_token = state.accessToken || localStorage.getItem("access_token");
+    const access_token = getAccessToken(state.accessToken);
     if (!access_token) {
       return;
     }
 
-    const config = {
-      headers: { Authorization: `Bearer ${access_token}` },
-    };
+    const config = getAuthConfig(state.accessToken);
 
     try {
       const response = await axios.get(api_v3_user_detail(), config);
       const user = response.data;
 
-      localStorage.setItem("user", JSON.stringify(user));
+      setStoredUser(user);
 
       window.clarity?.("identify", String(user.playerId));
 
@@ -118,7 +122,7 @@ export const NavProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    const accessToken = localStorage.getItem("access_token");
+    const accessToken = getAccessToken();
     if (accessToken) {
       refreshUser();
     }

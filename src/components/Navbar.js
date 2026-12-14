@@ -14,6 +14,7 @@ import {
   randomAvatar,
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
+import { getStoredUser } from "../utils/authStorage";
 import { MdErrorOutline } from "react-icons/md";
 import { TfiSearch } from "react-icons/tfi";
 import { Loading } from "../components";
@@ -79,12 +80,12 @@ const Nav = () => {
   useEffect(() => {
     async function fetchData() {
       if (!userInfo) {
-        var userDetails = localStorage.getItem("user");
+        var userDetails = getStoredUser();
         if (!userDetails) {
           await refreshUser();
         } else {
           setUser(userDetails);
-          setUserInfo(JSON.parse(userDetails));
+          setUserInfo(userDetails);
         }
       }
     }

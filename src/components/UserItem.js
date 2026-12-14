@@ -6,6 +6,7 @@ import { Input, Modal, Select, message } from "antd";
 import { DeleteOutlined, PlusOutlined } from "@ant-design/icons";
 import { FaUserSlash, FaCrown, FaShieldAlt, FaUserShield } from "react-icons/fa";
 import { useNavContext } from "../context/nav_context";
+import { getAccessToken, getAuthConfig } from "../utils/authHeaders";
 import { api_v3_update_player_admin } from "../utils/constants";
 import { Aoe2InfoPopup, ClanSelector } from "./";
 import UserFormFields from "./form/UserFormFields";
@@ -94,9 +95,9 @@ const UserItem = ({ user: initialUser, clans, clansInProgress, clansError }) => 
     setSaveState({ inProgress: true, error: false, done: false });
     try {
       const payload = { ...editedUser, clanId: selectedClanId === -1 ? null : selectedClanId };
-      const token = accessToken || localStorage.getItem("access_token");
+      const token = getAccessToken(accessToken);
       if (!token) { message.error("No autenticado"); return; }
-      const config = { headers: { Authorization: `Bearer ${token}` } };
+      const config = getAuthConfig(accessToken);
       const response = await axios.put(api_v3_update_player_admin(editedUser.playerId), payload, config);
       if (response.status === 200) {
         setSaveState({ inProgress: false, error: false, done: true });

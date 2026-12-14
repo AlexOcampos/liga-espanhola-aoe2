@@ -12,7 +12,7 @@ import {
 
 const AdminMergePlayers = () => {
   const { user, accessToken: ctxToken } = useNavContext();
-  const accessToken = ctxToken || localStorage.getItem("access_token");
+  const accessToken = ctxToken;
 
   const [searchSource, setSearchSource] = useState("");
   const [searchTarget, setSearchTarget] = useState("");
