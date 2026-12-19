@@ -11,6 +11,14 @@ import {
   api_v3_list_of_players_by_tournamentId,
 } from "../utils/constants";
 
+// The registration status comes from the tournament's own list (TournamentPlayer).
+// The copy in the player's tournamentHistory is only a fallback: it can be missing,
+// and a single missing entry used to break the whole page.
+const statusOf = (player, statusById, tournamentId) =>
+  statusById[player.playerId] ??
+  player.tournamentHistory?.find((th) => th.tournamentId === tournamentId)
+    ?.status;
+
 const RegistersListPage = () => {
   const { tournamentId } = useParams();
 
@@ -18,6 +26,7 @@ const RegistersListPage = () => {
   const [regError, setRegError] = useState(false);
   const [regCompleted, setRegCompleted] = useState(false);
   const [registrations, setRegistrations] = useState([]);
+  const [statusById, setStatusById] = useState({});
   const [registrationsNum, setRegistrationsNum] = useState(0);
   const [registrationsAcceptedNum, setRegistrationsAcceptedNum] = useState(0);
 
@@ -34,6 +43,10 @@ const RegistersListPage = () => {
           [PENDING, REV_IN_PROGRESS, APPROBED].includes(player.status)
         );
 
+        const statuses = Object.fromEntries(
+          player_list.map((player) => [player.playerId, player.status])
+        );
+
         const playerIds = player_list
           .map((player) => player.playerId)
           .join(",");
@@ -43,14 +56,12 @@ const RegistersListPage = () => {
           api_v3_list_of_players_by_playerIds(playerIds)
         );
 
+        setStatusById(statuses);
         setRegistrations(playersDetails);
         setRegistrationsNum(playersDetails.length);
         setRegistrationsAcceptedNum(
           playersDetails.filter(
-            (player) =>
-              player.tournamentHistory.find(
-                (th) => th.tournamentId === tournamentId
-              ).status !== APPROBED
+            (player) => statusOf(player, statuses, tournamentId) !== APPROBED
           ).length
         );
         setRegInProgress(false);
@@ -104,6 +115,11 @@ const RegistersListPage = () => {
                 });
               }
               const { image, name } = clan[0];
+              const regStatus = statusOf(
+                registration,
+                statusById,
+                tournamentId
+              );
               if (registration.reg_status !== 3) {
                 return (
                   <div
@@ -130,23 +146,17 @@ const RegistersListPage = () => {
                         </a>
                       </p>
                       <p>
-                        {registration.tournamentHistory.find(
-                          (th) => th.tournamentId === tournamentId
-                        ).status === PENDING ? (
+                        {regStatus === PENDING ? (
                           <span className="registry reg-pend">Pendiente</span>
                         ) : (
                           ""
                         )}
-                        {registration.tournamentHistory.find(
-                          (th) => th.tournamentId === tournamentId
-                        ).status === REV_IN_PROGRESS ? (
+                        {regStatus === REV_IN_PROGRESS ? (
                           <span className="registry reg-prog">En revisión</span>
                         ) : (
                           ""
                         )}
-                        {registration.tournamentHistory.find(
-                          (th) => th.tournamentId === tournamentId
-                        ).status === APPROBED ? (
+                        {regStatus === APPROBED ? (
                           <span className="registry reg-acep">Aceptado</span>
                         ) : (
                           ""
