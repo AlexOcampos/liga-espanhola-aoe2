@@ -8,7 +8,8 @@ import {
 } from "../utils/constants";
 import { useNavContext } from "../context/nav_context";
 import { Loading, PlayerProfileCard, StreamerMenu } from "../components";
-import { updateMatchByAdmin } from "../services/matchService";
+import { updateMatchByAdmin, uploadMatchRec } from "../services/matchService";
+import { generateGameId } from "../utils/matchReplay";
 import useMatch from "../hooks/useMatch";
 import usePlayers from "../hooks/usePlayers";
 import useDivision from "../hooks/useDivision";
@@ -165,6 +166,26 @@ const MatchPage = () => {
   const handleSelectWinner = useCallback((playerId) => {
     dispatch({ type: "SET_GAME_FIELD", payload: { step: state.gameStep, field: "gameWinner", value: playerId } });
   }, [state.gameStep, dispatch]);
+
+  const handleUploadRec = useCallback(async (game, file) => {
+    const targetGameId = game.gameId || generateGameId();
+    const result = await uploadMatchRec(
+      matchId,
+      targetGameId,
+      file,
+      accessToken,
+      game.sequence
+    );
+    dispatch({
+      type: "SET_GAME_REC",
+      payload: {
+        sequence: game.sequence,
+        gameId: result.gameId || targetGameId,
+        gameRec: result.filename,
+      },
+    });
+    return result;
+  }, [matchId, accessToken, dispatch]);
 
   if (loadingMatch || loadingPlayers || !state._match) return <Loading />;
   if (errorMatch) return <p>Error cargando la información del partido.</p>;
@@ -331,7 +352,13 @@ const MatchPage = () => {
           onSelectWinner={handleSelectWinner}
         />
 
-        <RecSection isPublic={isPublic} division={division} />
+        <RecSection
+          matchId={matchId}
+          isPublic={isPublic}
+          games={state.games}
+          division={division}
+          onUploadRec={handleUploadRec}
+        />
       </ColumnRight>
     </Page>
   );
