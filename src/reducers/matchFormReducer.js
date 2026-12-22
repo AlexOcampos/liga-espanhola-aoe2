@@ -19,6 +19,10 @@ const GAMES_FORMAT_THRESHOLDS = {
 };
 
 const initializeGames = (games, template) => {
+  if (template.length === 0 && Array.isArray(games) && games.length > 0) {
+    return games.map((game) => ({ ...game }));
+  }
+
   const toRet = template.map((t) => ({ ...t }));
 
   if (!games) return toRet;
@@ -26,6 +30,9 @@ const initializeGames = (games, template) => {
   for (let index = 0; index < toRet.length; index++) {
     for (const game of games) {
       if (toRet[index].sequence === game.sequence) {
+        if (game.gameId) {
+          toRet[index].gameId = game.gameId;
+        }
         toRet[index].gameAoe2Id = game.gameAoe2Id;
         toRet[index].gameWinner = game.gameWinner;
         toRet[index].gameCivA = game.gameCivA;
@@ -261,10 +268,48 @@ export const matchFormReducer = (state, action) => {
       };
     }
 
-    case "PUBLISH_ACK": {
+    case "SET_GAME_REC": {
+      const { sequence, gameId, gameRec } = action.payload;
+      const games = state.games.map((g) =>
+        g.sequence === sequence ? { ...g, gameId, gameRec } : g
+      );
+      const prevMatchGames = Array.isArray(state._match?.games)
+        ? state._match.games
+        : [];
+      const hasMatchGame = prevMatchGames.some((g) => g.sequence === sequence);
+      const nextMatchGames = hasMatchGame
+        ? prevMatchGames.map((g) =>
+            g.sequence === sequence ? { ...g, gameId, gameRec } : g
+          )
+        : [
+            ...prevMatchGames,
+            {
+              gameId,
+              gameCivA: "",
+              gameCivB: "",
+              gameRec,
+              sequence,
+            },
+          ];
+
       return {
         ...state,
-        _match: { ...state._match, ...action.payload },
+        games,
+        _match: state._match
+          ? { ...state._match, games: nextMatchGames }
+          : state._match,
+      };
+    }
+
+    case "PUBLISH_ACK": {
+      const nextMatch = { ...state._match, ...action.payload };
+      const games = Array.isArray(action.payload?.games)
+        ? initializeGames(action.payload.games, getTemplate(nextMatch.gamesFormat))
+        : state.games;
+      return {
+        ...state,
+        _match: nextMatch,
+        games,
         changesPending: false,
       };
     }
