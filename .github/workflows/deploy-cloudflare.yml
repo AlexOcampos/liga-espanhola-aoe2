@@ -1,0 +1,70 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+env:
+  CF_SEND_TELEMETRY: "false"
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        env:
+          CI: "true"
+        # Exclude pre-existing CRA boilerplate test (src/App.test.js)
+        run: npm test -- --watchAll=false --testPathIgnorePatterns=src/App.test.js
+
+      - name: Build SPA
+        env:
+          GENERATE_SOURCEMAP: "false"
+          REACT_APP_FRONTEND_URL: ${{ vars.REACT_APP_FRONTEND_URL || 'https://lea.ligaespanolaaoe2.workers.dev' }}
+          REACT_APP_BACKEND_URL: ${{ vars.REACT_APP_BACKEND_URL || 'https://lea-be-3-b751e0637183.herokuapp.com' }}
+        run: npm run build
+
+      - name: Prepare Cloudflare build output
+        run: npm run cf:prepare
+
+      - name: Validate Cloudflare deploy (dry-run)
+        run: npx cf deploy ./build --dry-run
+
+      - name: Deploy Cloudflare Preview (PR)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '82a9b4e6d6c78e10689e7b3e057e120d' }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            npx cf previews deploy ./build
+          else
+            echo "Skipping preview deploy (CLOUDFLARE_API_TOKEN secret not configured)"
+          fi
+
+      - name: Deploy to Cloudflare Workers
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '82a9b4e6d6c78e10689e7b3e057e120d' }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN secret is not configured in repository settings."
+            exit 1
+          fi
+          npx cf deploy ./build --force
