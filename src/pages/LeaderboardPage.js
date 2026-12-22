@@ -3,7 +3,23 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import { Tooltip } from "antd";
-import { api_v3_leaderboard, api_v3_list_of_clans, api_v3_sync_history, api_v3_sync_kill, api_v3_sync_force_cancel, api_v3_jobs_unlock, api_v3_sync_delete_all, comunidades } from "../utils/constants";
+import {
+  api_v3_leaderboard,
+  api_v3_list_of_clans,
+  api_v3_list_of_tournaments,
+  api_v3_list_of_players_by_tournamentId,
+  api_v3_sync_history,
+  api_v3_sync_kill,
+  api_v3_sync_force_cancel,
+  api_v3_jobs_unlock,
+  api_v3_sync_delete_all,
+  comunidades,
+} from "../utils/constants";
+import {
+  findOpenRegistrationTournament,
+  buildRegisteredPlayerMap,
+  getRegistrationStatusLabel,
+} from "../utils/openRegistrationTournament";
 import { useNavContext } from "../context/nav_context";
 import { getAuthConfig } from "../utils/authHeaders";
 import { Loading } from "../components";
@@ -58,6 +74,9 @@ const LeaderboardPage = () => {
   const [clans, setClans] = useState([]);
   const [selectedClanId, setSelectedClanId] = useState(null);
   const [selectedComunidadId, setSelectedComunidadId] = useState(null);
+  const [openTournament, setOpenTournament] = useState(null);
+  const [registeredByPlayerId, setRegisteredByPlayerId] = useState({});
+  const [onlyRegistered, setOnlyRegistered] = useState(false);
   const [openPopover, setOpenPopover] = useState(null);
   const [showDisclaimer, setShowDisclaimer] = useState(false);
 
@@ -85,9 +104,10 @@ const LeaderboardPage = () => {
       setLoading(true);
       setError(false);
       try {
-        const [lbRes, clansRes] = await Promise.all([
+        const [lbRes, clansRes, tournamentsRes] = await Promise.all([
           axios.get(api_v3_leaderboard()),
           axios.get(api_v3_list_of_clans()),
+          axios.get(api_v3_list_of_tournaments()).catch(() => null),
         ]);
         if (!cancelled) {
           const lbData = lbRes.data || {};
@@ -102,6 +122,21 @@ const LeaderboardPage = () => {
               a.name.localeCompare(b.name)
             );
             setClans(sorted);
+          }
+
+          const open = findOpenRegistrationTournament(tournamentsRes?.data);
+          if (open) {
+            // Backend returns None/500 when 0 players are registered, so never fail the leaderboard
+            const regRes = await axios
+              .get(api_v3_list_of_players_by_tournamentId(open.tournamentId))
+              .catch(() => null);
+            if (!cancelled) {
+              setOpenTournament(open);
+              setRegisteredByPlayerId(buildRegisteredPlayerMap(regRes?.data));
+            }
+          } else {
+            setOpenTournament(null);
+            setRegisteredByPlayerId({});
           }
         }
       } catch {
@@ -257,6 +292,7 @@ const LeaderboardPage = () => {
   const handleClear = () => {
     setSelectedClanId(null);
     setSelectedComunidadId(null);
+    setOnlyRegistered(false);
   };
 
   const sortedEntries = useMemo(() => {
@@ -268,13 +304,20 @@ const LeaderboardPage = () => {
     return sorted;
   }, [entries, sortField, sortDir]);
 
+  const registeredInLeaderboardCount = useMemo(
+    () =>
+      entries.filter((e) => Boolean(registeredByPlayerId[e.playerId])).length,
+    [entries, registeredByPlayerId]
+  );
+
   const filteredEntries = useMemo(() => {
     return sortedEntries.filter((e) => {
       const matchClan = !selectedClanId || e.clanId === selectedClanId;
       const matchComunidad = !selectedComunidadId || e.comunidadAutonoma === selectedComunidadId;
-      return matchClan && matchComunidad;
+      const matchRegistered = !onlyRegistered || Boolean(registeredByPlayerId[e.playerId]);
+      return matchClan && matchComunidad && matchRegistered;
     });
-  }, [sortedEntries, selectedClanId, selectedComunidadId]);
+  }, [sortedEntries, selectedClanId, selectedComunidadId, onlyRegistered, registeredByPlayerId]);
 
   const insights = useMemo(() => {
     const with7d = entries.filter(e => e.eloChange7d != null && e.eloChange7d !== 0);
@@ -319,7 +362,7 @@ const LeaderboardPage = () => {
     );
   }
 
-  const hasFilters = selectedClanId || selectedComunidadId;
+  const hasFilters = selectedClanId || selectedComunidadId || onlyRegistered;
 
   return (
     <Canvas>
@@ -495,6 +538,15 @@ const LeaderboardPage = () => {
             )}
           </PopoverAnchor>
 
+          {openTournament && (
+            <ChipBtn
+              $active={onlyRegistered}
+              onClick={() => setOnlyRegistered((prev) => !prev)}
+            >
+              ✓ Inscritos {openTournament.name} ({registeredInLeaderboardCount})
+            </ChipBtn>
+          )}
+
           {hasFilters && (
             <ClearBtn onClick={handleClear}>LIMPIAR</ClearBtn>
           )}
@@ -631,6 +683,17 @@ const LeaderboardPage = () => {
             <tbody>
               {filteredEntries.map((entry, i) => {
                 const comunidad = comunidades.find(c => c.id === entry.comunidadAutonoma);
+                const regStatus = openTournament
+                  ? registeredByPlayerId[entry.playerId]
+                  : null;
+                const regStatusLabel = regStatus
+                  ? getRegistrationStatusLabel(regStatus)
+                  : "";
+                const regTooltip = regStatus
+                  ? regStatusLabel
+                    ? `Inscrito en ${openTournament.name} (${regStatusLabel})`
+                    : `Inscrito en ${openTournament.name}`
+                  : "";
                 return (
                 <tr key={entry.playerId}>
                   <Td>
@@ -659,9 +722,16 @@ const LeaderboardPage = () => {
                         }}
                       />
                       <PlayerInfo>
-                        <PlayerLink to={`/player/${entry.playerId}`}>
-                          <Username>{entry.username}</Username>
-                        </PlayerLink>
+                        <PlayerNameRow>
+                          <PlayerLink to={`/player/${entry.playerId}`}>
+                            <Username>{entry.username}</Username>
+                          </PlayerLink>
+                          {regStatus && (
+                            <Tooltip title={regTooltip}>
+                              <RegisteredBadge>✓ Inscrito</RegisteredBadge>
+                            </Tooltip>
+                          )}
+                        </PlayerNameRow>
                         <SubInfoRow>
                           {comunidad && (
                             <>
@@ -1040,6 +1110,26 @@ const PlayerInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
+`;
+
+const PlayerNameRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+`;
+
+const RegisteredBadge = styled.span`
+  font-family: var(--v-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--v-mint);
+  background: rgba(60, 255, 208, 0.12);
+  border: 1px solid rgba(60, 255, 208, 0.35);
+  border-radius: 10px;
+  padding: 2px 6px;
+  line-height: 1.2;
+  white-space: nowrap;
 `;
 
 const SubInfoRow = styled.div`
